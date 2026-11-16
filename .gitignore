@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 experiments/sd_out/
 .ipynb_checkpoints/
+.cache/

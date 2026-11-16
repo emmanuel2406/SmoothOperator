@@ -1,4 +1,4 @@
-"""Per-patch two-class mixtures in Stable Diffusion via a gated score (UNTESTED DRAFT).
+"""Per-patch two-class mixtures in Stable Diffusion via a gated score.
 
 Idea: treat the class-conditional scores s_cat, s_dog as the two "modes" of a mixture
 p = 1/2 p_cat + 1/2 p_dog.  The exact mixture score is
@@ -19,42 +19,82 @@ Noise projected on the unit vector e/||e|| has std sqrt(tau), and u measures dis
 half-gap ||e||, which gives the delta above.  Treat kappa as a knob; the paper uses 1.2 in 1D.  Before `onset` (a fraction of
 the trajectory, 0 = never) the soft gate is used, after it the chosen gate: this is the proposal's t0 switch.
 
-Usage (after `pip install torch diffusers transformers accelerate`):
+Every flag that describes a cell (--gate, --patch, --kappa, --onset, --seeds) takes a list, and the
+script runs the full grid in one process: the model is loaded once and many trajectories (each with
+its own gate / kappa / onset) share one batched UNet call per step.  Cells that differ only in a knob
+the gate ignores are run once (soft ignores kappa and onset, hard and avg ignore kappa).
+
+Usage (env: `source scripts/env.sh`, which keeps the HF cache off the home quota):
     python experiments/sd_patch_mixture.py --gate spl --patch 8 --kappa 1.2 --onset 0.5 --seeds 0 1 2 3
-Outputs PNGs plus the final lam map to experiments/sd_out/.
+    python experiments/sd_patch_mixture.py --gate soft hard spl avg --kappa 0.5 1.2 2.0 \
+        --onset 0.3 0.5 0.7 --seeds 0 1 2 3 4 5 6 7          # the 4 x 3 x 3 core sweep
+Outputs PNGs, the final lam maps and summary.csv to experiments/sd_out/.
 """
 
-import argparse
 import os
 
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Never fall back to ~/.cache (home quota): without HF_HOME, cache the weights inside the repo.
+os.environ.setdefault("HF_HOME", os.path.join(_REPO, ".cache", "huggingface"))
+
+import argparse
+import csv
+import itertools
+import time
+
+import numpy as np
 import torch
 import torch.nn.functional as F
 from diffusers import DDIMScheduler, StableDiffusionPipeline
+from PIL import Image
+
+GATES = ["soft", "hard", "spl", "avg", "ramp", "A", "B"]  # A / B: prompt A or B alone (lam = 1 / 0)
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", default="stable-diffusion-v1-5/stable-diffusion-v1-5")
 p.add_argument("--prompt_a", default="a photo of a cat")
 p.add_argument("--prompt_b", default="a photo of a dog")
-p.add_argument("--gate", choices=["soft", "hard", "spl", "avg"], default="spl")
-p.add_argument("--patch", type=int, default=8, help="latent patch size (64 = whole image at 512px)")
-p.add_argument("--kappa", type=float, default=1.2)
-p.add_argument("--onset", type=float, default=0.5, help="fraction of steps run with the soft gate first")
+p.add_argument("--gate", choices=GATES, nargs="+", default=["spl"], help="A / B sample one prompt alone (reference)")
+p.add_argument("--patch", type=int, nargs="+", default=[8], help="latent patch size (64 = whole image at 512px)")
+p.add_argument("--kappa", type=float, nargs="+", default=[1.2])
+p.add_argument("--width", type=float, nargs="+", default=[1.0],
+               help="ramp gate half-width in u units (0 = hard, inf = avg)")
+p.add_argument("--onset", type=float, nargs="+", default=[0.5], help="fraction of steps run with the soft gate first")
 p.add_argument("--steps", type=int, default=30)
 p.add_argument("--cfg", type=float, default=7.5)
 p.add_argument("--res", type=int, default=512)
 p.add_argument("--seeds", type=int, nargs="+", default=[0])
+p.add_argument("--batch", type=int, default=32, help="trajectories per UNet call (UNet batch = 3x this)")
+p.add_argument("--vae_batch", type=int, default=8)
+p.add_argument("--trace", action="store_true", help="save per-step gate statistics (<tag>_trace.npz)")
+p.add_argument("--compile", action="store_true", help="torch.compile the UNet (fixed batch shape, compiles once)")
 p.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "sd_out"))
 args = p.parse_args()
 
 dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
 dtype = torch.float16 if dev != "cpu" else torch.float32
+if dev == "cuda":
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
+    torch.backends.cudnn.benchmark = True
 try:  # fp16 weights halve the download (~2.5 GB)
-    pipe = StableDiffusionPipeline.from_pretrained(args.model, torch_dtype=dtype, variant="fp16", safety_checker=None)
+    pipe = StableDiffusionPipeline.from_pretrained(args.model, torch_dtype=dtype, variant="fp16",
+                                                   safety_checker=None, requires_safety_checker=False)
 except (OSError, ValueError):
-    pipe = StableDiffusionPipeline.from_pretrained(args.model, torch_dtype=dtype, safety_checker=None)
+    pipe = StableDiffusionPipeline.from_pretrained(args.model, torch_dtype=dtype,
+                                                   safety_checker=None, requires_safety_checker=False)
 pipe = pipe.to(dev)
+pipe.set_progress_bar_config(disable=True)
 pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)  # eta = 0: deterministic PF-ODE solver
 sched, unet, vae = pipe.scheduler, pipe.unet, pipe.vae
+if dev == "cuda":
+    unet.to(memory_format=torch.channels_last)
+    vae.to(memory_format=torch.channels_last)
+if args.compile:
+    unet = torch.compile(unet, mode="max-autotune-no-cudagraphs", fullgraph=True)
+sched.set_timesteps(args.steps)
+timesteps = sched.timesteps.tolist()
+abars = sched.alphas_cumprod.to(dev, torch.float32)
 os.makedirs(args.out, exist_ok=True)
 
 
@@ -65,7 +105,8 @@ def embed(text):
     return pipe.text_encoder(ids)[0]
 
 
-E = torch.cat([embed(""), embed(args.prompt_a), embed(args.prompt_b)])  # uncond, a, b
+E3 = torch.cat([embed(""), embed(args.prompt_a), embed(args.prompt_b)])  # uncond, a, b
+E = E3.repeat_interleave(args.batch, 0)  # matches torch.cat([x] * 3) for a batch of args.batch
 
 
 def patch_sum(z, P):
@@ -73,58 +114,127 @@ def patch_sum(z, P):
     return F.avg_pool2d(z.sum(1, keepdim=True), P) * P * P
 
 
-def gate(x, Da, Db, abar, use):
+def gate(x, Da, Db, abar, code, kappa, width, P):
+    """Per-trajectory gate: code (B,) indexes GATES, kappa (B,) the S-PL knob, width (B,) the ramp half-width.
+
+    Note u = (|eps_b|^2 - |eps_a|^2) / |eps_a - eps_b|^2 and delta = 2 kappa / |eps_a - eps_b| (per patch):
+    both are independent of tau, so kappa sets a fixed ramp half-width 1 - delta <= 1.
+    """
     xt = x / abar.sqrt()
     tau = (1 - abar) / abar
     m, e = (Da + Db) / 2, (Da - Db) / 2
-    P = args.patch
     ee = patch_sum(e * e, P).clamp_min(1e-8)
     u = patch_sum((xt - m) * e, P) / ee
-    if use == "soft":
-        lam = torch.sigmoid(2 * u * ee / tau)
-    elif use == "hard":
-        lam = (u > 0).to(x.dtype)
-    elif use == "spl":
-        # noise along the single direction e has std sqrt(tau); in units of the half-gap ||e||:
-        delta = (args.kappa * tau.sqrt() / ee.sqrt()).clamp(max=0.999)
-        lam = 0.5 * (1 + (u / (1 - delta)).clamp(-1, 1))
-    else:
-        lam = torch.full_like(u, 0.5)
-    return F.interpolate(lam, scale_factor=P, mode="nearest"), lam
+    lam_soft = torch.sigmoid(2 * u * ee / tau)
+    lam_hard = (u > 0).to(x.dtype)
+    # noise along the single direction e has std sqrt(tau); in units of the half-gap ||e||:
+    delta = (kappa.view(-1, 1, 1, 1) * tau.sqrt() / ee.sqrt()).clamp(max=0.999)
+    lam_spl = 0.5 * (1 + (u / (1 - delta)).clamp(-1, 1))
+    # explicit ramp: half-width w in u units (w = 0 -> hard, w = inf -> avg)
+    lam_ramp = 0.5 * (1 + (u / width.view(-1, 1, 1, 1).clamp_min(1e-6)).clamp(-1, 1))
+    c = code.view(-1, 1, 1, 1)
+    lam = torch.where(c == 0, lam_soft, torch.where(c == 1, lam_hard, torch.where(c == 2, lam_spl,
+                      torch.where(c == 4, lam_ramp, torch.where(c == 5, 1.0, torch.where(c == 6, 0.0, 0.5))))))
+    stats = {"u": u, "delta": delta, "gap": (ee / tau).sqrt()}  # gap = |e|/sqrt(tau) = |eps_a - eps_b|/2
+    return F.interpolate(lam, scale_factor=P, mode="nearest"), lam, stats
+
+
+def trace_row(lam, stats):
+    """Per-trajectory summaries of one step (medians over patches)."""
+    flat = lambda z: z.flatten(1)
+    lam = flat(lam)
+    return {
+        "frac_A": (lam >= 0.95).float().mean(1), "frac_B": (lam <= 0.05).float().mean(1),
+        "frac_bridge": ((lam > 0.05) & (lam < 0.95)).float().mean(1),
+        "med_abs_u": flat(stats["u"]).abs().median(1).values,
+        "med_delta": flat(stats["delta"]).median(1).values,
+        "med_gap": flat(stats["gap"]).median(1).values,
+    }
 
 
 @torch.no_grad()
-def run(seed):
-    g = torch.Generator("cpu").manual_seed(seed)
+def run(cells, P):
+    """Sample a batch of cells (gate, kappa, width, onset, seed) sharing patch size P; pads to args.batch."""
+    n = len(cells)
+    cells = cells + [cells[-1]] * (args.batch - n)
     h = args.res // 8
-    x = torch.randn(1, 4, h, h, generator=g).to(dev, dtype) * sched.init_noise_sigma
-    sched.set_timesteps(args.steps)
-    for i, t in enumerate(sched.timesteps):
+    x = torch.cat([torch.randn(1, 4, h, h, generator=torch.Generator("cpu").manual_seed(c[4])) for c in cells])
+    x = (x * sched.init_noise_sigma).to(dev, dtype).contiguous(memory_format=torch.channels_last)
+    gcode = torch.tensor([GATES.index(c[0]) for c in cells], device=dev)
+    kappa = torch.tensor([c[1] for c in cells], device=dev, dtype=torch.float32)
+    width = torch.tensor([c[2] for c in cells], device=dev, dtype=torch.float32)
+    onset_step = torch.tensor([c[3] * args.steps for c in cells], device=dev)
+    trace = []
+    for i, t in enumerate(timesteps):
         eps = unet(torch.cat([x] * 3), t, encoder_hidden_states=E).sample
-        eu, ea, eb = eps.chunk(3)
+        eu, ea, eb = eps.float().chunk(3)
         ea = eu + args.cfg * (ea - eu)
         eb = eu + args.cfg * (eb - eu)
-        abar = sched.alphas_cumprod[t].to(dev, torch.float32)
-        Da = (x.float() - (1 - abar).sqrt() * ea.float()) / abar.sqrt()
-        Db = (x.float() - (1 - abar).sqrt() * eb.float()) / abar.sqrt()
-        use = "soft" if i < args.onset * args.steps else args.gate
-        lam_full, lam = gate(x.float(), Da, Db, abar, use)
-        e_mix = (lam_full * ea.float() + (1 - lam_full) * eb.float()).to(dtype)
+        abar = abars[t]
+        xf = x.float()
+        Da = (xf - (1 - abar).sqrt() * ea) / abar.sqrt()
+        Db = (xf - (1 - abar).sqrt() * eb) / abar.sqrt()
+        code = torch.where((i < onset_step) & (gcode < 5), 0, gcode)  # soft gate before onset (not for A / B)
+        lam_full, lam, stats = gate(xf, Da, Db, abar, code, kappa, width, P)
+        if args.trace:
+            trace.append({k: v[:n].cpu().numpy() for k, v in trace_row(lam, stats).items()})
+        e_mix = (lam_full * ea + (1 - lam_full) * eb).to(dtype)
         x = sched.step(e_mix, t, x).prev_sample
-    img = vae.decode(x / vae.config.scaling_factor).sample
-    img = ((img.float().clamp(-1, 1) + 1) * 127.5).round().byte()[0].permute(1, 2, 0).cpu().numpy()
-    return img, lam[0, 0].cpu().numpy()
+    x = x[:n] / vae.config.scaling_factor
+    imgs = torch.cat([vae.decode(xb).sample for xb in x.split(args.vae_batch)])
+    imgs = ((imgs.float().clamp(-1, 1) + 1) * 127.5).round().byte().permute(0, 2, 3, 1).cpu().numpy()
+    trace = {k: np.stack([r[k] for r in trace]) for k in trace[0]} if trace else None  # (steps, n)
+    return imgs, lam[:n, 0].cpu().numpy(), trace
+
+
+def canonical(g, k, w, o):
+    """Drop knobs the gate ignores so equivalent cells run once."""
+    if g in ("soft", "A", "B"):
+        return g, 0.0, 0.0, 0.0
+    if g in ("hard", "avg"):
+        return g, 0.0, 0.0, o
+    if g == "spl":
+        return g, k, 0.0, o
+    return g, 0.0, w, o
+
+
+def make_tag(g, P, k, w, o, s):
+    knob = f"w{w}" if g == "ramp" else f"k{k}"
+    return f"{g}_P{P}_{knob}_on{o}_s{s}"
 
 
 if __name__ == "__main__":
-    from PIL import Image
-    import numpy as np
+    cells = sorted({(P,) + canonical(g, k, w, o) for P, g, k, w, o in
+                    itertools.product(args.patch, args.gate, args.kappa, args.width, args.onset)})
+    jobs = [(P, g, k, w, o, s) for (P, g, k, w, o) in cells for s in args.seeds]
+    print(f"{len(cells)} cells x {len(args.seeds)} seeds = {len(jobs)} images, "
+          f"batch {args.batch}, device {torch.cuda.get_device_name() if dev == 'cuda' else dev}", flush=True)
 
-    for s in args.seeds:
-        img, lam = run(s)
-        tag = f"{args.gate}_P{args.patch}_k{args.kappa}_on{args.onset}_s{s}"
-        Image.fromarray(img).save(os.path.join(args.out, tag + ".png"))
-        np.save(os.path.join(args.out, tag + "_lam.npy"), lam)
-        frac_bridge = float(((lam > 0.05) & (lam < 0.95)).mean())
-        print(f"{tag}: patches committed to A {float((lam >= 0.95).mean()):.2f}, "
-              f"to B {float((lam <= 0.05).mean()):.2f}, on the bridge {frac_bridge:.2f}")
+    summary_path = os.path.join(args.out, "summary.csv")
+    fields = ["tag", "gate", "patch", "kappa", "width", "onset", "seed", "frac_A", "frac_B", "frac_bridge"]
+    with open(summary_path, "w", newline="") as fh:
+        csv.writer(fh).writerow(fields)
+
+    t0, done = time.time(), 0
+    for P, group in itertools.groupby(jobs, key=lambda j: j[0]):
+        group = [j[1:] for j in group]
+        for b in range(0, len(group), args.batch):
+            chunk = group[b:b + args.batch]
+            imgs, lams, trace = run(chunk, P)
+            rows = []
+            for idx, ((g, k, w, o, s), img, lam) in enumerate(zip(chunk, imgs, lams)):
+                tag = make_tag(g, P, k, w, o, s)
+                if trace is not None:
+                    np.savez(os.path.join(args.out, tag + "_trace.npz"), **{a: v[:, idx] for a, v in trace.items()})
+                Image.fromarray(img).save(os.path.join(args.out, tag + ".png"))
+                np.save(os.path.join(args.out, tag + "_lam.npy"), lam)
+                fa, fb = float((lam >= 0.95).mean()), float((lam <= 0.05).mean())
+                fbr = float(((lam > 0.05) & (lam < 0.95)).mean())
+                rows.append([tag, g, P, k, w, o, s, f"{fa:.4f}", f"{fb:.4f}", f"{fbr:.4f}"])
+                print(f"{tag}: patches committed to A {fa:.2f}, to B {fb:.2f}, on the bridge {fbr:.2f}")
+            with open(summary_path, "a", newline="") as fh:
+                csv.writer(fh).writerows(rows)
+            done += len(chunk)
+            el = time.time() - t0
+            print(f"[{done}/{len(jobs)}] {el:.0f}s elapsed, {el / done:.2f}s/image, "
+                  f"ETA {el / done * (len(jobs) - done):.0f}s", flush=True)
