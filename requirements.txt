@@ -1,0 +1,9 @@
+# particle-flow toys (experiments/pl_gmm_particles.py)
+numpy
+# Stable Diffusion experiments (experiments/sd_patch_mixture.py), GPU machine
+torch
+diffusers
+transformers
+accelerate
+safetensors
+pillow

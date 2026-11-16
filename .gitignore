@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+experiments/sd_out/
+.ipynb_checkpoints/
