@@ -60,6 +60,9 @@ p.add_argument("--kappa", type=float, nargs="+", default=[1.2])
 p.add_argument("--width", type=float, nargs="+", default=[1.0],
                help="ramp gate half-width in u units (0 = hard, inf = avg)")
 p.add_argument("--onset", type=float, nargs="+", default=[0.5], help="fraction of steps run with the soft gate first")
+p.add_argument("--onset_r", type=float, default=None,
+               help="switch gates once r = sigma/alpha drops below this (overrides --onset); "
+                    "set it from the windows measured by sd_critical_windows.py")
 p.add_argument("--steps", type=int, default=30)
 p.add_argument("--cfg", type=float, default=7.5)
 p.add_argument("--res", type=int, default=512)
@@ -174,7 +177,11 @@ def run(cells, P):
         xf = x.float()
         Da = (xf - (1 - abar).sqrt() * ea) / abar.sqrt()
         Db = (xf - (1 - abar).sqrt() * eb) / abar.sqrt()
-        code = torch.where((i < onset_step) & (gcode < 5), 0, gcode)  # soft gate before onset (not for A / B)
+        if args.onset_r is not None:
+            before = torch.full_like(gcode, bool(((1 - abar) / abar).sqrt() > args.onset_r), dtype=torch.bool)
+        else:
+            before = i < onset_step
+        code = torch.where(before & (gcode < 5), 0, gcode)  # soft gate before onset (not for A / B)
         lam_full, lam, stats = gate(xf, Da, Db, abar, code, kappa, width, P)
         if args.trace:
             trace.append({k: v[:n].cpu().numpy() for k, v in trace_row(lam, stats).items()})

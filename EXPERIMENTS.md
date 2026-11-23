@@ -9,6 +9,7 @@ Status (2026-11-15):
 | 1. Theory: points → Gaussian modes | Derived; identity checked numerically |
 | 2. Particle-flow experiments (1D, 1D hierarchy, 2D) | Run; results in `experiments/results*.json` |
 | 3. Stable Diffusion per-patch mixtures | Script drafted (`experiments/sd_patch_mixture.py`), **not run yet** (needs a GPU machine) |
+| 4. Critical windows on a class tree (helicopter / cat / labrador / poodle) | Gaussian toy run (`experiments/critical_windows_toy.py`); SD protocol drafted (`experiments/sd_critical_windows.py`), **not run yet**; analysis script tested on synthetic data |
 
 ---
 
@@ -215,10 +216,129 @@ Images and λ maps go to `experiments/sd_out/`. Candidate machines: FASRC (Canno
 
 ---
 
+## 4. Critical windows on a class tree
+
+Goal: measure *when* Stable Diffusion commits to each level of a class hierarchy, as in the critical-window theory of Li & Chen and the mixture-tree figure (`mixture_tree_cutoff.png`). Then place the smoothing onset of Section 3 relative to those windows.
+
+```
+root
+├── helicopter                      L1: vehicle vs animal   (largest separation)
+└── animal
+    ├── cat                         L2: cat vs dog
+    └── dog
+        ├── labrador                L3: breed               (smallest separation)
+        └── poodle
+```
+
+### 4.1 Predictions
+
+1. **Ordering.** Reverse-time commitment happens coarse to fine: vehicle vs animal at the highest noise, then cat vs dog, then breed.
+2. **Scale law.** A level's window sits at a noise scale proportional to its separation, `r_half ≈ c · L_ℓ`, with `r = σ_t/α_t` (= `sqrt(τ)` in VE units). For a clean binary split in the toy, `c ≈ 0.75–0.8` under posterior sampling (SDE) and `≈ 1.05–1.08` under the PF-ODE.
+3. **ODE retains more than SDE.** At the same `r`, deterministic DDIM keeps more of the start's identity than DDPM-style sampling (halfway points ~1.35× larger in `r`). So the sampler (`eta`) must be reported with every window.
+4. **Windows are wide.** In the toy, a level's retention goes from 20% to 80% of the way down to chance over roughly a factor of 5 in `r`, with a long slow tail after that. Two levels get separate windows only if their separations differ by more than that. With `L1/L2 ≈ 2.7` and `L2/L3 = 3`, neighbouring windows overlap in the toy.
+5. **Where to smooth.** Section 2.3 put the best onset for within-class interpolation at `sqrt(τ_0) ≈ 0.5–0.7 ×` the fine half-gap, i.e. `r_0 ≈ 0.25–0.35 L3`. In terms of the breed window that is `r_0 ≈ 0.3–0.4 × r_half(breed)`. That is well below the cat/dog window, so labrador/poodle interpolation should not leak into cat/dog blends. Starting at `r_half(cat/dog)` should leak.
+
+### 4.2 Gaussian toy (`experiments/critical_windows_toy.py`, ~30 s)
+
+**Setup:**
+
+- Four isotropic Gaussian leaves in `R^16` with `σ = 0.2` and separations `L1 = 8, L2 = 3, L3 = 1`, equal weights.
+- Start from labrador samples, noise to `r`, denoise with the exact mixture score.
+- Report retention of the start's node at each level: PF-ODE simulated; SDE = `E[p(node | x_t)]` in closed form.
+- Prior (chance) levels are 0.75 (animal), 0.5 (dog) and 0.25 (labrador).
+
+| r | ODE animal | ODE dog | ODE labrador | SDE animal | SDE dog | SDE labrador |
+|---|---|---|---|---|---|---|
+| 0.31 | 1.000 | 1.000 | 0.947 | 1.000 | 1.000 | 0.920 |
+| 0.70 | 1.000 | 0.989 | 0.759 | 1.000 | 0.984 | 0.669 |
+| 1.29 | 1.000 | 0.911 | 0.582 | 0.999 | 0.874 | 0.494 |
+| 2.37 | 0.975 | 0.811 | 0.471 | 0.965 | 0.739 | 0.384 |
+| 4.35 | 0.910 | 0.685 | 0.366 | 0.867 | 0.608 | 0.307 |
+| 8.00 | 0.845 | 0.606 | 0.321 | 0.796 | 0.541 | 0.271 |
+
+Halfway points (between 1 and chance):
+
+| Level | `r_half` ODE | `r_half` SDE | ODE / L | SDE / L |
+|---|---|---|---|---|
+| L1 vehicle vs animal | 5.31 | 4.13 | 0.66 | 0.52 |
+| L2 cat vs dog | 3.14 | 2.25 | 1.05 | 0.75 |
+| L3 breed | 1.08 | 0.79 | 1.08 | 0.79 |
+
+Takeaways:
+
+- The two clean binary splits (L2, L3) collapse onto `r_half ∝ L`.
+- The helicopter split sits lower than `L1` predicts (0.52–0.66 L). Its other side is the whole animal cluster, which is itself spread out and carries 3/4 of the prior mass. "Separation" for an unbalanced, structured split is not just the distance between centroids.
+
+### 4.3 Stable Diffusion protocol (`experiments/sd_critical_windows.py`)
+
+**Leaf prompts:**
+
+- "a photo of a helicopter"
+- "a photo of a cat"
+- "a photo of a labrador retriever"
+- "a photo of a poodle"
+
+**Common settings:**
+
+- SD 1.5, 50 DDIM steps, CFG 7.5.
+- Every image is classified with CLIP ViT-B/32 zero-shot over the four leaves plus two distractors: "a dog of another breed" and "an object or a scene".
+
+**Protocol A: forward-reverse (the figure's "forward–reverse agreement" panels).**
+
+1. Generate 16 source images per leaf.
+2. Noise each to 16 levels `r(t)`, with 2 fresh noise draws per level.
+3. Denoise with each reverse prompt: unconditional `""`, "a photo of an animal", "a photo of a dog".
+4. Each level's retention is measured under the coarsest reverse prompt that does not already fix it: vehicle vs animal under `""`, cat vs dog under `""` and "animal", breed under all three. Comparing reverse prompts at the same level shows how much the prompt prior moves the window.
+
+**Protocol B: prompt switching.**
+
+1. For every ordered leaf pair (A, B), denoise with A until step `k`, then with B (the shared prefix is computed once).
+2. Find `r_commit(A, B)`, the switch noise at which P(result is classified A) = 1/2.
+3. Symmetrise, then agglomerate leaves bottom-up (latest-committing pair first).
+
+The prediction is that the merge order recovers the semantic tree, (labrador, poodle) → + cat → + helicopter, with merge heights ordered like the halfway points in Protocol A.
+
+**Protocol C: smoothing at the right time.**
+
+1. Take `r_half(breed)` and `r_half(cat/dog)` from Protocol A.
+2. Run `sd_patch_mixture.py --onset_r ...` for the labrador/poodle pair and the cat/dog pair, at onsets
+   - `r_0 ∈ {0.3, 0.6, 1.0, 2.0} × r_half(breed)`
+   - `r_0 = r_half(cat/dog)`
+3. Measure the ambiguous-patch fraction (CLIP tiles) and the fraction of whole images that turn into a cat or a non-dog.
+
+The prediction from Sections 2.3 and 4.1: onsets ≈ 0.3–0.4 × `r_half(breed)` give breed mixtures with no cat leakage. Onsets near `r_half(cat/dog)` produce cat–dog chimeras.
+
+**Commands:**
+
+```bash
+python experiments/sd_critical_windows.py --protocol A --n_src 16 --reps 2            # DDIM (ODE)
+python experiments/sd_critical_windows.py --protocol A --n_src 16 --reps 2 --eta 1.0  # SDE comparison (prediction 3)
+python experiments/sd_critical_windows.py --protocol B --n_src 16
+python experiments/analyze_windows.py experiments/sd_out/windows_A.csv experiments/sd_out/windows_B.csv
+```
+
+Run the `--eta 1.0` pass with a different `--out` directory: rows record `eta`, but the analysis does not split by it yet.
+
+`analyze_windows.py` prints, for each leaf, reverse prompt and level: the clean retention, the large-`r` plateau and `r_half`. For Protocol B it prints every `r_commit` and the merge tree. It was checked on synthetic CSVs generated from the toy, where it recovers the expected merge order.
+
+**Cost estimate:**
+
+- Protocol A: 4 leaves × 16 sources × (1 + 16 levels × 3 reverse prompts × 2 draws) ≈ 6.2k partial trajectories, about 25 steps on average.
+- Protocol B: 12 ordered pairs × 16 seeds × 16 switch points ≈ 3.1k.
+- Together roughly 1–2 h on one A100 at batch 8, or several hours on a Colab T4. Halve `--n_src` for a first pass.
+
+**Things to check before trusting the curves:**
+
+- **Breed labels.** Zero-shot CLIP on labrador vs poodle may be noisy. Check its accuracy on the clean source images. Cross-check with an ImageNet classifier, which has "Labrador retriever" (class 208) and standard/miniature/toy poodle (265–267).
+- **Prompt priors.** The unconditional plateau for "labrador" will be near 0 (labradors are rare in LAION), not 1/4. That is why the analysis uses the observed plateau rather than a fixed chance level.
+- **Patch vs global.** These windows are global (whole-image CLIP). The per-patch version of Protocol A would classify 128 px tiles, testing whether different regions commit at different times, as Kamb & Ganguli's locality would suggest.
+
+---
+
 ## References
 
 - Z. Chen. *On the Interpolation Effect of Score Smoothing in Diffusion Models.* ICLR 2026, arXiv:2502.19499. Code: `google-score-smoothing/` (submodule).
-- M. Li, S. Chen. Critical windows in diffusion models (2024, 2025).
+- M. Li, S. Chen. Critical windows: non-asymptotic theory for feature emergence in diffusion models (2024); follow-up (2025).
 - M. Kamb, S. Ganguli. Locality and equivariance → patch mosaics (2024).
 - S. K. Aithal, P. Maini, Z. Lipton, J. Z. Kolter. *Understanding Hallucinations in Diffusion Models through Mode Interpolation.* NeurIPS 2024.
 - M. Skreta et al. *The Superposition of Diffusion Models Using the Itô Density Estimator.* ICLR 2025.
