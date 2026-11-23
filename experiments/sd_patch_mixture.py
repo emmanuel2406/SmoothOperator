@@ -39,6 +39,9 @@ p.add_argument("--gate", choices=["soft", "hard", "spl", "avg"], default="spl")
 p.add_argument("--patch", type=int, default=8, help="latent patch size (64 = whole image at 512px)")
 p.add_argument("--kappa", type=float, default=1.2)
 p.add_argument("--onset", type=float, default=0.5, help="fraction of steps run with the soft gate first")
+p.add_argument("--onset_r", type=float, default=None,
+               help="switch gates once r = sigma/alpha drops below this (overrides --onset); "
+                    "set it from the windows measured by sd_critical_windows.py")
 p.add_argument("--steps", type=int, default=30)
 p.add_argument("--cfg", type=float, default=7.5)
 p.add_argument("--res", type=int, default=512)
@@ -107,7 +110,9 @@ def run(seed):
         abar = sched.alphas_cumprod[t].to(dev, torch.float32)
         Da = (x.float() - (1 - abar).sqrt() * ea.float()) / abar.sqrt()
         Db = (x.float() - (1 - abar).sqrt() * eb.float()) / abar.sqrt()
-        use = "soft" if i < args.onset * args.steps else args.gate
+        r_t = float(((1 - abar) / abar).sqrt())
+        before_onset = r_t > args.onset_r if args.onset_r is not None else i < args.onset * args.steps
+        use = "soft" if before_onset else args.gate
         lam_full, lam = gate(x.float(), Da, Db, abar, use)
         e_mix = (lam_full * ea.float() + (1 - lam_full) * eb.float()).to(dtype)
         x = sched.step(e_mix, t, x).prev_sample
