@@ -48,7 +48,8 @@ import torch.nn.functional as F
 from diffusers import DDIMScheduler, StableDiffusionPipeline
 from PIL import Image
 
-GATES = ["soft", "hard", "spl", "avg", "ramp", "A", "B"]  # A / B: prompt A or B alone (lam = 1 / 0)
+GATES = ["soft", "hard", "spl", "avg", "ramp", "A", "B", "splt"]  # A / B: prompt A or B alone (lam = 1 / 0)
+# splt: time-dependent S-PL ramp, half-width w_t = kappa * r_t / r_ref (Chen: delta_t grows like sqrt(t))
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", default="stable-diffusion-v1-5/stable-diffusion-v1-5")
@@ -57,11 +58,13 @@ p.add_argument("--prompt_b", default="a photo of a dog")
 p.add_argument("--gate", choices=GATES, nargs="+", default=["spl"], help="A / B sample one prompt alone (reference)")
 p.add_argument("--patch", type=int, nargs="+", default=[8], help="latent patch size (64 = whole image at 512px)")
 p.add_argument("--kappa", type=float, nargs="+", default=[1.2])
+p.add_argument("--r_ref", type=float, default=1.0,
+               help="splt gate: noise level where the ramp half-width equals kappa (set to the measured r_commit)")
 p.add_argument("--width", type=float, nargs="+", default=[1.0],
                help="ramp gate half-width in u units (0 = hard, inf = avg)")
 p.add_argument("--onset", type=float, nargs="+", default=[0.5], help="fraction of steps run with the soft gate first")
-p.add_argument("--onset_r", type=float, default=None,
-               help="switch gates once r = sigma/alpha drops below this (overrides --onset); "
+p.add_argument("--onset_r", type=float, nargs="+", default=None,
+               help="switch gates once r = sigma/alpha drops below this (list; overrides --onset; inf = from the start); "
                     "set it from the windows measured by sd_critical_windows.py")
 p.add_argument("--steps", type=int, default=30)
 p.add_argument("--cfg", type=float, default=7.5)
@@ -73,6 +76,9 @@ p.add_argument("--trace", action="store_true", help="save per-step gate statisti
 p.add_argument("--compile", action="store_true", help="torch.compile the UNet (fixed batch shape, compiles once)")
 p.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "sd_out"))
 args = p.parse_args()
+ONSET_R = args.onset_r is not None
+if ONSET_R:  # cells carry the onset as a noise level r instead of a step fraction
+    args.onset = args.onset_r
 
 dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
 dtype = torch.float16 if dev != "cpu" else torch.float32
@@ -135,9 +141,15 @@ def gate(x, Da, Db, abar, code, kappa, width, P):
     lam_spl = 0.5 * (1 + (u / (1 - delta)).clamp(-1, 1))
     # explicit ramp: half-width w in u units (w = 0 -> hard, w = inf -> avg)
     lam_ramp = 0.5 * (1 + (u / width.view(-1, 1, 1, 1).clamp_min(1e-6)).clamp(-1, 1))
+    # time-dependent S-PL: wide (blending) at high noise, narrowing to a hard commit as r_t -> 0;
+    # restores the sqrt(t) growth of Chen's delta_t that cancels out of `spl` in SD
+    w_t = (kappa.view(-1, 1, 1, 1) * tau.sqrt() / args.r_ref).clamp_min(1e-6)
+    lam_splt = 0.5 * (1 + (u / w_t).clamp(-1, 1))
     c = code.view(-1, 1, 1, 1)
-    lam = torch.where(c == 0, lam_soft, torch.where(c == 1, lam_hard, torch.where(c == 2, lam_spl,
-                      torch.where(c == 4, lam_ramp, torch.where(c == 5, 1.0, torch.where(c == 6, 0.0, 0.5))))))
+    options = [lam_soft, lam_hard, lam_spl, 0.5, lam_ramp, 1.0, 0.0, lam_splt]  # indexed like GATES
+    lam = torch.full_like(u, 0.5)
+    for k, opt in enumerate(options):
+        lam = torch.where(c == k, opt, lam)
     stats = {"u": u, "delta": delta, "gap": (ee / tau).sqrt()}  # gap = |e|/sqrt(tau) = |eps_a - eps_b|/2
     return F.interpolate(lam, scale_factor=P, mode="nearest"), lam, stats
 
@@ -166,7 +178,7 @@ def run(cells, P):
     gcode = torch.tensor([GATES.index(c[0]) for c in cells], device=dev)
     kappa = torch.tensor([c[1] for c in cells], device=dev, dtype=torch.float32)
     width = torch.tensor([c[2] for c in cells], device=dev, dtype=torch.float32)
-    onset_step = torch.tensor([c[3] * args.steps for c in cells], device=dev)
+    onset_step = torch.tensor([c[3] if ONSET_R else c[3] * args.steps for c in cells], device=dev)
     trace = []
     for i, t in enumerate(timesteps):
         eps = unet(torch.cat([x] * 3), t, encoder_hidden_states=E).sample
@@ -177,8 +189,8 @@ def run(cells, P):
         xf = x.float()
         Da = (xf - (1 - abar).sqrt() * ea) / abar.sqrt()
         Db = (xf - (1 - abar).sqrt() * eb) / abar.sqrt()
-        if args.onset_r is not None:
-            before = torch.full_like(gcode, bool(((1 - abar) / abar).sqrt() > args.onset_r), dtype=torch.bool)
+        if ONSET_R:
+            before = ((1 - abar) / abar).sqrt() > onset_step  # onset_step holds r thresholds here
         else:
             before = i < onset_step
         code = torch.where(before & (gcode < 5), 0, gcode)  # soft gate before onset (not for A / B)
@@ -200,14 +212,14 @@ def canonical(g, k, w, o):
         return g, 0.0, 0.0, 0.0
     if g in ("hard", "avg"):
         return g, 0.0, 0.0, o
-    if g == "spl":
+    if g in ("spl", "splt"):
         return g, k, 0.0, o
     return g, 0.0, w, o
 
 
 def make_tag(g, P, k, w, o, s):
     knob = f"w{w}" if g == "ramp" else f"k{k}"
-    return f"{g}_P{P}_{knob}_on{o}_s{s}"
+    return f"{g}_P{P}_{knob}_{'onr' if ONSET_R else 'on'}{o}_s{s}"
 
 
 if __name__ == "__main__":

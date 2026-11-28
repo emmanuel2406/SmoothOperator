@@ -29,7 +29,8 @@ PAIRS = [  # (subdir of sd_out, prompt A, prompt B)
 
 p = argparse.ArgumentParser()
 p.add_argument("--root", default=os.path.join(HERE, "sd_out"))
-p.add_argument("--gate", choices=["spl", "ramp"], default="spl", help="spl: columns are kappa, ramp: width")
+p.add_argument("--gate", choices=["spl", "ramp", "splt"], default="spl", help="spl / splt: columns are kappa, ramp: width")
+p.add_argument("--onr", action="store_true", help="tags use r-onsets (onr...) from --onset_r runs")
 p.add_argument("--values", "--kappa", type=float, nargs="+", default=[0.5, 1.2, 2.0])
 p.add_argument("--patch", type=int, default=8)
 p.add_argument("--onset", type=float, default=0.5)
@@ -54,7 +55,8 @@ summaries = {pair: load_summary(pair) for pair, _, _ in PAIRS}
 
 def figure(patch, onset, out):
     kappas = sorted(args.values)
-    sym, kn = ("κ", "k") if args.gate == "spl" else ("w", "w")
+    sym, kn = ("w", "w") if args.gate == "ramp" else ("κ", "k")
+    on = "onr" if args.onr else "on"
     cols = (["A"] if args.refs else []) + kappas + (["B"] if args.refs else [])
     n_r, n_c, n_s = len(PAIRS), len(cols), len(args.seeds)
     fig, axes = plt.subplots(n_r, n_c, figsize=(2.6 * n_s * n_c + 1.6, 2.9 * n_r + 0.6), squeeze=False)
@@ -72,7 +74,7 @@ def figure(patch, onset, out):
                 if j == 0:
                     ax.set_ylabel(f'"{pa}"\nvs\n"{pb}"', fontsize=10, rotation=0, ha="right", va="center", labelpad=8)
                 continue
-            tags = [f"{args.gate}_P{patch}_{kn}{k}_on{onset}_s{s}" for s in args.seeds]
+            tags = [f"{args.gate}_P{patch}_{kn}{k}_{on}{onset}_s{s}" for s in args.seeds]
             imgs = [np.array(Image.open(os.path.join(args.root, pair, t + ".png"))) for t in tags]
             bridge = np.mean([float(summaries[pair][t]["frac_bridge"]) for t in tags])
             ax = axes[i, j]
@@ -80,12 +82,13 @@ def figure(patch, onset, out):
             ax.set_xticks([]), ax.set_yticks([])
             ax.set_xlabel(f"bridge patches {bridge:.2f}", fontsize=9)
             if i == 0:
-                label = "∞ (avg)" if k == float("inf") else (f"{k:g} (hard)" if k == 0 and args.gate == "ramp" else f"{k:g}")
+                label = "∞ (avg)" if k == float("inf") else (f"{k:g} (hard)" if k == 0 and args.gate != "spl" else f"{k:g}")
                 ax.set_title(f"{sym} = {label}", fontsize=13, fontweight="bold")
             if j == 0:
                 ax.set_ylabel(f'"{pa}"\nvs\n"{pb}"', fontsize=10, rotation=0, ha="right", va="center", labelpad=8)
     seeds = ", ".join(map(str, args.seeds))
-    name = "S-PL gate" if args.gate == "spl" else "ramp gate (half-width w in u units)"
+    name = {"spl": "S-PL gate", "ramp": "ramp gate (half-width w in u units)",
+            "splt": "time-dependent S-PL gate (half-width κ·r_t/r_ref)"}[args.gate]
     fig.suptitle(f"{name}, patch {patch} (latent px), onset {onset}, seed{'s' * (n_s > 1)} {seeds}", fontsize=12)
     fig.tight_layout()
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -95,7 +98,7 @@ def figure(patch, onset, out):
 
 
 def default_out(patch, onset):
-    knob = "kappa" if args.gate == "spl" else "width"
+    knob = {"spl": "kappa", "ramp": "width", "splt": "kappa_t"}[args.gate]
     return args.out or os.path.join(args.root, "figures", f"{knob}_grid_P{patch}_on{onset}.png")
 
 
