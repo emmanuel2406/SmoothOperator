@@ -21,6 +21,8 @@ NODE = {
     "L3": {"helicopter": "helicopter", "cat": "cat", "labrador": "labrador", "poodle": "poodle"},
 }
 LEVEL_NAME = {"L1": "vehicle vs animal", "L2": "cat vs dog", "L3": "breed"}
+# levels at which a leaf actually splits from something (helicopter only has the top split)
+LEVELS_OF = {"helicopter": ["L1"], "cat": ["L1", "L2"], "labrador": ["L1", "L2", "L3"], "poodle": ["L1", "L2", "L3"]}
 
 
 def halfway(rs, ys, top, bottom):
@@ -51,7 +53,7 @@ def analyze_A(path):
         for r, top in pts:
             by_r[r].append(top)
         rs = sorted(by_r)
-        for lv in ["L1", "L2", "L3"]:
+        for lv in LEVELS_OF[leaf]:
             want = NODE[lv].get(leaf)
             keep = lambda tops: sum(NODE[lv].get(t) == want for t in tops) / len(tops)
             ys = [keep(by_r[r]) for r in rs]
