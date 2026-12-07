@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\emergencystretch=3em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{Smoothing setup: the S-PL score, the strength $\kappa$, and the onset $t_0$}
+\hypersetup{pdftitle={Smoothing setup: the S-PL score, kappa, and the onset t0}}
+\author{Smooth Operator --- FashionMNIST experiments (\texttt{experiments/fmnist/})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This note fixes the notation for the smoothed piecewise-linear (S-PL) empirical score of Chen (arXiv:2502.19499) as we apply it to images, explains how it changes the probability-flow dynamics, and separates the roles of the two knobs: the smoothing strength $\kappa$ and the onset time $t_0$. Section~\ref{sec:fig} shows both knobs on an unconditional sample from the four-class run \texttt{s2c2}.
+
+%-------------------------------------------------------------------------------
+\section{Setting}
+
+Training images $y_1,\dots,y_N\in\R^d$ ($d=32\times32$, pixels in $[-1,1]$). Variance-exploding forward process and probability-flow (PF) ODE:
+\begin{equation}
+  x_t = x_0 + \sqrt{t}\,z,\quad z\sim\mathcal N(0,I),
+  \qquad\qquad
+  \frac{dx}{dt} = -\tfrac12\, s_t(x),\quad
+  s_t(x) = \frac{D_t(x)-x}{t},
+\end{equation}
+integrated from $t=T$ ($\sigma=\sqrt T = 80$) down to $0$. The noise scale is $r(t)=\sqrt t=\sigma$. The denoiser $D_t(x)=\mathbb E[x_0\mid x_t=x]$ of the empirical distribution gives the \emph{exact empirical score} (ESF):
+\begin{equation}
+  D^{\mathrm{emp}}_t(x) = \sum_{n=1}^N w_n(x,t)\,y_n,\qquad
+  w_n(x,t) = \frac{\exp\!\big(-\|x-y_n\|^2/2t\big)}{\sum_m \exp\!\big(-\|x-y_m\|^2/2t\big)}.
+\end{equation}
+Run to $t=0$, the exact flow always returns a training image (memorisation).
+
+\paragraph{Switched score (proposal \S3).} Smoothing is applied only at sampling time; nothing is retrained:
+\begin{equation}
+  s^{(t_0)}_t(x) =
+  \begin{cases}
+    s^{\mathrm{emp}}_t(x), & t > t_0 \quad\text{(exact: lets coarse structure resolve)},\\[2pt]
+    \tilde s_t(x), & 0 < t \le t_0 \quad\text{(smoothed)}.
+  \end{cases}
+\end{equation}
+A sample starts from pure noise, runs the exact flow from $T$ to $t_0$, then the S-PL flow from $t_0$ to $0$.
+
+%-------------------------------------------------------------------------------
+\section{The S-PL score on images}
+
+For a state $x$ at time $t$, take its two nearest training images $y_1,y_2$ and define the gap
+\begin{equation}
+  m=\frac{y_1+y_2}{2},\qquad e=\frac{y_1-y_2}{2},\qquad h=\|e\|,\qquad
+  u=\frac{\langle x-m,\,e\rangle}{h^2}\quad(u=\pm1\text{ at }y_{1},y_{2}),
+\end{equation}
+and the \emph{core radius} and its size relative to the gap
+\begin{equation}
+  \delta_t=\kappa\sqrt t,\qquad \hat\delta_t=\frac{\delta_t}{h}.
+\end{equation}
+The S-PL denoiser is a blend of the two images with weight
+\begin{equation}
+  \lambda = \tfrac12\Big(1+\clip\big(\tfrac{u}{1-\hat\delta_t},\,-1,\,1\big)\Big),\qquad
+  \tilde D_t(x)=\lambda\,y_1+(1-\lambda)\,y_2,\qquad
+  \tilde s_t(x)=\frac{\tilde D_t(x)-x}{t},
+\end{equation}
+and $\tilde D_t=D^{\mathrm{emp}}_t$ wherever $\hat\delta_t\ge1$ (the gap cannot be resolved yet at this noise level). Equivalently, along the gap:
+\begin{itemize}
+  \item \textbf{core} (within $\delta_t$ of $y_i$): $\tilde D_t=y_i$, the exact single-image score $\tilde s_t=(y_i-x)/t$;
+  \item \textbf{ramp} (the middle, $|u|<1-\hat\delta_t$): $\tilde D_t = m + e\,\dfrac{u}{1-\hat\delta_t}$, a linear interpolation across the gap.
+\end{itemize}
+In one dimension this is exactly Chen's construction (a box average of the hard nearest-point score, paper eq.~90). $\tilde D_t$ depends on $x$ only through $u$, so it always lies on the segment $[y_2,y_1]$.
+
+%-------------------------------------------------------------------------------
+\section{How S-PL changes the flow}
+
+Near a gap midpoint, linearise $D_t(x)\approx m+g\,(x-m)$ along the gap; $g$ is the \emph{gain}. The PF-ODE becomes
+\begin{equation}
+  \frac{d}{dt}(x-m) = -\frac12\,(g-1)\,\frac{x-m}{t}
+  \quad\Longrightarrow\quad
+  (x-m)_0 = (x-m)_{t_0}\,e^{\Gamma/2},\qquad
+  \Gamma = \int_0^{t_0}\frac{g_t-1}{t}\,dt .
+\end{equation}
+Running backwards in time, $g>1$ pushes trajectories toward a training image (commitment), $g<1$ pulls them onto the midpoint (a blurry average), and $g\to1^+$ with $\Gamma<\infty$ leaves them where they are (interpolation).
+
+\paragraph{Exact ESF: $\Gamma=\infty$.} For two points $m\pm e$, $D^{\mathrm{emp}}_t = m + e\tanh\!\big(\langle x-m,e\rangle/t\big)$, so the gain at the midpoint is
+\begin{equation}
+  g^{\mathrm{emp}}_t = \frac{h^2}{t}\;\xrightarrow{\;t\to0\;}\;\infty,\qquad \Gamma=\infty:
+\end{equation}
+every trajectory off the midpoint is pushed to $y_1$ or $y_2$. In blend terms, $\lambda^{\mathrm{emp}}$ is a sigmoid that sharpens to $0$ or $1$.
+
+\paragraph{S-PL: $\Gamma<\infty$ and the blend freezes.} In the ramp,
+\begin{equation}
+  \tilde g_t = \frac{h}{h-\kappa\sqrt t}\;\xrightarrow{\;t\to0\;}\;1,\qquad
+  \Gamma = 2\ln\frac{h}{h-\kappa\sqrt{t_0}} < \infty .
+\end{equation}
+Moreover $(x-m)_t\big/(h-\kappa\sqrt t)$ is constant along the flow: the particle and the ramp shrink together, so $\lambda$ (hence $\tilde D_t$) is \emph{fixed at its onset value} and $x\to\lambda y_1+(1-\lambda)y_2$. In the core, $x-y_i\propto\sqrt t$, the same rate as the core radius, so a particle in the core at $t_0$ stays there and returns to $y_i$. The outcome of every particle is therefore decided at the onset:
+\begin{equation}
+  \underbrace{\text{core at }t_0}_{\text{memorised}}
+  \qquad\text{or}\qquad
+  \underbrace{\text{ramp at }t_0}_{\text{frozen blend }\lambda y_1+(1-\lambda)y_2}.
+\end{equation}
+Directions orthogonal to $e$ have gain $0$, so they collapse onto the segment: on images, S-PL outputs are pixel-wise cross-fades of two neighbouring training images.
+
+%-------------------------------------------------------------------------------
+\section{What \texorpdfstring{$\kappa$}{kappa} and \texorpdfstring{$t_0$}{t0} represent}
+
+After the exact prefix, a particle at the onset sits about $\sqrt{t_0}$ from its nearest training image. The two knobs act on different things:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{P{0.11\linewidth}P{0.27\linewidth}P{0.27\linewidth}P{0.25\linewidth}}
+\toprule
+ & \textbf{Represents} & \textbf{Higher value} & \textbf{Lower value}\\
+\midrule
+$\kappa$ (strength) &
+Width of the memorising core, $\delta_t=\kappa\sqrt t$, in noise units. Controls \emph{how much} mass escapes a training image: about $1-\Phi(\kappa)$ toward each neighbour, independent of $t_0$. &
+Bigger core: more samples return to a training image, fewer interpolants, modes protected. A gap only becomes smoothable once $\sqrt t<h/\kappa$, so smoothing effectively starts later. As $\kappa\to\infty$: the exact ESF. &
+Smaller core: more mass escapes and interpolation is higher. As $\kappa\to0$ the ramp fills the whole gap with gain $1$, and every particle keeps the blend it had at $t_0$.\\
+\addlinespace
+$t_0$ (onset) &
+\emph{When} smoothing replaces the exact score: everything resolved above $t_0$ is locked in. Controls \emph{how far} escaping mass travels: blend depth $\sim\sqrt{t_0}/h$ per gap. &
+Earlier switch: interpolants go deeper, but coarser gaps are still open. Past the class window ($r_0>r_{1/2}^{\text{class}}$) classes blend; past the group window, groups blend. &
+Later switch: structure already committed, interpolants are shallow and count as memorised. As $t_0\to0$: the exact ESF.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Effective onset.} Because S-PL falls back to the exact score while $\kappa\sqrt t\ge h$, a gap of half-width $h$ is actually smoothed only below
+\begin{equation}
+  r_{\mathrm{eff}} = \min\big(r_0,\; h/\kappa\big),\qquad r_0=\sqrt{t_0}.
+\end{equation}
+This is why ``smoothing throughout'' ($r_0=80$) still commits to a training image: it behaves like an onset at $h/\kappa$. Since $h$ varies from gap to gap, this cutoff is soft. In Figure~\ref{fig:s2c2}, for $\kappa\le0.5$ the columns from $r_0\approx14$--$18$ onward coincide with smoothing throughout (median fine gap: $h/\kappa\approx14$ at $\kappa=0.25$).
+
+\paragraph{Scale separation.} One $\sqrt{t_0}$ is a large fraction of a small gap (two sneakers) and a small fraction of a large one (sneaker vs coat). An onset just below the fine window therefore fills fine gaps while barely entering coarse ones. The prediction is
+\begin{equation}
+  r_{1/2}^{\text{fine}} \lesssim r_0^\star \ll r_{1/2}^{\text{class}} < r_{1/2}^{\text{group}},
+\end{equation}
+where $r_{1/2}$ is the exact-ESF critical window: the noise level at which the posterior probability of the starting image, class or group falls halfway to chance.
+
+\paragraph{Choosing $t_0$.} For a fixed $\kappa$,
+\begin{equation}
+  t_0^\star \in \arg\max_{t_0} I(t_0)\quad\text{subject to}\quad L_{\text{coarse}}(t_0)\le\varepsilon=0.1,
+\end{equation}
+where $I$ is the fraction of outputs that keep their class and are not within $2.5\%$ of the gap of a training image, and $L_{\text{coarse}}$ is the fraction whose classifier label differs from the exact-ESF completion of the same trajectory.
+
+%-------------------------------------------------------------------------------
+\section{Measured scales for \texorpdfstring{\texttt{s2c2}}{s2c2}}
+
+Classes Sneaker, Sandal $\mid$ Shirt, Coat (6000 training images each); unconditional; $r=\sqrt t$ units. Onset sweep: 512 trajectories per cell, 16 onsets, full trajectories from noise (``switch'' protocol).
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Level & Half-gap $h$ (median) & Critical window $r_{1/2}$\\
+\midrule
+Training image (fine) & 3.54 & 2.10\\
+Class & 4.45 & 4.22\\
+Group (shoes vs tops) & 9.27 & 9.19\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{lcccc}
+\toprule
+S-PL $\kappa$ & $r_0^\star$ & $I$ & $L_{\text{class}}$ & $L_{\text{group}}$\\
+\midrule
+0.25 & 1.72 & 0.75 & 0.07 & 0.01\\
+0.5  & 1.72 & 0.67 & 0.06 & 0.01\\
+1    & 2.24 & 0.58 & 0.09 & 0.01\\
+2    & 1.72 & 0.20 & 0.03 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The best onset sits just below the fine window for every $\kappa$, and $\kappa$ mainly sets the height of $I$. For $\kappa=0.25$, class loss grows from $0.07$ ($r_0=1.7$) to $0.23$ ($r_0=5$) while group loss stays at $0.04$: onsets between the class and group windows swap sneaker$\leftrightarrow$sandal or shirt$\leftrightarrow$coat but rarely cross shoes$\leftrightarrow$tops.
+
+%-------------------------------------------------------------------------------
+\begin{landscape}
+\section{Unconditional generation, \texorpdfstring{\texttt{s2c2}}{s2c2}}\label{sec:fig}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/s2c2_unconditional_seed3.png}
+  \caption{\label{fig:s2c2}One unconditional trajectory (noise seed 3, the most-smoothed of the 8 saved) run with every pair ($\kappa$, onset). Each sample starts from pure noise at $\sigma=80$, runs the exact ESF down to $r_0=\sqrt{t_0}$ (columns), then S-PL with strength $\kappa$ (rows; the top row never switches). Red: pixel match to the nearest of the 24\,000 training images (share of foreground pixels within $\pm0.1$; $100\%$ is a copy). Cyan: that image's class. Red box: $t_0^\star$ for the row. Blue lines: exact-ESF windows $r_{1/2}$ for training image, class and group.
+  Reading across: for $r_0\le1.3$ the sample is the same training coat (memorised); at $r_0^\star\approx1.7$ it is a blended coat ($64\%$); for $2.2\le r_0\le8.4$ the blend drifts toward shirts (Co$\to$Sh) but never leaves the tops group; for $\kappa\le0.5$ and $r_0\gtrsim14$ it commits to a different training shirt, as the effective onset $h/\kappa$ predicts. Larger $\kappa$ (bottom rows) keeps more of the sample on training images.}
+\end{figure}
+\end{landscape}
+
+\end{document}
