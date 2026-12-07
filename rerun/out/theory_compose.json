@@ -1,0 +1,1128 @@
+{
+ "seen": [
+  [
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  [
+   false,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true
+  ],
+  [
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false
+  ],
+  [
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  [
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true
+  ],
+  [
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false
+  ],
+  [
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false
+  ],
+  [
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   false
+  ]
+ ],
+ "results": {
+  "M2": {
+   "alpha": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "exact": {
+    "class_clean": 1.0,
+    "style_clean": 1.0,
+    "class_keep": 1.0,
+    "style_keep": 1.0,
+    "copy": 1.0,
+    "new_combo": 0.0,
+    "new_in_seen": 0.0,
+    "distinct_new_combos": 0
+   },
+   "local": {
+    "class_clean": 1.0,
+    "style_clean": 1.0,
+    "class_keep": 0.849,
+    "style_keep": 0.583,
+    "copy": 1.0,
+    "new_combo": 0.46,
+    "new_in_seen": 0.0,
+    "distinct_new_combos": 50
+   },
+   "local_rand": {
+    "class_clean": 0.999,
+    "style_clean": 0.909,
+    "class_keep": 0.821,
+    "style_keep": 0.781,
+    "copy": 0.8725,
+    "new_combo": 0.0,
+    "new_in_seen": 0.11,
+    "distinct_new_combos": 0
+   },
+   "sweep": [
+    {
+     "w": 0.2,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.995,
+      "new_combo": 0.0,
+      "new_in_seen": 0.005,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     }
+    },
+    {
+     "w": 0.25980930883498393,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.936,
+      "new_combo": 0.0,
+      "new_in_seen": 0.064,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     }
+    },
+    {
+     "w": 0.3375043847865602,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.7345,
+      "new_combo": 0.0,
+      "new_in_seen": 0.2655,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.9975,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0025,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     }
+    },
+    {
+     "w": 0.43843390470086335,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 0.9965,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.3875,
+      "new_combo": 0.0,
+      "new_in_seen": 0.609,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.6755,
+      "new_combo": 0.0,
+      "new_in_seen": 0.3245,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.9975,
+      "copy": 1.0,
+      "new_combo": 0.0015,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 3
+     }
+    },
+    {
+     "w": 0.5695460487507725,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 0.945,
+      "class_keep": 1.0,
+      "style_keep": 0.9985,
+      "copy": 0.1065,
+      "new_combo": 0.0,
+      "new_in_seen": 0.8385,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.998,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 1.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.9635,
+      "copy": 1.0,
+      "new_combo": 0.024,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 27
+     }
+    },
+    {
+     "w": 0.7398668263781714,
+     "early": {
+      "class_clean": 0.9985,
+      "style_clean": 0.7705,
+      "class_keep": 1.0,
+      "style_keep": 0.9945,
+      "copy": 0.012,
+      "new_combo": 0.0,
+      "new_in_seen": 0.757,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 0.9995,
+      "class_keep": 1.0,
+      "style_keep": 0.9905,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.9995,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.9095,
+      "copy": 1.0,
+      "new_combo": 0.0685,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 46
+     }
+    },
+    {
+     "w": 0.9611214439562286,
+     "early": {
+      "class_clean": 0.9765,
+      "style_clean": 0.4665,
+      "class_keep": 0.999,
+      "style_keep": 0.9845,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.461,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 0.802,
+      "class_keep": 0.9985,
+      "style_keep": 0.9795,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.802,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.9975,
+      "style_keep": 0.8145,
+      "copy": 1.0,
+      "new_combo": 0.1465,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 49
+     }
+    },
+    {
+     "w": 1.2485414903037475,
+     "early": {
+      "class_clean": 0.821,
+      "style_clean": 0.163,
+      "class_keep": 0.997,
+      "style_keep": 0.9675,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.1465,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 0.0,
+      "class_keep": 0.997,
+      "style_keep": 0.962,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.972,
+      "style_keep": 0.7195,
+      "copy": 1.0,
+      "new_combo": 0.2475,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 1.6219135082380869,
+     "early": {
+      "class_clean": 0.4945,
+      "style_clean": 0.021,
+      "class_keep": 0.989,
+      "style_keep": 0.932,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.013,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.9675,
+      "style_clean": 0.0,
+      "class_keep": 0.9805,
+      "style_keep": 0.919,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.939,
+      "style_keep": 0.6585,
+      "copy": 1.0,
+      "new_combo": 0.3275,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 2.106941137827307,
+     "early": {
+      "class_clean": 0.174,
+      "style_clean": 0.0005,
+      "class_keep": 0.977,
+      "style_keep": 0.875,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9505,
+      "style_keep": 0.377,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.905,
+      "style_keep": 0.618,
+      "copy": 1.0,
+      "new_combo": 0.3895,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 2.737014603874536,
+     "early": {
+      "class_clean": 0.026,
+      "style_clean": 0.0,
+      "class_keep": 0.9615,
+      "style_keep": 0.8015,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9265,
+      "style_keep": 0.2735,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.8775,
+      "style_keep": 0.6,
+      "copy": 1.0,
+      "new_combo": 0.428,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 3.5555093625195022,
+     "early": {
+      "class_clean": 0.002,
+      "style_clean": 0.0,
+      "class_keep": 0.9485,
+      "style_keep": 0.7275,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.905,
+      "style_keep": 0.259,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.866,
+      "style_keep": 0.594,
+      "copy": 1.0,
+      "new_combo": 0.4405,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 4.6187721501625285,
+     "early": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.942,
+      "style_keep": 0.663,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.891,
+      "style_keep": 0.255,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.859,
+      "style_keep": 0.586,
+      "copy": 1.0,
+      "new_combo": 0.452,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 6.0,
+     "early": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9355,
+      "style_keep": 0.598,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.879,
+      "style_keep": 0.2555,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.8545,
+      "style_keep": 0.5845,
+      "copy": 1.0,
+      "new_combo": 0.455,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    }
+   ]
+  },
+  "M3": {
+   "alpha": [
+    9.0,
+    3.0,
+    1.0
+   ],
+   "exact": {
+    "class_clean": 1.0,
+    "style_clean": 1.0,
+    "class_keep": 1.0,
+    "style_keep": 1.0,
+    "copy": 1.0,
+    "new_combo": 0.0,
+    "new_in_seen": 0.0,
+    "distinct_new_combos": 0
+   },
+   "local": {
+    "class_clean": 1.0,
+    "style_clean": 1.0,
+    "class_keep": 0.896,
+    "style_keep": 0.554,
+    "copy": 1.0,
+    "new_combo": 0.463,
+    "new_in_seen": 0.0,
+    "distinct_new_combos": 50
+   },
+   "local_rand": {
+    "class_clean": 1.0,
+    "style_clean": 0.956,
+    "class_keep": 0.8545,
+    "style_keep": 0.815,
+    "copy": 0.7385,
+    "new_combo": 0.0,
+    "new_in_seen": 0.251,
+    "distinct_new_combos": 0
+   },
+   "sweep": [
+    {
+     "w": 0.2,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.997,
+      "new_combo": 0.0,
+      "new_in_seen": 0.003,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     }
+    },
+    {
+     "w": 0.2765321756351098,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.907,
+      "new_combo": 0.0,
+      "new_in_seen": 0.093,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     }
+    },
+    {
+     "w": 0.3823502208074359,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.5635,
+      "new_combo": 0.0,
+      "new_in_seen": 0.4365,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.967,
+      "new_combo": 0.0,
+      "new_in_seen": 0.033,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 1.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     }
+    },
+    {
+     "w": 0.5286606920722242,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.154,
+      "new_combo": 0.0,
+      "new_in_seen": 0.846,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 1.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.9995,
+      "copy": 1.0,
+      "new_combo": 0.0005,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 1
+     }
+    },
+    {
+     "w": 0.7309584567574748,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 0.984,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.0165,
+      "new_combo": 0.0,
+      "new_in_seen": 0.9675,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 1.0,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 1.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.9925,
+      "copy": 1.0,
+      "new_combo": 0.0065,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 12
+     }
+    },
+    {
+     "w": 1.010667661730134,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 0.848,
+      "class_keep": 1.0,
+      "style_keep": 0.999,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.848,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.9975,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 1.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.938,
+      "copy": 1.0,
+      "new_combo": 0.046,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 44
+     }
+    },
+    {
+     "w": 1.3974106367114152,
+     "early": {
+      "class_clean": 1.0,
+      "style_clean": 0.514,
+      "class_keep": 1.0,
+      "style_keep": 0.995,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.514,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 0.9075,
+      "class_keep": 1.0,
+      "style_keep": 0.991,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.9075,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 1.0,
+      "style_keep": 0.832,
+      "copy": 1.0,
+      "new_combo": 0.137,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 1.9321450181272584,
+     "early": {
+      "class_clean": 0.99,
+      "style_clean": 0.1605,
+      "class_keep": 1.0,
+      "style_keep": 0.9885,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.16,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 0.0,
+      "class_keep": 1.0,
+      "style_keep": 0.981,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.999,
+      "style_keep": 0.709,
+      "copy": 1.0,
+      "new_combo": 0.244,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 2.6715013275263457,
+     "early": {
+      "class_clean": 0.8675,
+      "style_clean": 0.015,
+      "class_keep": 0.999,
+      "style_keep": 0.972,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.014,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 1.0,
+      "style_clean": 0.0,
+      "class_keep": 0.999,
+      "style_keep": 0.967,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.989,
+      "style_keep": 0.634,
+      "copy": 1.0,
+      "new_combo": 0.3245,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 3.6937803715647206,
+     "early": {
+      "class_clean": 0.4665,
+      "style_clean": 0.0,
+      "class_keep": 0.9975,
+      "style_keep": 0.9205,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.964,
+      "style_clean": 0.0,
+      "class_keep": 0.9915,
+      "style_keep": 0.8875,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.96,
+      "style_keep": 0.5885,
+      "copy": 1.0,
+      "new_combo": 0.3865,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 5.107245612335282,
+     "early": {
+      "class_clean": 0.124,
+      "style_clean": 0.0,
+      "class_keep": 0.989,
+      "style_keep": 0.819,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9755,
+      "style_keep": 0.2855,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.929,
+      "style_keep": 0.5655,
+      "copy": 1.0,
+      "new_combo": 0.429,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 7.061588703409718,
+     "early": {
+      "class_clean": 0.009,
+      "style_clean": 0.0,
+      "class_keep": 0.981,
+      "style_keep": 0.7195,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9555,
+      "style_keep": 0.2795,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.9125,
+      "style_keep": 0.5595,
+      "copy": 1.0,
+      "new_combo": 0.4475,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 9.76378243797101,
+     "early": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9765,
+      "style_keep": 0.621,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9375,
+      "style_keep": 0.2765,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.9035,
+      "style_keep": 0.5565,
+      "copy": 1.0,
+      "new_combo": 0.457,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    },
+    {
+     "w": 13.5,
+     "early": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.9715,
+      "style_keep": 0.5405,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "floor": {
+      "class_clean": 0.0,
+      "style_clean": 0.0,
+      "class_keep": 0.926,
+      "style_keep": 0.275,
+      "copy": 0.0,
+      "new_combo": 0.0,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 0
+     },
+     "hybrid": {
+      "class_clean": 1.0,
+      "style_clean": 1.0,
+      "class_keep": 0.8995,
+      "style_keep": 0.5545,
+      "copy": 1.0,
+      "new_combo": 0.4605,
+      "new_in_seen": 0.0,
+      "distinct_new_combos": 50
+     }
+    }
+   ]
+  }
+ }
+}

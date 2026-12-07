@@ -1,0 +1,30 @@
+N=     3: exact c(N) 0.7434  annealed 0.6006  ratio 1.238
+N=     5: exact c(N) 0.4988  annealed 0.4247  ratio 1.175
+N=    10: exact c(N) 0.3790  annealed 0.3373  ratio 1.124
+N=    30: exact c(N) 0.2976  annealed 0.2725  ratio 1.092
+N=   100: exact c(N) 0.2497  annealed 0.2332  ratio 1.071
+N=   300: exact c(N) 0.2217  annealed 0.2094  ratio 1.059
+N=  1000: exact c(N) 0.2002  annealed 0.1903  ratio 1.052
+N=  3000: exact c(N) 0.1824  annealed 0.1767  ratio 1.032
+N= 10000: exact c(N) 0.1702  annealed 0.1648  ratio 1.033
+N= 30000: exact c(N) 0.1605  annealed 0.1557  ratio 1.031
+N=100000: exact c(N) 0.1518  annealed 0.1474  ratio 1.030
+fit 1+b/L^p: params [0.1935 0.6081]  max rel err 0.0216
+fit L - k lnL + d: params [ 0.1918 -0.3115]  max rel err 0.0147
+n= 10 Db/Dw=1.1: image exact 0.273 (old fwd 0.268, ODE 0.289) law 0.380 annealed 0.337 | class exact 0.299 (old fwd 0.292, ODE 0.320) law 0.174 | ratio exact 1.09 law 0.46 ODE 1.11
+n= 10 Db/Dw=1.4: image exact 0.323 (old fwd 0.314, ODE 0.344) law 0.380 annealed 0.337 | class exact 0.418 (old fwd 0.419, ODE 0.481) law 0.372 | ratio exact 1.29 law 0.98 ODE 1.40
+n= 10 Db/Dw=2.0: image exact 0.364 (old fwd 0.367, ODE 0.403) law 0.380 annealed 0.337 | class exact 0.662 (old fwd 0.676, ODE 0.759) law 0.658 | ratio exact 1.82 law 1.73 ODE 1.88
+n= 10 Db/Dw=3.0: image exact 0.381 (old fwd 0.377, ODE 0.433) law 0.380 annealed 0.337 | class exact 1.113 (old fwd 1.078, ODE 1.258) law 1.074 | ratio exact 2.92 law 2.83 ODE 2.91
+n= 50 Db/Dw=1.1: image exact 0.227 (old fwd 0.228, ODE 0.237) law 0.274 annealed 0.253 | class exact 0.251 (old fwd 0.254, ODE 0.271) law 0.174 | ratio exact 1.11 law 0.63 ODE 1.14
+n= 50 Db/Dw=1.4: image exact 0.259 (old fwd 0.258, ODE 0.273) law 0.274 annealed 0.253 | class exact 0.392 (old fwd 0.390, ODE 0.435) law 0.372 | ratio exact 1.51 law 1.36 ODE 1.60
+n= 50 Db/Dw=2.0: image exact 0.269 (old fwd 0.271, ODE 0.293) law 0.274 annealed 0.253 | class exact 0.657 (old fwd 0.649, ODE 0.759) law 0.658 | ratio exact 2.44 law 2.40 ODE 2.59
+n= 50 Db/Dw=3.0: image exact 0.275 (old fwd 0.270, ODE 0.295) law 0.274 annealed 0.253 | class exact 1.075 (old fwd 1.088, ODE 1.258) law 1.074 | ratio exact 3.92 law 3.91 ODE 4.27
+n=200 Db/Dw=1.1: image exact 0.202 (old fwd 0.204, ODE 0.207) law 0.232 annealed 0.217 | class exact 0.230 (old fwd 0.232, ODE 0.245) law 0.174 | ratio exact 1.14 law 0.75 ODE 1.18
+n=200 Db/Dw=1.4: image exact 0.224 (old fwd 0.226, ODE 0.231) law 0.232 annealed 0.217 | class exact 0.379 (old fwd 0.386, ODE 0.421) law 0.372 | ratio exact 1.69 law 1.61 ODE 1.82
+n=200 Db/Dw=2.0: image exact 0.231 (old fwd 0.228, ODE 0.236) law 0.232 annealed 0.217 | class exact 0.643 (old fwd 0.650, ODE 0.759) law 0.658 | ratio exact 2.78 law 2.84 ODE 3.21
+n=200 Db/Dw=3.0: image exact 0.229 (old fwd 0.229, ODE 0.245) law 0.232 annealed 0.217 | class exact 1.082 (old fwd 1.067, ODE 1.217) law 1.074 | ratio exact 4.73 law 4.64 ODE 4.96
+digits 8x8: Db/Dw 1.386  law ratio 1.46  old simplex 1.71  measured 2.00
+MNIST: Db/Dw 1.141  law ratio 0.98  old simplex 1.22  measured 1.43
+latent plain: Db/Dw 1.334  law ratio 1.58  old simplex 1.88  measured 2.24
+latent sup: Db/Dw 1.951  law ratio 3.00  old simplex 3.38  measured 4.49
+DONE

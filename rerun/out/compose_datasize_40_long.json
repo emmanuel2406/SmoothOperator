@@ -1,0 +1,24 @@
+{
+ "unet_dense": {
+  "24000": {
+   "confident": 0.854,
+   "copy": 0.121,
+   "new_pair": 0.073,
+   "new_pair_not_copy": 0.072,
+   "seen_pair_not_copy": 0.665,
+   "distinct_new_pairs": 35,
+   "nn_over_M": 0.6511377849465186,
+   "unseen_share": 0.08548009367681499
+  },
+  "48000": {
+   "confident": 0.882,
+   "copy": 0.453,
+   "new_pair": 0.051,
+   "new_pair_not_copy": 0.048,
+   "seen_pair_not_copy": 0.415,
+   "distinct_new_pairs": 26,
+   "nn_over_M": 0.3550191787542623,
+   "unseen_share": 0.057823129251700675
+  }
+ }
+}

@@ -1,0 +1,23 @@
+--- inside the theorem: A = 30a, rho = a/100 ---
+A=30 r= 5.0: P(B_C) 0.5183 (closed form 0.1173)  P(not T_C) 0.00141  P(wrong group) 0.00e+00 (e(r) 1.80e-09)  | fine TV 0.079  coarse TV 1.000000
+A=30 r= 5.5: P(B_C) 0.5202 (closed form 0.1042)  P(not T_C) 0.00128  P(wrong group) 0.00e+00 (e(r) 3.79e-08)  | fine TV 0.072  coarse TV 1.000000
+A=30 r= 6.0: P(B_C) 0.5210 (closed form 0.0933)  P(not T_C) 0.00139  P(wrong group) 5.00e-06 (e(r) 3.95e-07)  | fine TV 0.066  coarse TV 0.999999
+A=30 r= 0.3: P(B_C) 0.4213 (closed form 0.4188)  P(not T_C) 0.00132  P(wrong group) 0.00e+00 (e(r) 0.00e+00)  | fine TV 0.500  coarse TV 1.000000
+A=30 r= 0.7: P(B_C) 0.4896 (closed form 0.4530)  P(not T_C) 0.00151  P(wrong group) 0.00e+00 (e(r) 0.00e+00)  | fine TV 0.423  coarse TV 1.000000
+A=30 r= 1.0: P(B_C) 0.5109 (closed form 0.4364)  P(not T_C) 0.00135  P(wrong group) 0.00e+00 (e(r) 1.64e-185)  | fine TV 0.341  coarse TV 1.000000
+A=30 r= 2.0: P(B_C) 0.5207 (closed form 0.2996)  P(not T_C) 0.00143  P(wrong group) 0.00e+00 (e(r) 3.03e-48)  | fine TV 0.191  coarse TV 1.000000
+A=30 r= 3.0: P(B_C) 0.5227 (closed form 0.2069)  P(not T_C) 0.00139  P(wrong group) 0.00e+00 (e(r) 1.05e-22)  | fine TV 0.131  coarse TV 1.000000
+A=30 r=10.0: P(B_C) 0.5228 (closed form 0.0440)  P(not T_C) 0.00249  P(wrong group) 1.44e-03 (e(r) 1.42e-03)  | fine TV 0.040  coarse TV 0.997167
+A= 3 r= 0.7: P(B_C) 0.4889 (closed form 0.4530)  P(not T_C) 0.00813  P(wrong group) 1.12e-03 (e(r) 1.07e-03)  | fine TV 0.423  coarse TV 0.997863
+A= 3 r= 1.0: P(B_C) 0.5095 (closed form 0.4364)  P(not T_C) 0.02394  P(wrong group) 1.15e-02 (e(r) 1.14e-02)  | fine TV 0.341  coarse TV 0.977218
+A= 3 r= 2.0: P(B_C) 0.4937 (closed form 0.2996)  P(not T_C) 0.10625  P(wrong group) 9.10e-02 (e(r) 9.07e-02)  | fine TV 0.191  coarse TV 0.818595
+A= 3 r= 5.0: P(B_C) 0.3671 (closed form 0.1173)  P(not T_C) 0.29415  P(wrong group) 2.79e-01 (e(r) 2.78e-01)  | fine TV 0.079  coarse TV 0.443566
+A= 5 r= 0.7: P(B_C) 0.4898 (closed form 0.4530)  P(not T_C) 0.00142  P(wrong group) 0.00e+00 (e(r) 2.75e-09)  | fine TV 0.423  coarse TV 1.000000
+A= 5 r= 1.0: P(B_C) 0.5107 (closed form 0.4364)  P(not T_C) 0.00138  P(wrong group) 5.00e-06 (e(r) 1.58e-05)  | fine TV 0.341  coarse TV 0.999968
+A= 5 r= 2.0: P(B_C) 0.5201 (closed form 0.2996)  P(not T_C) 0.01480  P(wrong group) 1.20e-02 (e(r) 1.21e-02)  | fine TV 0.191  coarse TV 0.975900
+A= 5 r= 5.0: P(B_C) 0.4522 (closed form 0.1173)  P(not T_C) 0.16548  P(wrong group) 1.62e-01 (e(r) 1.63e-01)  | fine TV 0.079  coarse TV 0.673075
+A=10 r= 0.7: P(B_C) 0.4901 (closed form 0.4530)  P(not T_C) 0.00130  P(wrong group) 0.00e+00 (e(r) 1.96e-38)  | fine TV 0.423  coarse TV 1.000000
+A=10 r= 1.0: P(B_C) 0.5108 (closed form 0.4364)  P(not T_C) 0.00136  P(wrong group) 0.00e+00 (e(r) 5.64e-20)  | fine TV 0.341  coarse TV 1.000000
+A=10 r= 2.0: P(B_C) 0.5208 (closed form 0.2996)  P(not T_C) 0.00135  P(wrong group) 0.00e+00 (e(r) 1.71e-06)  | fine TV 0.191  coarse TV 0.999997
+A=10 r= 5.0: P(B_C) 0.5202 (closed form 0.1173)  P(not T_C) 0.02610  P(wrong group) 2.49e-02 (e(r) 2.49e-02)  | fine TV 0.079  coarse TV 0.950166
+DONE

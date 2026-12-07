@@ -1,0 +1,65 @@
+{
+ "results": {
+  "unet_dense": {
+   "4000": {
+    "confident": 0.821,
+    "copy": 0.215,
+    "new_pair": 0.062,
+    "new_pair_not_copy": 0.062,
+    "seen_pair_not_copy": 0.569,
+    "distinct_new_pairs": 32,
+    "nn_over_M": 0.523261640813926,
+    "loss": 0.08829148858785629,
+    "unseen_share_of_confident": 0.07551766138855055
+   },
+   "12000": {
+    "confident": 0.88,
+    "copy": 0.907,
+    "new_pair": 0.013,
+    "new_pair_not_copy": 0.006,
+    "seen_pair_not_copy": 0.067,
+    "distinct_new_pairs": 11,
+    "nn_over_M": 0.0986480650978724,
+    "loss": 0.045687101781368256,
+    "unseen_share_of_confident": 0.014772727272727272
+   }
+  },
+  "mlp_big": {
+   "12000": {
+    "confident": 0.482,
+    "copy": 0.0,
+    "new_pair": 0.042,
+    "new_pair_not_copy": 0.042,
+    "seen_pair_not_copy": 0.44,
+    "distinct_new_pairs": 19,
+    "nn_over_M": 0.6858606763631586,
+    "loss": 0.4065582752227783,
+    "unseen_share_of_confident": 0.08713692946058092
+   }
+  },
+  "unet_long": {
+   "12000": {
+    "confident": 0.78,
+    "copy": 0.0,
+    "new_pair": 0.336,
+    "new_pair_not_copy": 0.336,
+    "seen_pair_not_copy": 0.444,
+    "distinct_new_pairs": 48,
+    "nn_over_M": 0.8837197150439925,
+    "loss": 0.10888447612524033,
+    "unseen_share_of_confident": 0.4307692307692308
+   },
+   "24000": {
+    "confident": 0.798,
+    "copy": 0.002,
+    "new_pair": 0.334,
+    "new_pair_not_copy": 0.334,
+    "seen_pair_not_copy": 0.462,
+    "distinct_new_pairs": 49,
+    "nn_over_M": 0.8300428663706971,
+    "loss": 0.10795505344867706,
+    "unseen_share_of_confident": 0.41854636591478694
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+T1 w=0.3: outputs at a KDE mode 0.260, same mode as discrete mean-shift 0.260, distinct outputs 1112, KDE modes 4, all maxima True, mean mode distance to nearest data point 0.139
+T1 w=0.5: outputs at a KDE mode 0.938, same mode as discrete mean-shift 0.938, distinct outputs 52, KDE modes 3, all maxima True, mean mode distance to nearest data point 0.185
+T1 w=0.8: outputs at a KDE mode 1.000, same mode as discrete mean-shift 0.999, distinct outputs 7, KDE modes 3, all maxima True, mean mode distance to nearest data point 0.199
+T1 w=1.2: outputs at a KDE mode 0.867, same mode as discrete mean-shift 0.867, distinct outputs 313, KDE modes 2, all maxima True, mean mode distance to nearest data point 0.119
+T1 w=2.0: outputs at a KDE mode 0.958, same mode as discrete mean-shift 0.958, distinct outputs 48, KDE modes 1, all maxima True, mean mode distance to nearest data point 1.123
+T2 w=0.3: predicted modes +-1.0000, simulated |x| 1.0000 (std 9.8e-07)
+T2 w=0.5: predicted modes +-0.9993, simulated |x| 0.9993 (std 1.2e-06)
+T2 w=0.7: predicted modes +-0.9612, simulated |x| 0.9612 (std 9.3e-05)
+T2 w=0.9: predicted modes +-0.6957, simulated |x| 0.6872 (std 4.9e-02)
+T2 w=0.95: predicted modes +-0.5194, simulated |x| 0.5096 (std 7.9e-02)
+T2 w=1.1: predicted modes +-0.0000, simulated |x| 0.0602 (std 2.6e-02)
+T3 r0=0.1: S-PL interpolants 0.1446 (pred 0.1587), 402 distinct middle values; temperature floor w=r0 gives only [-1.0, 1.0]
+T3 r0=0.2: S-PL interpolants 0.1492 (pred 0.1587), 772 distinct middle values; temperature floor w=r0 gives only [-1.0, 1.0]
+T3 r0=0.3: S-PL interpolants 0.1508 (pred 0.1587), 1113 distinct middle values; temperature floor w=r0 gives only [-1.0, 1.0]
+T3 r0=0.5: S-PL interpolants 0.1507 (pred 0.1573), 1535 distinct middle values; temperature floor w=r0 gives only [-0.999, 0.999]
+DONE

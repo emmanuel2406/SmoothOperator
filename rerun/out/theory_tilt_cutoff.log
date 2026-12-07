@@ -1,0 +1,7 @@
+a_c/a_s 1.0: q 0.05 new combos 0.44 0.44 0.45 0.45 0.44 0.10 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 | theta_half 0.047 | theta_half/(small/big) 0.047 | /q 0.93
+a_c/a_s 1.0: q 0.10 new combos 0.44 0.44 0.45 0.45 0.44 0.45 0.45 0.45 0.13 0.00 0.00 0.00 0.00 0.00 | theta_half 0.094 | theta_half/(small/big) 0.094 | /q 0.94
+a_c/a_s 1.0: q 0.20 new combos 0.44 0.44 0.45 0.45 0.44 0.45 0.45 0.45 0.45 0.45 0.44 0.27 0.00 0.00 | theta_half 0.209 | theta_half/(small/big) 0.209 | /q 1.05
+a_c/a_s 2.0: q 0.05 new combos 0.44 0.44 0.45 0.03 0.03 0.03 0.03 0.03 0.00 0.00 0.00 0.00 0.00 0.00 | theta_half 0.025 | theta_half/(small/big) 0.051 | /q 1.01
+a_c/a_s 2.0: q 0.10 new combos 0.44 0.44 0.45 0.44 0.45 0.23 0.03 0.03 0.03 0.03 0.03 0.00 0.00 0.00 | theta_half 0.050 | theta_half/(small/big) 0.101 | /q 1.01
+a_c/a_s 2.0: q 0.20 new combos 0.44 0.44 0.45 0.44 0.45 0.45 0.45 0.45 0.26 0.03 0.03 0.03 0.03 0.00 | theta_half 0.104 | theta_half/(small/big) 0.209 | /q 1.04
+DONE

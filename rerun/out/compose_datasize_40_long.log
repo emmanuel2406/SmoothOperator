@@ -1,0 +1,12 @@
+2000 training images, M = 9.96, sd = 0.310
+unet_dense step 6000 loss 0.161 (2155s)
+unet_dense step 12000 loss 0.109 (4261s)
+unet_dense step 18000 loss 0.114 (6746s)
+unet_dense step 24000 loss 0.114 (8764s)
+unet_dense PER=40 step 24000: unseen share 0.085 new 0.073 (35/50) conf 0.85 copy 0.121 seen&new 0.67 nn/M 0.65
+unet_dense step 30000 loss 0.072 (11698s)
+unet_dense step 36000 loss 0.069 (17080s)
+unet_dense step 42000 loss 0.069 (18653s)
+unet_dense step 48000 loss 0.046 (20280s)
+unet_dense PER=40 step 48000: unseen share 0.058 new 0.051 (26/50) conf 0.88 copy 0.453 seen&new 0.41 nn/M 0.36
+DONE

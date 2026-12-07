@@ -1,0 +1,17 @@
+=== theory_tree start Wed Dec  2 22:57:42 EST 2026
+=== theory_tree exit 1 Wed Dec  2 22:57:42 EST 2026
+=== latent_sweep start Wed Dec  2 22:57:42 EST 2026
+=== latent_sweep exit 0 Wed Dec  2 23:07:49 EST 2026
+=== theory_zhou start Wed Dec  2 23:07:49 EST 2026
+=== theory_zhou exit 1 Wed Dec  2 23:07:54 EST 2026
+=== theory_classaware start Wed Dec  2 23:07:54 EST 2026
+=== theory_classaware exit 0 Wed Dec  2 23:31:59 EST 2026
+=== theory_tightbound start Wed Dec  2 23:31:59 EST 2026
+=== theory_tightbound exit 0 Wed Dec  2 23:34:55 EST 2026
+=== window_ode start Wed Dec  2 23:34:55 EST 2026
+=== window_ode exit 0 Wed Dec  2 23:35:12 EST 2026
+=== ALL DONE Wed Dec  2 23:35:12 EST 2026
+=== theory_tree start Wed Dec  2 23:35:28 EST 2026
+=== theory_tree exit 0 Wed Dec  2 23:38:38 EST 2026
+=== theory_zhou start Wed Dec  2 23:38:38 EST 2026
+=== theory_zhou exit 0 Wed Dec  2 23:40:18 EST 2026

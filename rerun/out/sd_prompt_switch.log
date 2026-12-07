@@ -1,0 +1,29 @@
+W1127 23:16:58.256000 28679 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+/Users/davinyin1/Library/Application Support/Claude/scratch-workspaces/72109c77-b6ef-43be-83de-8128b689e477/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-24-055792/rerun/.venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'stable-diffusion-v1-5/stable-diffusion-v1-5'.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 18.83it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 5498.19it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 12.16it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.32it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.93it/s]
+switch r: [6.77, 4.95, 3.72, 2.86, 2.24, 1.78, 1.43, 1.15, 0.93, 0.74, 0.57, 0.42]
+helicopter seed 0 done, 36 images, 1459s
+helicopter seed 1 done, 72 images, 3215s
+helicopter seed 2 done, 108 images, 5365s
+helicopter seed 3 done, 144 images, 10686s
+cat seed 0 done, 180 images, 11739s
+cat seed 1 done, 216 images, 12595s
+cat seed 2 done, 252 images, 13514s
+cat seed 3 done, 288 images, 14537s
+labrador seed 0 done, 324 images, 15373s
+labrador seed 1 done, 360 images, 17544s
+labrador seed 2 done, 396 images, 18502s
+labrador seed 3 done, 432 images, 19503s
+poodle seed 0 done, 468 images, 24070s
+poodle seed 1 done, 504 images, 31362s
+poodle seed 2 done, 540 images, 34970s
+poodle seed 3 done, 576 images, 39655s
+ALL_DONE

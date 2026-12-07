@@ -1,0 +1,13 @@
+wd=0.1: 235s  copies 0.9935 fine_interp 0.0056 coarse_interp 0.0009 fine_central 0.0014 coarse_central 0.0000 outside 0.0000
+    |learned D - exact D| max over fine gap at sigma 0.05: 1.035, 0.1: 0.986, 0.2: 0.792, 0.3: 0.436, 0.5: 0.043, 1.0: 0.037, 2.0: 0.029
+    best S-PL fit: r0 0.295, kappa 2.583 -> fine interp 0.0049 central 0.0013, coarse interp 0.0024 central 0.0000 (sq err 3.04e-06)
+wd=1.0: 218s  copies 0.7242 fine_interp 0.1226 coarse_interp 0.0769 fine_central 0.0186 coarse_central 0.0004 outside 0.0764
+    |learned D - exact D| max over fine gap at sigma 0.05: 1.017, 0.1: 0.960, 0.2: 0.860, 0.3: 0.628, 0.5: 0.130, 1.0: 0.121, 2.0: 0.149
+    best S-PL fit: r0 0.329, kappa 1.132 -> fine interp 0.1288 central 0.0186, coarse interp 0.0644 central 0.0000 (sq err 1.96e-04)
+wd=3.0: 398s  copies 0.4853 fine_interp 0.2357 coarse_interp 0.1464 fine_central 0.0504 coarse_central 0.0013 outside 0.1326
+    |learned D - exact D| max over fine gap at sigma 0.05: 1.007, 0.1: 0.978, 0.2: 0.878, 0.3: 0.747, 0.5: 0.368, 1.0: 0.230, 2.0: 0.344
+    best S-PL fit: r0 0.385, kappa 0.684 -> fine interp 0.2471 central 0.0504, coarse interp 0.1236 central 0.0000 (sq err 6.51e-04)
+wd=10.0: 410s  copies 0.0578 fine_interp 0.6605 coarse_interp 0.1375 fine_central 0.3535 coarse_central 0.0191 outside 0.1442
+    |learned D - exact D| max over fine gap at sigma 0.05: 0.991, 0.1: 0.966, 0.2: 0.893, 0.3: 0.803, 0.5: 0.601, 1.0: 0.188, 2.0: 0.029
+    best S-PL fit: r0 0.796, kappa 0.000 -> fine interp 0.4940 central 0.2352, coarse interp 0.2530 central 0.0030 (sq err 5.53e-02)
+DONE

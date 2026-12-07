@@ -1,0 +1,58 @@
+[
+ {
+  "w": 1.0,
+  "copy": 1.0,
+  "novel_realistic": 0.0,
+  "same_breed": 0.0,
+  "variety_ratio": null
+ },
+ {
+  "w": 1.5,
+  "copy": 1.0,
+  "novel_realistic": 0.0,
+  "same_breed": 0.0,
+  "variety_ratio": null
+ },
+ {
+  "w": 2.0,
+  "copy": 1.0,
+  "novel_realistic": 0.0,
+  "same_breed": 0.0,
+  "variety_ratio": null
+ },
+ {
+  "w": 2.5,
+  "copy": 0.4774305555555556,
+  "novel_realistic": 0.5225694444444444,
+  "same_breed": 0.5208333333333334,
+  "variety_ratio": 0.375
+ },
+ {
+  "w": 3.0,
+  "copy": 0.0,
+  "novel_realistic": 1.0,
+  "same_breed": 0.9982638888888888,
+  "variety_ratio": 0.102
+ },
+ {
+  "w": 3.5,
+  "copy": 0.0,
+  "novel_realistic": 1.0,
+  "same_breed": 0.9930555555555556,
+  "variety_ratio": 0.002
+ },
+ {
+  "w": 4.0,
+  "copy": 0.0,
+  "novel_realistic": 1.0,
+  "same_breed": 0.9965277777777778,
+  "variety_ratio": 0.0
+ },
+ {
+  "w": 5.0,
+  "copy": 0.0,
+  "novel_realistic": 1.0,
+  "same_breed": 0.9965277777777778,
+  "variety_ratio": 0.0
+ }
+]

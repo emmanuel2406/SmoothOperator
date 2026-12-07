@@ -1,0 +1,13 @@
+500 training images, M = 10.64, sd = 0.307
+w=  9.609: halves above, dense below: unseen share 0.017 new 0.015 (9/50) conf 0.87 copy 0.89 seen&new 0.08 | forward switch 0.463
+w=  5.657: halves above, dense below: unseen share 0.015 new 0.013 (8/50) conf 0.87 copy 0.89 seen&new 0.08 | forward switch 0.461
+w=  3.802: halves above, dense below: unseen share 0.021 new 0.018 (11/50) conf 0.87 copy 0.86 seen&new 0.10 | forward switch 0.443
+w=  2.917: halves above, dense below: unseen share 0.025 new 0.022 (11/50) conf 0.87 copy 0.87 seen&new 0.10 | forward switch 0.424
+w=  2.238: halves above, dense below: unseen share 0.021 new 0.018 (8/50) conf 0.86 copy 0.84 seen&new 0.12 | forward switch 0.406
+w=  1.717: halves above, dense below: unseen share 0.021 new 0.018 (10/50) conf 0.86 copy 0.81 seen&new 0.13 | forward switch 0.374
+w=  1.318: halves above, dense below: unseen share 0.035 new 0.030 (13/50) conf 0.86 copy 0.79 seen&new 0.15 | forward switch 0.314
+w=  1.011: halves above, dense below: unseen share 0.039 new 0.033 (16/50) conf 0.85 copy 0.74 seen&new 0.18 | forward switch 0.252
+w=  0.400: halves above, dense below: unseen share 0.111 new 0.087 (32/50) conf 0.78 copy 0.35 seen&new 0.42 | forward switch 0.071
+w=  0.028: halves above, dense below: unseen share 0.459 new 0.357 (49/50) conf 0.78 copy 0.00 seen&new 0.42 | forward switch 0.017
+w=  0.002: halves above, dense below: unseen share 0.474 new 0.373 (50/50) conf 0.79 copy 0.00 seen&new 0.41 | forward switch None
+DONE

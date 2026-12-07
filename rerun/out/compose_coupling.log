@@ -1,0 +1,17 @@
+500 training images, M = 10.64, sd = 0.307
+/Users/davinyin1/Downloads/CS 2243/project/rerun/compose_coupling.py:29: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:839.)
+  acc["L" + src_h] += float((jv[..., :28] ** 2).sum()); acc["R" + src_h] += float((jv[..., 28:] ** 2).sum())
+s= 20.00 | plain_unet: L<-R 0.140 R<-L 0.119 | dense_unet: L<-R 0.291 R<-L 0.287 | exact: L<-R 0.290 R<-L 0.303
+s=  9.60 | plain_unet: L<-R 0.128 R<-L 0.109 | dense_unet: L<-R 0.381 R<-L 0.348 | exact: L<-R 0.416 R<-L 0.406
+s=  5.66 | plain_unet: L<-R 0.120 R<-L 0.097 | dense_unet: L<-R 0.437 R<-L 0.446 | exact: L<-R 0.660 R<-L 0.667
+s=  3.80 | plain_unet: L<-R 0.119 R<-L 0.107 | dense_unet: L<-R 0.535 R<-L 0.507 | exact: L<-R 0.881 R<-L 0.822
+s=  2.92 | plain_unet: L<-R 0.127 R<-L 0.134 | dense_unet: L<-R 0.604 R<-L 0.576 | exact: L<-R 0.935 R<-L 0.859
+s=  2.24 | plain_unet: L<-R 0.145 R<-L 0.138 | dense_unet: L<-R 0.678 R<-L 0.601 | exact: L<-R 0.701 R<-L 1.139
+s=  1.72 | plain_unet: L<-R 0.173 R<-L 0.161 | dense_unet: L<-R 0.715 R<-L 0.603 | exact: L<-R 1.548 R<-L 0.629
+s=  1.32 | plain_unet: L<-R 0.202 R<-L 0.194 | dense_unet: L<-R 0.718 R<-L 0.726 | exact: L<-R 0.693 R<-L 1.447
+s=  1.01 | plain_unet: L<-R 0.239 R<-L 0.215 | dense_unet: L<-R 0.722 R<-L 0.668 | exact: L<-R 0.636 R<-L 1.492
+s=  0.60 | plain_unet: L<-R 0.236 R<-L 0.245 | dense_unet: L<-R 0.644 R<-L 0.621 | exact: L<-R 0.000 R<-L 0.000
+s=  0.40 | plain_unet: L<-R 0.232 R<-L 0.225 | dense_unet: L<-R 0.500 R<-L 0.503 | exact: L<-R 0.000 R<-L 0.000
+s=  0.10 | plain_unet: L<-R 0.131 R<-L 0.127 | dense_unet: L<-R 0.197 R<-L 0.196 | exact: L<-R 0.000 R<-L 0.000
+DONE

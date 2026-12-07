@@ -1,0 +1,18 @@
+judge ready in 0s
+test -> nearest train: median 5.096, min 1.168; copy threshold 1.172
+exact sampler: 26s; commits to digit at {'median': 2.2518088817596436, 'q25': 1.7709972858428955, 'q75': 2.863157033920288}, to one image at {'median': 1.570583701133728, 'q25': 1.2856805324554443, 'q75': 1.9186205863952637}
+w= 0.00 (0.00M) copy 1.000 nn_train 0.56 nn_test 4.86 conf 0.985 >0.9 0.955 same_class 1.000 novel&conf 0.000 variety 8.92
+w= 0.26 (0.05M) copy 1.000 nn_train 0.56 nn_test 4.86 conf 0.985 >0.9 0.955 same_class 1.000 novel&conf 0.000 variety 8.92
+w= 0.51 (0.10M) copy 1.000 nn_train 0.56 nn_test 4.86 conf 0.985 >0.9 0.955 same_class 1.000 novel&conf 0.000 variety 8.91
+w= 0.76 (0.15M) copy 0.995 nn_train 0.56 nn_test 4.86 conf 0.985 >0.9 0.955 same_class 1.000 novel&conf 0.005 variety 8.90
+w= 1.02 (0.20M) copy 0.950 nn_train 0.56 nn_test 4.86 conf 0.985 >0.9 0.956 same_class 0.998 novel&conf 0.050 variety 8.84
+w= 1.27 (0.25M) copy 0.897 nn_train 0.56 nn_test 4.84 conf 0.986 >0.9 0.957 same_class 0.988 novel&conf 0.103 variety 8.72
+w= 1.53 (0.30M) copy 0.698 nn_train 0.58 nn_test 4.62 conf 0.984 >0.9 0.953 same_class 0.919 novel&conf 0.292 variety 8.17
+w= 1.78 (0.35M) copy 0.330 nn_train 2.19 nn_test 3.75 conf 0.963 >0.9 0.885 same_class 0.713 novel&conf 0.576 variety 6.86
+w= 2.04 (0.40M) copy 0.058 nn_train 3.42 nn_test 3.71 conf 0.912 >0.9 0.715 same_class 0.405 novel&conf 0.662 variety 4.95
+w= 2.55 (0.50M) copy 0.000 nn_train 4.25 nn_test 4.18 conf 0.932 >0.9 0.814 same_class 0.137 novel&conf 0.814 variety 1.29
+w= 3.06 (0.60M) copy 0.000 nn_train 4.62 nn_test 4.54 conf 0.986 >0.9 0.998 same_class 0.108 novel&conf 0.998 variety 0.92
+w= 4.08 (0.80M) copy 0.000 nn_train 4.87 nn_test 4.83 conf 0.990 >0.9 1.000 same_class 0.108 novel&conf 1.000 variety 0.83
+w= 5.10 (1.00M) copy 0.000 nn_train 5.01 nn_test 4.97 conf 0.992 >0.9 1.000 same_class 0.108 novel&conf 1.000 variety 0.81
+w= 7.64 (1.50M) copy 0.000 nn_train 5.17 nn_test 5.12 conf 0.993 >0.9 1.000 same_class 0.108 novel&conf 1.000 variety 0.80
+DONE

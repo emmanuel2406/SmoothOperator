@@ -1,0 +1,6 @@
+aligned      : class_clean 1.00 style_clean 1.00 NEW COMBO 0.448 (50/50) | image detail: single copy 1.00, stitched from two images 0.00
+merged       : class_clean 1.00 style_clean 1.00 NEW COMBO 0.000 (0/50) | image detail: single copy 1.00, stitched from two images 0.00
+split_parts  : class_clean 0.50 style_clean 0.50 NEW COMBO 0.117 (49/50) | image detail: single copy 1.00, stitched from two images 0.00
+split_image  : class_clean 1.00 style_clean 1.00 NEW COMBO 0.448 (50/50) | image detail: single copy 0.49, stitched from two images 0.26
+random_image : class_clean 1.00 style_clean 1.00 NEW COMBO 0.448 (50/50) | image detail: single copy 0.00, stitched from two images 0.00
+DONE

@@ -1,0 +1,15 @@
+n= 10 Db/Dw=1.1: image commit ODE 0.289 fwd 0.268 formula 0.337 | class commit ODE 0.320 fwd 0.292 | class/image ratio ODE 1.11 fwd 1.09
+n= 10 Db/Dw=1.4: image commit ODE 0.344 fwd 0.314 formula 0.337 | class commit ODE 0.481 fwd 0.419 | class/image ratio ODE 1.40 fwd 1.33
+n= 10 Db/Dw=2.0: image commit ODE 0.403 fwd 0.367 formula 0.337 | class commit ODE 0.759 fwd 0.676 | class/image ratio ODE 1.88 fwd 1.84
+n= 10 Db/Dw=3.0: image commit ODE 0.433 fwd 0.377 formula 0.337 | class commit ODE 1.258 fwd 1.078 | class/image ratio ODE 2.91 fwd 2.86
+n= 50 Db/Dw=1.1: image commit ODE 0.237 fwd 0.228 formula 0.253 | class commit ODE 0.271 fwd 0.254 | class/image ratio ODE 1.14 fwd 1.12
+n= 50 Db/Dw=1.4: image commit ODE 0.273 fwd 0.258 formula 0.253 | class commit ODE 0.435 fwd 0.390 | class/image ratio ODE 1.60 fwd 1.51
+n= 50 Db/Dw=2.0: image commit ODE 0.293 fwd 0.271 formula 0.253 | class commit ODE 0.759 fwd 0.649 | class/image ratio ODE 2.59 fwd 2.39
+n= 50 Db/Dw=3.0: image commit ODE 0.295 fwd 0.270 formula 0.253 | class commit ODE 1.258 fwd 1.088 | class/image ratio ODE 4.27 fwd 4.02
+n=200 Db/Dw=1.1: image commit ODE 0.207 fwd 0.204 formula 0.217 | class commit ODE 0.245 fwd 0.232 | class/image ratio ODE 1.18 fwd 1.13
+n=200 Db/Dw=1.4: image commit ODE 0.231 fwd 0.226 formula 0.217 | class commit ODE 0.421 fwd 0.386 | class/image ratio ODE 1.82 fwd 1.71
+n=200 Db/Dw=2.0: image commit ODE 0.236 fwd 0.228 formula 0.217 | class commit ODE 0.759 fwd 0.650 | class/image ratio ODE 3.21 fwd 2.85
+n=200 Db/Dw=3.0: image commit ODE 0.245 fwd 0.229 formula 0.217 | class commit ODE 1.217 fwd 1.067 | class/image ratio ODE 4.96 fwd 4.67
+digits 8x8: mean within 2.242, between 3.108 (Db/Dw 1.386) -> simplex predicts image 0.566, class 0.966, ratio 1.71 | measured image 0.442, class 0.885, ratio 2.00
+MNIST: mean within 9.017, between 10.291 (Db/Dw 1.141) -> simplex predicts image 1.875, class 2.290, ratio 1.22 | measured image 1.571, class 2.252, ratio 1.43
+DONE

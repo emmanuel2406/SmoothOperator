@@ -1,0 +1,12 @@
+digits 8x8         Db/Dw 1.386 | image: law 0.561 annealed 0.405 fwd 0.415 ODE 0.442 | class: law 0.817 annealed 0.712 fwd 0.765 ODE 0.885 | ratio: law_mean 1.46 annealed 1.76 fwd_real 1.84 ode 2.00
+MNIST pixels       Db/Dw 1.147 | image: law 1.914 annealed 1.500 fwd 1.460 ODE 1.571 | class: law 1.921 annealed 1.838 fwd 2.031 ODE 2.252 | ratio: law_mean 1.00 annealed 1.23 fwd_real 1.39 ode 1.43
+latent lam0.0_d16  Db/Dw 1.340 | image: law 0.900 annealed 0.571 fwd 0.571 ODE 0.614 | class: law 1.436 annealed 1.128 fwd 1.204 ODE 1.421 | ratio: law_mean 1.60 annealed 1.97 fwd_real 2.11 ode 2.31
+latent lam0.1_d16  Db/Dw 1.715 | image: law 0.706 annealed 0.460 fwd 0.454 ODE 0.498 | class: law 1.760 annealed 1.367 fwd 1.490 ODE 1.753 | ratio: law_mean 2.49 annealed 2.98 fwd_real 3.28 ode 3.52
+latent lam0.3_d16  Db/Dw 1.817 | image: law 0.671 annealed 0.428 fwd 0.434 ODE 0.454 | class: law 1.821 annealed 1.407 fwd 1.591 ODE 1.860 | ratio: law_mean 2.71 annealed 3.29 fwd_real 3.66 ode 4.10
+latent lam1.0_d16  Db/Dw 1.946 | image: law 0.622 annealed 0.379 fwd 0.387 ODE 0.413 | class: law 1.857 annealed 1.435 fwd 1.710 ODE 1.959 | ratio: law_mean 2.99 annealed 3.78 fwd_real 4.41 ode 4.74
+latent lam3.0_d16  Db/Dw 2.015 | image: law 0.598 annealed 0.356 fwd 0.367 ODE 0.381 | class: law 1.872 annealed 1.456 fwd 1.659 ODE 1.934 | ratio: law_mean 3.13 annealed 4.09 fwd_real 4.53 ode 5.08
+latent lam1.0_d8   Db/Dw 2.054 | image: law 0.417 annealed 0.235 fwd 0.235 ODE 0.255 | class: law 1.338 annealed 1.030 fwd 1.142 ODE 1.384 | ratio: law_mean 3.21 annealed 4.39 fwd_real 4.85 ode 5.43
+latent lam1.0_d32  Db/Dw 1.921 | image: law 0.884 annealed 0.548 fwd 0.555 ODE 0.602 | class: law 2.594 annealed 1.989 fwd 2.247 ODE 2.682 | ratio: law_mean 2.93 annealed 3.63 fwd_real 4.05 ode 4.46
+img: fwd_real/law_mean median 0.63 | ode/fwd_real median 1.08 | ode/law median 0.68
+cls: fwd_real/law_mean median 0.87 | ode/fwd_real median 1.17 | ode/law median 1.03
+DONE

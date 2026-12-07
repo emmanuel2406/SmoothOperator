@@ -1,0 +1,174 @@
+{
+ "M2": [
+  {
+   "w": 0.2,
+   "predicted": 3.701610296486705e-26,
+   "measured": 0.0,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.25980930883498393,
+   "predicted": 7.925179159540353e-13,
+   "measured": 0.0,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.3375043847865602,
+   "predicted": 2.8537066234884224e-06,
+   "measured": 0.0,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.43843390470086335,
+   "predicted": 0.002270108645107946,
+   "measured": 0.0015,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.5695460487507725,
+   "predicted": 0.0321753266330841,
+   "measured": 0.024,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.7398668263781714,
+   "predicted": 0.10546039112717,
+   "measured": 0.0685,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.9611214439562286,
+   "predicted": 0.20518598269805152,
+   "measured": 0.1465,
+   "class_mass_on_final": 0.999993622303009
+  },
+  {
+   "w": 1.2485414903037475,
+   "predicted": 0.3016268076620208,
+   "measured": 0.2475,
+   "class_mass_on_final": 0.9964816570281982
+  },
+  {
+   "w": 1.6219135082380869,
+   "predicted": 0.3616642715507436,
+   "measured": 0.3275,
+   "class_mass_on_final": 0.9082564115524292
+  },
+  {
+   "w": 2.106941137827307,
+   "predicted": 0.3967787698441847,
+   "measured": 0.3895,
+   "class_mass_on_final": 0.6554518938064575
+  },
+  {
+   "w": 2.737014603874536,
+   "predicted": 0.4164679026368582,
+   "measured": 0.428,
+   "class_mass_on_final": 0.466111958026886
+  },
+  {
+   "w": 3.5555093625195022,
+   "predicted": 0.4283945367054628,
+   "measured": 0.4405,
+   "class_mass_on_final": 0.35011985898017883
+  },
+  {
+   "w": 4.6187721501625285,
+   "predicted": 0.4353570670472814,
+   "measured": 0.452,
+   "class_mass_on_final": 0.2810989022254944
+  },
+  {
+   "w": 6.0,
+   "predicted": 0.44061612748839435,
+   "measured": 0.455,
+   "class_mass_on_final": 0.22758984565734863
+  }
+ ],
+ "M3": [
+  {
+   "w": 0.2,
+   "predicted": 4.147976366834145e-70,
+   "measured": 0.0,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.2765321756351098,
+   "predicted": 1.9267561478390288e-31,
+   "measured": 0.0,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.3823502208074359,
+   "predicted": 1.0871688665745349e-13,
+   "measured": 0.0,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.5286606920722242,
+   "predicted": 1.275219448705079e-05,
+   "measured": 0.0005,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 0.7309584567574748,
+   "predicted": 0.009460916112568392,
+   "measured": 0.0065,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 1.010667661730134,
+   "predicted": 0.06765885053627982,
+   "measured": 0.046,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 1.3974106367114152,
+   "predicted": 0.1853647230624018,
+   "measured": 0.137,
+   "class_mass_on_final": 1.0
+  },
+  {
+   "w": 1.9321450181272584,
+   "predicted": 0.3075152428168879,
+   "measured": 0.244,
+   "class_mass_on_final": 0.9999997615814209
+  },
+  {
+   "w": 2.6715013275263457,
+   "predicted": 0.3795187840778225,
+   "measured": 0.3245,
+   "class_mass_on_final": 0.9981001019477844
+  },
+  {
+   "w": 3.6937803715647206,
+   "predicted": 0.41641662112852884,
+   "measured": 0.3865,
+   "class_mass_on_final": 0.8837096691131592
+  },
+  {
+   "w": 5.107245612335282,
+   "predicted": 0.4333932132295376,
+   "measured": 0.429,
+   "class_mass_on_final": 0.5777387619018555
+  },
+  {
+   "w": 7.061588703409718,
+   "predicted": 0.44201313570524414,
+   "measured": 0.4475,
+   "class_mass_on_final": 0.39513492584228516
+  },
+  {
+   "w": 9.76378243797101,
+   "predicted": 0.44683874265301393,
+   "measured": 0.457,
+   "class_mass_on_final": 0.2871195077896118
+  },
+  {
+   "w": 13.5,
+   "predicted": 0.44951891389918786,
+   "measured": 0.4605,
+   "class_mass_on_final": 0.22799472510814667
+  }
+ ]
+}

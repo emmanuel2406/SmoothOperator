@@ -1,0 +1,10 @@
+500 training images, M = 10.64, sd = 0.307
+K=0: 500 training images 28x56, M = 7.72, sd = 0.243
+overlap judges: held-out accuracy left 0.986 right 0.968
+training images under the judge: confident 0.88, both labels right 0.92, unseen share 0.021 (misreads)
+step 3000 loss 0.194 (617s)
+step 6000 loss 0.173 (1286s)
+step 9000 loss 0.134 (2560s)
+step 12000 loss 0.126 (4560s)
+K=0 dim 0.5 seed 0 plain U-Net 12k: unseen share 0.402 new 0.295 (48/50) conf 0.73 copy 0.000 seen&new 0.44 nn/M 0.82
+DONE

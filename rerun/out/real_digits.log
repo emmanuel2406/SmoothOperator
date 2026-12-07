@@ -1,0 +1,15 @@
+held-out -> nearest train: median 1.081, min 0.331
+w=0.00  copy 1.000  nn_train 0.080  nn_heldout 1.094  conf 0.869  >0.9 0.624  same_class 1.000  novel&conf 0.000  variety 2.21
+w=0.10  copy 1.000  nn_train 0.080  nn_heldout 1.094  conf 0.869  >0.9 0.624  same_class 1.000  novel&conf 0.000  variety 2.21
+w=0.20  copy 1.000  nn_train 0.080  nn_heldout 1.094  conf 0.869  >0.9 0.624  same_class 1.000  novel&conf 0.000  variety 2.20
+w=0.30  copy 0.961  nn_train 0.083  nn_heldout 1.089  conf 0.870  >0.9 0.635  same_class 1.000  novel&conf 0.035  variety 2.19
+w=0.40  copy 0.648  nn_train 0.139  nn_heldout 1.020  conf 0.880  >0.9 0.663  same_class 0.992  novel&conf 0.317  variety 2.02
+w=0.50  copy 0.151  nn_train 0.562  nn_heldout 0.868  conf 0.904  >0.9 0.752  same_class 0.943  novel&conf 0.705  variety 1.58
+w=0.60  copy 0.006  nn_train 0.738  nn_heldout 0.866  conf 0.897  >0.9 0.698  same_class 0.839  novel&conf 0.697  variety 1.02
+w=0.70  copy 0.000  nn_train 0.879  nn_heldout 0.977  conf 0.792  >0.9 0.483  same_class 0.737  novel&conf 0.483  variety 0.70
+w=0.80  copy 0.000  nn_train 1.198  nn_heldout 1.203  conf 0.584  >0.9 0.193  same_class 0.613  novel&conf 0.193  variety 0.52
+w=1.00  copy 0.000  nn_train 1.403  nn_heldout 1.391  conf 0.329  >0.9 0.000  same_class 0.241  novel&conf 0.000  variety 0.24
+w=1.25  copy 0.000  nn_train 1.451  nn_heldout 1.441  conf 0.319  >0.9 0.000  same_class 0.103  novel&conf 0.000  variety 0.22
+w=1.50  copy 0.000  nn_train 1.471  nn_heldout 1.464  conf 0.313  >0.9 0.000  same_class 0.103  novel&conf 0.000  variety 0.16
+w=2.00  copy 0.000  nn_train 1.490  nn_heldout 1.485  conf 0.303  >0.9 0.000  same_class 0.103  novel&conf 0.000  variety 0.13
+w=3.00  copy 0.000  nn_train 1.502  nn_heldout 1.500  conf 0.296  >0.9 0.000  same_class 0.103  novel&conf 0.000  variety 0.12
