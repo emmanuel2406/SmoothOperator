@@ -3,7 +3,7 @@
 # (exact ESF for t > t0, S-PL / learned score for t <= t0). Same script on SLURM and Modal:
 #   sbatch scripts/fmnist.sbatch
 #   MODAL_ENVIRONMENT=Diffusion-Creativity MODAL_TIMEOUT_MIN=60 \
-#     modal run .claude/skills/modal-gpu/modal_run.py --cmd "./scripts/run_fmnist.sh"
+#     modal run scripts/modal_run.py --cmd "./scripts/run_fmnist.sh"
 # Knobs (env vars; on Modal put them inside --cmd): CLASSES, COND (none|label), STEPS, RUN, EXTRA (more train.py flags),
 # KAPPAS, PROTOCOLS (nd switch), N (trials per onset cell), ONSET_EXTRA (more onset.py flags), SKIP_TRAIN=1 (sweep an existing run), RESUME=1.
 set -e

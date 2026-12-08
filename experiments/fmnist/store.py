@@ -2,7 +2,7 @@
 
 Layout: run dir experiments/sd_out/fmnist/<run>/ locally  <->  <VOLUME>:sd_out/fmnist/<run>/ on Modal.
 
-Inside a Modal container (launched with .claude/skills/modal-gpu/modal_run.py), experiments/sd_out is a symlink into
+Inside a Modal container (launched with scripts/modal_run.py), experiments/sd_out is a symlink into
 the mounted Volume, so writes go straight to it; save_*() then calls commit(), so checkpoints survive a timeout or a
 killed container (and --resume picks them up on the next launch).
 

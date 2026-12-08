@@ -125,3 +125,21 @@ python experiments/sd_patch_mixture.py --gate splt --kappa 0 0.5 1 2 4 inf --r_r
 On FASRC: `source scripts/env.sh` first, then `sbatch scripts/windows.sbatch` (critical windows, three
 tasks), `sbatch scripts/protocol_c.sbatch` (smoothing onset) and `sbatch scripts/splt.sbatch` (the method,
 three prompt pairs). Outputs go to `experiments/sd_out/`, which is not tracked.
+
+### On Modal (any experiment)
+
+One-time setup: `uv tool install modal` (or `pip install modal`), then `modal setup` and pick workspace
+`sitan-chen-cs`. Always set `MODAL_ENVIRONMENT=Diffusion-Creativity` (the team has no access to `main`).
+`scripts/modal_run.py` runs any repo command on a rented GPU; small result files (json, png, csv, logs) are
+copied back into your checkout at the same paths, while weights, arrays and files over 10 MB stay on the
+`smoothop-outputs` volume. Model and dataset downloads are cached on `smoothop-cache`.
+
+```bash
+MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "python experiments/sd_patch_mixture.py --gate splt --kappa 0 1 inf --r_ref 2.1 --seeds 0 1 --out experiments/sd_out/yourname/cat_dog"
+```
+
+- `MODAL_GPU`: default `A100-40GB`; `L4` or `T4` are cheaper for small jobs, and `cpu` runs numpy-only scripts without a GPU.
+- `MODAL_TIMEOUT_MIN`: default 60.
+- `--cmds-file jobs.txt`: one command per line, each in its own container, all in parallel.
+- Use your own run names (`RUN=`, `--out`): the volume is shared, so equal names overwrite each other.
+- FashionMNIST knobs and volume helpers: `experiments/fmnist/README.md`.

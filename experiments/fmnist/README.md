@@ -92,7 +92,7 @@ Seeds are drawn one generator per seed, so a seed gives the same start in any sh
 
 ```bash
 for i in 0 1 2 3 4 5 6 7; do echo "python experiments/fmnist/memo_switch.py --run experiments/sd_out/fmnist/s2c2 --seed0 $((i*1024)) --n 1024"; done > runs/modal/memo_s2c2.txt
-MODAL_ENVIRONMENT=Diffusion-Creativity MODAL_TIMEOUT_MIN=30 modal run .claude/skills/modal-gpu/modal_run.py --cmds-file runs/modal/memo_s2c2.txt
+MODAL_ENVIRONMENT=Diffusion-Creativity MODAL_TIMEOUT_MIN=30 modal run scripts/modal_run.py --cmds-file runs/modal/memo_s2c2.txt
 python experiments/fmnist/memo_analyze.py --run experiments/sd_out/fmnist/s2c2 --groups "Sneaker,Sandal|Shirt,Coat"
 ```
 
@@ -105,27 +105,27 @@ Each shard takes about 2 min on an A100. `memo_analyze.py` streams the shards fr
 
 ### On Modal (preferred: rented GPU, weights stay on the Volume)
 
-`modal` is installed for the system `python3` (1.6.4) and logged in to workspace `sitan-chen-cs`. Your account has **no access to the workspace's `main` environment**, so always set `MODAL_ENVIRONMENT=Diffusion-Creativity`. The launcher creates the `smoothop-outputs` and `smoothop-cache` volumes there on the first run.
+Setup and launcher options (GPU type, timeout, parallel jobs): see **On Modal** in the top-level `README.md`. Always set `MODAL_ENVIRONMENT=Diffusion-Creativity`.
 
 ```bash
-MODAL_ENVIRONMENT=Diffusion-Creativity MODAL_TIMEOUT_MIN=60 modal run .claude/skills/modal-gpu/modal_run.py --cmd "./scripts/run_fmnist.sh"
+MODAL_ENVIRONMENT=Diffusion-Creativity MODAL_TIMEOUT_MIN=60 modal run scripts/modal_run.py --cmd "./scripts/run_fmnist.sh"
 ```
 
 Knobs go **inside** `--cmd`:
 
 ```bash
-MODAL_ENVIRONMENT=Diffusion-Creativity modal run .claude/skills/modal-gpu/modal_run.py --cmd "CLASSES='Trouser,Bag' COND=label STEPS=15000 ./scripts/run_fmnist.sh"
+MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "CLASSES='Trouser,Bag' COND=label STEPS=15000 ./scripts/run_fmnist.sh"
 ```
 
 To run more onset sweeps on an existing run (no retraining), with a ckpt read from the Volume:
 
 ```bash
-MODAL_ENVIRONMENT=Diffusion-Creativity modal run .claude/skills/modal-gpu/modal_run.py --cmd "SKIP_TRAIN=1 KAPPAS='0.1 0.25 0.5' ./scripts/run_fmnist.sh"
+MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "SKIP_TRAIN=1 KAPPAS='0.1 0.25 0.5' ./scripts/run_fmnist.sh"
 ```
 
 If a run hits the timeout, relaunch with `RESUME=1` inside `--cmd`. Checkpoints (`last.pt`, `ema.pt`) are committed to the Volume every `--ckpt_every` steps.
 
-Don't use the launcher's `--pull sd_out/fmnist`: it copies the weights to the cluster. Pull only the light files (json/png/csv):
+The launcher copies the light files (json/png/csv) back into your checkout. To fetch them for a run started by someone else:
 
 ```bash
 python3 experiments/fmnist/store.py ls
@@ -168,9 +168,9 @@ CLASSES="T-shirt/top,trouser" STEPS=40 N=16 KAPPAS="0.5 1" \
 ## Defaults and cost
 
 - Training: 20k steps, batch 128, lr 2e-4 (500 warmup steps), EMA 0.999, dropout 0.1, EDM loss with `ln σ ~ N(-1.2, 1.2²)`. The UNet has 4.45M parameters (4.45M + 1k with `--cond label`). Sampling uses 18 Heun steps (35 network calls), with σ from 80 to 0.002, ρ = 7.
-- CPU: about 1.6 it/s at batch 32. On an A100/RTX at batch 128 with bf16, 20k steps should take roughly 10–20 min. **This is not measured yet**: the first GPU run prints it/s and an ETA every 200 steps, and `metrics.json` records `train_minutes`.
+- CPU: about 1.6 it/s at batch 32. On a Modal A100-40GB at batch 128 with bf16: about 25 it/s (measured on a 2-class run), so 20k steps take about 14 min. Each run prints it/s and an ETA every 200 steps, and `metrics.json` records `train_minutes`.
 - Onset sweep (defaults: all training images, 256 trials, 12 onsets, κ ∈ {0.25, 0.5, 1, 2} + net + esf, both protocols): a few minutes on a GPU. On CPU, use `--n_ref` and a small `--n`.
-- Modal: an A100-40GB at roughly $2–2.5/h (check https://modal.com/pricing) makes one train + sweep about $1.
+- Modal (`scripts/modal_run.py`, setup in the top-level README): an A100-40GB at roughly $2–2.5/h (check https://modal.com/pricing) makes one train + sweep about $1.
 
 ## Outputs (`experiments/sd_out/fmnist/<run>/`, on the Volume when run on Modal)
 

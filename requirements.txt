@@ -7,3 +7,5 @@ transformers
 accelerate
 safetensors
 pillow
+# Modal launcher (scripts/modal_run.py) and experiments/fmnist/store.py
+modal
