@@ -1,0 +1,208 @@
+== check (i): R1 grid points, steps per e-fold 100
+  A    r0     smoother    quantity         R1 stored   same seed, k=64   own seed, k=16   z
+  3    0.454  box         wrong                 0.00000      0.00000           0.00000   +0.0
+  3    0.454  box         hull_exit             0.00003      0.00003           0.00003   +0.0
+  3    0.454  box         interp 0.5a           0.13082      0.13082           0.12898   -1.2
+  3    0.454  box         interp 0.95a          0.45527      0.45527           0.45467   -0.3
+  3    0.454  box         mem                   0.52008      0.52008           0.52145   +0.6
+  3    0.454  box         coarse loss k=16      0.00075         -              0.00050   -0.4
+  3    0.454  box         P(>=1 interp) k=16    0.88800         -              0.88725   -0.1
+  3    0.454  box         coarse loss k=64      0.00200      0.00200              -      
+  3    0.454  splw_k0.5   wrong                 0.00000      0.00000           0.00000   +0.0
+  3    0.454  splw_k0.5   hull_exit             0.00000      0.00000           0.00000   +0.0
+  3    0.454  splw_k0.5   interp 0.5a           0.08831      0.08831           0.08686   -1.2
+  3    0.454  splw_k0.5   interp 0.95a          0.28216      0.28216           0.28406   +1.0
+  3    0.454  splw_k0.5   mem                   0.70450      0.70450           0.70348   -0.5
+  3    0.454  splw_k0.5   coarse loss k=16      0.00000         -              0.00000   +0.0
+  3    0.454  splw_k0.5   P(>=1 interp) k=16    0.76700         -              0.76275   -0.4
+  3    0.454  splw_k0.5   coarse loss k=64      0.00000      0.00000              -      
+  5    1.029  box         wrong                 0.00003      0.00003           0.00003   +0.0
+  5    1.029  box         hull_exit             0.00000      0.00000           0.00000   -0.6
+  5    1.029  box         interp 0.5a           0.24956      0.24956           0.24981   +0.1
+  5    1.029  box         interp 0.95a          0.51161      0.51161           0.50989   -0.8
+  5    1.029  box         mem                   0.46956      0.46956           0.47127   +0.8
+  5    1.029  box         coarse loss k=16      0.00025         -              0.00050   +0.6
+  5    1.029  box         P(>=1 interp) k=16    0.98725         -              0.98825   +0.4
+  5    1.029  box         coarse loss k=64      0.00225      0.00225              -      
+  5    1.029  splw_k0.5   wrong                 0.00003      0.00003           0.00003   +0.0
+  5    1.029  splw_k0.5   hull_exit             0.00000      0.00000           0.00000   +0.0
+  5    1.029  splw_k0.5   interp 0.5a           0.11851      0.11851           0.11781   -0.5
+  5    1.029  splw_k0.5   interp 0.95a          0.22384      0.22384           0.22316   -0.4
+  5    1.029  splw_k0.5   mem                   0.76992      0.76992           0.77091   +0.5
+  5    1.029  splw_k0.5   coarse loss k=16      0.00025         -              0.00050   +0.6
+  5    1.029  splw_k0.5   P(>=1 interp) k=16    0.86325         -              0.87325   +1.3
+  5    1.029  splw_k0.5   coarse loss k=64      0.00200      0.00200              -      
+  10   2.333  box         wrong                 0.00002      0.00002           0.00006   +1.3
+  10   2.333  box         hull_exit             0.00000      0.00000           0.00000   +0.0
+  10   2.333  box         interp 0.5a           0.25621      0.25621           0.25891   +1.4
+  10   2.333  box         interp 0.95a          0.51883      0.51883           0.52400   +2.3
+  10   2.333  box         mem                   0.46286      0.46286           0.45783   -2.3
+  10   2.333  box         coarse loss k=16      0.00050         -              0.00100   +0.8
+  10   2.333  box         P(>=1 interp) k=16    0.99125         -              0.99275   +0.8
+  10   2.333  box         coarse loss k=64      0.00150      0.00150              -      
+  10   2.333  splw_k0.5   wrong                 0.00002      0.00002           0.00006   +1.3
+  10   2.333  splw_k0.5   hull_exit             0.00000      0.00000           0.00000   +0.0
+  10   2.333  splw_k0.5   interp 0.5a           0.00054      0.00054           0.00052   -0.2
+  10   2.333  splw_k0.5   interp 0.95a          0.00104      0.00104           0.00103   -0.1
+  10   2.333  splw_k0.5   mem                   0.99767      0.99767           0.99784   +0.8
+  10   2.333  splw_k0.5   coarse loss k=16      0.00050         -              0.00100   +0.8
+  10   2.333  splw_k0.5   P(>=1 interp) k=16    0.00725         -              0.00825   +0.5
+  10   2.333  splw_k0.5   coarse loss k=64      0.00150      0.00150              -      
+  (same seed must match to 1e-12 and the k = 64 histogram exactly; own seed within |z| <= 3.5)
+== check (ii): k = 6, all 4096 combinations listed explicitly against the implicit versions
+  A    r0    smoother     max |dx|   samples with |dx| > 1e-6   largest metric difference
+  3    0.4   pair_k0.5    0.00e+00       0 of 4000              0.00000
+       pair at the end: differing features list 1.0000 / implicit 1.0000; on ramp 0.8905 / 0.8905; E[f] 0.0570 / 0.0570
+  3    0.4   list_exact   1.78e-15       0 of 4000              0.00000
+  3    1.1   pair_k0.5    0.00e+00       0 of 4000              0.00000
+       pair at the end: differing features list 1.0000 / implicit 1.0000; on ramp 0.8063 / 0.8063; E[f] 0.0813 / 0.0813
+  3    1.1   list_exact   6.66e-15       0 of 4000              0.00000
+  10   2.5   pair_k0.5    7.19e-13       0 of 4000              0.00000
+       pair at the end: differing features list 1.0000 / implicit 1.0000; on ramp 0.0065 / 0.0065; E[f] 0.0004 / 0.0004
+  10   2.5   list_exact   1.39e-13       0 of 4000              0.00000
+  (pass: at most 0.2% of samples differ by more than 1e-6 and no metric differs by more than 0.002)
+== check (iii): nearest pair, 50 against 100 steps per e-fold (same starts)
+  sparse k=8 N=1000 A=3 r0=1.1: steps 236 / 471; samples moved by more than 0.05a: 0.0000, median |dx| 3.1e-15
+      source loss      0.0152 / 0.0152
+      validity loss    0.1973 / 0.1973
+      E[f]             0.1223 / 0.1223
+      P(f>=0.1)        0.3520 / 0.3520
+      copy (0.05a)     0.4532 / 0.4532
+      new combination  0.0152 / 0.0152
+  sparse k=16 N=4000 A=10 r0=3.6: steps 295 / 589; samples moved by more than 0.05a: 0.0000, median |dx| 1.1e-14
+      source loss      0.0008 / 0.0008
+      validity loss    0.4627 / 0.4625
+      E[f]             0.0497 / 0.0497
+      P(f>=0.1)        0.1138 / 0.1138
+      copy (0.05a)     0.4650 / 0.4650
+      new combination  0.2308 / 0.2308
+  implicit k=16 A=3 r0=0.8: steps 220 / 439; samples moved by more than 0.05a: 0.0000, median |dx| 3.6e-15
+      source loss      0.0360 / 0.0360
+      validity loss    0.0285 / 0.0285
+      E[f]             0.0558 / 0.0558
+      P(f>=0.1)        0.0000 / 0.0000
+      copy (0.05a)     0.0043 / 0.0043
+      new combination  0.0000 / 0.0000
+  50 and 100 steps per e-fold agree (metrics within 0.01 and at most 1% of samples moved by more than 0.05a). The grids use 100 either way, as R1 does.
+== check (iv): ball over the list at k = 1 (the four values, M = 1) against r1_product's box
+  A = 3, r0 = 0.6: max |dx| 2.22e-15; interpolated 0.1948 / 0.1948
+  A = 10, r0 = 2.5: max |dx| 1.60e-14; interpolated 0.2532 / 0.2532
+  (pass: max |dx| <= 1e-6)
+== check (v): the settled new-combination metric on the cases PLAN.md names (A = 10, three features)
+  blend 0.5/0.5 of two listed points that differ only in fine values: 0 (expected 0); rounding only 0, rounding and valid 0
+  blend 0.3/0.7 of the same two points: 0 (expected 0); rounding only 0, rounding and valid 0
+  a listed point itself: 0 (expected 0); rounding only 0, rounding and valid 0
+  settled on (11, 9, -11): a mix of the two parents' fine values, not in the list: 1 (expected 1); rounding only 1, rounding and valid 1
+  the same mix with one feature off the data: 0 (expected 0); rounding only 0, rounding and valid 0
+  (11, 10, -9) with (11, 9, -9) in the list: 0 (expected 0); rounding only 0, rounding and valid 0
+  (11, 10, -9) with (11, 11, -9) in the list: 0 (expected 0); rounding only 1, rounding and valid 1
+  (11, 10, -9) with neither in the list: 1 (expected 1); rounding only 1, rounding and valid 1
+  valid, groups match no listed point: 1 (expected 1); rounding only 1, rounding and valid 1
+  coarse-level: (-11, 9, -9), group pattern not listed -> coarse/fine 1/0, expected 1/0: 1 (expected 1); rounding only 1, rounding and valid 1
+  fine-level: (11, 9, -11), group pattern listed -> coarse/fine 0/1, expected 0/1: 1 (expected 1); rounding only 1, rounding and valid 1
+  every combination in the list: 0 (expected 0)
+== check (xi): lookalikes, scored per smoother family (PLAN.md, Rules for metrics and checks)
+  cross-group blend stopped in the middle band, nearest pair: in between 0 everywhere: ok
+      every level and both histograms read 0 in between: ok
+      the same through score_mixed (both halves, every scale): ok
+  the same position scored as a per-feature smoother: in between 1 of 2: ok
+  blend stopped between the groups (per-feature): validity loss only: ok
+  blend stopped between the groups (nearest pair): validity loss only: ok
+  all-or-nothing, fine features at 0.49a and 0.51a from the centre (t 0.745, 0.755): violation 0 (expected 0) ok
+  all-or-nothing, fine features at t 0.50 and 0.90: violation 1 (expected 1) ok
+        the same samples' labels split (one in between, one not), which the test no longer uses: ok
+  blend across groups landing on the group's other fine value (A = 3): settled count reads a fine-level new combination; the nearest-pair headline (final pair not straddling) does not: ok
+== check (vi): R2c at s = 1 against R2a (nearest pair) and R1 (box), k = 64
+  pair, R2a's seed, R = 3, r0 = 0.568: final positions, sides and final pairs equal R2a's raw file (float16): yes
+      own seed: source loss     R2a 0.0057  R2c 0.0040  z -1.1
+      own seed: validity loss   R2a 0.0022  R2c 0.0022  z +0.0
+      own seed: P(>= 1 interp)  R2a 0.9972  R2c 0.9975  z +0.2
+      own seed: straddle        R2a 0.0022  R2c 0.0022  z +0.0
+      own seed: E[f] loss-free  R2a 0.0155  R2c 0.0155  z +1.0
+  pair, R2a's seed, R = 10, r0 = 1.637: final positions, sides and final pairs equal R2a's raw file (float16): yes
+      own seed: source loss     R2a 0.0000  R2c 0.0000  z +0.0
+      own seed: validity loss   R2a 0.0000  R2c 0.0000  z +0.0
+      own seed: P(>= 1 interp)  R2a 0.9193  R2c 0.9110  z -1.3
+      own seed: straddle        R2a 0.0000  R2c 0.0000  z +0.0
+      own seed: E[f] loss-free  R2a 0.0144  R2c 0.0142  z -1.3
+  box, R1's seed, R = 3, r0 = 0.5959: R1's stored k = 64 histogram and pooled rates reproduced exactly: yes
+      own seed: coarse loss     R1 0.0343  R2c 0.0325  z -0.4
+      own seed: P(>= 1 interp)  R1 1.0000  R2c 1.0000  z +0.0
+      own seed: E[f] (all)      R1 0.1885  R2c 0.1901  z +1.5
+  box, R1's seed, R = 10, r0 = 1.3516: R1's stored k = 64 histogram and pooled rates reproduced exactly: yes
+      own seed: coarse loss     R1 0.0000  R2c 0.0000  z +0.0
+      own seed: P(>= 1 interp)  R1 1.0000  R2c 1.0000  z +0.0
+      own seed: E[f] (all)      R1 0.2546  R2c 0.2559  z +1.0
+  (pass: same seed reproduces the stored run exactly; own seed within |z| <= 3.5)
+== check (vii): R2c box against single-feature references at the same onset (n = 100000 each, combined by
+   independence: the exact form of r1_mixed_scale.py's argument), and against r1_mixed_scale.py itself (R1's rates
+   interpolated linearly in log r0 between R1's onsets; information only, see the note below)
+  R    s    r0      quantity                  reference  simulated  diff     z      | r1_mixed_scale  diff
+  3    2    0.407   coarse loss, all 64         0.0000     0.0003     +0.0003  +250.0  | 0.0006          -0.0004
+  3    2    0.407   P(>= 1 in between), fine    0.9711     0.9762     +0.0051   +1.8  | 0.9734          +0.0028
+  3    2    0.407   P(>= 1 in between), coarse  0.2041     0.1857     -0.0184   -2.0  | 0.2081          -0.0223
+  3    2    0.407   E[f], fine half             0.1049     0.1074     +0.0025   +1.9  | 0.1072          +0.0002
+  3    2    0.407   E[f], coarse half           0.0071     0.0065     -0.0007   -1.9  | 0.0073          -0.0008
+  3    2    0.568   coarse loss, all 64         0.0102     0.0125     +0.0023   +1.0  | 0.0115          +0.0010
+  3    2    0.568   P(>= 1 in between), fine    0.9982     0.9990     +0.0008   +1.2  | 0.9981          +0.0009
+  3    2    0.568   P(>= 1 in between), coarse  0.7023     0.7103     +0.0079   +0.8  | 0.7271          -0.0168
+  3    2    0.568   E[f], fine half             0.1790     0.1791     +0.0000   +0.0  | 0.1783          +0.0008
+  3    2    0.568   E[f], coarse half           0.0372     0.0370     -0.0001   -0.1  | 0.0398          -0.0027
+  3    2    0.792   coarse loss, all 64         0.1308     0.1305     -0.0003   -0.0  | 0.1309          -0.0004
+  3    2    0.792   P(>= 1 in between), fine    0.9998     0.9998     -0.0001   -0.3  | 0.9998          -0.0000
+  3    2    0.792   P(>= 1 in between), coarse  0.9644     0.9708     +0.0063   +2.0  | 0.9670          +0.0037
+  3    2    0.792   E[f], fine half             0.2346     0.2309     -0.0037   -2.1  | 0.2328          -0.0019
+  3    2    0.792   E[f], coarse half           0.0990     0.0988     -0.0002   -0.1  | 0.1012          -0.0023
+  5    3    0.656   coarse loss, all 64         0.0000     0.0000     +0.0000   +0.0  | 0.0000          -0.0000
+  5    3    0.656   P(>= 1 in between), fine    0.9994     0.9998     +0.0004   +0.9  | 0.9993          +0.0004
+  5    3    0.656   P(>= 1 in between), coarse  0.2797     0.2970     +0.0173   +1.7  | 0.3470          -0.0500
+  5    3    0.656   E[f], fine half             0.2061     0.2070     +0.0009   +0.5  | 0.2047          +0.0023
+  5    3    0.656   E[f], coarse half           0.0102     0.0108     +0.0006   +1.5  | 0.0132          -0.0024
+  5    3    1.372   coarse loss, all 64         0.0275     0.0297     +0.0023   +0.6  | 0.0287          +0.0011
+  5    3    1.372   P(>= 1 in between), fine    0.9999     1.0000     +0.0001   +0.6  | 0.9999          +0.0001
+  5    3    1.372   P(>= 1 in between), coarse  0.9889     0.9862     -0.0026   -1.5  | 0.9895          -0.0033
+  5    3    1.372   E[f], fine half             0.2541     0.2564     +0.0023   +1.3  | 0.2553          +0.0011
+  5    3    1.372   E[f], coarse half           0.1311     0.1313     +0.0002   +0.1  | 0.1328          -0.0015
+  5    3    1.984   coarse loss, all 64         0.3082     0.3222     +0.0140   +1.3  | 0.3123          +0.0100
+  5    3    1.984   P(>= 1 in between), fine    0.9999     1.0000     +0.0001   +0.5  | 0.9999          +0.0001
+  5    3    1.984   P(>= 1 in between), coarse  0.9994     0.9988     -0.0007   -1.8  | 0.9994          -0.0006
+  5    3    1.984   E[f], fine half             0.2597     0.2585     -0.0012   -0.7  | 0.2571          +0.0013
+  5    3    1.984   E[f], coarse half           0.2080     0.2073     -0.0007   -0.4  | 0.2059          +0.0013
+  10   5    1.637   coarse loss, all 64         0.0000     0.0000     +0.0000   +0.0  | 0.0000          -0.0000
+  10   5    1.637   P(>= 1 in between), fine    0.9999     1.0000     +0.0001   +0.5  | 0.9999          +0.0001
+  10   5    1.637   P(>= 1 in between), coarse  0.8712     0.8715     +0.0003   +0.0  | 0.8717          -0.0002
+  10   5    1.637   E[f], fine half             0.2571     0.2553     -0.0018   -1.0  | 0.2560          -0.0007
+  10   5    1.637   E[f], coarse half           0.0621     0.0617     -0.0003   -0.3  | 0.0622          -0.0004
+  10   5    2.439   coarse loss, all 64         0.0010     0.0013     +0.0003   +0.4  | 0.0018          -0.0006
+  10   5    2.439   P(>= 1 in between), fine    0.9999     1.0000     +0.0001   +0.5  | 0.9999          +0.0001
+  10   5    2.439   P(>= 1 in between), coarse  0.9941     0.9952     +0.0011   +0.9  | 0.9935          +0.0018
+  10   5    2.439   E[f], fine half             0.2568     0.2564     -0.0004   -0.2  | 0.2565          -0.0001
+  10   5    2.439   E[f], coarse half           0.1482     0.1475     -0.0008   -0.5  | 0.1456          +0.0019
+  10   5    3.632   coarse loss, all 64         0.1156     0.1222     +0.0067   +0.9  | 0.1181          +0.0042
+  10   5    3.632   P(>= 1 in between), fine    0.9999     1.0000     +0.0001   +0.5  | 0.9999          +0.0001
+  10   5    3.632   P(>= 1 in between), coarse  0.9996     0.9998     +0.0001   +0.4  | 0.9996          +0.0001
+  10   5    3.632   E[f], fine half             0.2571     0.2548     -0.0023   -1.2  | 0.2564          -0.0015
+  10   5    3.632   E[f], coarse half           0.2198     0.2221     +0.0023   +1.3  | 0.2185          +0.0036
+  (pass: |z| <= 3.5 against the reference; s.e. from both sample sizes. The r1_mixed_scale column differs most where
+   the per-feature rate rises steeply between two of R1's onsets: its log-linear interpolation overstates it there)
+== check (viii): R2d at theta = 0 against R1 box with R1's seed, k = 64
+  A = 3, r0 = 0.5959: max |x - x_R1box| = 0.0e+00; R1's stored histogram and pooled rates reproduced exactly: yes; scoring rotated back = scoring on the original axes: yes
+  A = 10, r0 = 1.3516: max |x - x_R1box| = 0.0e+00; R1's stored histogram and pooled rates reproduced exactly: yes; scoring rotated back = scoring on the original axes: yes
+  (pass: bit-identical positions, identical stored rates, and the scoring frame changes nothing at theta = 0)
+== check (ix): TiltBox's per-coordinate marginal against brute force on one 16-point 2D block
+  A = 3, theta = 0.1, axis 0: box score max rel. diff 1.5e-15; posterior mean of the projected value max |diff| 2.8e-15 (36 points, v = 0.04 to 4)
+  A = 3, theta = 0.1, axis 1: box score max rel. diff 1.7e-15; posterior mean of the projected value max |diff| 2.8e-15 (36 points, v = 0.04 to 4)
+  A = 10, theta = 0.05, axis 0: box score max rel. diff 7.3e-15; posterior mean of the projected value max |diff| 3.0e-14 (36 points, v = 0.04 to 4)
+  A = 10, theta = 0.05, axis 1: box score max rel. diff 7.3e-15; posterior mean of the projected value max |diff| 3.0e-14 (36 points, v = 0.04 to 4)
+  A = 3, theta = 0.5, axis 0: box score max rel. diff 1.9e-15; posterior mean of the projected value max |diff| 3.1e-15 (36 points, v = 0.04 to 4)
+  A = 3, theta = 0.5, axis 1: box score max rel. diff 1.9e-15; posterior mean of the projected value max |diff| 2.7e-15 (36 points, v = 0.04 to 4)
+  (pass: <= 1e-6)
+== check (x): mixed-scale metric on hand-built samples (fine a = 1, A = 3; coarse a = 5, A = 15; source digits 3, 3)
+  fine in between at its centre, coarse settled 0.2 off a value (0.04 a_coarse): ok
+  fine settled, coarse 0.4 beyond its hull (< 0.1 a_coarse: not off): ok
+  fine settled, coarse 2.0 from its group centre (<= 0.5 a_coarse: interpolated): ok
+  both settled, coarse 0.2 off (a copy in its own units): ok
+  fine 0.2 beyond its hull (> 0.1 a_fine: off the data): ok
+  fine inside the other group: ok
+  (for contrast, the first sample scored with absolute tolerances: coarse feature settled 0 of 1, i.e. it would not count as on a training value)
+ALL CHECKS PASSED

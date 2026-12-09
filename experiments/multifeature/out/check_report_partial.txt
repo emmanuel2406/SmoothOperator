@@ -1,0 +1,10 @@
+== check (xii): S1c clustered lists: exactly G group patterns and N distinct points
+  k = 3, N = 8, G = 2: group patterns 2, points per group [4, 4], distinct 8: ok
+  A = 3, G = 4: group patterns 4, distinct points 4000 of 4000, points per group 1000-1000: ok; nearest neighbour crosses groups 0.000, differs in 1.88 features, distance 2.83
+  A = 3, G = 64: group patterns 64, distinct points 4000 of 4000, points per group 62-63: ok; nearest neighbour crosses groups 0.000, differs in 3.48 features, distance 4.00
+  A = 3, G = 1000: group patterns 1000, distinct points 4000 of 4000, points per group 4-4: ok; nearest neighbour crosses groups 0.005, differs in 6.26 features, distance 4.90
+  A = 10, G = 4: group patterns 4, distinct points 4000 of 4000, points per group 1000-1000: ok; nearest neighbour crosses groups 0.000, differs in 1.89 features, distance 2.83
+  A = 10, G = 64: group patterns 64, distinct points 4000 of 4000, points per group 62-63: ok; nearest neighbour crosses groups 0.000, differs in 3.49 features, distance 4.00
+  A = 10, G = 1000: group patterns 1000, distinct points 4000 of 4000, points per group 4-4: ok; nearest neighbour crosses groups 0.000, differs in 6.31 features, distance 4.90
+ALL CHECKS PASSED
+(subset of checks: xii)

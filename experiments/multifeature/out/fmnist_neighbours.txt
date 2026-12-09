@@ -1,0 +1,140 @@
+Share of nearest pairs that differ in class, FashionMNIST training set (pixels in [-1, 1], 784 dimensions).
+Query: a reference image plus sigma * standard normal noise; 2000 queries per row (SE at most 0.011).
+h_fine / h_coarse: half the median distance to the nearest image of the same / another class (esf.py::scales).
+straddle = the two nearest differ in class; both_src = both in the query's own class; self = the nearest is the
+query's own image. [group] = the same at group level where groups are declared.
+
+s3: Sandal, Sneaker, Ankle boot; 100 per class (300 images); h_fine 4.83, h_coarse 5.73
+    sigma   straddle  both_src  self
+    0       0.137     0.863     1.000   
+    0.5     0.150     0.850     1.000   
+    1       0.177     0.823     1.000   
+    2       0.197     0.803     0.947   
+    4       0.310     0.633     0.467   
+    8       0.400     0.410     0.113   
+
+s3: Sandal, Sneaker, Ankle boot; 1000 per class (3000 images); h_fine 4.10, h_coarse 4.96
+    sigma   straddle  both_src  self
+    0       0.102     0.898     1.000   
+    0.5     0.102     0.898     1.000   
+    1       0.118     0.882     0.998   
+    2       0.168     0.820     0.800   
+    4       0.261     0.619     0.215   
+    8       0.307     0.435     0.026   
+
+s3: Sandal, Sneaker, Ankle boot; 6000 per class (18000 images); h_fine 3.59, h_coarse 4.57
+    sigma   straddle  both_src  self
+    0       0.073     0.927     1.000   
+    0.5     0.084     0.916     1.000   
+    1       0.096     0.904     0.987   
+    2       0.141     0.831     0.648   
+    4       0.268     0.594     0.118   
+    8       0.308     0.406     0.009   
+
+s2c2: Sneaker, Sandal | Shirt, Coat; 100 per class (400 images); h_fine 4.56, h_coarse 5.53
+    sigma   straddle  both_src  self     [group] straddle  both_src
+    0       0.165     0.835     1.000            0.007     0.993
+    0.5     0.158     0.843     1.000            0.007     0.993
+    1       0.165     0.835     1.000            0.005     0.995
+    2       0.200     0.795     0.932            0.013     0.988
+    4       0.300     0.618     0.468            0.050     0.927
+    8       0.380     0.362     0.080            0.117     0.770
+
+s2c2: Sneaker, Sandal | Shirt, Coat; 1000 per class (4000 images); h_fine 3.96, h_coarse 4.84
+    sigma   straddle  both_src  self     [group] straddle  both_src
+    0       0.099     0.901     1.000            0.002     0.999
+    0.5     0.115     0.885     1.000            0.003     0.998
+    1       0.141     0.859     0.998            0.003     0.997
+    2       0.213     0.769     0.782            0.010     0.990
+    4       0.296     0.549     0.202            0.048     0.918
+    8       0.365     0.354     0.028            0.120     0.750
+
+s2c2: Sneaker, Sandal | Shirt, Coat; 6000 per class (24000 images); h_fine 3.54, h_coarse 4.46
+    sigma   straddle  both_src  self     [group] straddle  both_src
+    0       0.091     0.908     1.000            0.001     0.999
+    0.5     0.095     0.905     1.000            0.004     0.997
+    1       0.112     0.888     0.987            0.005     0.995
+    2       0.183     0.786     0.625            0.010     0.989
+    4       0.287     0.551     0.103            0.044     0.919
+    8       0.356     0.358     0.011            0.118     0.758
+
+Sandal, Sneaker; 100 per class (200 images); h_fine 4.46, h_coarse 5.45
+    sigma   straddle  both_src  self
+    0       0.130     0.870     1.000   
+    0.5     0.145     0.855     1.000   
+    1       0.160     0.840     1.000   
+    2       0.225     0.770     0.920   
+    4       0.255     0.640     0.425   
+    8       0.245     0.515     0.125   
+
+Sandal, Sneaker; 1000 per class (2000 images); h_fine 4.00, h_coarse 4.94
+    sigma   straddle  both_src  self
+    0       0.086     0.914     1.000   
+    0.5     0.096     0.904     1.000   
+    1       0.101     0.899     0.996   
+    2       0.152     0.833     0.769   
+    4       0.234     0.626     0.211   
+    8       0.252     0.473     0.026   
+
+Sandal, Sneaker; 6000 per class (12000 images); h_fine 3.56, h_coarse 4.64
+    sigma   straddle  both_src  self
+    0       0.057     0.943     1.000   
+    0.5     0.060     0.940     1.000   
+    1       0.069     0.931     0.987   
+    2       0.128     0.850     0.616   
+    4       0.204     0.641     0.113   
+    8       0.220     0.495     0.009   
+
+Trouser, Bag; 100 per class (200 images); h_fine 4.96, h_coarse 9.98
+    sigma   straddle  both_src  self
+    0       0.020     0.980     1.000   
+    0.5     0.015     0.985     1.000   
+    1       0.010     0.990     1.000   
+    2       0.020     0.980     0.900   
+    4       0.025     0.965     0.510   
+    8       0.100     0.780     0.140   
+
+Trouser, Bag; 1000 per class (2000 images); h_fine 3.89, h_coarse 8.68
+    sigma   straddle  both_src  self
+    0       0.004     0.996     1.000   
+    0.5     0.004     0.996     1.000   
+    1       0.006     0.994     0.985   
+    2       0.013     0.988     0.753   
+    4       0.029     0.956     0.264   
+    8       0.100     0.782     0.041   
+
+Trouser, Bag; 6000 per class (12000 images); h_fine 3.50, h_coarse 7.65
+    sigma   straddle  both_src  self
+    0       0.001     0.999     1.000   
+    0.5     0.001     0.999     0.999   
+    1       0.002     0.998     0.955   
+    2       0.011     0.990     0.619   
+    4       0.038     0.945     0.146   
+    8       0.114     0.760     0.013   
+
+all ten classes; 100 per class (1000 images); h_fine 4.74, h_coarse 5.39
+    sigma   straddle  both_src  self
+    0       0.267     0.733     1.000   
+    0.5     0.263     0.737     1.000   
+    1       0.287     0.713     1.000   
+    2       0.340     0.657     0.931   
+    4       0.445     0.454     0.419   
+    8       0.561     0.202     0.071   
+
+all ten classes; 1000 per class (10000 images); h_fine 3.99, h_coarse 4.78
+    sigma   straddle  both_src  self
+    0       0.195     0.805     1.000   
+    0.5     0.208     0.792     1.000   
+    1       0.222     0.778     0.990   
+    2       0.280     0.699     0.772   
+    4       0.404     0.459     0.190   
+    8       0.508     0.215     0.017   
+
+all ten classes; 6000 per class (60000 images); h_fine 3.49, h_coarse 4.42
+    sigma   straddle  both_src  self
+    0       0.152     0.848     1.000   
+    0.5     0.162     0.838     1.000   
+    1       0.186     0.813     0.981   
+    2       0.260     0.703     0.611   
+    4       0.407     0.419     0.086   
+    8       0.511     0.199     0.009   

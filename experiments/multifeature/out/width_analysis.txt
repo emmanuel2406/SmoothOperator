@@ -1,0 +1,72 @@
+(1) Nearest pair on S1, every setting and onset with source loss <= 0.05 (263 runs; k = 6, 8, 16, 64; N = 250 to all; A = 3, 10).
+    x = share of samples whose final pair crosses the level above (differs in some feature's group).
+
+    crossing share   runs   k present      validity loss: mean [min, max]    in between E[f]: mean [min, max]    copies: mean [min, max]
+    0.00-0.02        122    [6, 8, 16, 64] 0.002 [0.000, 0.021]              0.032 [0.000, 0.124]                0.420 [0.000, 0.999]
+    0.02-0.10        37     [6, 8, 16]     0.023 [0.006, 0.066]              0.029 [0.000, 0.097]                0.617 [0.009, 0.964]
+    0.10-0.30        8      [6, 8]         0.150 [0.102, 0.197]              0.076 [0.055, 0.102]                0.457 [0.365, 0.514]
+    0.30-0.60        17     [8]            0.176 [0.051, 0.415]              0.015 [0.000, 0.045]                0.642 [0.390, 0.792]
+    0.90-1.00        79     [16, 64]       0.299 [0.001, 0.883]              0.000 [0.000, 0.004]                0.610 [0.113, 0.912]
+
+    One number is not enough: validity loss = 0.310 x crossing share leaves an rms residual of 0.117 (largest 0.573; correlation 0.746). At a crossing share above 0.9 the validity loss runs from 0.001 to 0.883.
+    The second variable is the onset. Validity loss divided by crossing share, runs with a crossing share of at least 0.1,
+    by onset: mean [min, max] over k and N (number of runs):
+      A = 3
+        r0 = 0.150  0.054 [0.002, 0.114]  (5 runs, k = [8, 16, 64])
+        r0 = 0.209  0.094 [0.012, 0.146]  (5 runs, k = [8, 16, 64])
+        r0 = 0.292  0.143 [0.050, 0.204]  (5 runs, k = [8, 16, 64])
+        r0 = 0.407  0.208 [0.114, 0.276]  (5 runs, k = [8, 16, 64])
+        r0 = 0.568  0.276 [0.188, 0.357]  (5 runs, k = [8, 16, 64])
+        r0 = 0.792  0.563 [0.278, 0.948]  (8 runs, k = [8, 16, 64])
+        r0 = 1.105  0.728 [0.378, 1.087]  (10 runs, k = [6, 8, 16, 64])
+        r0 = 1.542  0.577 [0.481, 0.716]  (5 runs, k = [8, 16, 64])
+        r0 = 2.151  0.651 [0.598, 0.703]  (3 runs, k = [16, 64])
+      A = 10
+        r0 = 0.150  0.078 [0.001, 0.171]  (5 runs, k = [8, 16, 64])
+        r0 = 0.223  0.129 [0.015, 0.250]  (5 runs, k = [8, 16, 64])
+        r0 = 0.333  0.178 [0.064, 0.320]  (5 runs, k = [8, 16, 64])
+        r0 = 0.496  0.225 [0.135, 0.358]  (5 runs, k = [8, 16, 64])
+        r0 = 0.738  0.269 [0.202, 0.414]  (5 runs, k = [8, 16, 64])
+        r0 = 1.099  0.305 [0.231, 0.473]  (5 runs, k = [8, 16, 64])
+        r0 = 1.637  0.356 [0.301, 0.537]  (5 runs, k = [8, 16, 64])
+        r0 = 2.439  0.433 [0.358, 0.639]  (5 runs, k = [8, 16, 64])
+        r0 = 3.632  0.520 [0.438, 0.715]  (5 runs, k = [8, 16, 64])
+        r0 = 5.410  0.613 [0.553, 0.687]  (4 runs, k = [16, 64])
+        r0 = 8.057  0.720 [0.692, 0.747]  (2 runs, k = [16, 64])
+    Largest spread at one onset: 0.710.
+    FashionMNIST crossing share (training image plus noise, two nearest images in different classes): 0.06-0.31 for similar classes, 0.001-0.04 for dissimilar ones. This places images on the x-axis only; the image
+    blends were not examined and no validity loss is implied.
+
+(2) Window edges for each width separately, from per-feature rates of per-feature box with every combination present.
+
+    A = 3. Per-feature rates do not depend on k: largest difference between k = [6, 8, 16, 64] at one onset is 0.0046 (other group) and 0.0042 (in between).
+      onset r0         0.150   0.209   0.292   0.407   0.568   0.792   1.105   1.542   2.151   3.000
+      other group     0.0000  0.0000  0.0000  0.0000  0.0000  0.0019  0.0152  0.0479  0.0988  0.1676
+      in between      0.0004  0.0078  0.0421  0.1060  0.1801  0.2328  0.2516  0.2536  0.2435  0.2194
+      k_above   needed per-feature rate   upper edge      k_this   needed in-between rate   lower edge
+      1         0.05000                   1.56            1        0.5000                   none
+      4         0.01274                   1.06            4        0.1591                   0.52
+      6         0.00851                   0.98            6        0.1091                   0.41
+      8         0.00639                   0.93            8        0.0830                   0.36
+      16        0.00320                   0.84            16       0.1027                   0.40
+      64        0.00080                   0.72            64       0.1037                   0.40
+      256       0.00020                   0.64            256      0.1001                   0.39
+      1024      0.00005                   0.58            1024     0.1002                   0.40
+
+    A = 10. Per-feature rates do not depend on k: largest difference between k = [6, 8, 16, 64] at one onset is 0.0034 (other group) and 0.0071 (in between).
+      onset r0         0.150   0.223   0.333   0.496   0.738   1.099   1.637   2.439   3.632   5.410   8.057  12.000
+      other group     0.0000  0.0000  0.0000  0.0000  0.0000  0.0000  0.0000  0.0001  0.0039  0.0338  0.1089  0.2019
+      in between      0.0004  0.0118  0.0640  0.1503  0.2241  0.2505  0.2561  0.2577  0.2568  0.2569  0.2448  0.2114
+      k_above   needed per-feature rate   upper edge      k_this   needed in-between rate   lower edge
+      1         0.05000                   5.99            1        0.5000                   none
+      4         0.01274                   4.34            4        0.1591                   0.52
+      6         0.00851                   4.05            6        0.1091                   0.41
+      8         0.00639                   3.88            8        0.0830                   0.36
+      16        0.00320                   3.53            16       0.1027                   0.40
+      64        0.00080                   3.02            64       0.1037                   0.40
+      256       0.00020                   2.68            256      0.1001                   0.39
+      1024      0.00005                   beyond grid     1024     0.1002                   0.39
+
+    Reading: the upper edge moves only with the number of splits to protect, the lower edge only with the number being
+    smoothed and hardly at all. A level of any width under a level of width k_above has the window [lower(k_this), upper(k_above)].
+    The upper edges here interpolate the rate in 1/r0^2 and are not biased low like the report's (linear in log r0).
