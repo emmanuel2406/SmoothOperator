@@ -572,8 +572,8 @@ One row per run. The detail behind each row is in the full record.
 | First image run (4.1) | **Three of four fail** | By file times only: predictions 20:44, first result 20:48. Committed after the results (`16fff3a`), unchanged since |
 | Second image run (4.1) | All five hold as written; the audit leaves one as a real test | By file times only: predictions 21:22:42, first result 21:22:50. Committed after the results (`16fff3a`), unchanged since |
 | Audit of the two image runs | Post hoc throughout | Not applicable |
-| Third image run (4.1) | All four hold on the point estimates; one interval crosses the pass mark and one ends just under it | By a git commit (`a145aca`, 22:07:50) made before the first result (22:09:10). The commit is local, not pushed |
-| Ten-class image run (4.2) | All five hold; one interval reaches its pass mark, and one result depends on its cut-off | By a git commit (`e52c8ef`, 23:09:49) made before the first result (23:14). Local, not pushed. Pass marks came from the class-pair runs |
+| Third image run (4.1) | All four hold on the point estimates; one interval crosses the pass mark and one ends just under it | By a git commit (`a145aca`, 22:07:50) made before the first result (22:09:10). The commit was pushed only on 2026-12-10, after the results, so its time is the author's machine's |
+| Ten-class image run (4.2) | All five hold; one interval reaches its pass mark, and one result depends on its cut-off | By a git commit (`e52c8ef`, 23:09:49) made before the first result (23:14). Pushed only on 2026-12-10, after the results. Pass marks came from the class-pair runs |
 | Judge check (4.3) | The planned test is undecided: no stronger judge. A second reading, by criteria fixed in advance, says blending makes few of the cases in three pairs | By a git commit (`4393b70`, 23:26:26) made before the new judges were trained (results 23:44). One outcome was foreseeable from a self-test |
 | Checks made afterwards: the starting-noise count (Section 4), the sampler on lists with graded sizes and the count at ratios 1.02 and 1.05 (Section 3) | Post hoc: made after every run was in. No predictions | Not applicable |
 
