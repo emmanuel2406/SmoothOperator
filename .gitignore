@@ -7,3 +7,4 @@ experiments/sd_out/
 .cache/
 runs/
 experiments/multifeature/out/raw/
+*.swp
