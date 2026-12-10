@@ -1,0 +1,23 @@
+Written 2026-12-09 22:07, before any result of the third image run existed.
+
+PREDICTIONS for the third image run (fixed before any result of this run existed; pass marks set from the two earlier
+runs, out/image3_calibration.txt; class pairs Bag/Ankle boot, Trouser/Dress, Sandal/Sneaker, Coat/Shirt, none used
+before). beta = mean weight off the largest image; chi = mean weight on other-class images (no judge involved).
+"At blending L" = the onset at which a list's beta first reaches L, interpolated on its own onsets.
+ (E1) Equal blending, 100 to 1000 per class. At blending 0.20, chi at 1000 per class is at most 0.7 of chi at
+      100 per class, in every counted pair. A pair is counted when both lists reach blending 0.20 and chi at 100
+      per class is at least 0.005.
+      Against: above 0.7 of it in any counted pair. Undecided under 3 counted pairs.
+ (E1b) The same with the judge. At blending 0.20 the invalid share at 1000 per class is below the invalid share at
+      100 per class, in every pair where both lists reach it.
+      Against: not below in any such pair. Undecided under 3 such pairs.
+ (E2) 1000 to 3000 per class: no step back. At blending 0.20 and at blending 0.25, chi at 3000 per class is
+      not more than 0.01 above chi at 1000 per class, in every pair where both lists reach that blending; and at
+      blending 0.25 it is lower in more than half of those pairs.
+      Against: higher by more than 0.01 in any pair at either level, or lower in half of the pairs or fewer at
+      0.25. Undecided under 3 pairs at either level.
+ (E3) Onsets in each list's own spacing. At r0 = h_n (the median half-distance to the nearest image of that list),
+      chi at 3000 per class is within 0.05 of chi at 100 per class, in every pair.
+      Against: a difference above 0.05 in any pair.
+Not a prediction: the 100-per-class list failing to reach blending 0.20 in a pair is reported, and that pair is
+left out of E1 and E1b.
