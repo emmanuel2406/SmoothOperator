@@ -1,0 +1,33 @@
+Calibration for the ten-class image run (2026-12-09 23:09): what its pass marks were set from. Every number is
+from the three finished runs, each on two classes; they are not evidence for the ten-class predictions.
+
+== T1, T2: per cell with chi >= 0.05, chi_hat over chi and src (judged class changes) over chi
+   image_trouser_bag     judge 0.998,  3 cells: chi_hat/chi 1.00 to 1.02; src/chi 0.93 to 1.00
+   image_sneaker_boot    judge 0.965,  6 cells: chi_hat/chi 0.99 to 1.05; src/chi 0.92 to 1.02
+   image_pullover_coat   judge 0.902,  9 cells: chi_hat/chi 1.00 to 1.20; src/chi 0.86 to 1.07
+   image2_sandal_dress    judge 1.000,  5 cells: chi_hat/chi 0.94 to 1.02; src/chi 0.95 to 1.00
+   image2_tshirt_dress    judge 0.947,  6 cells: chi_hat/chi 1.00 to 1.08; src/chi 0.97 to 1.06
+   image2_tshirt_shirt    judge 0.855,  8 cells: chi_hat/chi 0.99 to 1.14; src/chi 0.72 to 0.94
+   image3_bag_boot        judge 0.997,  9 cells: chi_hat/chi 0.98 to 1.12; src/chi 0.95 to 1.04
+   image3_trouser_dress   judge 0.985, 10 cells: chi_hat/chi 1.01 to 1.14; src/chi 0.84 to 0.96
+   image3_sandal_sneaker  judge 0.972, 17 cells: chi_hat/chi 1.00 to 1.15; src/chi 0.98 to 1.28
+   image3_coat_shirt      judge 0.902, 21 cells: chi_hat/chi 1.01 to 1.23; src/chi 0.72 to 0.98
+   all: chi_hat/chi 0.94 to 1.23; src/chi 0.72 to 1.28
+
+== T3, T4: chi at blending 0.20 per class pair (image_sizes.measures on each run's saved cells)
+   image_trouser_bag     100 per class 0.015, 1000 per class 0.001, ratio 0.10
+   image_sneaker_boot    100 per class 0.052, 1000 per class 0.022, ratio 0.43
+   image_pullover_coat   100 per class 0.128, 1000 per class 0.073, ratio 0.57
+   image2_sandal_dress    100 per class 0.022, 1000 per class 0.003, ratio 0.16
+   image2_tshirt_dress    100 per class 0.073, 1000 per class 0.026, ratio 0.35
+   image2_tshirt_shirt    100 per class 0.119, 1000 per class 0.066, ratio 0.56
+   image3_bag_boot        100 per class 0.018, 1000 per class 0.004, ratio 0.20
+   image3_trouser_dress   100 per class 0.049, 1000 per class 0.012, ratio 0.25
+   image3_sandal_sneaker  100 per class 0.045, 1000 per class 0.026, ratio 0.57
+   image3_coat_shirt      100 per class 0.085, 1000 per class 0.051, ratio 0.61
+   1000 per class: 0.001 to 0.073, median 0.024; ratios 0.10 to 0.61
+   sum over the ten pairs: 100 per class 0.608, 1000 per class 0.285, ratio 0.47
+   if pairs add up, the ten-class mean chi is 0.2 x the sum over all 45 pairs; the ten measured pairs alone give 0.057 at 1000 per class
+
+== T5: no direct calibration. Of the six pairs among T-shirt/top, Pullover, Coat and Shirt, three were run
+   (T-shirt/Shirt, Coat/Shirt, Pullover/Coat); they are the three largest values above.

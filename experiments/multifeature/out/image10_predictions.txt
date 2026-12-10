@@ -1,0 +1,42 @@
+Written 2026-12-09 23:09, before any result of the ten-class image run existed.
+
+PREDICTIONS for the ten-class image run (fixed before any result of this run existed). One list holds all ten
+FashionMNIST classes; list sizes 100, 300, 1000 per class. beta = mean weight off the largest image; chi = mean weight
+on other-class images (no judge); chi_hat = chi predicted at the onset; src = share of outputs judged to have changed
+class. "At blending L" = the onset at which a list's beta first reaches L, interpolated on its own onsets.
+
+Where the marks come from. The only calibration is the three finished runs, each on TWO classes (ten class pairs in
+all; out/image10_calibration.txt), and the count of nearest pairs that cross class (RESULTS_fmnist_neighbours.md). No
+ten-class sampler run exists. So every mark below is indirect: it assumes the pairs add up, which is the thing tested.
+
+ (T1) The onset predictor carries over. In every cell with chi at least 0.05, chi_hat is between 0.8 and 1.3 of chi.
+      Mark from: the two-class cells with chi at least 0.05 have chi_hat / chi from 0.94 to 1.23; widened, because
+      with ten classes the nearest pair should change more often during a run.
+      Against: outside 0.8 to 1.3 in any such cell. Undecided under 6 such cells.
+ (T2) Class changes follow the other-class weight. In every cell with chi at least 0.05, src is between 0.7 and
+      1.3 of chi.
+      Mark from: the same two-class cells have src / chi from 0.72 to 1.28. The weak part is the judge: for
+      T-shirt/Shirt and Coat/Shirt (judge accuracy 0.86 and 0.90) src was 0.72 to 0.98 of chi, and a ten-way judge
+      should be no better on those classes.
+      Against: outside 0.7 to 1.3 in any such cell. Undecided under 6 such cells.
+ (T3) The window narrows but does not close. At blending 0.20 and 1000 per class, chi is between 0.04 and 0.15.
+      Mark from: the ten two-class pairs give 0.001 to 0.073 there (median 0.024). If the weight a class loses to
+      each other class adds up, the mean over ten classes is 0.2 times the sum over all 45 pairs; the ten measured
+      pairs alone sum to 0.285, which gives 0.057, and the 35 unmeasured pairs (guessed at 0.2 in all) bring it to
+      about 0.10. The lower mark allows for less than additive, the upper for half as much again.
+      Against: below 0.04 (ten classes are no worse than a middling pair) or above 0.15. Undecided if the list
+      does not reach blending 0.20.
+ (T4) A longer list still lowers chi at equal blending. At blending 0.20, chi falls from 100 to 300 to 1000 per
+      class, and chi at 1000 per class is at most 0.75 of chi at 100 per class.
+      Mark from: the two-class ratio is 0.10 to 0.25 for the four far pairs and 0.35 to 0.61 for the six closer ones;
+      summed over the ten pairs it is 0.47. Set looser, because with ten classes the share of nearest pairs that
+      cross class falls less with list size (0.34 to 0.26 at sigma = 2, from 100 to 6000 per class).
+      Against: not falling at either step, or a ratio above 0.75. Undecided if a list does not reach blending 0.20.
+ (T5) The upper-body classes do the crossing. At blending 0.20 and 1000 per class, starts in T-shirt/top, Pullover,
+      Coat and Shirt (0.4 of the starts) carry at least 0.55 of all other-class weight, and at least 0.65 of
+      their other-class weight lands on those same four classes.
+      Mark from: the pair values, added per class, give about 0.7 and 0.85. Three of the six pairs among the four
+      were never run, so this is the least calibrated of the five.
+      Against: either share below its mark.
+Guesses, reported but not pass marks: chi at r0 = h_n is 0.30 to 0.45 at every list size (from the share of
+crossing nearest pairs at sigma = 4); Trouser and Bag keep chi under 0.03 at blending 0.20 and 1000 per class.
