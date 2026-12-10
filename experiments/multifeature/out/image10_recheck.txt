@@ -1,0 +1,34 @@
+Second route to the headline numbers of the ten-class image run: per-cell summaries of out/image10_runs.json and
+numpy.interp, against the report's own figures (out/image10_summary.json). Differences come from averaging per
+sample here and per start there, which is the same mean, so they should be at rounding level.
+
+chi_hat over chi in the 25 of 33 cells with chi >= 0.05: 1.018 to 1.269, median 1.099
+   lowest and highest: n=300, r0 = 1.25 h_n: chi_hat 0.4993, chi 0.4907; n=100, r0 = 0.40 h_n: chi_hat 0.0637, chi 0.0502
+src over chi in the 25 of 33 cells with chi >= 0.05: 0.904 to 1.035, median 0.955
+   lowest and highest: n=100, r0 = 0.45 h_n: src 0.0605, chi 0.0669; n=1000, r0 = 0.50 h_n: src 0.0885, chi 0.0855
+
+n=100: blending 0.2 at r0 2.3900 (report 2.3900); chi there 0.1006 (report 0.1006)
+n=300: blending 0.2 at r0 2.0562 (report 2.0562); chi there 0.0803 (report 0.0803)
+n=1000: blending 0.2 at r0 1.7715 (report 1.7715); chi there 0.0665 (report 0.0665)
+chi at 1000 over chi at 100 per class: 0.661
+n=1000: upper-body starts carry 0.6779 of the other-class weight; 0.8494 of theirs lands on upper-body classes
+   mean of the classes' chi from the table: 0.0665; largest |table here - table in the report| 5.69e-08
+   chi per start class: T-shirt/top 0.045, Trouser 0.028, Pullover 0.101, Dress 0.041, Coat 0.137, Sandal 0.046, Shirt 0.168, Sneaker 0.049, Bag 0.024, Ankle boot 0.027
+
+largest difference from the report over r0, chi and the table: 5.69e-08
+
+POST HOC (read after the results, not a prediction): do the class pairs add up? Per pair run on its own, chi at
+blending 0.2 and 1000 per class (out/image10_calibration.txt) against the same pair inside the ten-class list:
+half the weight the two classes pass to each other. The lists, the seed and the onset differ, so this is rough.
+   Trouser / Bag: alone 0.001, in the ten-class list 0.000
+   Sneaker / Ankle boot: alone 0.022, in the ten-class list 0.010
+   Pullover / Coat: alone 0.073, in the ten-class list 0.055
+   Sandal / Dress: alone 0.003, in the ten-class list 0.000
+   T-shirt/top / Dress: alone 0.026, in the ten-class list 0.015
+   T-shirt/top / Shirt: alone 0.066, in the ten-class list 0.032
+   Bag / Ankle boot: alone 0.004, in the ten-class list 0.000
+   Trouser / Dress: alone 0.012, in the ten-class list 0.019
+   Sandal / Sneaker: alone 0.026, in the ten-class list 0.036
+   Coat / Shirt: alone 0.051, in the ten-class list 0.039
+   the ten pairs: alone 0.284, in the ten-class list 0.207 (0.73); the other 35 pairs: 0.126
+   0.2 x the sum over all 45 pairs = 0.0665, the mean chi (an identity, as a check)

@@ -1,0 +1,233 @@
+Experiment A, ten-class image run. Report written 2026-12-09 23:39.
+
+Written 2026-12-09 23:09, before any result of the ten-class image run existed.
+
+PREDICTIONS for the ten-class image run (fixed before any result of this run existed). One list holds all ten
+FashionMNIST classes; list sizes 100, 300, 1000 per class. beta = mean weight off the largest image; chi = mean weight
+on other-class images (no judge); chi_hat = chi predicted at the onset; src = share of outputs judged to have changed
+class. "At blending L" = the onset at which a list's beta first reaches L, interpolated on its own onsets.
+
+Where the marks come from. The only calibration is the three finished runs, each on TWO classes (ten class pairs in
+all; out/image10_calibration.txt), and the count of nearest pairs that cross class (RESULTS_fmnist_neighbours.md). No
+ten-class sampler run exists. So every mark below is indirect: it assumes the pairs add up, which is the thing tested.
+
+ (T1) The onset predictor carries over. In every cell with chi at least 0.05, chi_hat is between 0.8 and 1.3 of chi.
+      Mark from: the two-class cells with chi at least 0.05 have chi_hat / chi from 0.94 to 1.23; widened, because
+      with ten classes the nearest pair should change more often during a run.
+      Against: outside 0.8 to 1.3 in any such cell. Undecided under 6 such cells.
+ (T2) Class changes follow the other-class weight. In every cell with chi at least 0.05, src is between 0.7 and
+      1.3 of chi.
+      Mark from: the same two-class cells have src / chi from 0.72 to 1.28. The weak part is the judge: for
+      T-shirt/Shirt and Coat/Shirt (judge accuracy 0.86 and 0.90) src was 0.72 to 0.98 of chi, and a ten-way judge
+      should be no better on those classes.
+      Against: outside 0.7 to 1.3 in any such cell. Undecided under 6 such cells.
+ (T3) The window narrows but does not close. At blending 0.20 and 1000 per class, chi is between 0.04 and 0.15.
+      Mark from: the ten two-class pairs give 0.001 to 0.073 there (median 0.024). If the weight a class loses to
+      each other class adds up, the mean over ten classes is 0.2 times the sum over all 45 pairs; the ten measured
+      pairs alone sum to 0.285, which gives 0.057, and the 35 unmeasured pairs (guessed at 0.2 in all) bring it to
+      about 0.10. The lower mark allows for less than additive, the upper for half as much again.
+      Against: below 0.04 (ten classes are no worse than a middling pair) or above 0.15. Undecided if the list
+      does not reach blending 0.20.
+ (T4) A longer list still lowers chi at equal blending. At blending 0.20, chi falls from 100 to 300 to 1000 per
+      class, and chi at 1000 per class is at most 0.75 of chi at 100 per class.
+      Mark from: the two-class ratio is 0.10 to 0.25 for the four far pairs and 0.35 to 0.61 for the six closer ones;
+      summed over the ten pairs it is 0.47. Set looser, because with ten classes the share of nearest pairs that
+      cross class falls less with list size (0.34 to 0.26 at sigma = 2, from 100 to 6000 per class).
+      Against: not falling at either step, or a ratio above 0.75. Undecided if a list does not reach blending 0.20.
+ (T5) The upper-body classes do the crossing. At blending 0.20 and 1000 per class, starts in T-shirt/top, Pullover,
+      Coat and Shirt (0.4 of the starts) carry at least 0.55 of all other-class weight, and at least 0.65 of
+      their other-class weight lands on those same four classes.
+      Mark from: the pair values, added per class, give about 0.7 and 0.85. Three of the six pairs among the four
+      were never run, so this is the least calibrated of the five.
+      Against: either share below its mark.
+Guesses, reported but not pass marks: chi at r0 = h_n is 0.30 to 0.45 at every list size (from the share of
+crossing nearest pairs at sigma = 4); Trouser and Bag keep chi under 0.03 at blending 0.20 and 1000 per class.
+
+
+== The list: 10 classes (T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot); judge held-out accuracy 0.8827
+   judge accuracy per class: Tshirt 0.85, Trouse 0.98, Pullov 0.81, Dress 0.89, Coat 0.79, Sandal 0.95, Shirt 0.68, Sneake 0.96, Bag 0.97, boot 0.96
+   list spacing (median half-distance to the nearest image: any class / same / other; other over same; share of images whose nearest image is another class):
+      n=  100: 4.546 / 4.762 / 5.463; 1.15; 0.262
+      n=  300: 4.196 / 4.300 / 5.122; 1.19; 0.218
+      n= 1000: 3.878 / 3.951 / 4.830; 1.22; 0.180
+   per class at 1000 per class, other-class over same-class nearest distance: Tshirt 1.15, Trouse 2.05, Pullov 1.12, Dress 1.20, Coat 1.08, Sandal 1.11, Shirt 1.01, Sneake 1.34, Bag 1.38, boot 1.36
+   class of the nearest other-class image, 1000 per class (rows: the image's class; no sampler)
+             Tshirt Trouse Pullov  Dress   Coat Sandal  Shirt Sneake    Bag   boot
+      Tshirt   0.00   0.01   0.04   0.08   0.01   0.00   0.85   0.00   0.01   0.00
+      Trouse   0.11   0.00   0.02   0.77   0.05   0.00   0.05   0.00   0.00   0.00
+      Pullov   0.04   0.00   0.00   0.01   0.51   0.00   0.44   0.00   0.00   0.00
+      Dress    0.34   0.30   0.04   0.00   0.18   0.00   0.12   0.00   0.01   0.00
+      Coat     0.02   0.00   0.51   0.13   0.00   0.00   0.34   0.00   0.00   0.00
+      Sandal   0.00   0.00   0.01   0.00   0.00   0.00   0.05   0.59   0.01   0.33
+      Shirt    0.33   0.00   0.35   0.03   0.27   0.00   0.00   0.00   0.02   0.00
+      Sneake   0.00   0.00   0.00   0.00   0.00   0.52   0.00   0.00   0.03   0.45
+      Bag      0.12   0.00   0.12   0.09   0.12   0.05   0.41   0.05   0.00   0.04
+      boot     0.00   0.00   0.00   0.00   0.00   0.28   0.01   0.71   0.00   0.00
+
+== Per cell (all start classes together; maj = share of outputs whose largest class weight is another class)
+   n/class  r0/h_n    r0    beta    chi  chi_hat    src    val  invalid    maj  switched
+      100   0.250  1.136  0.058  0.017   0.024  0.012  0.018   0.030  0.000    0.33
+      100   0.350  1.591  0.106  0.037   0.047  0.028  0.032   0.059  0.006    0.36
+      100   0.400  1.818  0.133  0.050   0.064  0.046  0.042   0.088  0.015    0.38
+      100   0.450  2.046  0.161  0.067   0.081  0.060  0.046   0.107  0.029    0.37
+      100   0.500  2.273  0.188  0.087   0.102  0.088  0.056   0.143  0.043    0.37
+      100   0.550  2.500  0.211  0.113   0.127  0.110  0.065   0.175  0.070    0.35
+      100   0.600  2.728  0.227  0.141   0.155  0.138  0.066   0.203  0.104    0.36
+      100   0.700  3.182  0.251  0.198   0.214  0.198  0.073   0.271  0.174    0.37
+      100   0.850  3.864  0.265  0.296   0.307  0.282  0.084   0.366  0.277    0.40
+      100   1.000  4.546  0.263  0.379   0.391  0.369  0.076   0.446  0.368    0.46
+      100   1.250  5.682  0.243  0.496   0.505  0.475  0.066   0.540  0.499    0.54
+      300   0.250  1.049  0.065  0.016   0.022  0.011  0.019   0.031  0.000    0.37
+      300   0.350  1.469  0.119  0.034   0.043  0.031  0.029   0.060  0.009    0.39
+      300   0.400  1.678  0.149  0.046   0.057  0.043  0.038   0.081  0.015    0.40
+      300   0.450  1.888  0.177  0.063   0.077  0.059  0.051   0.109  0.029    0.39
+      300   0.500  2.098  0.205  0.084   0.101  0.081  0.053   0.134  0.050    0.37
+      300   0.550  2.308  0.230  0.110   0.126  0.102  0.066   0.168  0.072    0.35
+      300   0.600  2.518  0.250  0.141   0.158  0.132  0.064   0.196  0.110    0.36
+      300   0.700  2.937  0.277  0.206   0.218  0.199  0.064   0.263  0.183    0.35
+      300   0.850  3.567  0.289  0.290   0.301  0.277  0.070   0.346  0.280    0.38
+      300   1.000  4.196  0.287  0.373   0.388  0.355  0.072   0.428  0.368    0.44
+      300   1.250  5.245  0.267  0.491   0.499  0.481  0.060   0.541  0.488    0.53
+     1000   0.250  0.969  0.068  0.013   0.019  0.009  0.016   0.025  0.000    0.38
+     1000   0.350  1.357  0.129  0.031   0.042  0.026  0.027   0.053  0.007    0.41
+     1000   0.400  1.551  0.163  0.045   0.057  0.039  0.036   0.075  0.017    0.40
+     1000   0.450  1.745  0.196  0.063   0.077  0.061  0.043   0.105  0.029    0.38
+     1000   0.500  1.939  0.227  0.086   0.101  0.088  0.046   0.135  0.053    0.37
+     1000   0.550  2.133  0.255  0.113   0.126  0.114  0.055   0.169  0.080    0.35
+     1000   0.600  2.327  0.275  0.140   0.155  0.142  0.057   0.199  0.113    0.34
+     1000   0.700  2.715  0.304  0.205   0.222  0.194  0.064   0.258  0.176    0.36
+     1000   0.850  3.296  0.323  0.302   0.311  0.278  0.072   0.349  0.294    0.37
+     1000   1.000  3.878  0.313  0.369   0.382  0.347  0.079   0.426  0.366    0.44
+     1000   1.250  4.847  0.289  0.465   0.480  0.442  0.073   0.515  0.470    0.55
+
+== Read off at equal blending and at r0 = h_n
+   n=  100: largest beta 0.265
+      blending 0.15: r0 1.953 (0.43 h_n), chi 0.060, chi_hat 0.074, src 0.055, val 0.045, invalid 0.100
+      blending 0.20: r0 2.390 (0.53 h_n), chi 0.101, chi_hat 0.116, src 0.100, val 0.061, invalid 0.160
+      blending 0.25: r0 3.165 (0.70 h_n), chi 0.196, chi_hat 0.212, src 0.196, val 0.073, invalid 0.269
+      r0 = h_n     : r0 4.546 (1.00 h_n), chi 0.379, chi_hat 0.391, src 0.369, val 0.076, invalid 0.446
+   n=  300: largest beta 0.289
+      blending 0.15: r0 1.686 (0.40 h_n), chi 0.046, chi_hat 0.057, src 0.043, val 0.039, invalid 0.082
+      blending 0.20: r0 2.056 (0.49 h_n), chi 0.080, chi_hat 0.096, src 0.076, val 0.053, invalid 0.129
+      blending 0.25: r0 2.514 (0.60 h_n), chi 0.140, chi_hat 0.158, src 0.131, val 0.064, invalid 0.195
+      r0 = h_n     : r0 4.196 (1.00 h_n), chi 0.373, chi_hat 0.388, src 0.355, val 0.072, invalid 0.428
+   n= 1000: largest beta 0.323
+      blending 0.15: r0 1.475 (0.38 h_n), chi 0.040, chi_hat 0.051, src 0.034, val 0.033, invalid 0.067
+      blending 0.20: r0 1.771 (0.46 h_n), chi 0.067, chi_hat 0.080, src 0.065, val 0.044, invalid 0.109
+      blending 0.25: r0 2.096 (0.54 h_n), chi 0.108, chi_hat 0.122, src 0.109, val 0.053, invalid 0.162
+      r0 = h_n     : r0 3.878 (1.00 h_n), chi 0.369, chi_hat 0.382, src 0.347, val 0.079, invalid 0.426
+   two-class runs for comparison, chi at blending 0.20 and 1000 per class: 0.001 to 0.073 over ten pairs, median 0.024 (out/image10_calibration.txt)
+
+== Per start class at blending 0.20 (the onset where the list's mean beta reaches it)
+   n=100:  class     beta    chi  chi_hat    src    val
+           Tshirt  0.165  0.074   0.089  0.086  0.015
+           Trouse  0.215  0.040   0.051  0.036  0.035
+           Pullov  0.226  0.176   0.201  0.121  0.080
+           Dress   0.172  0.073   0.085  0.046  0.080
+           Coat    0.231  0.177   0.195  0.194  0.053
+           Sandal  0.176  0.082   0.100  0.148  0.056
+           Shirt   0.238  0.217   0.236  0.223  0.136
+           Sneake  0.231  0.066   0.076  0.028  0.057
+           Bag     0.160  0.062   0.075  0.050  0.045
+           boot    0.183  0.040   0.046  0.065  0.048
+   n=300:  class     beta    chi  chi_hat    src    val
+           Tshirt  0.173  0.054   0.073  0.053  0.009
+           Trouse  0.229  0.038   0.042  0.028  0.022
+           Pullov  0.210  0.132   0.157  0.123  0.070
+           Dress   0.170  0.046   0.069  0.017  0.060
+           Coat    0.231  0.153   0.174  0.153  0.065
+           Sandal  0.175  0.053   0.064  0.072  0.088
+           Shirt   0.249  0.203   0.222  0.195  0.107
+           Sneake  0.234  0.042   0.061  0.023  0.058
+           Bag     0.145  0.040   0.051  0.041  0.016
+           boot    0.184  0.042   0.047  0.056  0.034
+   n=1000:  class     beta    chi  chi_hat    src    val
+           Tshirt  0.157  0.045   0.060  0.043  0.000
+           Trouse  0.264  0.028   0.031  0.021  0.011
+           Pullov  0.206  0.101   0.119  0.097  0.051
+           Dress   0.170  0.041   0.057  0.011  0.044
+           Coat    0.220  0.137   0.159  0.129  0.043
+           Sandal  0.182  0.046   0.057  0.066  0.089
+           Shirt   0.239  0.168   0.192  0.194  0.103
+           Sneake  0.248  0.049   0.058  0.019  0.054
+           Bag     0.130  0.024   0.035  0.013  0.030
+           boot    0.184  0.027   0.036  0.062  0.014
+
+   mean weight from start class (rows) to class (columns), 1000 per class, at blending 0.20
+             Tshirt Trouse Pullov  Dress   Coat Sandal  Shirt Sneake    Bag   boot
+      Tshirt  0.955  0.003  0.003  0.018  0.000  0.000  0.021  0.000  0.000  0.000
+      Trouse  0.004  0.972  0.000  0.024  0.000  0.000  0.000  0.000  0.000  0.000
+      Pullov  0.008  0.000  0.899  0.000  0.051  0.000  0.043  0.000  0.000  0.000
+      Dress   0.013  0.015  0.000  0.959  0.006  0.000  0.007  0.000  0.000  0.000
+      Coat    0.017  0.006  0.058  0.027  0.863  0.000  0.027  0.000  0.000  0.000
+      Sandal  0.000  0.000  0.000  0.000  0.000  0.954  0.003  0.036  0.000  0.007
+      Shirt   0.043  0.002  0.061  0.011  0.051  0.000  0.832  0.000  0.000  0.000
+      Sneake  0.000  0.000  0.000  0.000  0.000  0.037  0.000  0.951  0.000  0.012
+      Bag     0.005  0.000  0.008  0.004  0.000  0.000  0.004  0.002  0.976  0.000
+      boot    0.002  0.000  0.000  0.000  0.000  0.014  0.004  0.007  0.000  0.973
+      largest: Shirt->Pullov 0.061, Coat->Pullov 0.058, Shirt->Coat 0.051, Pullov->Coat 0.051, Shirt->Tshirt 0.043, Pullov->Shirt 0.043, Sneake->Sandal 0.037, Sandal->Sneake 0.036
+      upper-body starts carry 0.678 of the other-class weight; 0.849 of theirs lands on upper-body classes
+   judged class of the output by start class, 1000 per class, at blending 0.20
+             Tshirt Trouse Pullov  Dress   Coat Sandal  Shirt Sneake    Bag   boot
+      Tshirt  0.884  0.000  0.000  0.059  0.000  0.000  0.057  0.000  0.000  0.000
+      Trouse  0.001  0.940  0.000  0.059  0.000  0.000  0.000  0.000  0.000  0.000
+      Pullov  0.004  0.000  0.863  0.000  0.051  0.000  0.081  0.000  0.000  0.000
+      Dress   0.001  0.004  0.000  0.949  0.001  0.000  0.045  0.000  0.000  0.000
+      Coat    0.010  0.004  0.129  0.076  0.716  0.000  0.065  0.000  0.000  0.000
+      Sandal  0.001  0.000  0.000  0.000  0.000  0.859  0.005  0.123  0.000  0.012
+      Shirt   0.210  0.000  0.081  0.046  0.085  0.000  0.577  0.000  0.000  0.000
+      Sneake  0.000  0.000  0.000  0.000  0.000  0.009  0.000  0.981  0.000  0.010
+      Bag     0.006  0.000  0.000  0.006  0.039  0.039  0.001  0.000  0.909  0.000
+      boot    0.000  0.000  0.000  0.000  0.000  0.010  0.010  0.049  0.000  0.931
+
+   mean weight from start class (rows) to class (columns), 1000 per class, at r0 = h_n
+             Tshirt Trouse Pullov  Dress   Coat Sandal  Shirt Sneake    Bag   boot
+      Tshirt  0.671  0.007  0.036  0.097  0.028  0.011  0.112  0.002  0.030  0.006
+      Trouse  0.026  0.702  0.009  0.195  0.024  0.006  0.016  0.000  0.019  0.002
+      Pullov  0.046  0.015  0.528  0.028  0.189  0.041  0.119  0.003  0.020  0.011
+      Dress   0.063  0.041  0.025  0.692  0.060  0.021  0.075  0.000  0.016  0.007
+      Coat    0.064  0.013  0.207  0.076  0.457  0.006  0.134  0.002  0.040  0.003
+      Sandal  0.009  0.012  0.010  0.012  0.005  0.773  0.018  0.095  0.031  0.034
+      Shirt   0.142  0.042  0.171  0.107  0.157  0.025  0.315  0.005  0.033  0.003
+      Sneake  0.000  0.003  0.017  0.005  0.002  0.211  0.013  0.611  0.036  0.102
+      Bag     0.018  0.002  0.030  0.037  0.033  0.050  0.030  0.011  0.779  0.010
+      boot    0.000  0.000  0.018  0.010  0.014  0.103  0.007  0.047  0.021  0.779
+      largest: Sneake->Sandal 0.211, Coat->Pullov 0.207, Trouse->Dress 0.195, Pullov->Coat 0.189, Shirt->Pullov 0.171, Shirt->Coat 0.157, Shirt->Tshirt 0.142, Coat->Shirt 0.134
+      upper-body starts carry 0.550 of the other-class weight; 0.693 of theirs lands on upper-body classes
+   judged class of the output by start class, 1000 per class, at r0 = h_n
+             Tshirt Trouse Pullov  Dress   Coat Sandal  Shirt Sneake    Bag   boot
+      Tshirt  0.655  0.005  0.030  0.105  0.050  0.010  0.130  0.000  0.015  0.000
+      Trouse  0.020  0.695  0.005  0.215  0.020  0.005  0.030  0.005  0.005  0.000
+      Pullov  0.045  0.005  0.555  0.020  0.195  0.030  0.110  0.005  0.020  0.015
+      Dress   0.060  0.030  0.005  0.730  0.045  0.020  0.085  0.000  0.020  0.005
+      Coat    0.030  0.010  0.180  0.070  0.510  0.000  0.170  0.005  0.025  0.000
+      Sandal  0.015  0.010  0.000  0.005  0.000  0.660  0.050  0.155  0.035  0.070
+      Shirt   0.165  0.040  0.190  0.100  0.150  0.015  0.305  0.005  0.025  0.005
+      Sneake  0.005  0.000  0.015  0.005  0.000  0.140  0.020  0.675  0.040  0.100
+      Bag     0.010  0.000  0.015  0.045  0.040  0.055  0.050  0.010  0.765  0.010
+      boot    0.000  0.000  0.010  0.005  0.025  0.075  0.010  0.030  0.025  0.820
+
+== The judge against the weights, samples pooled over onsets
+   n=  100: outputs with chi >= 0.9 judged as changed class: 0.878 of 2231; outputs with chi < 0.01 judged as changed class: 0.018 of 15176
+   n=  300: outputs with chi >= 0.9 judged as changed class: 0.866 of 2233; outputs with chi < 0.01 judged as changed class: 0.020 of 15517
+   n= 1000: outputs with chi >= 0.9 judged as changed class: 0.851 of 2262; outputs with chi < 0.01 judged as changed class: 0.023 of 15813
+
+== 95% intervals over starts (1000 resamples within each class)
+   chi at blending 0.20, n=100: 0.089 to 0.113 (defined in 1.00 of resamples)
+   chi at blending 0.20, n=300: 0.070 to 0.091 (defined in 1.00 of resamples)
+   chi at blending 0.20, n=1000: 0.057 to 0.076 (defined in 1.00 of resamples)
+   T4 ratio, largest over smallest list: 0.582 to 0.745 (defined in 1.00 of resamples)
+   T5 share from upper-body starts: 0.602 to 0.750 (defined in 1.00 of resamples)
+   T5 share landing on upper-body: 0.778 to 0.919 (defined in 1.00 of resamples)
+
+== Guesses (not pass marks)
+   chi at r0 = h_n, guessed 0.30 to 0.45: n=100: 0.379, n=300: 0.373, n=1000: 0.369
+   chi at blending 0.20, 1000 per class, guessed under 0.03: Trouser 0.028, Bag 0.024
+
+== The predictions
+   (T1) HOLDS: chi_hat over chi in the 25 of 33 cells with chi >= 0.05: 1.02 to 1.27 (median 1.10); |chi_hat - chi| median 0.014, largest 0.017; mark 0.8 to 1.3
+   (T2) HOLDS: src over chi in the 25 of 33 cells with chi >= 0.05: 0.90 to 1.03 (median 0.95); |src - chi| median 0.007, largest 0.024; mark 0.7 to 1.3
+   (T3) HOLDS: chi at blending 0.20, 1000 per class: 0.067; mark 0.04 to 0.15
+   (T4) HOLDS: chi at blending 0.20, 100 / 300 / 1000 per class: 0.101 / 0.080 / 0.067; largest over smallest list 0.66; mark 0.75
+   (T5) HOLDS: at blending 0.20, 1000 per class: upper-body starts carry 0.68 of the other-class weight (mark 0.55); 0.85 of theirs lands on upper-body classes (mark 0.65)
+   label-tracking identity on every run: largest |a0 x0 + W Y - x| = 1.23e-05
