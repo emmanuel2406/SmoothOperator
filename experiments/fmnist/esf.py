@@ -1,4 +1,10 @@
-"""Empirical score function (ESF) on a FashionMNIST class subset, its S-PL smoothing, and the switched score.
+"""Empirical score function (ESF) on a FashionMNIST class subset and its S-PL smoothing: THEORY REFERENCES ONLY.
+
+Sampling rule (exploratory_notes.md Section 2): at sampling time only the trained denoiser D_theta may be called; the
+training images are used to fit theta and for offline evaluation. EmpiricalScore.denoise / spl_denoise read the
+training set at every call, so they must never be passed to a sampler (model.sample_ode). In this directory the
+training set is used only by EmpiricalScore.nearest / sqdist / scales for evaluating finished samples (memorisation,
+nearest-neighbour match) and by load_reference for training. The data-free smoother is gaincap.py.
 
 Same VE convention as the rest of the repo (EXPERIMENTS.md section 1.1), with training images y_n in R^d (d = 32*32):
 
@@ -12,11 +18,9 @@ Same VE convention as the rest of the repo (EXPERIMENTS.md section 1.1), with tr
                  yet resolvable at this noise level). In 1D this is experiments/pl_gmm_particles.py::spl.
                  A uniform-ball average of the hard score (EXPERIMENTS.md 1.2, "any dimension") would smooth each gap
                  direction only by ~w/sqrt(d) in d = 1024, so the per-gap form is the one used for images.
-    switched     s^(t0)_t = s_exact for t > t0 and s_smooth for t <= t0 (proposal section 3). The smoother can be S-PL
-                 or a trained (regularised) network, see score_source().
 
-All denoisers have the signature D(x, t) -> E[x_0 | x_t = x] with x [B, 1, 32, 32] and t a scalar VE time, so they
-plug into model.sample_ode directly.
+denoise / spl_denoise are kept (experiments/imagenet imports them) as formulas to compare the learned gain against,
+not as samplers.
 """
 
 import math
@@ -93,28 +97,6 @@ class EmpiricalScore:
         dm = torch.cdist(mu, mu)[torch.triu_indices(self.k, self.k, 1).unbind()]
         return {"h_fine": fine.median().item() / 2, "h_coarse": coarse.median().item() / 2,
                 "h_mean": dm.median().item() / 2, "d": self.Y.shape[1]}
-
-
-def switched(exact_fn, smooth_fn, t0):
-    """s^(t0): exact for t > t0, smoothed for t <= t0 (t0 in VE time)."""
-    return lambda x, t: exact_fn(x, t) if t > t0 else smooth_fn(x, t)
-
-
-def score_source(spec, esf, device, kappa=None, net_run=None):
-    """'esf' | 'spl' (needs kappa) | 'net' (the --run's EMA UNet) | 'net:<run_dir>' -> D(x, t)."""
-    if spec == "esf":
-        return esf.denoise
-    if spec == "spl":
-        return lambda x, t: esf.spl_denoise(x, t, kappa)
-    if spec.startswith("net"):
-        from sample import load_run
-        run = spec.split(":", 1)[1] if ":" in spec else net_run
-        import store
-        if not run or not store.exists(run, "ema.pt"):
-            raise SystemExit(f"score source {spec!r}: no trained run (ema.pt) at {run!r}")
-        model, _ = load_run(run, device)
-        return lambda x, t: model.denoiser(x, t)
-    raise SystemExit(f"unknown score source {spec!r}")
 
 
 def load_reference(class_idx, n_per_class=None, seed=0):

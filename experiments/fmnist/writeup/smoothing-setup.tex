@@ -22,7 +22,9 @@
 \begin{document}
 \maketitle
 
-\noindent This note fixes the notation for the smoothed piecewise-linear (S-PL) empirical score of Chen (arXiv:2502.19499) as we apply it to images, explains how it changes the probability-flow dynamics, and separates the roles of the two knobs: the smoothing strength $\kappa$ and the onset time $t_0$. Section~\ref{sec:fig} shows both knobs on an unconditional sample from the four-class run \texttt{s2c2}.
+\noindent This note fixes the notation for the smoothed piecewise-linear (S-PL) empirical score of Chen (arXiv:2502.19499) as we apply it to images, explains how it changes the probability-flow dynamics, and separates the roles of the two knobs: the smoothing strength $\kappa$ and the onset time $t_0$.
+
+\medskip\noindent\textbf{Status: theory reference only.} Under the sampling rule of \texttt{exploratory\_notes.md} \S2, only the trained denoiser $D_\theta$ may be called at sampling time; training images are used to fit $\theta$ and for offline evaluation. The exact ESF and S-PL below read the training set at every step, so they are not samplers. Results previously reported here were produced by sampling with them and have been withdrawn. The data-free counterpart, which reads the gain and the half-gap off $D_\theta$'s Jacobian, is in Section~\ref{sec:cap} and \texttt{experiments/fmnist/gaincap.py}.
 
 %-------------------------------------------------------------------------------
 \section{Setting}
@@ -41,7 +43,7 @@ integrated from $t=T$ ($\sigma=\sqrt T = 80$) down to $0$. The noise scale is $r
 \end{equation}
 Run to $t=0$, the exact flow always returns a training image (memorisation).
 
-\paragraph{Switched score (proposal \S3).} Smoothing is applied only at sampling time; nothing is retrained:
+\paragraph{Switched score (proposal \S3; theory reference).} As originally proposed, with the exact score above the onset:
 \begin{equation}
   s^{(t_0)}_t(x) =
   \begin{cases}
@@ -135,7 +137,7 @@ Later switch: structure already committed, interpolants are shallow and count as
 \begin{equation}
   r_{\mathrm{eff}} = \min\big(r_0,\; h/\kappa\big),\qquad r_0=\sqrt{t_0}.
 \end{equation}
-This is why ``smoothing throughout'' ($r_0=80$) still commits to a training image: it behaves like an onset at $h/\kappa$. Since $h$ varies from gap to gap, this cutoff is soft. In Figure~\ref{fig:s2c2}, for $\kappa\le0.5$ the columns from $r_0\approx14$--$18$ onward coincide with smoothing throughout (median fine gap: $h/\kappa\approx14$ at $\kappa=0.25$).
+This is why ``smoothing throughout'' ($r_0=80$) still commits to a training image: it behaves like an onset at $h/\kappa$. Since $h$ varies from gap to gap, this cutoff is soft.
 
 \paragraph{Scale separation.} One $\sqrt{t_0}$ is a large fraction of a small gap (two sneakers) and a small fraction of a large one (sneaker vs coat). An onset just below the fine window therefore fills fine gaps while barely entering coarse ones. The prediction is
 \begin{equation}
@@ -150,44 +152,17 @@ where $r_{1/2}$ is the exact-ESF critical window: the noise level at which the p
 where $I$ is the fraction of outputs that keep their class and are not within $2.5\%$ of the gap of a training image, and $L_{\text{coarse}}$ is the fraction whose classifier label differs from the exact-ESF completion of the same trajectory.
 
 %-------------------------------------------------------------------------------
-\section{Measured scales for \texorpdfstring{\texttt{s2c2}}{s2c2}}
+\section{Data-free version: the gain-capped learned denoiser}\label{sec:cap}
 
-Classes Sneaker, Sandal $\mid$ Shirt, Coat (6000 training images each); unconditional; $r=\sqrt t$ units. Onset sweep: 512 trajectories per cell, 16 onsets, full trajectories from noise (``switch'' protocol).
-
-\begin{center}
-\begin{tabular}{lcc}
-\toprule
-Level & Half-gap $h$ (median) & Critical window $r_{1/2}$\\
-\midrule
-Training image (fine) & 3.54 & 2.10\\
-Class & 4.45 & 4.22\\
-Group (shoes vs tops) & 9.27 & 9.19\\
-\bottomrule
-\end{tabular}
-\qquad
-\begin{tabular}{lcccc}
-\toprule
-S-PL $\kappa$ & $r_0^\star$ & $I$ & $L_{\text{class}}$ & $L_{\text{group}}$\\
-\midrule
-0.25 & 1.72 & 0.75 & 0.07 & 0.01\\
-0.5  & 1.72 & 0.67 & 0.06 & 0.01\\
-1    & 2.24 & 0.58 & 0.09 & 0.01\\
-2    & 1.72 & 0.20 & 0.03 & 0.00\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent The best onset sits just below the fine window for every $\kappa$, and $\kappa$ mainly sets the height of $I$. For $\kappa=0.25$, class loss grows from $0.07$ ($r_0=1.7$) to $0.23$ ($r_0=5$) while group loss stays at $0.04$: onsets between the class and group windows swap sneaker$\leftrightarrow$sandal or shirt$\leftrightarrow$coat but rarely cross shoes$\leftrightarrow$tops.
-
-%-------------------------------------------------------------------------------
-\begin{landscape}
-\section{Unconditional generation, \texorpdfstring{\texttt{s2c2}}{s2c2}}\label{sec:fig}
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\linewidth]{figures/s2c2_unconditional_seed3.png}
-  \caption{\label{fig:s2c2}One unconditional trajectory (noise seed 3, the most-smoothed of the 8 saved) run with every pair ($\kappa$, onset). Each sample starts from pure noise at $\sigma=80$, runs the exact ESF down to $r_0=\sqrt{t_0}$ (columns), then S-PL with strength $\kappa$ (rows; the top row never switches). Red: pixel match to the nearest of the 24\,000 training images (share of foreground pixels within $\pm0.1$; $100\%$ is a copy). Cyan: that image's class. Red box: $t_0^\star$ for the row. Blue lines: exact-ESF windows $r_{1/2}$ for training image, class and group.
-  Reading across: for $r_0\le1.3$ the sample is the same training coat (memorised); at $r_0^\star\approx1.7$ it is a blended coat ($64\%$); for $2.2\le r_0\le8.4$ the blend drifts toward shirts (Co$\to$Sh) but never leaves the tops group; for $\kappa\le0.5$ and $r_0\gtrsim14$ it commits to a different training shirt, as the effective onset $h/\kappa$ predicts. Larger $\kappa$ (bottom rows) keeps more of the sample on training images.}
-\end{figure}
-\end{landscape}
+Along a gap, S-PL replaces the exact gain $h^2/t$ by $\tilde g_t = h/(h-\kappa\sqrt t)$. The learned version keeps this target gain but reads every quantity off $D_\theta$ (notes \S2). With $J_\theta=\nabla_x D_\theta(x,\sigma_t)$, at each call below the onset:
+\begin{align}
+  \hat v &= \arg\max_{\|v\|=1} v^\top \tfrac12(J_\theta+J_\theta^\top)\,v, \qquad \hat g = \hat v^\top J_\theta \hat v
+  &&\text{(power iteration with JVP/VJP, warm-started)}\\
+  \hat\Delta &= \sigma_t\sqrt{\hat g}, \qquad w_t=\hat\Delta-\kappa\sigma_t, \qquad \tilde g_t = \hat\Delta/w_t
+  &&\text{(learned half-gap, frozen once a gap is seen)}\\
+  \rho_t &= \mathrm{clip}\!\Big(\frac{\tilde g_t-1}{\hat g-1},0,1\Big)\ \text{if } \hat g>\tilde g_t>1,\ \text{else } 1, &&\\
+  \tilde D_\theta(x) &= D_\theta(x) - (1-\rho_t)\,\hat v\hat v^\top\big(D_\theta(x)-x\big).
+\end{align}
+Only the $\hat v$ component of the update is scaled, so the gain along $\hat v$ becomes exactly $1+\rho_t(\hat g-1)=\tilde g_t$; within-mode directions are untouched and the gap midpoint is never needed. Above the onset the sampler runs $D_\theta$ unchanged. $\kappa$ and $t_0$ keep the meanings of the table above, with $h$ replaced by the learned $\hat\Delta$.
 
 \end{document}
