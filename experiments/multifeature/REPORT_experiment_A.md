@@ -20,6 +20,25 @@ still says when to smooth, as in the one-feature theory. There, smoothing works 
 several training examples to fill between. With $k$ features the groups multiply into $2^k$ *coarse modes*, one
 for each pattern of groups, and a list runs out of examples per mode.
 
+**What is arithmetic and what the runs found.** That a blend of examples from different coarse modes lands
+between the modes is arithmetic: the output is an average, and Section 2's proof is short. The results that could
+have come out otherwise say *when* a sample's nearest examples share its mode. They are the ones to take away:
+
+- **The usable onsets are set by the list, not by the sizes of the features.** Whole-example blending starts to
+  fill in at $0.40$ to $0.45$ times the half-distance to the nearest example in the same mode, and stays safe up
+  to $0.27$ to $0.43$ times the half-distance to the nearest in another mode. So the one-feature rule (smooth
+  above the fine scale and below the coarse one) holds with those two distances as the scales, and both change
+  with the list. *Measured on the lists built with several examples per mode.* (Section 2)
+- **A small spread in feature sizes is enough, and a list covers only so many features.** With sizes 10% apart
+  the nearest example agrees on the eight largest of 24 features for $0.95$ of examples; with equal sizes there
+  is no feature it agrees on that often. However wide the spread, 4096 examples cover about ten features, two
+  short of $\log_2 4096 = 12$. *A count; the list size was not varied.* (Section 3)
+- **More examples help only at an equal amount of blending,** and in three of four class pairs mostly because
+  the same blending is then reached at a lower noise level. *Measured and predicted in advance; the reason is
+  post hoc.* (Section 4)
+
+The five findings, in the order of the sections:
+
 1. **What decides whether blending whole examples is valid is whether a sample's nearest training examples are in
    its own coarse mode, not the size of the list.** Same data, same list size, same smoother: a list built with
    62 examples per mode fills in $0.20$ of features with nothing in a gap; a random list, in which almost every
@@ -33,7 +52,9 @@ for each pattern of groups, and a list runs out of examples per mode.
 3. **On images the same quantity decides: the weight an output puts on images of another class.** It can be
    computed at the onset, and it tracks how much of the output ends up on other classes. How much crosses
    follows how close the classes are; with all ten classes in one list it is what the closest classes give.
-   *Measured. The predictor failed its first test, then held on three new pairs and, committed in advance, on
+   The image runs have width one (classes are one split with several sides), so they test this rule and not
+   the many-features claim. *Measured. The predictor failed its first test, then held on three new pairs
+   and, committed in advance, on
    the ten-class list. For the closest classes the judge is too weak to say.* (Section 4)
 4. **More examples make blending safer only at an equal amount of blending.** (Blending is the share of an
    output that comes from examples other than its main one.) At an equal onset they do not. *Measured,
@@ -73,17 +94,20 @@ size $r_0$ (the *onset*), and the sampler runs from there to almost zero noise w
 Two kinds of smoother are compared.
 
 - A *whole-example* smoother uses only distances to whole training examples. The one run most is nearest-pair
-  blending: it blends the two training examples nearest the current point, at one strength.
+  blending: it blends the two training examples nearest the current point, at one strength ($\kappa = 0.5$ in
+  Chen's smoothed score; every nearest-pair figure in this report is at that value).
 - A *per-feature* smoother is given the directions of the features and smooths along each on its own.
 
 A sample is a *copy* (a training example), has a *valid in-between value* (some feature between its two fine
-values, every group intact), is a *new combination* (every feature on a training value, the combination not in
-the list), or is *invalid*: some feature in the *wrong group*, or *in a gap* between groups where no data lies.
+values, every group intact), is a *new combination* (its features that have settled on a training value make a
+combination that is not in the list), or is *invalid*: some feature in the *wrong group*, or *in a gap* between
+groups where no data lies. Each sample gets one label, and a new combination keeps that label even if some of
+its other features are in between.
 Samples were scored with a strict and a loose set of tolerances; this report uses the strict one, so some figures
 are smaller than in earlier write-ups ($0.08$ where they have $0.11$).
 
 **Timing carries over.** *Measured per feature, then arithmetic; a Gaussian-tail formula with no run agrees
-within $0.04$ (Section 6).* Per feature nothing depends on $k$. A sample is lost
+within $0.05$ (Section 6).* Per feature nothing depends on $k$. A sample is lost
 if any one of its features changes group, so the latest safe onset falls slowly as features are added:
 
 | Features to keep | 1 | 16 | 64 | 256 |
@@ -138,7 +162,7 @@ that are invalid; both against the onset. To see: per-feature smoothing reaches 
 reaches $0.20$ on a list built with 62 examples per mode, $0.08$ for the starts of a random list that happen to
 share their mode with another example, and nothing for the starts alone in their mode. On the right, the starts
 alone in their mode are invalid from the smallest onsets, while every other curve stays at zero up to onset
-$2.4$.*
+$2.4$. The figures call an example in the same coarse mode a "partner".*
 
 **The same split inside one random list** ($k = 16$, $N = 4000$, $A = 10$). About 230 of its 4000 starts happen to
 share their mode with another example:
@@ -164,16 +188,21 @@ With weights tracked through the sampler this held in every sample that moved.
 - **A same-mode example is necessary, not sufficient: the weight must also stay on it.** For that the other
   modes must be far away compared with the spacing inside a mode. At $A = 3$ with 4 per mode, $h_s = 2.45$ is
   close to $h_c = 4.1$, and $0.07$ of samples are in a gap though every start has same-mode examples. On random
-  lists at $A = 3$, starts that share their mode have $0.02$ to $0.29$ of their samples in a gap.
+  lists at $A = 3$, starts that share their mode have $0.02$ to $0.29$ of their samples in a gap at the onset
+  where their in-between share is largest (ten lists; above $0.05$ on nine).
 - **The width that counts is that of the level to keep.** The built lists keep all 16 features in the level to
   fill and cut the level to keep to 4, 64 or 1000 modes. Many features in the level to fill do no harm.
 - **Timing follows the list.** Whole-example blending starts to fill in at $0.40$ to $0.45$ times $h_s$ and stays
   safe up to $0.27$ to $0.43$ times $h_c$.
 - **Thin and empty modes.** A start alone in its mode copies at low onset and lands in a gap more as the
   onset rises. No sample ends in a mode with no training example, on any of the 30 lists.
-- **The outcome can be predicted at the onset.** Take the pair nearest the noised start and hold it fixed. With
-  nothing fitted this follows the measured invalid share within $0.01$ up to onset $0.5$ and runs too high above
-  it (by up to $0.11$). The image runs use this predictor.
+- **The outcome can be predicted at the onset.** Take the pair nearest the noised start and hold it fixed
+  (Theorem 11.1 of `theory/final_theory_report.pdf` gives the blend for a fixed pair). With nothing fitted, on
+  the list of Section 5 ($k = 16$, $N = 4000$, $A = 10$) this follows the measured invalid share within $0.01$
+  up to onset $0.5$ and runs too high above it (by up to $0.11$). Other lists are less close: over all 30 the
+  largest gap runs from $0.001$ to $0.20$ and the median gap from $0.000$ to $0.066$. It is worst at $k = 64$,
+  where at $A = 10$ it is also up to $0.02$ too low below onset $0.5$. It runs high where the pair changes
+  during the run, which that report's Proposition 11.2 shows can happen. The image runs use this predictor.
 
 **How strong.** The built lists are the evidence: six lists, measured. They change two things at once: how many
 examples a mode holds, and how near the nearest neighbour is. The split inside one random list holds the list
@@ -241,8 +270,9 @@ at the onset, and at equal blending a longer list carries less of it. Both were 
 count made afterwards locates most of that gain: in three of four pairs a longer list lowers the weight about as
 much as it lowers the share of starts that the noise carries next to another class.**
 
-FashionMNIST. The class is the level to keep, so the classes are the coarse modes. Nearest-pair blending in pixel
-distance, started from a noised list image.
+FashionMNIST. The class is the level to keep, so the classes are the coarse modes. That is width one (Section
+1): these runs test Section 2's rule on real images, not what happens with many features. Nearest-pair blending
+in pixel distance, started from a noised list image.
 
 - *Blending* is the weight an output puts on images other than its largest one.
 - The *other-class weight* is the weight it puts on images of another class. It is tracked exactly through the
@@ -414,8 +444,10 @@ combinations):
 | Features separately, no smoothing | 0.000 | 0.001 | 0.999 | 0.000 | 0.000 |
 | Features separately, with smoothing | 0.000 | 0.000 | 0.868 | 0.132 | 0.000 |
 
-Treating the features separately gives the new combinations; smoothing adds the in-between values. This is the
-favourable case: at $A = 3$ the last row has $0.037$ in a gap.
+Treating the features separately gives the new combinations; smoothing adds the in-between values. New
+combinations are labelled first, so the $0.132$ is not all that smoothing fills in: in the last row $0.258$ of
+all features are in between, and the samples labelled new combinations hold at least $0.126$ of that. This is
+the favourable case: at $A = 3$ the last row has $0.037$ in a gap.
 
 **What it costs.**
 
@@ -431,8 +463,8 @@ favourable case: at $A = 3$ the last row has $0.037$ in a gap.
 
 ## 6. What this means for real diffusion models, and for the project
 
-*Argued throughout. Experiment A ran no trained network. The outside results are quoted from the papers'
-abstracts and were not re-derived.*
+*Argued throughout. Experiment A ran no trained network. The outside results are taken from the papers (their
+abstracts, and the full text for the $10^5$ figure) and were not re-derived.*
 
 **The puzzle.** If smoothing mixes examples that should not be mixed, how do diffusion models sample well? The
 experiment shows that one kind of smoothing mixes badly: averaging whole training examples by their distance.
@@ -446,7 +478,8 @@ It does not show that all smoothing does. The per-feature smoother, on the same 
   starting claim of this experiment, that the smoother has to know the features, then reads as: the
   architecture supplies them.
 - **The amount of data points the same way.** Kadkhodaie and others report that about $10^5$ images are enough
-  for two networks trained on separate parts of a dataset to learn nearly the same score. By Section 1's
+  for two networks trained on separate parts of a dataset to learn nearly the same score (for $80 \times 80$
+  face images; they say the number depends on the architecture and image size). By Section 1's
   count, averaging whole examples would need a number of examples that grows like $2^k$.
 - **Real data are not the worst case.** The failure needs features of equal size. Stable Diffusion commits
   coarse to fine (the project's own measurement), so real features differ in size, and Section 3 says a small
@@ -458,7 +491,7 @@ and others). These are the "copy" and "in a gap" outcomes of Section 2.
 
 **Two kinds of new sample.** The table in Section 5 separates them. Treating features separately gives new
 combinations with no smoothing at all ($0.999$ of samples). Smoothing adds values between training values
-($0.132$). So "creative" covers two things with different causes: mixing and matching needs a factored model
+($0.258$ of features; the table's $0.132$ counts only samples not already labelled new combinations). So "creative" covers two things with different causes: mixing and matching needs a factored model
 and no timing; interpolating needs smoothing at the right time.
 
 **For the project's method** (mixing two prompts in Stable Diffusion with a smoothed gate per patch):
@@ -473,7 +506,9 @@ and no timing; interpolating needs smoothing at the right time.
   ratio of 3 between the levels the usable range for 16 features is onsets $0.40$ to $0.84$, a factor of 2. The
   lower end, where 16 features start to fill in, is set by the fine spacing: it is $0.40$ at both ratios run.
   The upper end at any ratio is arithmetic: a feature changes group when the noise carries it across the
-  midpoint, which is a Gaussian tail, and that formula reproduces Section 1's table to within $0.04$. For 16
+  midpoint, which is a Gaussian tail, and that formula reproduces Section 1's table to within $0.05$ (within
+  $0.01$ at $A = 10$, $0.03$ to $0.04$ low at $A = 3$). Its figures are in no output file; the formula is in
+  `r1_product.py`. For 16
   features it gives $0.44$ at a ratio of $2.1$, $0.40$ at $2.0$ and $0.32$ at $1.8$, so with the lower end at
   $0.40$ the range closes at a ratio of about 2. (At that ratio the gap between groups equals the fine
   spacing.) The project's measured commit levels (helicopter or animal $3.7$, cat or dog $2.1$, labrador or
@@ -503,7 +538,7 @@ Test data and method:
 - Every combination is valid by construction, so a new combination is never wrong here.
 - The per-feature smoother is handed the directions and the true values.
 - Sampling starts from a noised training example, not from pure noise.
-- Nearest-pair blending at one strength. An average over all examples within a fixed distance was run at one
+- Nearest-pair blending at one strength ($\kappa = 0.5$). An average over all examples within a fixed distance was run at one
   radius on one list, where it copies.
 - The proof is not yet checked by the theory report's author.
 - Most settings use one list. Two levels only.
