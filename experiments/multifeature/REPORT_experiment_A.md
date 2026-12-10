@@ -1,6 +1,6 @@
 # Experiment A: smoothing when one level of the data is made of many features
 
-Written 2026-12-09, completed 2026-12-10.
+Written 2026-12-09 and 2026-12-10.
 
 This report stands alone. The record behind it is `history/REPORT_experiment_A_full.md`: every table, the image
 runs told one by one, the audit, and the source file and command for the numbers up to the third image run.
@@ -15,10 +15,22 @@ so a reading and not a test.
 **Smoothing averages a sample with nearby training examples. That fills in detail only if those examples are in
 the same group on every feature. With many independent features of equal size, they are not.**
 
-The training set is a *list* of examples, and the *onset* is the noise level at which smoothing starts. Timing
-still says when to smooth, as in the one-feature theory. There, smoothing works because each group holds
-several training examples to fill between. With $k$ features the groups multiply into $2^k$ *coarse modes*, one
-for each pattern of groups, and a list runs out of examples per mode.
+**Where this sits.** The earlier theory is about *nested* levels: a fine split inside the sides of a coarse
+split, along one direction. Noise settles the larger split first, so the *onset*, the noise level at which
+smoothing starts, picks the level. Smoothing that starts between the two keeps the coarse group and fills in
+between the fine values. Sections 1 to 5 study that operation: keep the larger, fill in the smaller.
+
+This experiment adds *crossed* features: splits along directions of their own, each the same whichever side of
+the others a sample is on, so that every combination occurs. "Independent" in this report means that. Crossed
+features of clearly different sizes act like nested levels, because the onset still separates them; that holds
+for the true data and for a per-feature smoother, and Section 3 says how far it holds for a list. Crossed
+features of equal size have no order. That is the new case, and the title's "one level made of many features".
+
+**What changes in it.** The training set is a *list* of examples. Timing still says when to smooth. In the
+one-feature theory, smoothing works because each group holds several training examples to fill between. With
+$k$ features the groups multiply into $2^k$ *coarse modes*, one for each pattern of groups, and a list runs out
+of examples per mode. Two kinds of smoother are compared throughout: one that uses only distances to *whole*
+training examples, and one that smooths along each *feature* on its own.
 
 **What is arithmetic and what the runs found.** That a blend of examples from different coarse modes lands
 between the modes is arithmetic: the output is an average, and Section 2's proof is short. The results that could
@@ -37,7 +49,7 @@ have come out otherwise say *when* a sample's nearest examples share its mode. T
   the same blending is then reached at a lower noise level. *Measured and predicted in advance; the reason is
   post hoc.* (Section 4)
 
-The five findings, in the order of the sections:
+The six findings, in the order of the sections:
 
 1. **What decides whether blending whole examples is valid is whether a sample's nearest training examples are in
    its own coarse mode, not the size of the list.** Same data, same list size, same smoother: a list built with
@@ -63,18 +75,29 @@ The five findings, in the order of the sections:
    for most of the gain in three of four class pairs and half in the fourth. *A reading:* set the onset
    by how much blending is wanted, not by a noise level. (Section 4)
 5. **Smoothing each feature on its own does not need same-mode neighbours, but it was handed the features.**
-   That it works is true by construction here. Its two costs are knowing the directions, which was not tested
-   here, and assuming independence, whose price is known without a run. (Section 5)
+   That it works is true by construction here. Its two costs are knowing the directions, tested only in a
+   two-feature toy (Section 6), and assuming independence, whose price is known without a run. (Section 5)
+6. **The reverse operation needs a direction, whatever the list.** With crossed features one can also fill in
+   a larger feature and keep a smaller one sharp. No onset and no single smoothing radius does that. A smoother
+   along the larger feature's direction does, and finding 1 applies to it. If it averages the list's own score,
+   the list must hold the example that differs from the sample's nearest one in that feature alone. If it takes
+   each direction's values on their own, it needs no such example, but it needs the direction far more
+   accurately. Where sizes differ, the list's covariance gives a direction: good enough for the first kind, and
+   in a two-feature toy it leaves the second kind's kept feature a few percent off. *Argued. The toy agrees with
+   every step it tests and is not representative of many features.* (Section 6)
 
 **How this differs from the claim the experiment started with.** That claim was: timing says when to smooth, and
-with many independent features the smoother also has to know along which directions. The evidence supports it
-as one case, not as the rule. It is the case where a sample's nearest examples are in other modes, and there
-the only smoother that worked was the one handed the features. Where the nearest examples share the mode, no
-directions are needed. Two tests that the directions claim would need were not made here: how accurately the
-directions must be known, and what a trained network does. What happens when features depend on each other
-needs no run: the per-feature smoother's invalid share is the share of impossible combinations (Section 5).
+with many independent features the smoother also has to know along which directions. For the operation that
+Sections 1 to 5 study, the evidence supports it as one case, not as the rule. It is the case where a sample's
+nearest examples are in other modes, and there the only smoother that worked was the one handed the features.
+Where the nearest examples share the mode, no directions are needed. For the reverse operation the claim is the
+rule: to fill in the larger of two features and keep the smaller, no timing and no single smoothing radius is
+enough (*argued*, Section 6). Two tests that the directions claim would need are missing: how accurately the
+directions must be known, measured only in Section 6's two-feature toy, and what a trained network does. What
+happens when features depend on each other needs no run: the per-feature smoother's invalid share is the share
+of impossible combinations (Section 5).
 
-**What it means for real diffusion models** is in Section 6. In short: they sample well to the extent that
+**What it means for real diffusion models** is in Section 7. In short: they sample well to the extent that
 their smoothing is unlike averaging whole examples, and their two known failures, copying and samples that fall
 between modes, are the two failures seen here. *Argued; no trained network was run.*
 
@@ -84,6 +107,27 @@ The one-feature theory in `EXPERIMENTS.md` (at the repo root) has coarse groups 
 each group, fine values $2a$ apart. Start smoothing after the group has settled and before the fine value has,
 and the sample keeps its group and can end between two fine values. This experiment asks what happens with $k$
 such features at once.
+
+**Crossed and nested.** Two splits are *nested* if the smaller sits inside the sides of the larger: it exists
+on one side only, or differs from side to side, or repeats on both sides along the larger split's own direction,
+as the fine values of the one-feature theory do. They are *crossed* if the smaller lies along a direction of its
+own and is the same on both sides, so that all four combinations occur and a move along one split leaves the
+other alone. The one-feature theory and the teammate's tree runs are about nested splits (for the tree runs,
+`history/REFRAME_1_frame.md`, Section 1.3). In this experiment each feature is one direction carrying two nested
+levels, its group and its fine value, and the $k$ features are crossed with each other; "independent" in this
+report means that.
+
+A crossed split of clearly different size is a sub-split repeated identically under each branch of the larger
+one. For keeping the larger split and filling in the smaller, that is the nested case, and the onset separates
+the two as it does there. *Argued; exact for the true data and for a per-feature smoother, since crossed features
+are independent and every length scales together.* The case the nested results do not cover is crossed features
+of equal size, which have no order. That is this experiment's subject. Such a set of crossed features of one
+size is a *level*, and its *width* is the number of features in it, not the number of combinations. Ten
+independent two-way features have width ten. Ten image classes are one split with several sides and have width
+one.
+
+The reduction holds in one direction only. Filling in the larger of two crossed features while keeping the smaller
+one sharp has no nested counterpart, and no onset reaches it. Section 6 takes it up.
 
 **Setting.** The test data have $k$ coordinates. Each takes one of the four values $\pm A \pm a$ with $a = 1$: the
 sign of $A$ is the feature's *group*, the sign of $a$ its *fine value*. The features are independent, so all $4^k$
@@ -102,12 +146,13 @@ A sample is a *copy* (a training example), has a *valid in-between value* (some 
 values, every group intact), is a *new combination* (its features that have settled on a training value make a
 combination that is not in the list), or is *invalid*: some feature in the *wrong group*, or *in a gap* between
 groups where no data lies. Each sample gets one label, and a new combination keeps that label even if some of
-its other features are in between.
+its other features are in between. An in-between value and a new combination are two kinds of new sample with
+different causes (Section 5).
 Samples were scored with a strict and a loose set of tolerances; this report uses the strict one, so some figures
 are smaller than in earlier write-ups ($0.08$ where they have $0.11$).
 
 **Timing carries over.** *Measured per feature, then arithmetic; a Gaussian-tail formula with no run agrees
-within $0.05$ (Section 6).* Per feature nothing depends on $k$. A sample is lost
+within $0.05$ (Section 7).* Per feature nothing depends on $k$. A sample is lost
 if any one of its features changes group, so the latest safe onset falls slowly as features are added:
 
 | Features to keep | 1 | 16 | 64 | 256 |
@@ -128,9 +173,6 @@ independent features has $2^k$ modes, and a list of $N$ examples holds at most $
 | 8 | 256 | 16 | 1.000 |
 | 16 | 65,536 | 0.06 | 0.057 |
 | 64 | $1.8 \times 10^{19}$ | $2 \times 10^{-16}$ | 0.000 |
-
-*Width* means the number of independent features in a level, not the number of modes. Ten independent two-way
-features have width ten. Ten image classes are one split with several sides and have width one.
 
 ## 2. What blending whole examples needs
 
@@ -181,7 +223,8 @@ a weighted average of training examples, and the sampler's steps keep it one. A 
 exactly the weight on the examples that differ from the start in that feature. So a fine value can move and
 leave every group alone only if the weight sits on examples of the same mode. Where there are none, and if the
 weight is not spread thinly over many examples, any move of a fine value comes with a larger move of some group.
-With weights tracked through the sampler this held in every sample that moved.
+With weights tracked through the sampler this held in every sample that moved. Section 6 applies the same
+arithmetic to a smoother that averages the list's score along one direction.
 
 **What qualifies it.**
 
@@ -219,7 +262,9 @@ thinly over many examples.
 level has few features, because the features differ in size, or because the data come in classes.**
 
 **A spread of feature sizes.** Features of clearly different size are different levels, and timing separates
-them. The question here is how close in size features must be to act as one level. *A count on random lists
+them (Section 1, *Crossed and nested*). That argument is about the onset. A whole-example smoother needs
+something else as well: that its nearest examples agree on the larger features. That is what is counted here,
+and the question is how close in size features must be to act as one level. *A count on random lists
 of 4096 examples with 24 two-way features.* The sizes fall by a fixed ratio from one
 feature to the next. $\pi$ is the share of examples whose nearest neighbour differs from them at a feature.
 
@@ -247,6 +292,10 @@ share of examples that share their mode with another. To see: rising with that s
 This is the result that says how far the failure in Section 2 reaches. It reaches lists whose features are all
 the same size, or within a few percent of it. And whatever the spread, a list of this size protects only about
 its ten largest features.
+
+The same spread of sizes makes the features findable. From a ratio of $1.1$ the eigenvectors of the list's
+covariance lie along the features, and at equal sizes they do not (*a count*, Section 6, which also says how
+accurately a smoother needs them).
 
 **The sampler shows the same pattern as the count** (*a check made afterwards on one list per ratio, 800 samples*).
 Nearest-pair blending was run on these lists, and a feature counted as moved when it ends more than 5% of the way
@@ -453,7 +502,9 @@ the favourable case: at $A = 3$ the last row has $0.037$ in a gap.
 
 - **Knowing the directions.** The smoother is handed them. How accurately they must be known is a teammate's
   separate result (Davin's tilt law, cited in `history/PLAN.md`; it is not in this folder and was not re-run here).
-  Whether a smoother can estimate the directions from the list was not run.
+  Whether a smoother can estimate the directions from the list was not run on these data. Section 6 argues
+  when the list's covariance can supply them and how accurately two kinds of smoother need them, with a
+  two-feature toy and a count for 24 features.
 - **Assuming independence.** *Known without a run: the invalid share is the share of impossible combinations,
   which whoever builds the data chooses.* Here every combination is valid, so a new combination is right by
   construction. Where features depend on each other, a per-feature smoother puts weight on impossible
@@ -461,7 +512,145 @@ the favourable case: at $A = 3$ the last row has $0.037$ in a gap.
   are impossible. If only patterns whose signs multiply to $+1$ are allowed, the impossible share tends to one
   half, and no count of pairs or triples in the list would show the dependence.
 
-## 6. What this means for real diffusion models, and for the project
+## 6. The reverse operation: filling in a larger feature and keeping a smaller one
+
+*Argued. A two-feature toy (`rectangle_toy.py`) agrees with every step it tests, but it is an illustration and
+not evidence for many features; what it leaves untested is listed at the end of the section.*
+
+**Sections 2 to 5 keep the larger split and fill in the smaller. With crossed features one can ask for the
+reverse: fill in a larger feature and keep a smaller one sharp. No onset and no single smoothing radius reaches
+it. A smoother along the larger feature's direction does, because the score of crossed data is a sum over the
+features. If that smoother averages the list's own score, Section 2's rule returns and it needs the same kind of
+neighbour. If it takes each direction's values on their own, it does not, but it needs the direction far more
+accurately.**
+
+**The operation exists only for crossed features.** A nested small split lives inside the sides of the large
+one, so "halfway along the large feature, with the small one sharp" names no place. A crossed small split lies
+along its own direction and is the same on both sides. For two features the data are the corners of a
+rectangle, and the place is a long edge. *Sharp* means the small feature ends on one of its two values, not
+that it keeps the start's value: the onset is far above the small feature's size.
+
+**No onset and no single smoothing radius reaches it.**
+
+- **Radius.** Under a kernel that is the same in all directions, every feature sees the same one-coordinate
+  average. An in-between value of the large feature needs that average to reach about the large half-size. A
+  sharp small feature needs it to stay inside the small half-size. Both cannot hold. Only the kernel at the end
+  of the run matters, so a radius that changes with the noise does not help.
+- **Timing.** An onset selects features by size from the top down. It cannot take the larger and leave the
+  smaller.
+- **A final exact stage.** Under the exact score, once the weight is on one example, the sample's distance to
+  that example shrinks in proportion to the noise. The sample ends on it. That undoes the blend, and it is a
+  copy.
+
+**Along the larger feature's direction it works, because the score is a sum.** Write $p_t$ for the data's
+density after noise of variance $t$. For crossed features along orthogonal directions, with every combination
+weighted as the product of its features' weights, $p_t$ is a product over the features, so
+
+$$\log p_t(x) = \ell_L(x_L) + \ell_S(x_S), \qquad \partial_S \log p_t = \ell_S'(x_S).$$
+
+The small feature's part of the score does not depend on the large coordinate. Averaging the score exactly
+along the large direction changes $\ell_L'$ and leaves $\ell_S'$ as it is. The small coordinate follows the
+exact flow of a two-point distribution and ends on one of its two values, wherever the sample sits along the
+large feature. It is never smoothed. In effect the small coordinate sees the data with the large feature
+divided out.
+
+This does not depend on the shape of the average. Any kernel that averages along the large direction and not
+across it leaves $\ell_S'$ as it is, for the same reason.
+
+- **Exact in one coordinate is not a copy.** The sample ends sharp on the small feature and in between on the
+  large one, which is not a list example.
+- **Nested data have no such score.** There the small feature's part of the score depends on the branch. Between
+  the branches there is no one small score to follow.
+- **The number of features does not enter.** Each coordinate follows its own flow (Section 1).
+- **A list's weights are a product only roughly.** Then the small feature's score depends a little on the large
+  coordinate. In the toy this changed nothing.
+
+**With the list's own score, Section 2's rule applies.** Averaging the list's score over a region centred on the
+sample gives a target, the point the score pulls the sample towards, that is a weighted average of list
+examples; this is the arithmetic of Section 2 applied
+to an average along one direction. The examples that carry the weight are those within the average's reach along
+that direction. Their blend is the wanted one only if they agree on every other feature. For that the list must
+hold the *mirror image* of the example the sample sits nearest: the one that differs from it in the feature
+being filled and in nothing else. A random list of $N$ out of the $2^k$ combinations of $k$ two-way features
+holds it with probability about $N/2^k$. Without it, the examples in reach differ on features that were to be
+kept, and those come out blended; or nothing is in reach and the sample is a copy.
+
+A *factored* smoother, whose score is a sum of one-coordinate scores each built from the list's values along
+that direction alone, needs no mirror image: each direction alone shows both of its values. This is Section 5's
+smoother with the values read off the list instead of handed over, at Section 5's price: the directions, and the
+assumption that every combination is valid.
+
+**The two smoothers need the direction to different accuracy.** The list's own score is anchored to the list:
+averaged along a slightly wrong direction, it still pulls the small coordinate to the list's true values. The
+small feature survives a direction error up to about the ratio of the two half-sizes, $a/A$. The factored
+smoother ends each coordinate on the list's values *along its own direction*. A direction off by an angle
+$\varepsilon$ leaves the kept feature off by about $\varepsilon$ times the distance travelled along the large
+one, which is about $\varepsilon A$. To keep the small feature within a few percent of $a$ it needs
+$\varepsilon$ a few percent of $a/A$. So the smoother that tolerates a wrong direction needs the mirror image,
+and the one that needs no mirror image needs the direction far more accurately. *Argued; the toy measures both.*
+
+**Where the direction can come from.**
+
+- **The list's covariance.** For crossed features along orthogonal directions, each with its two values about
+  equally common, the eigenvalues are the squared half-sizes and the eigenvectors the feature directions. It
+  needs second moments only. Its direction error for a random list of $N$ is about $(a/A)/\sqrt{N}$, whatever
+  the number of combinations. That is well inside what the list's own score tolerates, and it leaves a factored
+  smoother's kept feature off by about $a/\sqrt{N}$. It fails at equal sizes, where the eigenvalues tie, and on
+  a list that makes the features look correlated.
+- **The score's own Jacobian.** With $D_t(x)$ the exact score's target at $x$,
+  $\nabla D_t(x) = \mathrm{Cov}[x_0 \mid x_t]/t$. Its top eigenvectors at a given noise are the directions still
+  undecided near the sample, largest first. It is computed from the list, so where the list is sparse it shows
+  the list's geometry (Section 2).
+- **Locality.** Smoothing patch by patch assumes features are local in the image. Its price is Section 5's,
+  independence: combinations of patches can be impossible as a whole (Section 7).
+
+So the sizes that let timing separate two crossed features also give a direction for filling in the larger one.
+Equal sizes are again the hard case: timing cannot order the features and the covariance cannot find them.
+
+**The toy.** Two crossed two-way features: the corners of a rectangle with half-sides $A = 10$ and $a = 1$. The
+list is 400 draws from the corners and the onset is $0.6A$. The average is a box, an even average over a
+window, which was the first test-data runs' default. Rows have 2000 samples, and 1000 in the three sweeps (radii, switch-back points, turned
+directions). "In between" is within $0.5A$ of the large feature's midpoint, and "sharp" is within $0.05a$ of a
+small value, counted among the in-between samples. Predictions were written before each run except the factored
+smoother's direction sweep (Section 9). The full tables are in `out/rectangle_toy.txt`.
+
+| Step of the argument | In the toy |
+|---|---|
+| One radius in all directions | No sample has the large feature in between and the small one sharp, at any of seven radii |
+| Exact, smoothed, exact | None either. After the switch back to the exact score, the median distance to the nearest example shrinks in proportion to the noise at all four switch-back points |
+| The list's own score along the large direction, direction handed over | In between for $0.190$ of samples, which the onset sets ($0.196$ predicted); sharp in $1.000$ of those |
+| The same, direction from the list's covariance ($0.0028$ rad off) | $0.181$; sharp in $1.000$ |
+| Factored, directions handed over | $0.191$; sharp in $1.000$ |
+| Factored, directions from the list's covariance | $0.181$; sharp in $0.945$ |
+| The list's own score, direction turned by an angle | Sharp in $1.000$ up to $0.02$ rad, $0.953$ at $0.05$ and $0.516$ at $0.1$, which is $a/A$ |
+| Factored, direction turned by an angle | Sharp in $0.927$ at $0.0028$ rad, $0.461$ at $0.005$ and $0.036$ at $0.01$. The small feature's median error is $0.106a$ at $0.01$ rad and $0.517a$ at $0.05$, about $\varepsilon A$ |
+| A list with one corner missing, the list's own score | Sharp in $0.844$; $0.918$ of the others lie on the line between the two examples in reach; no sample at the missing corner |
+| That list, factored, directions handed over | Sharp in $1.000$; $0.053$ of all samples end at the missing corner |
+| That list, factored, directions from its covariance | Sharp in $0.000$. The missing corner makes the features look correlated and turns the covariance's direction by $0.052$ rad, far beyond what the factored smoother tolerates |
+
+One count goes beyond two features. For 24 crossed features and 4096 random examples, the covariance's
+eigenvectors lie along the features from a size ratio of $1.1$ (median component along the own feature $0.99$)
+and not at equal sizes ($0.17$). Moving one half-size along an estimated direction displaces the worst-hit
+other feature by $0.09$ of its own half-size at a ratio of $1.1$, $0.05$ at $1.2$ and $0.03$ at $2$ (medians
+over features and lists). That is inside the tolerance of the list's own score, and it is about the error a
+factored smoother would leave.
+
+**What the toy does not show.**
+
+- **It understates the failure of the list's own score.** A two-feature list can miss one corner of four, and the
+  toy loses the small feature in $0.16$ of in-between samples. With many features and a sparse list the mirror
+  image is almost never there.
+- **It keeps one feature sharp.** With many kept features, errors in an estimated direction add up over all of
+  them. No sampler was run on that.
+- **It has one split per direction.** In the main test data each coordinate carries a coarse and a fine split,
+  and filling in the coarse one would blur the fine one on the same axis.
+- **Its missing-corner list is the worst case for the covariance.** A random sparse list keeps each pair of
+  features nearly uncorrelated.
+- **Steps it does not test:** the Jacobian and locality routes, the $N/2^k$ count, that the number of features
+  does not enter, and that the shape of the average does not matter. The box was the only kernel run.
+- **Orthogonal features, one size ratio, one list seed and one seed for the starts.**
+
+## 7. What this means for real diffusion models, and for the project
 
 *Argued throughout. Experiment A ran no trained network. The outside results are taken from the papers (their
 abstracts, and the full text for the $10^5$ figure) and were not re-derived.*
@@ -476,14 +665,20 @@ It does not show that all smoothing does. The per-feature smoother, on the same 
   convolutional models make new images because of locality and equivariance, by mixing and matching local
   patches of training images. That is the per-feature smoother of Section 5 with patches as the features. The
   starting claim of this experiment, that the smoother has to know the features, then reads as: the
-  architecture supplies them.
+  architecture supplies them. Section 6 argues a second reason they must come from somewhere: to fill in a
+  larger feature and keep smaller ones sharp, no single smoothing radius works.
 - **The amount of data points the same way.** Kadkhodaie and others report that about $10^5$ images are enough
   for two networks trained on separate parts of a dataset to learn nearly the same score (for $80 \times 80$
   face images; they say the number depends on the architecture and image size). By Section 1's
   count, averaging whole examples would need a number of examples that grows like $2^k$.
 - **Real data are not the worst case.** The failure needs features of equal size. Stable Diffusion commits
   coarse to fine (the project's own measurement), so real features differ in size, and Section 3 says a small
-  spread already puts the nearest example in the same mode on the largest features.
+  spread already puts the nearest example in the same mode on the largest features. A spread of sizes also
+  lets second moments find the feature directions, to the accuracy Section 6 gives.
+- **If a network's last steps sharpen detail without copying, they are not an exact stage.** A last stage with
+  the list's exact score heads for a copy (Section 6). By the first point such steps would act locally: small
+  features come out sharp, and nothing checks the large arrangement, which is the patchwork that mixing and
+  matching patches can give.
 
 **Real models fail in the same two ways.** Small training sets give copies (Kadkhodaie and others). Samples that
 fall between modes and match nothing real have been described as interpolation between nearby modes (Aithal
@@ -498,7 +693,9 @@ and no timing; interpolating needs smoothing at the right time.
 
 - **It is a smoother that is handed its direction.** The two prompts fix what is blended, and each patch is
   gated on its own. In this experiment's terms it is on the per-feature side, so it does not need neighbours in
-  the same mode.
+  the same mode. Mixing two prompts while the rest of the image stays sharp is the operation of Section 6
+  whenever what is mixed is larger than what is kept. There no onset and no single smoothing radius would do,
+  and a handed direction does, under Section 6's conditions.
 - **Its price is the one in Section 5: independence.** Patches are gated separately, so combinations of patches
   can be impossible as a whole. A dog with a cat's ear is a new combination. Whether it is a valid one depends
   on how strongly the patches depend on each other, which the test data cannot show.
@@ -530,7 +727,7 @@ arises from geometry-adaptive harmonic representations*, arXiv:2310.02557 (ICLR 
 and Kolter, *Understanding hallucinations in diffusion models through mode interpolation*, arXiv:2406.09358
 (NeurIPS 2024). The smoothed score this project builds on: Chen, arXiv:2502.19499.
 
-## 7. Limits
+## 8. Limits
 
 Test data and method:
 
@@ -542,6 +739,9 @@ Test data and method:
   radius on one list, where it copies.
 - The proof is not yet checked by the theory report's author.
 - Most settings use one list. Two levels only.
+- Section 6, on filling in a larger crossed feature while keeping a smaller one, is argued. Its only runs are
+  a two-feature toy on one list seed, which is not representative of many features, and a count of direction
+  error.
 - The fine spacing is fixed at $a = 1$ and every feature has the same two sizes. Only the ratio $A/a$ matters,
   because every length scales together; two ratios were run, 3 and 10. Lists whose features differ in size were
   counted, and sampled on one list per ratio as a check (Section 3).
@@ -559,9 +759,10 @@ Images:
   close pairs, and per class in the ten-class run, carry that error.
 - **Pass marks were calibrated on earlier pairs.** Only the outcomes on new pairs count as evidence.
 
-## 8. How the predictions fared
+## 9. How the predictions fared
 
-One row per run. The detail behind each row is in the full record.
+One row per run. The detail behind each row is in the full record; the rectangle toy's is in its script's header
+and output.
 
 | Run | Outcome | Fixed before the results? How that is known |
 |---|---|---|
@@ -575,6 +776,7 @@ One row per run. The detail behind each row is in the full record.
 | Third image run (4.1) | All four hold on the point estimates; one interval crosses the pass mark and one ends just under it | By a git commit (`a145aca`, 22:07:50) made before the first result (22:09:10). The commit was pushed only on 2026-12-10, after the results, so its time is the author's machine's |
 | Ten-class image run (4.2) | All five hold; one interval reaches its pass mark, and one result depends on its cut-off | By a git commit (`e52c8ef`, 23:09:49) made before the first result (23:14). Pushed only on 2026-12-10, after the results. Pass marks came from the class-pair runs |
 | Judge check (4.3) | The planned test is undecided: no stronger judge. A second reading, by criteria fixed in advance, says blending makes few of the cases in three pairs | By a git commit (`4393b70`, 23:26:26) made before the new judges were trained (results 23:44). One outcome was foreseeable from a self-test |
+| Rectangle toy (Section 6) | Schedules: all five hold on the success share, and a sixth for the control (every column within $0.005$). Missing-corner list: all three hold. Many-feature count: three of four hold; the one for equal sizes **fails** (leak predicted above 1, measured $0.43$). Not predicted: the covariance row $0.009$ under the handed one, from its half-size estimate; samples stopping short of a copy at the lowest switch-back point. Run after a review, with no prediction: the factored smoother's direction sweep and its row with the covariance's direction | Written in the script's header before each run. Not committed beforehand, so not confirmable from git |
 | Checks made afterwards: the starting-noise count (Section 4), the sampler on lists with graded sizes and the count at ratios 1.02 and 1.05 (Section 3) | Post hoc: made after every run was in. No predictions | Not applicable |
 
 ## Sources
@@ -582,7 +784,7 @@ One row per run. The detail behind each row is in the full record.
 All in `experiments/multifeature/`; `README.md` there lists every document and script. The command that
 regenerates each file is in `history/REPORT_experiment_A_full.md`, except for the last runs: the ten-class
 commands are in `RESULTS_image_ten.md`, the judge check's stages are in the header of `image_judge_check.py`, and
-the three below are run from the repo root.
+the four below are run from the repo root.
 
 ```bash
 MPLCONFIGDIR=$TMPDIR/mpl .venv/bin/python experiments/multifeature/image_noise_baseline.py > experiments/multifeature/out/image_noise_baseline.txt
@@ -596,10 +798,14 @@ MPLCONFIGDIR=$TMPDIR/mpl .venv/bin/python experiments/multifeature/image_blend_s
 .venv/bin/python experiments/multifeature/ladder_sampler_check.py
 ```
 
+```bash
+.venv/bin/python experiments/multifeature/rectangle_toy.py
+```
+
 | Item | Source file |
 |---|---|
 | Figures | `figures_reframe.py` and `figures_image_ten.py`, from the files below |
-| §1 timing table; §6 lower end of the onset range ($0.40$) | `out/width_analysis.txt`, section 2 |
+| §1 timing table; §7 lower end of the onset range ($0.40$) | `out/width_analysis.txt`, section 2 |
 | §1 patterns table; §2 built-lists table | `out/reframe_report.txt`, sections 1, 3 and 6; `out/s1c_report.txt` |
 | §2 split table; the exception | `out/reframe_report.txt`, section 2 |
 | §2 tracked weights | `out/proof_check.txt` |
@@ -614,5 +820,6 @@ MPLCONFIGDIR=$TMPDIR/mpl .venv/bin/python experiments/multifeature/image_blend_s
 | §4.2 ten-class run | `out/image10_report.txt`, `out/image10_predictions.txt`; summary and post hoc readings in `RESULTS_image_ten.md` |
 | §4.3 judge check | `out/image_judge_check.txt`, `out/image_judge_predictions.txt`; summary in `RESULTS_image_judge.md` |
 | §5 table | `history/RESULTS_S1_R2a.md`, from `out/s1_r2a_report.txt` |
-| §6 project figures | `README.md` at the repo root (commit levels; what the method does) |
-| §8 times | file modification times in `out/`; `git log` for commits `16fff3a`, `a145aca`, `e52c8ef` and `4393b70` |
+| §6 every number | `out/rectangle_toy.txt`, from `rectangle_toy.py` |
+| §7 project figures | `README.md` at the repo root (commit levels; what the method does) |
+| §9 times | file modification times in `out/`; `git log` for commits `16fff3a`, `a145aca`, `e52c8ef` and `4393b70` |

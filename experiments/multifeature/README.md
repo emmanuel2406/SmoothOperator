@@ -47,10 +47,11 @@ the loose one in its story section, so some of its figures are larger ($0.11$ wh
 
 So that nobody looks for them:
 
-- **A trained network on the test data.** Section 6 of the report says what it would show.
+- **A trained network on the test data.** Section 7 of the report says what it would show.
 - **Features that depend on each other.** Needs no run: the answer is the share of impossible combinations in
   whatever data one builds (Section 5).
-- **How accurately the feature directions must be known (tilt).** This is Davin's separate result.
+- **How accurately the feature directions must be known (tilt).** This is Davin's separate result. Section 6's
+  toy measures it for two features and the reverse operation only.
   `history/PLAN.md` cites it; his script is not in this checkout. `report_r2c_r2d.py` is the report stage for a mixed-sizes run
   (R2c) and a tilt run (R2d): `out/` holds no results for either, and the `RESULTS_R2c_R2d.md` that the old
   README links to was never written. `report_r2b.py` is in the same state.
@@ -82,8 +83,9 @@ name `REFRAME_3_alignment.md` and `PLAN.md` without the `history/` prefix.
 | §4.2 ten classes | `image_ten.py`, `image_ten_recheck.py` | `image10_report.txt`, `image10_predictions.txt` |
 | §4.3 judge check | `image_judge_check.py`, `image_blend_sheet.py` | `image_judge_check.txt`, `blends_sandal_sneaker.png` |
 | §5 per-feature smoothing | `report_s1_r2a.py` | `s1_r2a_report.txt` |
+| §6 the reverse operation (rectangle toy) | `rectangle_toy.py` | `rectangle_toy.txt` |
 | Figures | `figures_reframe.py`, `figures_image_ten.py` | `figR1` to `figR8`; the report shows `figR3`, `figR4`, `figR7`, `figR8` |
-| Earlier stages, not used by the report | `r1_product.py`, `r1_mixed_scale.py`, `check_all_or_nothing.py`, `fmnist_neighbours.py`, `report_r2b.py`, `report_r2c_r2d.py` | `r1_*`, `all_or_nothing_check.txt`, `fmnist_neighbours.txt` |
+| Earlier stages, behind no table in the report (it cites `r1_product.py` for one formula) | `r1_product.py`, `r1_mixed_scale.py`, `check_all_or_nothing.py`, `fmnist_neighbours.py`, `report_r2b.py`, `report_r2c_r2d.py` | `r1_*`, `all_or_nothing_check.txt`, `fmnist_neighbours.txt` |
 
 In `out/`, run outputs carry the run's prefix (`image_report.txt`, `image2_report.txt`, ...): `image_` first run,
 `image2_` second, `image3_` third, `image10_` ten classes. Three `image_` files belong to no single run:

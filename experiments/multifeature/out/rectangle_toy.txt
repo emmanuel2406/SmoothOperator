@@ -1,0 +1,90 @@
+Rectangle toy: A = 10, a = 1, turned by 0.5 rad. List of 400, corner counts [90, 89, 105, 116]. 2000 samples per row in tables 1 and 7, 1000 in tables 2 to 5; 40 steps per e-fold.
+Covariance: top direction off the large feature by 0.0028 rad (a/A = 0.10); half-gap estimate 9.945 against A = 10.
+
+1. The four schedules at onset r0 = 0.6 A (r1 = sqrt(A a) for ese)
+                                      large    large    small    small                small sharp
+schedule                            between    sharp  between    sharp   success   if large betw.
+exact (reference)                     0.000    1.000    0.000    1.000     0.000              nan
+iso, c = 1                            0.251    0.000    1.000    0.000     0.000            0.000
+ese                                   0.000    1.000    0.000    1.000     0.000              nan
+dir (handed)                          0.190    0.539    0.000    1.000     0.190            1.000
+cov (nothing handed)                  0.181    0.566    0.000    1.000     0.181            1.000
+  cov direction, true half-gap        0.190    0.539    0.000    1.000     0.190            1.000
+  true direction, cov half-gap        0.181    0.566    0.000    1.000     0.181            1.000
+dir, ideal data (equal weights)       0.191    0.542    0.000    1.000     0.191            1.000
+factored (handed)                     0.191    0.541    0.000    1.000     0.191            1.000
+factored, cov direction and gap       0.181    0.566    0.000    0.738     0.172            0.945
+Predicted for dir, large in between: 0.196.
+
+2. One width in all directions, every radius (iso; w = c * (4/pi) * h)
+                                      large    large    small    small                small sharp
+schedule                            between    sharp  between    sharp   success   if large betw.
+iso, c = 0.05 (w ~ 0.6)               0.000    1.000    0.001    0.958     0.000              nan
+iso, c = 0.1 (w ~ 1.3)                0.000    1.000    0.304    0.000     0.000              nan
+iso, c = 0.2 (w ~ 2.5)                0.000    1.000    1.000    0.000     0.000              nan
+iso, c = 0.4 (w ~ 5.1)                0.000    1.000    1.000    0.000     0.000              nan
+iso, c = 0.7 (w ~ 8.9)                0.009    0.956    1.000    0.000     0.000            0.000
+iso, c = 1 (w ~ 12.7)                 0.256    0.000    1.000    0.000     0.000            0.000
+iso, c = 1.3 (w ~ 16.6)               1.000    0.000    1.000    0.000     0.000            0.000
+
+3. Exact, smoothed, exact, every switch-back point (ese; r1 in units of a)
+                                      large    large    small    small                small sharp
+schedule                            between    sharp  between    sharp   success   if large betw.
+ese, r1 = 0.1 a                       0.000    0.769    0.000    0.000     0.000              nan   left 0.100 (RHO / r1 = 0.100)
+ese, r1 = 0.3 a                       0.000    1.000    0.000    1.000     0.000              nan   left 0.033 (RHO / r1 = 0.033)
+ese, r1 = 1 a                         0.000    1.000    0.000    1.000     0.000              nan   left 0.010 (RHO / r1 = 0.010)
+ese, r1 = 3 a                         0.000    1.000    0.000    1.000     0.000              nan   left 0.003 (RHO / r1 = 0.003)
+left: the distance to the nearest list example at the end, as a share of that distance at the switch (median).
+It equals RHO / r1, so a sample is on its way to a list example and stops short only because the run stops at RHO.
+
+4. Other onsets (success, and small sharp if large in between)
+     onset           iso c=1               ese               dir               cov
+     0.3 A     0.000   0.000     0.000     nan     0.048   1.000     0.045   1.000
+    0.45 A     0.000   0.000     0.000     nan     0.134   1.000     0.129   1.000
+       1 A     0.000   0.000     0.000     nan     0.250   1.000     0.238   1.000
+
+5. How wrong the direction may be: the direction turned by eps, true half-gap, for two smoothers
+small sharp: of the samples with the large feature in between. small error: their median distance from the
+nearest small value, in units of a.
+                                        dir (the list own score)                      factored
+eps                                large betw. sm. sharp   error large betw. sm. sharp   error
+eps = 0 rad (A eps = 0 a)                0.193     1.000   0.007       0.193     1.000   0.007
+eps = 0.0028 rad (A eps = 0.028 a)       0.193     1.000   0.007       0.193     0.927   0.030
+eps = 0.005 rad (A eps = 0.05 a)         0.193     1.000   0.007       0.193     0.461   0.053
+eps = 0.01 rad (A eps = 0.1 a)           0.193     1.000   0.007       0.194     0.036   0.106
+eps = 0.02 rad (A eps = 0.2 a)           0.193     1.000   0.007       0.194     0.000   0.206
+eps = 0.05 rad (A eps = 0.5 a)           0.191     0.953   0.008       0.195     0.000   0.517
+eps = 0.1 rad (A eps = 1 a)              0.186     0.516   0.040       0.202     0.000   0.788
+eps = 0.2 rad (A eps = 2 a)              0.156     0.000   0.890       0.228     0.004   0.958
+
+6. The covariance's direction error against list size (40 lists each; no sampling)
+ list size   median tilt  largest tilt   median half-gap
+        25        0.0110        0.0570             9.928
+       100        0.0062        0.0275             9.950
+       400        0.0037        0.0126             9.995
+      1600        0.0016        0.0047             9.998
+A direction error of a / A = 0.10 rad moves the far end of the segment by one small half-gap.
+
+7. A list with the corner (large +, small +) missing; onset as in table 1
+Corner counts [121, 128, 151, 0]. Covariance: top direction off the large feature by 0.0517 rad, half-gap estimate 9.708.
+                                      large     small sharp  of the rest,  top edge right  at the missing
+smoother                            between  if large betw.   on diagonal     of midpoint          corner
+joint (the list's own score)          0.196           0.844         0.918           0.000           0.000
+factored, directions handed           0.194           1.000           nan           0.103           0.053
+factored, covariance directions       0.151           0.000         0.000           0.000           0.000
+
+8. Many features, sparse random list: how far the covariance's directions leak (no sampling)
+24 crossed two-way features, sizes falling by q, 4096 examples, 5 lists; the 8 largest features.
+     q   median worst leak   largest   median own share  smallest
+     1               0.426     0.549              0.172     0.002
+  1.05               0.171     0.339              0.975     0.931
+   1.1               0.092     0.217              0.993     0.977
+   1.2               0.051     0.130              0.998     0.993
+  1.41               0.037     0.081              1.000     0.998
+     2               0.031     0.055              1.000     1.000
+Leak: move along the estimated direction by the feature's half-size; the largest displacement of any other
+feature, in units of that feature's half-size. By table 5 the list's own score loses nothing at a leak of 0.2
+and half at 1, while the factored smoother leaves the other feature off by roughly the leak itself.
+Own share: the eigenvector's component along its own feature; 1 if the covariance finds the feature.
+
+92 s
