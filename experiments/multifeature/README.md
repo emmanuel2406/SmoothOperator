@@ -87,8 +87,12 @@ name `REFRAME_3_alignment.md` and `PLAN.md` without the `history/` prefix.
 
 In `out/`, run outputs carry the run's prefix (`image_report.txt`, `image2_report.txt`, ...): `image_` first run,
 `image2_` second, `image3_` third, `image10_` ten classes. Three `image_` files belong to no single run:
-`image_audit.txt`, `image_judge_*` and `image_noise_baseline.txt`. Files with `smoke` in the name are short test
-runs, not results, except `image3ns_smoke_report.txt`, which the report cites as a three-cell check.
+`image_audit.txt`, `image_judge_*` and `image_noise_baseline.txt`.
+
+Removed from the folder on 2026-12-10, and still in git history up to commit `70a1cbf`: the short test runs
+(`*smoke*`), the run logs (`*_log_all.txt`), and `out/v1_bridge095/`, the first version of the first runs, which
+`history/README_first_runs.md` still mentions. The `image3ns_smoke_*` files are kept: the report cites them as a
+three-cell check.
 
 ## `history/`
 
