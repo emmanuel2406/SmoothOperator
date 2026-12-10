@@ -1,0 +1,250 @@
+Experiment A, check of the image judge, stage all (2026-12-09 23:26, 8 threads)
+== Reference, old judge only: the two numbers from the saved samples, and the rebuild of sampler outputs
+   A = share judged as changed among outputs with no other-class weight (chi < 0.01) and weight 0.3 to 0.5 off the largest image; B = the same share among outputs with chi >= 0.9.
+   Rebuild: where the nearest pair never changed and the saved exact weights are within 0.005 of the onset pair's, output = b + a0 (x0 - b), with b = lam_hat Y[i1] + (1 - lam_hat) Y[i2] and x0 the noised start from the run's own seed.
+   tshirt_shirt    (close, old judge 0.855): A 0.087 (n 3904), B 0.604 (n 2115); on the rebuilt samples A 0.083 (n 3126), B 0.623 (n 628)
+      rebuild: 0.682 of all samples (0.684 never changed pair); on 292 saved example outputs the largest pixel difference is 0.0006 (the bare blend b: 0.0463; b + a0 r0 z: 0.0093); the old judge on the rebuilt outputs agrees with the saved verdicts in 1.0000 (class change) and 1.0000 (confidence drop); start confidence differs by at most 0.0e+00 -> holds
+   pullover_coat   (close, old judge 0.902): A 0.066 (n 3587), B 0.801 (n 2558); on the rebuilt samples A 0.066 (n 3001), B 0.804 (n 868)
+      rebuild: 0.703 of all samples (0.703 never changed pair); on 267 saved example outputs the largest pixel difference is 0.0005 (the bare blend b: 0.0396; b + a0 r0 z: 0.0087); the old judge on the rebuilt outputs agrees with the saved verdicts in 1.0000 (class change) and 1.0000 (confidence drop); start confidence differs by at most 0.0e+00 -> holds
+   coat_shirt      (close, old judge 0.902): A 0.048 (n 13150), B 0.780 (n 2630); on the rebuilt samples A 0.047 (n 11984), B 0.793 (n 1346)
+      rebuild: 0.608 of all samples (0.610 never changed pair); on 261 saved example outputs the largest pixel difference is 0.0005 (the bare blend b: 0.0416; b + a0 r0 z: 0.0079); the old judge on the rebuilt outputs agrees with the saved verdicts in 1.0000 (class change) and 1.0000 (confidence drop); start confidence differs by at most 0.0e+00 -> holds
+   sandal_sneaker  (close, old judge 0.972): A 0.026 (n 17085), B 0.931 (n 2520); on the rebuilt samples A 0.027 (n 15644), B 0.917 (n 1446)
+      rebuild: 0.613 of all samples (0.614 never changed pair); on 288 saved example outputs the largest pixel difference is 0.0005 (the bare blend b: 0.0366; b + a0 r0 z: 0.0101); the old judge on the rebuilt outputs agrees with the saved verdicts in 1.0000 (class change) and 1.0000 (confidence drop); start confidence differs by at most 0.0e+00 -> holds
+   sandal_dress    (far, old judge 1.000): A 0.001 (n 6000), B 0.997 (n 959); on the rebuilt samples A 0.000 (n 5103), B 1.000 (n 307)
+      rebuild: 0.692 of all samples (0.692 never changed pair); on 267 saved example outputs the largest pixel difference is 0.0005 (the bare blend b: 0.0430; b + a0 r0 z: 0.0051); the old judge on the rebuilt outputs agrees with the saved verdicts in 1.0000 (class change) and 1.0000 (confidence drop); start confidence differs by at most 0.0e+00 -> holds
+   bag_boot        (far, old judge 0.997): A 0.001 (n 18854), B 0.980 (n 1285); on the rebuilt samples A 0.001 (n 17230), B 0.980 (n 637)
+      rebuild: 0.623 of all samples (0.623 never changed pair); on 359 saved example outputs the largest pixel difference is 0.0005 (the bare blend b: 0.0391; b + a0 r0 z: 0.0078); the old judge on the rebuilt outputs agrees with the saved verdicts in 1.0000 (class change) and 1.0000 (confidence drop); start confidence differs by at most 0.0e+00 -> holds
+
+== 1. The new judge against the old: held-out accuracy
+   new judge, per pair: the mean of 3 networks (SmallCNN), 40 epochs with shifts and flips, trained on the same 1200 reserved images per class as the old judge (which had 10 epochs, no augmentation, one network).
+   new judge tshirt_shirt: 3 networks, 40 epochs each on 2400 reserved images (150 s)
+   tshirt_shirt    (close): 600 reserved held-out images: old 0.8550 (saved 0.8550), new 0.8650 (one network 0.8656);  6000 list images: old 0.8608, new 0.8613 (one network 0.8591); only old right 224, only new right 227, p = 0.92; error ratio rho = 0.996 -> NOT materially stronger
+   new judge pullover_coat: 3 networks, 40 epochs each on 2400 reserved images (149 s)
+   pullover_coat   (close): 600 reserved held-out images: old 0.9017 (saved 0.9017), new 0.9083 (one network 0.9022);  6000 list images: old 0.9075, new 0.9253 (one network 0.9230); only old right 120, only new right 227, p = 9.8e-09; error ratio rho = 0.807 -> NOT materially stronger
+   new judge coat_shirt: 3 networks, 40 epochs each on 2400 reserved images (145 s)
+   coat_shirt      (close): 600 reserved held-out images: old 0.9017 (saved 0.9017), new 0.9167 (one network 0.9100);  6000 list images: old 0.8938, new 0.9120 (one network 0.9078); only old right 183, only new right 292, p = 6.5e-07; error ratio rho = 0.829 -> NOT materially stronger
+   new judge sandal_sneaker: 3 networks, 40 epochs each on 2400 reserved images (148 s)
+   sandal_sneaker  (close): 600 reserved held-out images: old 0.9717 (saved 0.9717), new 0.9767 (one network 0.9744);  6000 list images: old 0.9820, new 0.9827 (one network 0.9814); only old right 49, only new right 53, p = 0.77; error ratio rho = 0.963 -> NOT materially stronger
+   new judge sandal_dress: 3 networks, 40 epochs each on 2400 reserved images (146 s)
+   sandal_dress    (far): 600 reserved held-out images: old 1.0000 (saved 1.0000), new 0.9983 (one network 0.9978);  6000 list images: old 0.9980, new 0.9990 (one network 0.9985); only old right 0, only new right 6, p = 0.031; error ratio rho = 0.500 -> NOT materially stronger
+   new judge bag_boot: 3 networks, 40 epochs each on 2400 reserved images (101 s)
+   bag_boot        (far): 600 reserved held-out images: old 0.9967 (saved 0.9967), new 0.9950 (one network 0.9944);  6000 list images: old 0.9980, new 0.9967 (one network 0.9970); only old right 13, only new right 5, p = 0.096; error ratio rho = 1.667 -> NOT materially stronger
+   a materially stronger judge (rho <= 0.8, p < 0.01) for at least one close pair: NO
+
+== 2a. Half blends at 1000 per class, every list image: share judged as changed / with a confidence drop, by partner weight
+   tshirt_shirt (close), 2000 images
+      nearest same-class   old  0.25: 0.029 / 0.034   0.5: 0.066 / 0.063   0.75: 0.099 / 0.079   1.0: 0.122 / 0.079
+      nearest same-class   new  0.25: 0.037 / 0.027   0.5: 0.069 / 0.052   0.75: 0.099 / 0.064   1.0: 0.129 / 0.068
+      nearest other-class  old  0.25: 0.039 / 0.056   0.5: 0.097 / 0.140   0.75: 0.199 / 0.200   1.0: 0.322 / 0.150
+      nearest other-class  new  0.25: 0.042 / 0.045   0.5: 0.113 / 0.117   0.75: 0.219 / 0.258   1.0: 0.385 / 0.252
+      random other-class   old  0.25: 0.131 / 0.155   0.5: 0.392 / 0.187   0.75: 0.645 / 0.143   1.0: 0.764 / 0.072
+      random other-class   new  0.25: 0.162 / 0.128   0.5: 0.396 / 0.167   0.75: 0.638 / 0.133   1.0: 0.770 / 0.072
+      same-class half blends, old judge: the two images read in different classes in 0.122 of pairs; of the 132 changes 0.811 are of such pairs; changes where both are read alike: 0.0142
+      same-class half blends, new judge: the two images read in different classes in 0.129 of pairs; of the 138 changes 0.855 are of such pairs; changes where both are read alike: 0.0115
+   pullover_coat (close), 2000 images
+      nearest same-class   old  0.25: 0.035 / 0.036   0.5: 0.073 / 0.061   0.75: 0.102 / 0.060   1.0: 0.115 / 0.060
+      nearest same-class   new  0.25: 0.035 / 0.036   0.5: 0.071 / 0.049   0.75: 0.097 / 0.060   1.0: 0.101 / 0.064
+      nearest other-class  old  0.25: 0.062 / 0.113   0.5: 0.221 / 0.215   0.75: 0.472 / 0.206   1.0: 0.638 / 0.162
+      nearest other-class  new  0.25: 0.065 / 0.097   0.5: 0.235 / 0.203   0.75: 0.521 / 0.188   1.0: 0.673 / 0.161
+      random other-class   old  0.25: 0.126 / 0.160   0.5: 0.431 / 0.195   0.75: 0.743 / 0.113   1.0: 0.842 / 0.049
+      random other-class   new  0.25: 0.111 / 0.140   0.5: 0.447 / 0.200   0.75: 0.775 / 0.095   1.0: 0.868 / 0.038
+      same-class half blends, old judge: the two images read in different classes in 0.115 of pairs; of the 146 changes 0.808 are of such pairs; changes where both are read alike: 0.0158
+      same-class half blends, new judge: the two images read in different classes in 0.101 of pairs; of the 141 changes 0.787 are of such pairs; changes where both are read alike: 0.0167
+   coat_shirt (close), 2000 images
+      nearest same-class   old  0.25: 0.044 / 0.045   0.5: 0.084 / 0.058   0.75: 0.108 / 0.065   1.0: 0.120 / 0.068
+      nearest same-class   new  0.25: 0.041 / 0.028   0.5: 0.073 / 0.045   0.75: 0.094 / 0.054   1.0: 0.111 / 0.047
+      nearest other-class  old  0.25: 0.056 / 0.089   0.5: 0.156 / 0.183   0.75: 0.309 / 0.251   1.0: 0.447 / 0.305
+      nearest other-class  new  0.25: 0.051 / 0.070   0.5: 0.160 / 0.170   0.75: 0.329 / 0.219   1.0: 0.502 / 0.241
+      random other-class   old  0.25: 0.101 / 0.177   0.5: 0.430 / 0.259   0.75: 0.729 / 0.122   1.0: 0.803 / 0.062
+      random other-class   new  0.25: 0.094 / 0.151   0.5: 0.436 / 0.244   0.75: 0.762 / 0.100   1.0: 0.830 / 0.052
+      same-class half blends, old judge: the two images read in different classes in 0.120 of pairs; of the 168 changes 0.839 are of such pairs; changes where both are read alike: 0.0153
+      same-class half blends, new judge: the two images read in different classes in 0.111 of pairs; of the 147 changes 0.884 are of such pairs; changes where both are read alike: 0.0096
+   sandal_sneaker (close), 2000 images
+      nearest same-class   old  0.25: 0.022 / 0.022   0.5: 0.038 / 0.029   0.75: 0.040 / 0.024   1.0: 0.036 / 0.025
+      nearest same-class   new  0.25: 0.023 / 0.025   0.5: 0.035 / 0.031   0.75: 0.044 / 0.028   1.0: 0.030 / 0.009
+      nearest other-class  old  0.25: 0.079 / 0.083   0.5: 0.350 / 0.113   0.75: 0.572 / 0.083   1.0: 0.709 / 0.140
+      nearest other-class  new  0.25: 0.119 / 0.075   0.5: 0.385 / 0.067   0.75: 0.539 / 0.064   1.0: 0.723 / 0.032
+      random other-class   old  0.25: 0.209 / 0.097   0.5: 0.491 / 0.119   0.75: 0.756 / 0.095   1.0: 0.955 / 0.014
+      random other-class   new  0.25: 0.238 / 0.075   0.5: 0.496 / 0.088   0.75: 0.738 / 0.072   1.0: 0.958 / 0.014
+      same-class half blends, old judge: the two images read in different classes in 0.036 of pairs; of the 76 changes 0.579 are of such pairs; changes where both are read alike: 0.0166
+      same-class half blends, new judge: the two images read in different classes in 0.030 of pairs; of the 70 changes 0.443 are of such pairs; changes where both are read alike: 0.0201
+   sandal_dress (far), 2000 images
+      nearest same-class   old  0.25: 0.002 / 0.002   0.5: 0.002 / 0.003   0.75: 0.003 / 0.003   1.0: 0.004 / 0.002
+      nearest same-class   new  0.25: 0.000 / 0.000   0.5: 0.001 / 0.001   0.75: 0.002 / 0.001   1.0: 0.002 / 0.000
+      nearest other-class  old  0.25: 0.004 / 0.005   0.5: 0.074 / 0.087   0.75: 0.354 / 0.444   1.0: 0.993 / 0.004
+      nearest other-class  new  0.25: 0.002 / 0.007   0.5: 0.064 / 0.070   0.75: 0.637 / 0.245   1.0: 0.998 / 0.000
+      random other-class   old  0.25: 0.085 / 0.125   0.5: 0.509 / 0.125   0.75: 0.914 / 0.058   1.0: 0.996 / 0.001
+      random other-class   new  0.25: 0.047 / 0.060   0.5: 0.516 / 0.174   0.75: 0.950 / 0.031   1.0: 0.998 / 0.000
+      same-class half blends, old judge: the two images read in different classes in 0.004 of pairs; of the 5 changes 1.000 are of such pairs; changes where both are read alike: 0.0000
+      same-class half blends, new judge: the two images read in different classes in 0.002 of pairs; of the 2 changes 1.000 are of such pairs; changes where both are read alike: 0.0000
+   bag_boot (far), 2000 images
+      nearest same-class   old  0.25: 0.002 / 0.002   0.5: 0.002 / 0.002   0.75: 0.003 / 0.002   1.0: 0.004 / 0.001
+      nearest same-class   new  0.25: 0.001 / 0.002   0.5: 0.002 / 0.002   0.75: 0.002 / 0.002   1.0: 0.002 / 0.002
+      nearest other-class  old  0.25: 0.002 / 0.016   0.5: 0.119 / 0.139   0.75: 0.523 / 0.215   1.0: 0.791 / 0.205
+      nearest other-class  new  0.25: 0.007 / 0.013   0.5: 0.189 / 0.102   0.75: 0.544 / 0.134   1.0: 0.808 / 0.191
+      random other-class   old  0.25: 0.029 / 0.073   0.5: 0.492 / 0.174   0.75: 0.967 / 0.022   1.0: 0.994 / 0.003
+      random other-class   new  0.25: 0.062 / 0.096   0.5: 0.495 / 0.075   0.75: 0.929 / 0.051   1.0: 0.996 / 0.001
+      same-class half blends, old judge: the two images read in different classes in 0.004 of pairs; of the 5 changes 1.000 are of such pairs; changes where both are read alike: 0.0000
+      same-class half blends, new judge: the two images read in different classes in 0.002 of pairs; of the 4 changes 1.000 are of such pairs; changes where both are read alike: 0.0000
+
+== 2b. Sampler outputs rebuilt as fixed blends, by other-class weight chi and by weight off the largest image beta
+   tshirt_shirt (close): 0.682 of 38400 samples rebuilt
+      (each: share judged as changed / share with a confidence drop; 'saved' = the run's own verdicts, all samples)
+      chi [0.00, 0.01)   n  32337  saved 0.023 / 0.028   rebuilt  22869   old 0.015 / 0.023   new 0.025 / 0.017
+      chi [0.01, 0.10)   n   1271  saved 0.028 / 0.059   rebuilt    798   old 0.001 / 0.038   new 0.024 / 0.011
+      chi [0.10, 0.30)   n    740  saved 0.116 / 0.123   rebuilt    455   old 0.066 / 0.112   new 0.081 / 0.040
+      chi [0.30, 0.50)   n   1008  saved 0.290 / 0.183   rebuilt    825   old 0.285 / 0.175   new 0.309 / 0.150
+      chi [0.50, 0.70)   n    758  saved 0.371 / 0.252   rebuilt    584   old 0.363 / 0.233   new 0.377 / 0.190
+      chi [0.70, 0.90)   n    171  saved 0.444 / 0.269   rebuilt     30   old 0.300 / 0.367   new 0.267 / 0.267
+      chi [0.90, 1.00)   n   2115  saved 0.604 / 0.126   rebuilt    628   old 0.623 / 0.100   new 0.619 / 0.088
+      no other-class weight (chi < 0.01), by the weight off the largest image:
+      beta [0.00, 0.01)  n  21751  saved 0.012 / 0.020   rebuilt  15078   old 0.001 / 0.013   new 0.017 / 0.012
+      beta [0.01, 0.10)  n   4046  saved 0.009 / 0.017   rebuilt   3064   old 0.002 / 0.012   new 0.015 / 0.004
+      beta [0.10, 0.30)  n   2636  saved 0.042 / 0.040   rebuilt   1601   old 0.031 / 0.031   new 0.033 / 0.022
+      beta [0.30, 0.51)  n   3904  saved 0.087 / 0.074   rebuilt   3126   old 0.083 / 0.073   new 0.073 / 0.057
+   pullover_coat (close): 0.703 of 38400 samples rebuilt
+      (each: share judged as changed / share with a confidence drop; 'saved' = the run's own verdicts, all samples)
+      chi [0.00, 0.01)   n  31267  saved 0.019 / 0.023   rebuilt  22845   old 0.012 / 0.017   new 0.011 / 0.018
+      chi [0.01, 0.10)   n   1449  saved 0.033 / 0.033   rebuilt   1009   old 0.024 / 0.022   new 0.003 / 0.033
+      chi [0.10, 0.30)   n    830  saved 0.158 / 0.157   rebuilt    560   old 0.136 / 0.161   new 0.100 / 0.118
+      chi [0.30, 0.50)   n   1248  saved 0.360 / 0.201   rebuilt   1022   old 0.348 / 0.208   new 0.332 / 0.200
+      chi [0.50, 0.70)   n    866  saved 0.523 / 0.199   rebuilt    658   old 0.508 / 0.204   new 0.506 / 0.198
+      chi [0.70, 0.90)   n    182  saved 0.637 / 0.198   rebuilt     38   old 0.526 / 0.237   new 0.658 / 0.184
+      chi [0.90, 1.00)   n   2558  saved 0.801 / 0.056   rebuilt    868   old 0.804 / 0.048   new 0.817 / 0.038
+      no other-class weight (chi < 0.01), by the weight off the largest image:
+      beta [0.00, 0.01)  n  20687  saved 0.010 / 0.016   rebuilt  14540   old 0.001 / 0.008   new 0.005 / 0.010
+      beta [0.01, 0.10)  n   4306  saved 0.009 / 0.011   rebuilt   3398   old 0.003 / 0.005   new 0.004 / 0.011
+      beta [0.10, 0.30)  n   2687  saved 0.041 / 0.033   rebuilt   1906   old 0.024 / 0.024   new 0.010 / 0.037
+      beta [0.30, 0.51)  n   3587  saved 0.066 / 0.071   rebuilt   3001   old 0.066 / 0.069   new 0.051 / 0.055
+   coat_shirt (close): 0.608 of 52800 samples rebuilt
+      (each: share judged as changed / share with a confidence drop; 'saved' = the run's own verdicts, all samples)
+      chi [0.00, 0.01)   n  40999  saved 0.023 / 0.040   rebuilt  24000   old 0.029 / 0.046   new 0.027 / 0.030
+      chi [0.01, 0.10)   n   1521  saved 0.046 / 0.037   rebuilt    501   old 0.046 / 0.012   new 0.014 / 0.012
+      chi [0.10, 0.30)   n   1996  saved 0.101 / 0.119   rebuilt   1281   old 0.072 / 0.116   new 0.117 / 0.086
+      chi [0.30, 0.50)   n   3380  saved 0.275 / 0.265   rebuilt   3137   old 0.275 / 0.273   new 0.293 / 0.227
+      chi [0.50, 0.70)   n   2011  saved 0.436 / 0.271   rebuilt   1745   old 0.430 / 0.265   new 0.456 / 0.228
+      chi [0.70, 0.90)   n    263  saved 0.593 / 0.163   rebuilt     77   old 0.584 / 0.156   new 0.610 / 0.130
+      chi [0.90, 1.00)   n   2630  saved 0.780 / 0.066   rebuilt   1346   old 0.793 / 0.059   new 0.805 / 0.068
+      no other-class weight (chi < 0.01), by the weight off the largest image:
+      beta [0.00, 0.01)  n  16264  saved 0.005 / 0.014   rebuilt   5169   old 0.001 / 0.004   new 0.002 / 0.006
+      beta [0.01, 0.10)  n   3824  saved 0.008 / 0.024   rebuilt   1543   old 0.008 / 0.019   new 0.015 / 0.004
+      beta [0.10, 0.30)  n   7761  saved 0.025 / 0.044   rebuilt   5304   old 0.021 / 0.039   new 0.028 / 0.016
+      beta [0.30, 0.51)  n  13150  saved 0.048 / 0.073   rebuilt  11984   old 0.047 / 0.070   new 0.040 / 0.050
+   sandal_sneaker (close): 0.613 of 52800 samples rebuilt
+      (each: share judged as changed / share with a confidence drop; 'saved' = the run's own verdicts, all samples)
+      chi [0.00, 0.01)   n  44762  saved 0.016 / 0.016   rebuilt  27078   old 0.021 / 0.022   new 0.032 / 0.027
+      chi [0.01, 0.10)   n    629  saved 0.025 / 0.029   rebuilt    112   old 0.009 / 0.045   new 0.045 / 0.143
+      chi [0.10, 0.30)   n   1001  saved 0.153 / 0.216   rebuilt    513   old 0.183 / 0.220   new 0.343 / 0.214
+      chi [0.30, 0.50)   n   2310  saved 0.484 / 0.148   rebuilt   1985   old 0.461 / 0.140   new 0.513 / 0.056
+      chi [0.50, 0.70)   n   1461  saved 0.439 / 0.163   rebuilt   1186   old 0.469 / 0.144   new 0.436 / 0.079
+      chi [0.70, 0.90)   n    117  saved 0.684 / 0.094   rebuilt     26   old 0.769 / 0.077   new 0.462 / 0.231
+      chi [0.90, 1.00)   n   2520  saved 0.931 / 0.035   rebuilt   1446   old 0.917 / 0.045   new 0.880 / 0.039
+      no other-class weight (chi < 0.01), by the weight off the largest image:
+      beta [0.00, 0.01)  n  14090  saved 0.007 / 0.000   rebuilt   3819   old 0.008 / 0.000   new 0.006 / 0.018
+      beta [0.01, 0.10)  n   4717  saved 0.005 / 0.008   rebuilt   1824   old 0.005 / 0.005   new 0.022 / 0.025
+      beta [0.10, 0.30)  n   8870  saved 0.018 / 0.016   rebuilt   5791   old 0.018 / 0.016   new 0.029 / 0.022
+      beta [0.30, 0.51)  n  17085  saved 0.026 / 0.031   rebuilt  15644   old 0.027 / 0.031   new 0.040 / 0.031
+   sandal_dress (far): 0.692 of 38400 samples rebuilt
+      (each: share judged as changed / share with a confidence drop; 'saved' = the run's own verdicts, all samples)
+      chi [0.00, 0.01)   n  37074  saved 0.000 / 0.001   rebuilt  26058   old 0.000 / 0.001   new 0.000 / 0.000
+      chi [0.01, 0.10)   n     55  saved 0.000 / 0.000   rebuilt     11   old 0.000 / 0.000   new 0.000 / 0.000
+      chi [0.10, 0.30)   n     22  saved 0.045 / 0.136   rebuilt      9   old 0.000 / 0.222   new 0.000 / 0.000
+      chi [0.30, 0.50)   n    142  saved 0.345 / 0.169   rebuilt    105   old 0.400 / 0.181   new 0.390 / 0.133
+      chi [0.50, 0.70)   n    137  saved 0.482 / 0.263   rebuilt     77   old 0.468 / 0.260   new 0.506 / 0.169
+      chi [0.70, 0.90)   n     11  saved 1.000 / 0.000   rebuilt      2   old 1.000 / 0.000   new 1.000 / 0.000
+      chi [0.90, 1.00)   n    959  saved 0.997 / 0.002   rebuilt    307   old 1.000 / 0.000   new 1.000 / 0.000
+      no other-class weight (chi < 0.01), by the weight off the largest image:
+      beta [0.00, 0.01)  n  21984  saved 0.000 / 0.000   rebuilt  14575   old 0.000 / 0.000   new 0.000 / 0.000
+      beta [0.01, 0.10)  n   5321  saved 0.000 / 0.000   rebuilt   3945   old 0.000 / 0.000   new 0.000 / 0.000
+      beta [0.10, 0.30)  n   3769  saved 0.001 / 0.002   rebuilt   2435   old 0.000 / 0.001   new 0.000 / 0.000
+      beta [0.30, 0.51)  n   6000  saved 0.001 / 0.003   rebuilt   5103   old 0.000 / 0.003   new 0.001 / 0.001
+   bag_boot (far): 0.623 of 52800 samples rebuilt
+      (each: share judged as changed / share with a confidence drop; 'saved' = the run's own verdicts, all samples)
+      chi [0.00, 0.01)   n  50079  saved 0.001 / 0.000   rebuilt  31144   old 0.001 / 0.000   new 0.000 / 0.001
+      chi [0.01, 0.10)   n    145  saved 0.007 / 0.000   rebuilt     32   old 0.000 / 0.000   new 0.000 / 0.000
+      chi [0.10, 0.30)   n    164  saved 0.006 / 0.055   rebuilt    129   old 0.008 / 0.054   new 0.016 / 0.093
+      chi [0.30, 0.50)   n    647  saved 0.368 / 0.181   rebuilt    579   old 0.377 / 0.176   new 0.413 / 0.109
+      chi [0.50, 0.70)   n    455  saved 0.629 / 0.149   rebuilt    368   old 0.609 / 0.147   new 0.617 / 0.101
+      chi [0.70, 0.90)   n     25  saved 0.920 / 0.040   rebuilt     11   old 0.909 / 0.000   new 0.727 / 0.273
+      chi [0.90, 1.00)   n   1285  saved 0.980 / 0.005   rebuilt    637   old 0.980 / 0.005   new 0.994 / 0.003
+      no other-class weight (chi < 0.01), by the weight off the largest image:
+      beta [0.00, 0.01)  n  16253  saved 0.000 / 0.000   rebuilt   5174   old 0.000 / 0.000   new 0.000 / 0.000
+      beta [0.01, 0.10)  n   4941  saved 0.000 / 0.000   rebuilt   2008   old 0.000 / 0.000   new 0.000 / 0.000
+      beta [0.10, 0.30)  n  10031  saved 0.001 / 0.000   rebuilt   6732   old 0.001 / 0.000   new 0.000 / 0.000
+      beta [0.30, 0.51)  n  18854  saved 0.001 / 0.001   rebuilt  17230   old 0.001 / 0.001   new 0.000 / 0.002
+
+== 3. The two numbers, old judge against new, on the rebuilt samples
+   tshirt_shirt (close; error ratio rho 0.996, not materially stronger)
+      A, same-class blends judged as changed: saved 0.087 (n 3904); rebuilt (n 3126): old 0.083, new 0.073, one network 0.078; ratio new / old 0.877 [0.692, 1.095]
+      B, outputs with chi >= 0.9 judged as changed: saved 0.604 (n 2115); rebuilt (n 628): old 0.623, new 0.619, one network 0.628; ratio of the shortfalls 1.008 [0.853, 1.194]
+      confidence drops (reported only): A old 0.073, new 0.057; B old 0.100, new 0.088
+      A, the old judge's 260 cases under the new judge: own 0.438, real 0.519, made 0.042. New judge over all same-class blends: real images not read as one class in 0.122; 'made' changes 0.0098 (old judge 0.0059); of its own changes 0.882 have real images read apart (old 0.938)
+      B, the old judge's 237 shortfall cases under the new judge: own 0.270, real 0.679, made 0.051
+      across seeds: a change one network calls in A, another calls in 0.658 (base rate 0.078); a shortfall in B one network shows, another shows in 0.807 (base rate 0.372)
+      first reading of A: undecided (the new judge is not materially stronger for this pair)
+      first reading of B: undecided (the new judge is not materially stronger for this pair)
+      second reading of A: the earlier figure was not ambiguity made by blending
+      second reading of B: the shortfall comes from real other-class images that judges read as the start's class
+      third reading of A: mixed
+      third reading of B: the verdict belongs to the image
+      what the write-up may say: same-class blends stay in class; the earlier figure was judge error
+   pullover_coat (close; error ratio rho 0.807, not materially stronger)
+      A, same-class blends judged as changed: saved 0.066 (n 3587); rebuilt (n 3001): old 0.066, new 0.051, one network 0.052; ratio new / old 0.769 [0.584, 1.022]
+      B, outputs with chi >= 0.9 judged as changed: saved 0.801 (n 2558); rebuilt (n 868): old 0.804, new 0.817, one network 0.815; ratio of the shortfalls 0.935 [0.736, 1.191]
+      confidence drops (reported only): A old 0.069, new 0.055; B old 0.048, new 0.038
+      A, the old judge's 199 cases under the new judge: own 0.523, real 0.442, made 0.035. New judge over all same-class blends: real images not read as one class in 0.106; 'made' changes 0.0075 (old judge 0.0083); of its own changes 0.869 have real images read apart (old 0.889)
+      B, the old judge's 170 shortfall cases under the new judge: own 0.312, real 0.606, made 0.082
+      across seeds: a change one network calls in A, another calls in 0.730 (base rate 0.052); a shortfall in B one network shows, another shows in 0.863 (base rate 0.185)
+      first reading of A: undecided (the new judge is not materially stronger for this pair)
+      first reading of B: undecided (the new judge is not materially stronger for this pair)
+      second reading of A: the earlier figure was not ambiguity made by blending
+      second reading of B: mixed
+      third reading of A: the verdict belongs to the image
+      third reading of B: the verdict belongs to the image
+      what the write-up may say: same-class blends stay in class; the earlier figure was judge error
+   coat_shirt (close; error ratio rho 0.829, not materially stronger)
+      A, same-class blends judged as changed: saved 0.048 (n 13150); rebuilt (n 11984): old 0.047, new 0.040, one network 0.045; ratio new / old 0.852 [0.551, 1.182]
+      B, outputs with chi >= 0.9 judged as changed: saved 0.780 (n 2630); rebuilt (n 1346): old 0.793, new 0.805, one network 0.793; ratio of the shortfalls 0.939 [0.602, 1.387]
+      confidence drops (reported only): A old 0.070, new 0.050; B old 0.059, new 0.068
+      A, the old judge's 559 cases under the new judge: own 0.606, real 0.349, made 0.045. New judge over all same-class blends: real images not read as one class in 0.082; 'made' changes 0.0081 (old judge 0.0110); of its own changes 0.813 have real images read apart (old 0.785)
+      B, the old judge's 279 shortfall cases under the new judge: own 0.416, real 0.509, made 0.075
+      across seeds: a change one network calls in A, another calls in 0.592 (base rate 0.045); a shortfall in B one network shows, another shows in 0.819 (base rate 0.207)
+      first reading of A: undecided (the new judge is not materially stronger for this pair)
+      first reading of B: undecided (the new judge is not materially stronger for this pair)
+      second reading of A: the earlier figure was not ambiguity made by blending
+      second reading of B: mixed
+      third reading of A: mixed
+      third reading of B: the verdict belongs to the image
+      what the write-up may say: same-class blends stay in class; the earlier figure was judge error
+   sandal_sneaker (close; error ratio rho 0.963, not materially stronger)
+      A, same-class blends judged as changed: saved 0.026 (n 17085); rebuilt (n 15644): old 0.027, new 0.040, one network 0.044; ratio new / old 1.472 [1.175, 1.945]
+      B, outputs with chi >= 0.9 judged as changed: saved 0.931 (n 2520); rebuilt (n 1446): old 0.917, new 0.880, one network 0.878; ratio of the shortfalls 1.450 [1.148, 1.925]
+      confidence drops (reported only): A old 0.031, new 0.031; B old 0.045, new 0.039
+      A, the old judge's 424 cases under the new judge: own 0.285, real 0.349, made 0.366. New judge over all same-class blends: real images not read as one class in 0.032; 'made' changes 0.0256 (old judge 0.0151); of its own changes 0.378 have real images read apart (old 0.458)
+      B, the old judge's 120 shortfall cases under the new judge: own 0.250, real 0.300, made 0.450
+      across seeds: a change one network calls in A, another calls in 0.697 (base rate 0.044); a shortfall in B one network shows, another shows in 0.712 (base rate 0.122)
+      first reading of A: undecided (the new judge is not materially stronger for this pair)
+      first reading of B: undecided (the new judge is not materially stronger for this pair)
+      second reading of A: mixed
+      second reading of B: mixed
+      third reading of A: the verdict belongs to the image
+      third reading of B: the verdict belongs to the image
+      what the write-up may say: the check could not decide
+   sandal_dress (far; error ratio rho 0.500, not materially stronger)
+      A, same-class blends judged as changed: saved 0.001 (n 6000); rebuilt (n 5103): old 0.000, new 0.001, one network 0.001; ratio new / old 1.500 [1.000, 2.500]
+      B, outputs with chi >= 0.9 judged as changed: saved 0.997 (n 959); rebuilt (n 307): old 1.000, new 1.000, one network 1.000; ratio of the shortfalls nan [nan, nan]
+      confidence drops (reported only): A old 0.003, new 0.001; B old 0.000, new 0.000
+      A, the old judge's 2 cases under the new judge: own 0.000, real 1.000, made 0.000. New judge over all same-class blends: real images not read as one class in 0.000; 'made' changes 0.0002 (old judge 0.0000); of its own changes 0.667 have real images read apart (old 1.000)
+      B, the old judge's 0 shortfall cases under the new judge: own nan, real nan, made nan
+      across seeds: a change one network calls in A, another calls in 0.833 (base rate 0.001); a shortfall in B one network shows, another shows in nan (base rate 0.000)
+      control: A_new <= 0.01 and B_new >= 0.95: passes
+   bag_boot (far; error ratio rho 1.667, not materially stronger)
+      A, same-class blends judged as changed: saved 0.001 (n 18854); rebuilt (n 17230): old 0.001, new 0.000, one network 0.001; ratio new / old 0.368 [0.062, 3.000]
+      B, outputs with chi >= 0.9 judged as changed: saved 0.980 (n 1285); rebuilt (n 637): old 0.980, new 0.994, one network 0.994; ratio of the shortfalls 0.308 [0.000, 2.000]
+      confidence drops (reported only): A old 0.001, new 0.002; B old 0.005, new 0.003
+      A, the old judge's 19 cases under the new judge: own 1.000, real 0.000, made 0.000. New judge over all same-class blends: real images not read as one class in 0.001; 'made' changes 0.0004 (old judge 0.0000); of its own changes 0.000 have real images read apart (old 1.000)
+      B, the old judge's 13 shortfall cases under the new judge: own 0.769, real 0.154, made 0.077
+      across seeds: a change one network calls in A, another calls in 0.327 (base rate 0.001); a shortfall in B one network shows, another shows in 0.756 (base rate 0.006)
+      control: A_new <= 0.01 and B_new >= 0.95: passes
+   controls: pass
+done in 1074 s
