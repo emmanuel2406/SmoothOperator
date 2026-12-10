@@ -1,0 +1,19 @@
+Written 2026-12-09 20:44, before any result of the image run existed.
+
+PREDICTIONS (fixed before any result of this run existed; each with what would count against it)
+ (1) Same-class blends at partner weight 0.5 are invalid in at most 0.1 of cases, and other-class blends in at least
+     0.5 (5a, 1000 per class, every class set).
+     Against: g_same(0.5) > 0.1, or g_cross(0.5) < 0.5, in any class set; g_same as high as g_cross (validity at the
+     class level would not be about partners); g_cross flat for a close class set (that boundary has no gap).
+ (2) Per cell, predicted and judged invalid shares agree with median absolute error at most 0.03, and under half the
+     median absolute error of each baseline (crossing share x fitted scale; onset alone, fitted monotone curve).
+     Against: median error above 0.03, or at least half of either baseline's.
+ (3) At equal exact other-class weight chi the invalid share differs by less than a factor of 2 between list sizes
+     (same class set, samples pooled over onsets, chi bins with at least 30 samples and an invalid share of at least
+     0.05 in both lists).
+     Against: a ratio of 2 or more in any such bin.
+ (4) With 3000 per class and far-apart classes (Trouser/Bag) the mean exact chi is at most 0.05 at every useful onset
+     (an onset where at least 0.1 of outputs put weight 0.05 or more off their largest image). Shrinking the list or
+     choosing close classes raises chi and the invalid share together.
+     Against: mean chi above 0.05 at a useful onset for Trouser/Bag at 3000 per class; or, across the nine lists, a
+     rank correlation between mean chi and invalid share of zero or below at most useful onsets.

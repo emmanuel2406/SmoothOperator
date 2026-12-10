@@ -1,0 +1,183 @@
+Experiment A, image run (REFRAME_3_alignment.md, Section 7, item 5). Report written 2026-12-09 21:07.
+
+Written 2026-12-09 20:44, before any result of the image run existed.
+
+PREDICTIONS (fixed before any result of this run existed; each with what would count against it)
+ (1) Same-class blends at partner weight 0.5 are invalid in at most 0.1 of cases, and other-class blends in at least
+     0.5 (5a, 1000 per class, every class set).
+     Against: g_same(0.5) > 0.1, or g_cross(0.5) < 0.5, in any class set; g_same as high as g_cross (validity at the
+     class level would not be about partners); g_cross flat for a close class set (that boundary has no gap).
+ (2) Per cell, predicted and judged invalid shares agree with median absolute error at most 0.03, and under half the
+     median absolute error of each baseline (crossing share x fitted scale; onset alone, fitted monotone curve).
+     Against: median error above 0.03, or at least half of either baseline's.
+ (3) At equal exact other-class weight chi the invalid share differs by less than a factor of 2 between list sizes
+     (same class set, samples pooled over onsets, chi bins with at least 30 samples and an invalid share of at least
+     0.05 in both lists).
+     Against: a ratio of 2 or more in any such bin.
+ (4) With 3000 per class and far-apart classes (Trouser/Bag) the mean exact chi is at most 0.05 at every useful onset
+     (an onset where at least 0.1 of outputs put weight 0.05 or more off their largest image). Shrinking the list or
+     choosing close classes raises chi and the invalid share together.
+     Against: mean chi above 0.05 at a useful onset for Trouser/Bag at 3000 per class; or, across the nine lists, a
+     rank correlation between mean chi and invalid share of zero or below at most useful onsets.
+
+Settings: kappa 0.5, RHO 0.01, 100 steps per e-fold, judge threshold 0.8, 8 noise draws per start, starts = the 100-per-class list. Exact rule: g_cross(chi) where chi >= 0.01.
+
+== 5a. Blend curves: invalid share (source + validity) against partner weight; headline list 1000 per class
+   trouser_bag: judge held-out accuracy 0.9983
+     n= 100  same (median partner distance 9.51): 0.05:0.000 0.10:0.000 0.20:0.005 0.30:0.005 0.40:0.005 0.50:0.005
+     n= 100 cross (median partner distance 19.34): 0.05:0.000 0.10:0.000 0.20:0.005 0.30:0.025 0.40:0.090 0.50:0.165 0.60:0.325 0.70:0.765 0.80:0.960 0.90:0.995 1.00:0.995
+            source / validity at 0.5: same 0.005 / 0.000, cross 0.070 / 0.095
+     n=1000  same (median partner distance 7.91): 0.05:0.001 0.10:0.001 0.20:0.005 0.30:0.005 0.40:0.006 0.50:0.008
+     n=1000 cross (median partner distance 17.23): 0.05:0.001 0.10:0.001 0.20:0.008 0.30:0.015 0.40:0.025 0.50:0.050 0.60:0.128 0.70:0.362 0.80:0.558 0.90:0.610 1.00:0.814
+            source / validity at 0.5: same 0.004 / 0.004, cross 0.012 / 0.038
+     n=3000  same (median partner distance 7.20): 0.05:0.001 0.10:0.001 0.20:0.005 0.30:0.006 0.40:0.005 0.50:0.005
+     n=3000 cross (median partner distance 15.39): 0.05:0.001 0.10:0.003 0.20:0.011 0.30:0.016 0.40:0.023 0.50:0.047 0.60:0.089 0.70:0.170 0.80:0.232 0.90:0.289 1.00:0.304
+            source / validity at 0.5: same 0.002 / 0.003, cross 0.013 / 0.034
+     prediction (1) at 1000 per class: g_same(0.5) = 0.008 (<= 0.1?), g_cross(0.5) = 0.050 (>= 0.5?)
+   sneaker_boot: judge held-out accuracy 0.9650
+     n= 100  same (median partner distance 8.72): 0.05:0.000 0.10:0.010 0.20:0.015 0.30:0.030 0.40:0.035 0.50:0.040
+     n= 100 cross (median partner distance 12.61): 0.05:0.025 0.10:0.035 0.20:0.080 0.30:0.125 0.40:0.215 0.50:0.330 0.60:0.490 0.70:0.720 0.80:0.780 0.90:0.780 1.00:0.805
+            source / validity at 0.5: same 0.015 / 0.025, cross 0.120 / 0.210
+     n=1000  same (median partner distance 7.56): 0.05:0.004 0.10:0.010 0.20:0.022 0.30:0.032 0.40:0.040 0.50:0.042
+     n=1000 cross (median partner distance 10.64): 0.05:0.012 0.10:0.021 0.20:0.042 0.30:0.076 0.40:0.122 0.50:0.170 0.60:0.240 0.70:0.323 0.80:0.420 0.90:0.491 1.00:0.547
+            source / validity at 0.5: same 0.021 / 0.021, cross 0.055 / 0.115
+     n=3000  same (median partner distance 7.05): 0.05:0.005 0.10:0.014 0.20:0.023 0.30:0.034 0.40:0.039 0.50:0.046
+     n=3000 cross (median partner distance 10.07): 0.05:0.009 0.10:0.020 0.20:0.035 0.30:0.062 0.40:0.099 0.50:0.146 0.60:0.207 0.70:0.299 0.80:0.435 0.90:0.540 1.00:0.610
+            source / validity at 0.5: same 0.017 / 0.029, cross 0.043 / 0.103
+     prediction (1) at 1000 per class: g_same(0.5) = 0.042 (<= 0.1?), g_cross(0.5) = 0.170 (>= 0.5?)
+   pullover_coat: judge held-out accuracy 0.9017
+     n= 100  same (median partner distance 9.56): 0.05:0.015 0.10:0.030 0.20:0.080 0.30:0.120 0.40:0.155 0.50:0.165
+     n= 100 cross (median partner distance 10.63): 0.05:0.030 0.10:0.065 0.20:0.150 0.30:0.260 0.40:0.410 0.50:0.520 0.60:0.650 0.70:0.725 0.80:0.795 0.90:0.835 1.00:0.860
+            source / validity at 0.5: same 0.075 / 0.090, cross 0.295 / 0.225
+     n=1000  same (median partner distance 7.91): 0.05:0.011 0.10:0.025 0.20:0.054 0.30:0.079 0.40:0.103 0.50:0.129
+     n=1000 cross (median partner distance 9.11): 0.05:0.016 0.10:0.049 0.20:0.125 0.30:0.224 0.40:0.308 0.50:0.418 0.60:0.522 0.70:0.626 0.80:0.701 0.90:0.738 1.00:0.787
+            source / validity at 0.5: same 0.070 / 0.059, cross 0.225 / 0.193
+     n=3000  same (median partner distance 7.27): 0.05:0.011 0.10:0.026 0.20:0.056 0.30:0.083 0.40:0.108 0.50:0.125
+     n=3000 cross (median partner distance 8.69): 0.05:0.015 0.10:0.039 0.20:0.122 0.30:0.206 0.40:0.289 0.50:0.397 0.60:0.510 0.70:0.607 0.80:0.683 0.90:0.726 1.00:0.745
+            source / validity at 0.5: same 0.069 / 0.056, cross 0.182 / 0.215
+     prediction (1) at 1000 per class: g_same(0.5) = 0.129 (<= 0.1?), g_cross(0.5) = 0.418 (>= 0.5?)
+   (1) FAILS
+
+== 5b. Per cell (h = median nearest-neighbour half-distance of the 1000-per-class list)
+   trouser_bag: h = 3.951, onsets r0 = 0.079, 0.153, 0.295, 0.569, 1.098, 2.120, 4.093, 7.902
+   sneaker_boot: h = 3.754, onsets r0 = 0.075, 0.145, 0.280, 0.540, 1.043, 2.014, 3.888, 7.507
+   pullover_coat: h = 3.826, onsets r0 = 0.077, 0.148, 0.285, 0.551, 1.063, 2.053, 3.964, 7.653
+   set            n/class  r0/h    r0   invalid   src   val  cross  chi_hat   chi  beta  copy  switched  pred  pred_exact
+   trouser_bag       100  0.020  0.079  0.000  0.000 0.000  0.01  0.000  0.000 0.002 0.95   0.02   0.000  0.000
+   trouser_bag       100  0.039  0.153  0.000  0.000 0.000  0.01  0.000  0.000 0.004 0.86   0.05   0.000  0.000
+   trouser_bag       100  0.075  0.295  0.000  0.000 0.000  0.01  0.000  0.000 0.008 0.78   0.10   0.000  0.000
+   trouser_bag       100  0.144  0.569  0.000  0.000 0.000  0.01  0.000  0.000 0.020 0.68   0.19   0.000  0.000
+   trouser_bag       100  0.278  1.098  0.000  0.000 0.000  0.01  0.000  0.000 0.056 0.58   0.28   0.001  0.001
+   trouser_bag       100  0.537  2.120  0.001  0.001 0.001  0.02  0.002  0.001 0.143 0.43   0.36   0.003  0.002
+   trouser_bag       100  1.036  4.093  0.025  0.020 0.005  0.05  0.024  0.020 0.218 0.35   0.43   0.012  0.012
+   trouser_bag       100  2.000  7.902  0.144  0.134 0.009  0.19  0.136  0.134 0.151 0.56   0.66   0.085  0.099
+   trouser_bag      1000  0.020  0.079  0.000  0.000 0.000  0.00  0.000  0.000 0.002 0.92   0.03   0.000  0.000
+   trouser_bag      1000  0.039  0.153  0.000  0.000 0.000  0.00  0.000  0.000 0.005 0.83   0.07   0.000  0.000
+   trouser_bag      1000  0.075  0.295  0.000  0.000 0.000  0.00  0.000  0.000 0.012 0.73   0.14   0.000  0.000
+   trouser_bag      1000  0.144  0.569  0.000  0.000 0.000  0.00  0.000  0.000 0.034 0.62   0.25   0.001  0.001
+   trouser_bag      1000  0.278  1.098  0.000  0.000 0.000  0.00  0.000  0.000 0.102 0.47   0.34   0.002  0.002
+   trouser_bag      1000  0.537  2.120  0.003  0.001 0.001  0.01  0.003  0.002 0.220 0.28   0.38   0.005  0.004
+   trouser_bag      1000  1.036  4.093  0.036  0.024 0.012  0.05  0.031  0.028 0.264 0.27   0.48   0.021  0.022
+   trouser_bag      1000  2.000  7.902  0.164  0.146 0.018  0.21  0.158  0.155 0.161 0.52   0.76   0.101  0.119
+   trouser_bag      3000  0.020  0.079  0.000  0.000 0.000  0.00  0.000  0.000 0.003 0.92   0.04   0.000  0.000
+   trouser_bag      3000  0.039  0.153  0.000  0.000 0.000  0.00  0.000  0.000 0.006 0.81   0.10   0.000  0.000
+   trouser_bag      3000  0.075  0.295  0.000  0.000 0.000  0.00  0.000  0.000 0.014 0.70   0.17   0.000  0.000
+   trouser_bag      3000  0.144  0.569  0.000  0.000 0.000  0.00  0.000  0.000 0.041 0.58   0.28   0.001  0.001
+   trouser_bag      3000  0.278  1.098  0.000  0.000 0.000  0.00  0.000  0.000 0.126 0.42   0.38   0.003  0.002
+   trouser_bag      3000  0.537  2.120  0.003  0.001 0.002  0.01  0.002  0.002 0.254 0.22   0.38   0.005  0.005
+   trouser_bag      3000  1.036  4.093  0.039  0.031 0.008  0.05  0.035  0.033 0.280 0.25   0.49   0.023  0.024
+   trouser_bag      3000  2.000  7.902  0.177  0.156 0.021  0.21  0.167  0.167 0.172 0.49   0.77   0.109  0.126
+   sneaker_boot      100  0.020  0.075  0.002  0.000 0.002  0.06  0.000  0.000 0.002 0.96   0.03   0.000  0.000
+   sneaker_boot      100  0.039  0.145  0.002  0.000 0.002  0.06  0.000  0.000 0.003 0.86   0.07   0.000  0.000
+   sneaker_boot      100  0.075  0.280  0.002  0.000 0.002  0.06  0.000  0.000 0.008 0.77   0.12   0.001  0.001
+   sneaker_boot      100  0.144  0.540  0.003  0.000 0.003  0.06  0.002  0.001 0.019 0.67   0.20   0.002  0.002
+   sneaker_boot      100  0.278  1.043  0.009  0.001 0.009  0.07  0.006  0.003 0.053 0.55   0.31   0.008  0.006
+   sneaker_boot      100  0.537  2.014  0.037  0.014 0.024  0.10  0.025  0.020 0.166 0.37   0.36   0.025  0.021
+   sneaker_boot      100  1.036  3.888  0.141  0.093 0.048  0.19  0.106  0.101 0.252 0.27   0.39   0.068  0.066
+   sneaker_boot      100  2.000  7.507  0.261  0.224 0.036  0.33  0.232  0.229 0.149 0.55   0.71   0.127  0.129
+   sneaker_boot     1000  0.020  0.075  0.002  0.000 0.002  0.05  0.000  0.000 0.002 0.94   0.04   0.000  0.000
+   sneaker_boot     1000  0.039  0.145  0.002  0.000 0.002  0.05  0.000  0.000 0.005 0.82   0.08   0.000  0.000
+   sneaker_boot     1000  0.075  0.280  0.004  0.001 0.003  0.05  0.000  0.000 0.010 0.72   0.14   0.001  0.001
+   sneaker_boot     1000  0.144  0.540  0.006  0.001 0.005  0.05  0.002  0.001 0.026 0.62   0.26   0.004  0.003
+   sneaker_boot     1000  0.278  1.043  0.014  0.003 0.011  0.05  0.006  0.004 0.087 0.46   0.37   0.012  0.009
+   sneaker_boot     1000  0.537  2.014  0.052  0.027 0.025  0.09  0.035  0.030 0.250 0.23   0.34   0.038  0.033
+   sneaker_boot     1000  1.036  3.888  0.164  0.119 0.045  0.19  0.127  0.126 0.296 0.20   0.43   0.084  0.083
+   sneaker_boot     1000  2.000  7.507  0.286  0.244 0.043  0.34  0.251  0.248 0.169 0.49   0.75   0.140  0.142
+   sneaker_boot     3000  0.020  0.075  0.002  0.000 0.002  0.05  0.000  0.000 0.002 0.92   0.05   0.000  0.000
+   sneaker_boot     3000  0.039  0.145  0.002  0.000 0.002  0.05  0.000  0.000 0.005 0.81   0.09   0.001  0.000
+   sneaker_boot     3000  0.075  0.280  0.005  0.001 0.004  0.05  0.001  0.000 0.012 0.69   0.18   0.001  0.001
+   sneaker_boot     3000  0.144  0.540  0.007  0.002 0.006  0.05  0.002  0.001 0.032 0.59   0.30   0.004  0.003
+   sneaker_boot     3000  0.278  1.043  0.016  0.004 0.012  0.05  0.007  0.005 0.107 0.40   0.38   0.015  0.012
+   sneaker_boot     3000  0.537  2.014  0.067  0.033 0.034  0.09  0.044  0.041 0.286 0.18   0.30   0.045  0.041
+   sneaker_boot     3000  1.036  3.888  0.171  0.126 0.045  0.20  0.133  0.134 0.308 0.18   0.46   0.089  0.088
+   sneaker_boot     3000  2.000  7.507  0.289  0.240 0.049  0.32  0.242  0.235 0.162 0.52   0.79   0.136  0.134
+   pullover_coat     100  0.020  0.077  0.007  0.001 0.006  0.29  0.000  0.000 0.002 0.96   0.03   0.000  0.000
+   pullover_coat     100  0.039  0.148  0.007  0.001 0.006  0.29  0.001  0.001 0.004 0.87   0.06   0.001  0.001
+   pullover_coat     100  0.075  0.285  0.009  0.003 0.007  0.28  0.002  0.002 0.008 0.75   0.11   0.002  0.002
+   pullover_coat     100  0.144  0.551  0.014  0.005 0.009  0.29  0.006  0.005 0.018 0.66   0.19   0.006  0.005
+   pullover_coat     100  0.278  1.063  0.031  0.015 0.016  0.29  0.018  0.013 0.051 0.55   0.29   0.022  0.017
+   pullover_coat     100  0.537  2.053  0.102  0.049 0.052  0.33  0.069  0.057 0.157 0.37   0.37   0.083  0.070
+   pullover_coat     100  1.036  3.964  0.318  0.219 0.099  0.47  0.242  0.231 0.262 0.24   0.39   0.234  0.219
+   pullover_coat     100  2.000  7.653  0.489  0.396 0.092  0.62  0.419  0.413 0.157 0.51   0.70   0.357  0.344
+   pullover_coat    1000  0.020  0.077  0.007  0.001 0.006  0.22  0.001  0.001 0.002 0.94   0.04   0.001  0.000
+   pullover_coat    1000  0.039  0.148  0.007  0.001 0.007  0.23  0.001  0.001 0.004 0.83   0.08   0.001  0.001
+   pullover_coat    1000  0.075  0.285  0.009  0.001 0.007  0.23  0.003  0.002 0.010 0.72   0.13   0.003  0.003
+   pullover_coat    1000  0.144  0.551  0.014  0.004 0.011  0.23  0.008  0.006 0.026 0.62   0.26   0.010  0.008
+   pullover_coat    1000  0.278  1.063  0.043  0.018 0.024  0.24  0.025  0.019 0.082 0.46   0.38   0.037  0.028
+   pullover_coat    1000  0.537  2.053  0.154  0.089 0.065  0.30  0.105  0.092 0.243 0.24   0.35   0.131  0.116
+   pullover_coat    1000  1.036  3.964  0.394  0.287 0.106  0.49  0.305  0.297 0.304 0.18   0.43   0.290  0.276
+   pullover_coat    1000  2.000  7.653  0.535  0.445 0.090  0.63  0.424  0.417 0.184 0.46   0.77   0.366  0.350
+   pullover_coat    3000  0.020  0.077  0.007  0.001 0.006  0.19  0.001  0.000 0.002 0.93   0.05   0.001  0.001
+   pullover_coat    3000  0.039  0.148  0.007  0.001 0.006  0.19  0.001  0.001 0.005 0.81   0.09   0.001  0.001
+   pullover_coat    3000  0.075  0.285  0.008  0.001 0.007  0.19  0.003  0.002 0.012 0.71   0.17   0.004  0.003
+   pullover_coat    3000  0.144  0.551  0.017  0.003 0.014  0.19  0.007  0.006 0.031 0.59   0.28   0.012  0.009
+   pullover_coat    3000  0.278  1.063  0.045  0.018 0.027  0.20  0.026  0.020 0.105 0.42   0.37   0.045  0.036
+   pullover_coat    3000  0.537  2.053  0.177  0.110 0.068  0.28  0.124  0.116 0.280 0.18   0.32   0.155  0.141
+   pullover_coat    3000  1.036  3.964  0.412  0.313 0.099  0.50  0.328  0.323 0.313 0.17   0.47   0.310  0.298
+   pullover_coat    3000  2.000  7.653  0.520  0.421 0.099  0.62  0.431  0.432 0.197 0.43   0.78   0.373  0.363
+
+== The test over 72 cells: absolute error of the predicted invalid share
+   predictor (onset pair, held fixed)     median 0.0048   largest 0.1690
+   predictor with the exact weight        median 0.0063   largest 0.1852
+   crossing share x 0.597 (fitted)        median 0.0276   largest 0.1671
+   onset alone, monotone fit              median 0.0042   largest 0.2083
+   (2) FAILS: median 0.0048 (<= 0.03?), half the baselines' 0.0138 and 0.0021
+       with the exact weight: median 0.0063, against half the baselines' 0.0138 and 0.0021
+
+== Predicted against exact other-class weight, all samples
+   pair never changed     80949 samples: mean |chi_hat - chi| 0.0001, correlation 1.000
+   pair changed           34251 samples: mean |chi_hat - chi| 0.0320, correlation 0.940
+
+== Prediction (3): invalid share at equal exact chi, between list sizes (pooled over onsets)
+   trouser_bag    chi in [0.01, 0.05): n=100: 0.000 (12), n=1000: 0.000 (15), n=3000: 0.000 (7)
+   trouser_bag    chi in [0.05, 0.15): n=100: 0.000 (8), n=1000: 0.000 (8), n=3000: 0.000 (5)
+   trouser_bag    chi in [0.15, 0.30): n=100: 0.182 (11), n=1000: 0.375 (8), n=3000: 0.400 (5)
+   trouser_bag    chi in [0.30, 0.50): n=100: 0.705 (44), n=1000: 0.533 (30), n=3000: 0.484 (31)   ratio 1.46
+   trouser_bag    chi in [0.50, 0.80): n=100: 0.727 (44), n=1000: 0.650 (40), n=3000: 0.679 (53)   ratio 1.12
+   trouser_bag    chi in [0.80, 1.00): n=100: 0.995 (203), n=1000: 0.985 (260), n=3000: 0.975 (276)   ratio 1.02
+   sneaker_boot   chi in [0.01, 0.05): n=100: 0.010 (97), n=1000: 0.035 (86), n=3000: 0.062 (80)
+   sneaker_boot   chi in [0.05, 0.15): n=100: 0.108 (65), n=1000: 0.163 (43), n=3000: 0.140 (50)   ratio 1.51
+   sneaker_boot   chi in [0.15, 0.30): n=100: 0.265 (49), n=1000: 0.465 (43), n=3000: 0.404 (47)   ratio 1.75
+   sneaker_boot   chi in [0.30, 0.50): n=100: 0.636 (154), n=1000: 0.544 (136), n=3000: 0.566 (145)   ratio 1.17
+   sneaker_boot   chi in [0.50, 0.80): n=100: 0.781 (105), n=1000: 0.701 (134), n=3000: 0.669 (145)   ratio 1.17
+   sneaker_boot   chi in [0.80, 1.00): n=100: 0.927 (425), n=1000: 0.929 (507), n=3000: 0.945 (508)   ratio 1.02
+   pullover_coat  chi in [0.01, 0.05): n=100: 0.046 (368), n=1000: 0.041 (365), n=3000: 0.047 (295)
+   pullover_coat  chi in [0.05, 0.15): n=100: 0.146 (253), n=1000: 0.161 (249), n=3000: 0.197 (188)   ratio 1.35
+   pullover_coat  chi in [0.15, 0.30): n=100: 0.363 (226), n=1000: 0.335 (185), n=3000: 0.353 (150)   ratio 1.08
+   pullover_coat  chi in [0.30, 0.50): n=100: 0.508 (356), n=1000: 0.589 (428), n=3000: 0.575 (464)   ratio 1.16
+   pullover_coat  chi in [0.50, 0.80): n=100: 0.694 (291), n=1000: 0.733 (341), n=3000: 0.771 (336)   ratio 1.11
+   pullover_coat  chi in [0.80, 1.00): n=100: 0.866 (756), n=1000: 0.864 (888), n=3000: 0.839 (994)   ratio 1.03
+   (3) holds: largest ratio 1.75
+
+== Prediction (4): mean exact chi and invalid share per list, at useful onsets
+   onset 0 (not useful; rank corr 0.87): trouser_/100: 0.000,0.000  trouser_/1000: 0.000,0.000  trouser_/3000: 0.000,0.000  sneaker_/100: 0.000,0.002  sneaker_/1000: 0.000,0.002  sneaker_/3000: 0.000,0.002  pullover/100: 0.000,0.007  pullover/1000: 0.001,0.007  pullover/3000: 0.000,0.007
+   onset 1 (not useful; rank corr 0.87): trouser_/100: 0.000,0.000  trouser_/1000: 0.000,0.000  trouser_/3000: 0.000,0.000  sneaker_/100: 0.000,0.002  sneaker_/1000: 0.000,0.002  sneaker_/3000: 0.000,0.002  pullover/100: 0.001,0.007  pullover/1000: 0.001,0.007  pullover/3000: 0.001,0.007
+   onset 2 (not useful; rank corr 0.87): trouser_/100: 0.000,0.000  trouser_/1000: 0.000,0.000  trouser_/3000: 0.000,0.000  sneaker_/100: 0.000,0.002  sneaker_/1000: 0.000,0.004  sneaker_/3000: 0.000,0.005  pullover/100: 0.002,0.009  pullover/1000: 0.002,0.009  pullover/3000: 0.002,0.008
+   onset 3 (useful; rank corr 0.88): trouser_/100: 0.000,0.000  trouser_/1000: 0.000,0.000  trouser_/3000: 0.000,0.000  sneaker_/100: 0.001,0.003  sneaker_/1000: 0.001,0.006  sneaker_/3000: 0.001,0.007  pullover/100: 0.005,0.014  pullover/1000: 0.006,0.014  pullover/3000: 0.006,0.017
+   onset 4 (useful; rank corr 0.93): trouser_/100: 0.000,0.000  trouser_/1000: 0.000,0.000  trouser_/3000: 0.000,0.000  sneaker_/100: 0.003,0.009  sneaker_/1000: 0.004,0.014  sneaker_/3000: 0.005,0.016  pullover/100: 0.013,0.031  pullover/1000: 0.019,0.043  pullover/3000: 0.020,0.045
+   onset 5 (useful; rank corr 0.98): trouser_/100: 0.001,0.001  trouser_/1000: 0.002,0.003  trouser_/3000: 0.002,0.003  sneaker_/100: 0.020,0.037  sneaker_/1000: 0.030,0.052  sneaker_/3000: 0.041,0.067  pullover/100: 0.057,0.102  pullover/1000: 0.092,0.154  pullover/3000: 0.116,0.177
+   onset 6 (useful; rank corr 1.00): trouser_/100: 0.020,0.025  trouser_/1000: 0.028,0.036  trouser_/3000: 0.033,0.039  sneaker_/100: 0.101,0.141  sneaker_/1000: 0.126,0.164  sneaker_/3000: 0.134,0.171  pullover/100: 0.231,0.318  pullover/1000: 0.297,0.394  pullover/3000: 0.323,0.412
+   onset 7 (useful; rank corr 0.97): trouser_/100: 0.134,0.144  trouser_/1000: 0.155,0.164  trouser_/3000: 0.167,0.177  sneaker_/100: 0.229,0.261  sneaker_/1000: 0.248,0.286  sneaker_/3000: 0.235,0.289  pullover/100: 0.413,0.489  pullover/1000: 0.417,0.535  pullover/3000: 0.432,0.520
+   (4) FAILS
+
+== Label-tracking identity on every run: largest |a0 x0 + W Y - x| = 2.28e-05

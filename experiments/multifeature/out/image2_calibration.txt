@@ -1,0 +1,105 @@
+Calibration: image_confirm.py's report on the FIRST image run's cells (2026-12-09 21:20). The pass marks of out/image2_predictions.txt were set from this; it is not evidence for them.
+
+== Blends at 1000 per class (or the list given): invalid share by partner and partner weight
+   trouser_bag: judge held-out accuracy 0.9983; median distance to nearest same-class 7.91, other-class 17.23 (ratio 2.18)
+      nearest same-class   0.25: 0.005  0.5: 0.008  0.75: 0.007  1.0: 0.009
+      nearest other-class  0.25: 0.011  0.5: 0.050  0.75: 0.487  1.0: 0.814
+      random other-class   0.25: 0.098  0.5: 0.643  0.75: 0.986  1.0: 0.993
+      nearest other-class partners: 5 images serve 0.75 of the starts; the judge puts 0.547 of them in their labelled class (0.993 over the list)
+   sneaker_boot: judge held-out accuracy 0.9650; median distance to nearest same-class 7.56, other-class 10.64 (ratio 1.41)
+      nearest same-class   0.25: 0.030  0.5: 0.042  0.75: 0.055  1.0: 0.060
+      nearest other-class  0.25: 0.057  0.5: 0.170  0.75: 0.379  1.0: 0.547
+      random other-class   0.25: 0.277  0.5: 0.613  0.75: 0.899  1.0: 0.952
+      nearest other-class partners: 5 images serve 0.40 of the starts; the judge puts 0.328 of them in their labelled class (0.969 over the list)
+   pullover_coat: judge held-out accuracy 0.9017; median distance to nearest same-class 7.91, other-class 9.11 (ratio 1.15)
+      nearest same-class   0.25: 0.066  0.5: 0.129  0.75: 0.157  1.0: 0.178
+      nearest other-class  0.25: 0.176  0.5: 0.418  0.75: 0.661  1.0: 0.787
+      random other-class   0.25: 0.279  0.5: 0.628  0.75: 0.857  1.0: 0.896
+      nearest other-class partners: 5 images serve 0.08 of the starts; the judge puts 0.689 of them in their labelled class (0.911 over the list)
+
+== Cells (h = median nearest-neighbour half-distance of the 1000-per-class list)
+   set            n/class  r0/h    r0   invalid   src    val   chi_hat   chi    beta  |chi_hat - invalid|
+   trouser_bag      100  0.020  0.079  0.000  0.000  0.000   0.000  0.000  0.002   0.000
+   trouser_bag      100  0.039  0.153  0.000  0.000  0.000   0.000  0.000  0.004   0.000
+   trouser_bag      100  0.075  0.295  0.000  0.000  0.000   0.000  0.000  0.008   0.000
+   trouser_bag      100  0.144  0.569  0.000  0.000  0.000   0.000  0.000  0.020   0.000
+   trouser_bag      100  0.278  1.098  0.000  0.000  0.000   0.000  0.000  0.056   0.000
+   trouser_bag      100  0.537  2.120  0.001  0.001  0.001   0.002  0.001  0.143   0.001
+   trouser_bag      100  1.036  4.093  0.025  0.020  0.005   0.024  0.020  0.218   0.001
+   trouser_bag      100  2.000  7.902  0.144  0.134  0.009   0.136  0.134  0.151   0.008
+   trouser_bag     1000  0.020  0.079  0.000  0.000  0.000   0.000  0.000  0.002   0.000
+   trouser_bag     1000  0.039  0.153  0.000  0.000  0.000   0.000  0.000  0.005   0.000
+   trouser_bag     1000  0.075  0.295  0.000  0.000  0.000   0.000  0.000  0.012   0.000
+   trouser_bag     1000  0.144  0.569  0.000  0.000  0.000   0.000  0.000  0.034   0.000
+   trouser_bag     1000  0.278  1.098  0.000  0.000  0.000   0.000  0.000  0.102   0.000
+   trouser_bag     1000  0.537  2.120  0.003  0.001  0.001   0.003  0.002  0.220   0.001
+   trouser_bag     1000  1.036  4.093  0.036  0.024  0.012   0.031  0.028  0.264   0.005
+   trouser_bag     1000  2.000  7.902  0.164  0.146  0.018   0.158  0.155  0.161   0.006
+   trouser_bag     3000  0.020  0.079  0.000  0.000  0.000   0.000  0.000  0.003   0.000
+   trouser_bag     3000  0.039  0.153  0.000  0.000  0.000   0.000  0.000  0.006   0.000
+   trouser_bag     3000  0.075  0.295  0.000  0.000  0.000   0.000  0.000  0.014   0.000
+   trouser_bag     3000  0.144  0.569  0.000  0.000  0.000   0.000  0.000  0.041   0.000
+   trouser_bag     3000  0.278  1.098  0.000  0.000  0.000   0.000  0.000  0.126   0.000
+   trouser_bag     3000  0.537  2.120  0.003  0.001  0.002   0.002  0.002  0.254   0.000
+   trouser_bag     3000  1.036  4.093  0.039  0.031  0.008   0.035  0.033  0.280   0.005
+   trouser_bag     3000  2.000  7.902  0.177  0.156  0.021   0.167  0.167  0.172   0.010
+   sneaker_boot     100  0.020  0.075  0.002  0.000  0.002   0.000  0.000  0.002   0.002
+   sneaker_boot     100  0.039  0.145  0.002  0.000  0.002   0.000  0.000  0.003   0.002
+   sneaker_boot     100  0.075  0.280  0.002  0.000  0.002   0.000  0.000  0.008   0.001
+   sneaker_boot     100  0.144  0.540  0.003  0.000  0.003   0.002  0.001  0.019   0.001
+   sneaker_boot     100  0.278  1.043  0.009  0.001  0.009   0.006  0.003  0.053   0.004
+   sneaker_boot     100  0.537  2.014  0.037  0.014  0.024   0.025  0.020  0.166   0.012
+   sneaker_boot     100  1.036  3.888  0.141  0.093  0.048   0.106  0.101  0.252   0.035
+   sneaker_boot     100  2.000  7.507  0.261  0.224  0.036   0.232  0.229  0.149   0.028
+   sneaker_boot    1000  0.020  0.075  0.002  0.000  0.002   0.000  0.000  0.002   0.002
+   sneaker_boot    1000  0.039  0.145  0.002  0.000  0.002   0.000  0.000  0.005   0.002
+   sneaker_boot    1000  0.075  0.280  0.004  0.001  0.003   0.000  0.000  0.010   0.004
+   sneaker_boot    1000  0.144  0.540  0.006  0.001  0.005   0.002  0.001  0.026   0.005
+   sneaker_boot    1000  0.278  1.043  0.014  0.003  0.011   0.006  0.004  0.087   0.008
+   sneaker_boot    1000  0.537  2.014  0.052  0.027  0.025   0.035  0.030  0.250   0.017
+   sneaker_boot    1000  1.036  3.888  0.164  0.119  0.045   0.127  0.126  0.296   0.037
+   sneaker_boot    1000  2.000  7.507  0.286  0.244  0.043   0.251  0.248  0.169   0.035
+   sneaker_boot    3000  0.020  0.075  0.002  0.000  0.002   0.000  0.000  0.002   0.002
+   sneaker_boot    3000  0.039  0.145  0.002  0.000  0.002   0.000  0.000  0.005   0.002
+   sneaker_boot    3000  0.075  0.280  0.005  0.001  0.004   0.001  0.000  0.012   0.004
+   sneaker_boot    3000  0.144  0.540  0.007  0.002  0.006   0.002  0.001  0.032   0.006
+   sneaker_boot    3000  0.278  1.043  0.016  0.004  0.012   0.007  0.005  0.107   0.009
+   sneaker_boot    3000  0.537  2.014  0.067  0.033  0.034   0.044  0.041  0.286   0.022
+   sneaker_boot    3000  1.036  3.888  0.171  0.126  0.045   0.133  0.134  0.308   0.038
+   sneaker_boot    3000  2.000  7.507  0.289  0.240  0.049   0.242  0.235  0.162   0.048
+   pullover_coat    100  0.020  0.077  0.007  0.001  0.006   0.000  0.000  0.002   0.007
+   pullover_coat    100  0.039  0.148  0.007  0.001  0.006   0.001  0.001  0.004   0.007
+   pullover_coat    100  0.075  0.285  0.009  0.003  0.007   0.002  0.002  0.008   0.007
+   pullover_coat    100  0.144  0.551  0.014  0.005  0.009   0.006  0.005  0.018   0.009
+   pullover_coat    100  0.278  1.063  0.031  0.015  0.016   0.018  0.013  0.051   0.013
+   pullover_coat    100  0.537  2.053  0.102  0.049  0.052   0.069  0.057  0.157   0.033
+   pullover_coat    100  1.036  3.964  0.318  0.219  0.099   0.242  0.231  0.262   0.076
+   pullover_coat    100  2.000  7.653  0.489  0.396  0.092   0.419  0.413  0.157   0.069
+   pullover_coat   1000  0.020  0.077  0.007  0.001  0.006   0.001  0.001  0.002   0.006
+   pullover_coat   1000  0.039  0.148  0.007  0.001  0.007   0.001  0.001  0.004   0.006
+   pullover_coat   1000  0.075  0.285  0.009  0.001  0.007   0.003  0.002  0.010   0.006
+   pullover_coat   1000  0.144  0.551  0.014  0.004  0.011   0.008  0.006  0.026   0.007
+   pullover_coat   1000  0.278  1.063  0.043  0.018  0.024   0.025  0.019  0.082   0.017
+   pullover_coat   1000  0.537  2.053  0.154  0.089  0.065   0.105  0.092  0.243   0.049
+   pullover_coat   1000  1.036  3.964  0.394  0.287  0.106   0.305  0.297  0.304   0.089
+   pullover_coat   1000  2.000  7.653  0.535  0.445  0.090   0.424  0.417  0.184   0.111
+   pullover_coat   3000  0.020  0.077  0.007  0.001  0.006   0.001  0.000  0.002   0.006
+   pullover_coat   3000  0.039  0.148  0.007  0.001  0.006   0.001  0.001  0.005   0.006
+   pullover_coat   3000  0.075  0.285  0.008  0.001  0.007   0.003  0.002  0.012   0.006
+   pullover_coat   3000  0.144  0.551  0.017  0.003  0.014   0.007  0.006  0.031   0.010
+   pullover_coat   3000  0.278  1.063  0.045  0.018  0.027   0.026  0.020  0.105   0.019
+   pullover_coat   3000  0.537  2.053  0.177  0.110  0.068   0.124  0.116  0.280   0.053
+   pullover_coat   3000  1.036  3.964  0.412  0.313  0.099   0.328  0.323  0.313   0.085
+   pullover_coat   3000  2.000  7.653  0.520  0.421  0.099   0.431  0.432  0.197   0.089
+
+== The predictions
+   (C1) HOLDS: trouser_bag: random other 0.643, same 0.008; sneaker_boot: random other 0.613, same 0.042; pullover_coat: random other 0.628, same 0.129
+   (C2) HOLDS: 27 active cells; median error predictor (mean chi_hat, nothing fitted) 0.0332, crossing share x fitted scale 0.0496, onset alone, fitted monotone curve 0.0805
+   (C3) HOLDS: within 0.03 in 1.000 of 72 cells; largest 0.0233
+   (C4) HOLDS: invalid at 3000 minus at 100 per class: trouser_bag onset 6: +0.014, trouser_bag onset 7: +0.033, sneaker_boot onset 6: +0.031, sneaker_boot onset 7: +0.029, pullover_coat onset 6: +0.094, pullover_coat onset 7: +0.031
+   (C5) HOLDS: pairs from far to close: trouser_bag (ratio 2.18), sneaker_boot (ratio 1.41), pullover_coat (ratio 1.15); invalid share onset 6: 0.036, 0.164, 0.394; onset 7: 0.164, 0.286, 0.535
+
+== Absolute error of the predicted invalid share, all cells / active cells
+   predictor (mean chi_hat, nothing fitted)   median 0.0059, largest 0.1115  /  median 0.0332, mean 0.0375, largest 0.1115
+   crossing share x fitted scale              median 0.0276, largest 0.1671  /  median 0.0496, mean 0.0618, largest 0.1615
+   onset alone, fitted monotone curve         median 0.0042, largest 0.2083  /  median 0.0805, mean 0.0873, largest 0.2083

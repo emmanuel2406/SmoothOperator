@@ -1,0 +1,23 @@
+Written 2026-12-09 21:22, before any result of the confirmation run existed.
+
+PREDICTIONS for the image confirmation run (fixed before any result of this run existed; pass marks set from the
+first run, out/image2_calibration.txt; class pairs Sandal/Dress, T-shirt/Dress, T-shirt/Shirt, none used before)
+ (C1) Blends. At 1000 per class, a half blend of an image with a RANDOM other-class image is invalid in at least 0.5
+      of cases, and at least twice as often as a half blend with its nearest same-class image, in every class pair.
+      Against: under 0.5, or under twice the same-class share, in any pair.
+ (C2) The predictor. Predicted invalid share of a cell = mean over its samples of chi_hat, the weight on other-class
+      images of the nearest pair at the noised start, held fixed. No fitted number. Over the active cells (invalid
+      share at least 0.02) its median absolute error is at most 0.05 and below that of each baseline on the same
+      cells. Baselines, both fitted on this run's own cells: the share of onset pairs that contain another class
+      times a fitted scale; the onset alone through a fitted monotone curve.
+      Against: median error above 0.05, or not below either baseline's. Undecided under 15 active cells.
+ (C3) Class changes are the other-class weight. Over all cells, the share of outputs whose judged class changed is
+      within 0.03 of mean chi_hat in at least 0.9 of the cells, and within 0.06 in every cell.
+      Against: either fails.
+ (C4) More examples do not make blending safer. At each of the last two onsets and in every class pair, the invalid
+      share at 3000 per class is not more than 0.02 below the invalid share at 100 per class.
+      Against: lower by more than 0.02 in any pair at either onset.
+ (C5) Closeness of the classes orders the pairs. Closeness = median distance to the nearest other-class image over
+      median distance to the nearest same-class image, at 1000 per class. At each of the last two onsets (1000 per
+      class) the pair with the smaller ratio has the larger invalid share, for all three pairs.
+      Against: the order is broken at either onset.

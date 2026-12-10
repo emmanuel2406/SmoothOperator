@@ -1,0 +1,320 @@
+
+################ RUN 1
+A. C3 (|src - chi_hat| <= 0.03):
+   all cells            n=72 within 0.03: 1.000  largest 0.0233  signed mean (chi_hat-src) +0.0039
+   active (inv>=0.02)   n=27 within 0.03: 1.000  largest 0.0233  signed mean (chi_hat-src) +0.0092
+   inactive             n=45 within 0.03: 1.000  largest 0.0049  signed mean (chi_hat-src) +0.0007
+   src>=0.02            n=23 within 0.03: 1.000  largest 0.0233  signed mean (chi_hat-src) +0.0095
+   last 3 onsets        n=27 within 0.03: 1.000  largest 0.0233  signed mean (chi_hat-src) +0.0087
+   trouser_bag    judge acc 0.998: cells src>=0.02: 6, fails 0, src/chi median 0.950, src/chi_hat median 0.912
+   sneaker_boot   judge acc 0.965: cells src>=0.02: 8, fails 0, src/chi median 0.947, src/chi_hat median 0.944
+   pullover_coat  judge acc 0.902: cells src>=0.02: 9, fails 0, src/chi median 0.960, src/chi_hat median 0.943
+B. C2: median / mean abs error; target = invalid, by active threshold
+   active >= 0.00 (72 cells): chi_hat (no fit) 0.006/0.016; exact chi 0.006/0.018; cross x scale, pooled 0.028/0.051; onset iso, pooled 0.004/0.038; cross x scale, per pair 0.031/0.048; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.028/0.055; onset iso, leave-pair-out 0.013/0.074
+   active >= 0.01 (32 cells): chi_hat (no fit) 0.020/0.033; exact chi 0.025/0.037; cross x scale, pooled 0.052/0.065; onset iso, pooled 0.024/0.074; cross x scale, per pair 0.029/0.057; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.044/0.063; onset iso, leave-pair-out 0.065/0.142
+   active >= 0.02 (27 cells): chi_hat (no fit) 0.033/0.038; exact chi 0.037/0.042; cross x scale, pooled 0.050/0.062; onset iso, pooled 0.081/0.087; cross x scale, per pair 0.022/0.053; onset iso, per pair 0.000/0.001; cross x scale, leave-pair-out 0.042/0.056; onset iso, leave-pair-out 0.127/0.166
+   active >= 0.05 (20 cells): chi_hat (no fit) 0.038/0.047; exact chi 0.042/0.052; cross x scale, pooled 0.052/0.066; onset iso, pooled 0.092/0.089; cross x scale, per pair 0.020/0.054; onset iso, per pair 0.000/0.001; cross x scale, leave-pair-out 0.044/0.052; onset iso, leave-pair-out 0.139/0.174
+   active >= 0.10 (18 cells): chi_hat (no fit) 0.043/0.050; exact chi 0.050/0.055; cross x scale, pooled 0.057/0.072; onset iso, pooled 0.109/0.099; cross x scale, per pair 0.027/0.059; onset iso, per pair 0.000/0.001; cross x scale, leave-pair-out 0.049/0.056; onset iso, leave-pair-out 0.186/0.192
+   signed (inv - chi_hat) on active: min +0.001, median +0.033, max +0.111; share positive 1.00
+   target = src on active: chi_hat median err 0.010, signed median +0.008
+   trouser_bag    active  6: chi_hat med err 0.005; inv-chi_hat mean +0.006; val mean 0.012; chi_hat-src mean +0.006
+   sneaker_boot   active  9: chi_hat med err 0.035; inv-chi_hat mean +0.030; val mean 0.039; chi_hat-src mean +0.008
+   pullover_coat  active 12: chi_hat med err 0.061; inv-chi_hat mean +0.059; val mean 0.070; chi_hat-src mean +0.011
+   trouser_bag    floor (onset 0): inv 0.000, 0.000, 0.000
+   sneaker_boot   floor (onset 0): inv 0.002, 0.002, 0.002
+   pullover_coat  floor (onset 0): inv 0.007, 0.007, 0.007
+C. per sample, pooled over sizes and onsets: share / src / val by exact chi bin
+   trouser_bag: [0.00,0.01) n=37340 src 0.00 val 0.00 | [0.01,0.10) n=47 src 0.00 val 0.00 | [0.10,0.30) n=32 src 0.03 val 0.19 | [0.30,0.50) n=105 src 0.33 val 0.26 | [0.50,0.70) n=129 src 0.43 val 0.25 | [0.70,0.90) n=13 src 0.69 val 0.15 | [0.90,1.00) n=734 src 0.95 val 0.04
+      of all src: chi<0.01 0.03, mid 0.12, chi>=0.9 0.84;  of all val: chi<0.01 0.23, 0.01-0.1 0.00, mid 0.54, chi>=0.9 0.23
+      chi<0.01, by same-class blend weight beta: beta[0.00,0.01) n=22462 val 0.001 src 0.000 | beta[0.01,0.10) n=5401 val 0.000 src 0.000 | beta[0.10,0.30) n=3687 val 0.001 src 0.002 | beta[0.30,0.51) n=5790 val 0.001 src 0.002
+      mean chi 0.0226; share of chi mass from chi>=0.9: 0.84, from 0.1-0.9: 0.15
+   sneaker_boot: [0.00,0.01) n=35581 src 0.01 val 0.01 | [0.01,0.10) n=361 src 0.01 val 0.04 | [0.10,0.30) n=199 src 0.11 val 0.21 | [0.30,0.50) n=435 src 0.30 val 0.29 | [0.50,0.70) n=363 src 0.47 val 0.24 | [0.70,0.90) n=43 src 0.70 val 0.12 | [0.90,1.00) n=1418 src 0.90 val 0.04
+      of all src: chi<0.01 0.10, mid 0.19, chi>=0.9 0.70;  of all val: chi<0.01 0.51, 0.01-0.1 0.02, mid 0.39, chi>=0.9 0.08
+      chi<0.01, by same-class blend weight beta: beta[0.00,0.01) n=21422 val 0.005 src 0.003 | beta[0.01,0.10) n=5359 val 0.007 src 0.002 | beta[0.10,0.30) n=3488 val 0.018 src 0.010 | beta[0.30,0.51) n=5312 val 0.025 src 0.013
+      mean chi 0.0492; share of chi mass from chi>=0.9: 0.75, from 0.1-0.9: 0.24
+   pullover_coat: [0.00,0.01) n=31267 src 0.02 val 0.02 | [0.01,0.10) n=1449 src 0.03 val 0.03 | [0.10,0.30) n=830 src 0.16 val 0.16 | [0.30,0.50) n=1248 src 0.36 val 0.20 | [0.50,0.70) n=866 src 0.52 val 0.20 | [0.70,0.90) n=182 src 0.64 val 0.20 | [0.90,1.00) n=2558 src 0.80 val 0.06
+      of all src: chi<0.01 0.16, mid 0.30, chi>=0.9 0.53;  of all val: chi<0.01 0.48, 0.01-0.1 0.03, mid 0.39, chi>=0.9 0.10
+      chi<0.01, by same-class blend weight beta: beta[0.00,0.01) n=20687 val 0.016 src 0.010 | beta[0.01,0.10) n=4306 val 0.011 src 0.009 | beta[0.10,0.30) n=2687 val 0.033 src 0.041 | beta[0.30,0.51) n=3587 val 0.071 src 0.066
+      mean chi 0.1023; share of chi mass from chi>=0.9: 0.65, from 0.1-0.9: 0.34
+E. 3000 minus 100 per class, last two onsets; bootstrap over the 200 starts (8 draws each kept together)
+   trouser_bag    onset 6: invalid +0.014 [+0.006,+0.023]; src +0.011 [+0.004,+0.019]; val +0.003 [-0.002,+0.009]; chi +0.013 [+0.006,+0.020]; chi_hat +0.011 [+0.005,+0.018]
+   trouser_bag    onset 7: invalid +0.033 [+0.015,+0.050]; src +0.021 [+0.006,+0.037]; val +0.012 [+0.003,+0.021]; chi +0.032 [+0.016,+0.048]; chi_hat +0.031 [+0.016,+0.045]
+   sneaker_boot   onset 6: invalid +0.031 [+0.015,+0.048]; src +0.033 [+0.016,+0.052]; val -0.003 [-0.018,+0.013]; chi +0.033 [+0.017,+0.049]; chi_hat +0.028 [+0.013,+0.042]
+   sneaker_boot   onset 7: invalid +0.029 [+0.009,+0.048]; src +0.016 [-0.004,+0.036]; val +0.013 [-0.001,+0.027]; chi +0.005 [-0.013,+0.024]; chi_hat +0.009 [-0.007,+0.026]
+   pullover_coat  onset 6: invalid +0.094 [+0.066,+0.123]; src +0.094 [+0.068,+0.120]; val +0.000 [-0.021,+0.019]; chi +0.093 [+0.069,+0.115]; chi_hat +0.085 [+0.063,+0.108]
+   pullover_coat  onset 7: invalid +0.031 [-0.001,+0.063]; src +0.024 [-0.007,+0.053]; val +0.007 [-0.013,+0.027]; chi +0.018 [-0.009,+0.047]; chi_hat +0.011 [-0.014,+0.038]
+   mean exact chi by size at each onset (100 / 1000 / 3000):
+   trouser_bag    0.000/0.000/0.000  0.000/0.000/0.000  0.001/0.002/0.002  0.020/0.028/0.033  0.134/0.155/0.167
+   sneaker_boot   0.001/0.001/0.001  0.003/0.004/0.005  0.020/0.030/0.041  0.101/0.126/0.134  0.229/0.248/0.235
+   pullover_coat  0.005/0.006/0.006  0.013/0.019/0.020  0.057/0.092/0.116  0.231/0.297/0.323  0.413/0.417/0.432
+
+################ RUN 2 (confirmation)
+A. C3 (|src - chi_hat| <= 0.03):
+   all cells            n=72 within 0.03: 0.903  largest 0.0561  signed mean (chi_hat-src) +0.0049
+   active (inv>=0.02)   n=31 within 0.03: 0.774  largest 0.0561  signed mean (chi_hat-src) +0.0125
+   inactive             n=41 within 0.03: 1.000  largest 0.0070  signed mean (chi_hat-src) -0.0008
+   src>=0.02            n=24 within 0.03: 0.708  largest 0.0561  signed mean (chi_hat-src) +0.0155
+   last 3 onsets        n=27 within 0.03: 0.741  largest 0.0561  signed mean (chi_hat-src) +0.0139
+   sandal_dress   judge acc 1.000: cells src>=0.02: 6, fails 0, src/chi median 0.991, src/chi_hat median 0.979
+   tshirt_dress   judge acc 0.947: cells src>=0.02: 9, fails 0, src/chi median 1.006, src/chi_hat median 0.971
+   tshirt_shirt   judge acc 0.855: cells src>=0.02: 9, fails 7, src/chi median 0.845, src/chi_hat median 0.833
+B. C2: median / mean abs error; target = invalid, by active threshold
+   active >= 0.00 (72 cells): chi_hat (no fit) 0.011/0.019; exact chi 0.012/0.021; cross x scale, pooled 0.030/0.050; onset iso, pooled 0.009/0.034; cross x scale, per pair 0.029/0.046; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.032/0.054; onset iso, leave-pair-out 0.014/0.058
+   active >= 0.01 (54 cells): chi_hat (no fit) 0.014/0.025; exact chi 0.015/0.028; cross x scale, pooled 0.047/0.065; onset iso, pooled 0.007/0.039; cross x scale, per pair 0.048/0.060; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.044/0.071; onset iso, leave-pair-out 0.011/0.066
+   active >= 0.02 (31 cells): chi_hat (no fit) 0.022/0.035; exact chi 0.027/0.039; cross x scale, pooled 0.045/0.059; onset iso, pooled 0.051/0.064; cross x scale, per pair 0.030/0.052; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.045/0.059; onset iso, leave-pair-out 0.081/0.109
+   active >= 0.05 (22 cells): chi_hat (no fit) 0.043/0.043; exact chi 0.051/0.048; cross x scale, pooled 0.052/0.059; onset iso, pooled 0.067/0.081; cross x scale, per pair 0.027/0.049; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.046/0.056; onset iso, leave-pair-out 0.098/0.137
+   active >= 0.10 (17 cells): chi_hat (no fit) 0.054/0.052; exact chi 0.062/0.056; cross x scale, pooled 0.061/0.069; onset iso, pooled 0.073/0.088; cross x scale, per pair 0.030/0.057; onset iso, per pair 0.000/0.000; cross x scale, leave-pair-out 0.046/0.062; onset iso, leave-pair-out 0.099/0.143
+   signed (inv - chi_hat) on active: min +0.000, median +0.022, max +0.111; share positive 1.00
+   target = src on active: chi_hat median err 0.007, signed median +0.005
+   sandal_dress   active  6: chi_hat med err 0.009; inv-chi_hat mean +0.007; val mean 0.009; chi_hat-src mean +0.002
+   tshirt_dress   active 12: chi_hat med err 0.030; inv-chi_hat mean +0.037; val mean 0.038; chi_hat-src mean +0.001
+   tshirt_shirt   active 13: chi_hat med err 0.024; inv-chi_hat mean +0.046; val mean 0.073; chi_hat-src mean +0.027
+   sandal_dress   floor (onset 0): inv 0.000, 0.000, 0.000
+   tshirt_dress   floor (onset 0): inv 0.011, 0.011, 0.011
+   tshirt_shirt   floor (onset 0): inv 0.013, 0.013, 0.013
+C. per sample, pooled over sizes and onsets: share / src / val by exact chi bin
+   sandal_dress: [0.00,0.01) n=37074 src 0.00 val 0.00 | [0.01,0.10) n=55 src 0.00 val 0.00 | [0.10,0.30) n=22 src 0.05 val 0.14 | [0.30,0.50) n=142 src 0.35 val 0.17 | [0.50,0.70) n=137 src 0.48 val 0.26 | [0.70,0.90) n=11 src 1.00 val 0.00 | [0.90,1.00) n=959 src 1.00 val 0.00
+      of all src: chi<0.01 0.01, mid 0.12, chi>=0.9 0.87;  of all val: chi<0.01 0.30, 0.01-0.1 0.00, mid 0.68, chi>=0.9 0.02
+      chi<0.01, by same-class blend weight beta: beta[0.00,0.01) n=21984 val 0.000 src 0.000 | beta[0.01,0.10) n=5321 val 0.000 src 0.000 | beta[0.10,0.30) n=3769 val 0.002 src 0.001 | beta[0.30,0.51) n=6000 val 0.003 src 0.001
+      mean chi 0.0289; share of chi mass from chi>=0.9: 0.86, from 0.1-0.9: 0.14
+   tshirt_dress: [0.00,0.01) n=34534 src 0.01 val 0.01 | [0.01,0.10) n=512 src 0.08 val 0.07 | [0.10,0.30) n=278 src 0.12 val 0.15 | [0.30,0.50) n=643 src 0.35 val 0.21 | [0.50,0.70) n=508 src 0.50 val 0.22 | [0.70,0.90) n=67 src 0.67 val 0.12 | [0.90,1.00) n=1858 src 0.91 val 0.04
+      of all src: chi<0.01 0.16, mid 0.21, chi>=0.9 0.62;  of all val: chi<0.01 0.54, 0.01-0.1 0.04, mid 0.33, chi>=0.9 0.09
+      chi<0.01, by same-class blend weight beta: beta[0.00,0.01) n=21676 val 0.009 src 0.008 | beta[0.01,0.10) n=4976 val 0.013 src 0.010 | beta[0.10,0.30) n=3215 val 0.020 src 0.027 | beta[0.30,0.51) n=4667 val 0.032 src 0.025
+      mean chi 0.0662; share of chi mass from chi>=0.9: 0.73, from 0.1-0.9: 0.26
+   tshirt_shirt: [0.00,0.01) n=32337 src 0.02 val 0.03 | [0.01,0.10) n=1271 src 0.03 val 0.06 | [0.10,0.30) n=740 src 0.12 val 0.12 | [0.30,0.50) n=1008 src 0.29 val 0.18 | [0.50,0.70) n=758 src 0.37 val 0.25 | [0.70,0.90) n=171 src 0.44 val 0.27 | [0.90,1.00) n=2115 src 0.60 val 0.13
+      of all src: chi<0.01 0.27, mid 0.26, chi>=0.9 0.46;  of all val: chi<0.01 0.51, 0.01-0.1 0.04, mid 0.29, chi>=0.9 0.15
+      chi<0.01, by same-class blend weight beta: beta[0.00,0.01) n=21751 val 0.020 src 0.012 | beta[0.01,0.10) n=4046 val 0.017 src 0.009 | beta[0.10,0.30) n=2636 val 0.040 src 0.042 | beta[0.30,0.51) n=3904 val 0.074 src 0.087
+      mean chi 0.0856; share of chi mass from chi>=0.9: 0.64, from 0.1-0.9: 0.34
+E. 3000 minus 100 per class, last two onsets; bootstrap over the 200 starts (8 draws each kept together)
+   sandal_dress   onset 6: invalid +0.017 [+0.006,+0.028]; src +0.017 [+0.007,+0.028]; val +0.000 [-0.005,+0.005]; chi +0.015 [+0.008,+0.024]; chi_hat +0.009 [+0.001,+0.015]
+   sandal_dress   onset 7: invalid +0.031 [+0.013,+0.050]; src +0.022 [+0.006,+0.040]; val +0.008 [+0.002,+0.014]; chi +0.020 [+0.004,+0.036]; chi_hat +0.024 [+0.012,+0.037]
+   tshirt_dress   onset 6: invalid +0.061 [+0.040,+0.083]; src +0.049 [+0.029,+0.071]; val +0.012 [-0.003,+0.026]; chi +0.056 [+0.040,+0.072]; chi_hat +0.050 [+0.036,+0.064]
+   tshirt_dress   onset 7: invalid +0.042 [+0.017,+0.067]; src +0.036 [+0.012,+0.059]; val +0.006 [-0.011,+0.022]; chi +0.040 [+0.020,+0.061]; chi_hat +0.044 [+0.025,+0.063]
+   tshirt_shirt   onset 6: invalid +0.101 [+0.074,+0.127]; src +0.077 [+0.055,+0.101]; val +0.023 [+0.001,+0.045]; chi +0.087 [+0.068,+0.107]; chi_hat +0.083 [+0.065,+0.101]
+   tshirt_shirt   onset 7: invalid +0.063 [+0.035,+0.091]; src +0.060 [+0.035,+0.084]; val +0.003 [-0.021,+0.027]; chi +0.091 [+0.066,+0.117]; chi_hat +0.085 [+0.061,+0.109]
+   mean exact chi by size at each onset (100 / 1000 / 3000):
+   sandal_dress   0.000/0.000/0.000  0.000/0.000/0.000  0.004/0.005/0.005  0.044/0.053/0.059  0.166/0.173/0.186
+   tshirt_dress   0.001/0.001/0.001  0.004/0.005/0.005  0.020/0.031/0.039  0.132/0.180/0.188  0.304/0.331/0.344
+   tshirt_shirt   0.004/0.004/0.004  0.012/0.016/0.017  0.043/0.078/0.094  0.173/0.240/0.260  0.316/0.376/0.407
+
+===== trouser_bag (judge 0.998)
+   half-distance to nearest image (any / same class / other class), ratio other:same
+      n= 100: 4.753 / 4.753 / 9.668   ratio 2.03
+      n=1000: 3.951 / 3.951 / 8.594   ratio 2.18
+      n=3000: 3.590 / 3.590 / 7.749   ratio 2.16
+   at equal onset relative to each list's own spacing (log-linear interpolation between grid onsets):
+      r0 = 0.50 h_n: n=100: r0 2.38 chi 0.005 inv 0.005 beta 0.156 | n=1000: r0 1.98 chi 0.002 inv 0.002 beta 0.207 | n=3000: r0 1.79 chi 0.001 inv 0.002 beta 0.221
+      r0 = 0.75 h_n: n=100: r0 3.56 chi 0.016 inv 0.020 beta 0.202 | n=1000: r0 2.96 chi 0.015 inv 0.020 beta 0.242 | n=3000: r0 2.69 chi 0.013 inv 0.016 beta 0.263
+      r0 = 1.00 h_n: n=100: r0 4.75 chi 0.046 inv 0.052 beta 0.203 | n=1000: r0 3.95 chi 0.027 inv 0.034 beta 0.262 | n=3000: r0 3.59 chi 0.026 inv 0.032 beta 0.275
+      r0 = 1.25 h_n: n=100: r0 5.94 chi 0.085 inv 0.092 beta 0.180 | n=1000: r0 4.94 chi 0.065 inv 0.073 beta 0.235 | n=3000: r0 4.49 chi 0.051 inv 0.059 beta 0.265
+      r0 = 1.50 h_n: n=100: r0 7.13 chi 0.116 inv 0.125 beta 0.162 | n=1000: r0 5.93 chi 0.100 inv 0.108 beta 0.206 | n=3000: r0 5.38 chi 0.088 inv 0.097 beta 0.235
+   invalid share at equal blending (mean weight off the largest image), rising branch of beta:
+      beta = 0.05: n=100: r0 0.98 inv 0.000 chi 0.000 | n=1000: r0 0.66 inv 0.000 chi 0.000 | n=3000: r0 0.61 inv 0.000 chi 0.000
+      beta = 0.10: n=100: r0 1.53 inv 0.001 chi 0.001 | n=1000: r0 1.07 inv 0.000 chi 0.000 | n=3000: r0 0.90 inv 0.000 chi 0.000
+      beta = 0.15: n=100: r0 2.25 inv 0.003 chi 0.003 | n=1000: r0 1.43 inv 0.001 chi 0.001 | n=3000: r0 1.24 inv 0.000 chi 0.000
+      beta = 0.20: n=100: r0 3.49 inv 0.019 chi 0.015 | n=1000: r0 1.90 inv 0.002 chi 0.001 | n=3000: r0 1.61 inv 0.001 chi 0.001
+      beta = 0.25: n=100: not reached | n=1000: r0 3.32 inv 0.025 chi 0.020 | n=3000: r0 2.08 inv 0.002 chi 0.002
+   partners at 1000 per class (1000 starts). ink = sum of (pixel+1)/2
+      starts Trouser      -> nearest Bag         : half blend invalid 0.030 (random 0.866); partner ink percentile in its class, median 0.24; ink partner/start median 0.99 (random 1.56); cosine 0.73 (random 0.47); judge right on partner 0.48, partner top prob median 0.72; distinct partners 23
+      starts Bag          -> nearest Trouser     : half blend invalid 0.070 (random 0.408); partner ink percentile in its class, median 0.87; ink partner/start median 0.90 (random 0.63); cosine 0.75 (random 0.47); judge right on partner 0.61, partner top prob median 0.70; distinct partners 25
+      nearest-partner half blends, invalid: observed 0.050; predicted from random-partner blends matched on ink ratio only: 0.689 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.050; predicted from random-partner blends matched on overlap (cosine) only: 0.589 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.01)
+      nearest-partner half blends, invalid: observed 0.050; predicted from random-partner blends matched on ink ratio and overlap: 0.563 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.02)
+      random-partner half blends by ink ratio partner/start, quintiles low to high: 0.11 0.38 0.77 0.94 0.98   (nearest partners fall in quintiles: 0.02 0.24 0.68 0.06 0.00)
+      random-partner half blends by overlap (cosine), quintiles low to high:        0.63 0.63 0.61 0.67 0.65   (nearest partners fall in quintiles: 0.02 0.01 0.01 0.04 0.93)
+      random half blends: judged as the partner's class 0.50; when partner has more ink 0.83, less ink 0.17
+      sampler, last onset, other-class members of the onset pair: 507 of 3200; ink percentile median 0.36; distinct 353; judge right on them 0.95; share that are also some start's nearest other-class partner 0.09
+
+===== sneaker_boot (judge 0.965)
+   half-distance to nearest image (any / same class / other class), ratio other:same
+      n= 100: 4.329 / 4.361 / 6.303   ratio 1.45
+      n=1000: 3.754 / 3.785 / 5.289   ratio 1.40
+      n=3000: 3.550 / 3.564 / 5.072   ratio 1.42
+   at equal onset relative to each list's own spacing (log-linear interpolation between grid onsets):
+      r0 = 0.50 h_n: n=100: r0 2.16 chi 0.029 inv 0.049 beta 0.175 | n=1000: r0 1.88 chi 0.027 inv 0.048 beta 0.232 | n=3000: r0 1.77 chi 0.034 inv 0.057 beta 0.252
+      r0 = 0.75 h_n: n=100: r0 3.25 chi 0.079 inv 0.112 beta 0.229 | n=1000: r0 2.82 chi 0.079 inv 0.109 beta 0.273 | n=3000: r0 2.66 chi 0.080 inv 0.111 beta 0.295
+      r0 = 1.00 h_n: n=100: r0 4.33 chi 0.122 inv 0.160 beta 0.236 | n=1000: r0 3.75 chi 0.120 inv 0.158 beta 0.293 | n=3000: r0 3.55 chi 0.121 inv 0.157 beta 0.305
+      r0 = 1.25 h_n: n=100: r0 5.41 chi 0.166 inv 0.201 beta 0.200 | n=1000: r0 4.69 chi 0.161 inv 0.199 beta 0.259 | n=3000: r0 4.44 chi 0.154 inv 0.195 beta 0.278
+      r0 = 1.50 h_n: n=100: r0 6.49 chi 0.201 inv 0.234 beta 0.172 | n=1000: r0 5.63 chi 0.195 inv 0.233 beta 0.224 | n=3000: r0 5.32 chi 0.182 inv 0.228 beta 0.238
+   invalid share at equal blending (mean weight off the largest image), rising branch of beta:
+      beta = 0.05: n=100: r0 0.99 inv 0.009 chi 0.003 | n=1000: r0 0.70 inv 0.009 chi 0.002 | n=3000: r0 0.63 inv 0.010 chi 0.002
+      beta = 0.10: n=100: r0 1.37 inv 0.021 chi 0.010 | n=1000: r0 1.10 inv 0.017 chi 0.006 | n=3000: r0 0.98 inv 0.015 chi 0.005
+      beta = 0.15: n=100: r0 1.84 inv 0.034 chi 0.018 | n=1000: r0 1.35 inv 0.029 chi 0.014 | n=3000: r0 1.22 inv 0.028 chi 0.014
+      beta = 0.20: n=100: r0 2.61 inv 0.078 chi 0.052 | n=1000: r0 1.65 inv 0.040 chi 0.022 | n=3000: r0 1.47 inv 0.043 chi 0.024
+      beta = 0.25: n=100: r0 3.82 inv 0.138 chi 0.099 | n=1000: r0 2.02 inv 0.052 chi 0.031 | n=3000: r0 1.76 inv 0.057 chi 0.034
+   partners at 1000 per class (1000 starts). ink = sum of (pixel+1)/2
+      starts Sneaker      -> nearest Ankle boot  : half blend invalid 0.246 (random 0.922); partner ink percentile in its class, median 0.05; ink partner/start median 1.04 (random 1.75); cosine 0.86 (random 0.60); judge right on partner 0.32, partner top prob median 0.90; distinct partners 69
+      starts Ankle boot   -> nearest Sneaker     : half blend invalid 0.094 (random 0.324); partner ink percentile in its class, median 0.98; ink partner/start median 0.98 (random 0.55); cosine 0.91 (random 0.60); judge right on partner 0.34, partner top prob median 0.78; distinct partners 72
+      nearest-partner half blends, invalid: observed 0.170; predicted from random-partner blends matched on ink ratio only: 0.682 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.170; predicted from random-partner blends matched on overlap (cosine) only: 0.580 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.170; predicted from random-partner blends matched on ink ratio and overlap: 0.577 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      random-partner half blends by ink ratio partner/start, quintiles low to high: 0.17 0.38 0.67 0.92 0.98   (nearest partners fall in quintiles: 0.00 0.03 0.92 0.05 0.00)
+      random-partner half blends by overlap (cosine), quintiles low to high:        0.56 0.60 0.64 0.67 0.64   (nearest partners fall in quintiles: 0.00 0.00 0.01 0.07 0.92)
+      random half blends: judged as the partner's class 0.50; when partner has more ink 0.85, less ink 0.17
+      sampler, last onset, other-class members of the onset pair: 798 of 3200; ink percentile median 0.55; distinct 545; judge right on them 0.92; share that are also some start's nearest other-class partner 0.13
+
+===== pullover_coat (judge 0.902)
+   half-distance to nearest image (any / same class / other class), ratio other:same
+      n= 100: 4.657 / 4.780 / 5.314   ratio 1.11
+      n=1000: 3.826 / 3.932 / 4.561   ratio 1.16
+      n=3000: 3.567 / 3.629 / 4.323   ratio 1.19
+   at equal onset relative to each list's own spacing (log-linear interpolation between grid onsets):
+      r0 = 0.50 h_n: n=100: r0 2.33 chi 0.090 inv 0.143 beta 0.177 | n=1000: r0 1.91 chi 0.085 inv 0.142 beta 0.226 | n=3000: r0 1.78 chi 0.095 inv 0.149 beta 0.242
+      r0 = 0.75 h_n: n=100: r0 3.49 chi 0.197 inv 0.277 beta 0.242 | n=1000: r0 2.87 chi 0.196 inv 0.276 beta 0.274 | n=3000: r0 2.68 chi 0.199 inv 0.272 beta 0.293
+      r0 = 1.00 h_n: n=100: r0 4.66 chi 0.275 inv 0.360 beta 0.237 | n=1000: r0 3.83 chi 0.286 inv 0.381 beta 0.301 | n=3000: r0 3.57 chi 0.290 inv 0.375 beta 0.308
+      r0 = 1.25 h_n: n=100: r0 5.82 chi 0.337 inv 0.418 beta 0.201 | n=1000: r0 4.78 chi 0.331 inv 0.434 beta 0.270 | n=3000: r0 4.46 chi 0.342 inv 0.432 beta 0.292
+      r0 = 1.50 h_n: n=100: r0 6.99 chi 0.388 inv 0.465 beta 0.172 | n=1000: r0 5.74 chi 0.364 inv 0.473 beta 0.237 | n=3000: r0 5.35 chi 0.373 inv 0.462 beta 0.260
+   invalid share at equal blending (mean weight off the largest image), rising branch of beta:
+      beta = 0.05: n=100: r0 1.05 inv 0.031 chi 0.013 | n=1000: r0 0.73 inv 0.026 chi 0.012 | n=3000: r0 0.65 inv 0.024 chi 0.009
+      beta = 0.10: n=100: r0 1.44 inv 0.064 chi 0.033 | n=1000: r0 1.14 inv 0.055 chi 0.027 | n=3000: r0 1.02 inv 0.043 chi 0.019
+      beta = 0.15: n=100: r0 1.97 inv 0.098 chi 0.054 | n=1000: r0 1.40 inv 0.089 chi 0.050 | n=3000: r0 1.26 inv 0.079 chi 0.045
+      beta = 0.20: n=100: r0 2.69 inv 0.191 chi 0.128 | n=1000: r0 1.72 inv 0.124 chi 0.073 | n=3000: r0 1.52 inv 0.117 chi 0.072
+      beta = 0.25: n=100: r0 3.67 inv 0.293 chi 0.210 | n=1000: r0 2.21 inv 0.180 chi 0.115 | n=3000: r0 1.84 inv 0.155 chi 0.099
+   partners at 1000 per class (1000 starts). ink = sum of (pixel+1)/2
+      starts Pullover     -> nearest Coat        : half blend invalid 0.306 (random 0.453); partner ink percentile in its class, median 0.47; ink partner/start median 0.99 (random 0.98); cosine 0.95 (random 0.84); judge right on partner 0.68, partner top prob median 0.89; distinct partners 219
+      starts Coat         -> nearest Pullover    : half blend invalid 0.530 (random 0.794); partner ink percentile in its class, median 0.52; ink partner/start median 1.00 (random 1.01); cosine 0.96 (random 0.84); judge right on partner 0.70, partner top prob median 0.85; distinct partners 230
+      nearest-partner half blends, invalid: observed 0.418; predicted from random-partner blends matched on ink ratio only: 0.652 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.418; predicted from random-partner blends matched on overlap (cosine) only: 0.622 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.418; predicted from random-partner blends matched on ink ratio and overlap: 0.659 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      random-partner half blends by ink ratio partner/start, quintiles low to high: 0.64 0.61 0.67 0.63 0.57   (nearest partners fall in quintiles: 0.01 0.15 0.75 0.09 0.00)
+      random-partner half blends by overlap (cosine), quintiles low to high:        0.63 0.63 0.58 0.65 0.62   (nearest partners fall in quintiles: 0.03 0.04 0.06 0.07 0.80)
+      random half blends: judged as the partner's class 0.46; when partner has more ink 0.49, less ink 0.42
+      sampler, last onset, other-class members of the onset pair: 1384 of 3200; ink percentile median 0.51; distinct 851; judge right on them 0.88; share that are also some start's nearest other-class partner 0.15
+
+===== sandal_dress (judge 1.000)
+   half-distance to nearest image (any / same class / other class), ratio other:same
+      n= 100: 4.889 / 4.889 / 8.804   ratio 1.80
+      n=1000: 4.196 / 4.196 / 8.170   ratio 1.95
+      n=3000: 3.944 / 3.944 / 7.909   ratio 2.01
+   at equal onset relative to each list's own spacing (log-linear interpolation between grid onsets):
+      r0 = 0.50 h_n: n=100: r0 2.44 chi 0.009 inv 0.010 beta 0.167 | n=1000: r0 2.10 chi 0.004 inv 0.005 beta 0.223 | n=3000: r0 1.97 chi 0.004 inv 0.005 beta 0.242
+      r0 = 0.75 h_n: n=100: r0 3.67 chi 0.033 inv 0.037 beta 0.225 | n=1000: r0 3.15 chi 0.029 inv 0.034 beta 0.272 | n=3000: r0 2.96 chi 0.028 inv 0.030 beta 0.290
+      r0 = 1.00 h_n: n=100: r0 4.89 chi 0.065 inv 0.069 beta 0.234 | n=1000: r0 4.20 chi 0.051 inv 0.058 beta 0.299 | n=3000: r0 3.94 chi 0.051 inv 0.056 beta 0.305
+      r0 = 1.25 h_n: n=100: r0 6.11 chi 0.107 inv 0.111 beta 0.204 | n=1000: r0 5.24 chi 0.087 inv 0.097 beta 0.267 | n=3000: r0 4.93 chi 0.083 inv 0.090 beta 0.284
+      r0 = 1.50 h_n: n=100: r0 7.33 chi 0.141 inv 0.144 beta 0.179 | n=1000: r0 6.29 chi 0.121 inv 0.131 beta 0.232 | n=3000: r0 5.92 chi 0.118 inv 0.128 beta 0.248
+   invalid share at equal blending (mean weight off the largest image), rising branch of beta:
+      beta = 0.05: n=100: r0 1.13 inv 0.000 chi 0.000 | n=1000: r0 0.79 inv 0.000 chi 0.000 | n=3000: r0 0.72 inv 0.000 chi 0.000
+      beta = 0.10: n=100: r0 1.58 inv 0.002 chi 0.002 | n=1000: r0 1.25 inv 0.001 chi 0.001 | n=3000: r0 1.12 inv 0.000 chi 0.000
+      beta = 0.15: n=100: r0 2.17 inv 0.005 chi 0.003 | n=1000: r0 1.54 inv 0.002 chi 0.002 | n=3000: r0 1.39 inv 0.002 chi 0.002
+      beta = 0.20: n=100: r0 3.08 inv 0.025 chi 0.022 | n=1000: r0 1.91 inv 0.004 chi 0.003 | n=3000: r0 1.68 inv 0.003 chi 0.003
+      beta = 0.25: n=100: not reached | n=1000: r0 2.51 inv 0.015 chi 0.013 | n=3000: r0 2.03 inv 0.005 chi 0.005
+   partners at 1000 per class (1000 starts). ink = sum of (pixel+1)/2
+      starts Sandal       -> nearest Dress       : half blend invalid 0.234 (random 0.936); partner ink percentile in its class, median 0.00; ink partner/start median 0.75 (random 2.15); cosine 0.26 (random 0.32); judge right on partner 1.00, partner top prob median 0.89; distinct partners 25
+      starts Dress        -> nearest Sandal      : half blend invalid 0.054 (random 0.333); partner ink percentile in its class, median 0.94; ink partner/start median 0.81 (random 0.49); cosine 0.72 (random 0.32); judge right on partner 0.99, partner top prob median 0.78; distinct partners 22
+      nearest-partner half blends, invalid: observed 0.144; predicted from random-partner blends matched on ink ratio only: 0.608 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.144; predicted from random-partner blends matched on overlap (cosine) only: 0.622 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.144; predicted from random-partner blends matched on ink ratio and overlap: 0.567 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      random-partner half blends by ink ratio partner/start, quintiles low to high: 0.07 0.36 0.77 0.98 1.00   (nearest partners fall in quintiles: 0.03 0.35 0.59 0.03 0.00)
+      random-partner half blends by overlap (cosine), quintiles low to high:        0.66 0.65 0.65 0.62 0.59   (nearest partners fall in quintiles: 0.23 0.07 0.03 0.04 0.63)
+      random half blends: judged as the partner's class 0.49; when partner has more ink 0.89, less ink 0.10
+      sampler, last onset, other-class members of the onset pair: 560 of 3200; ink percentile median 0.57; distinct 428; judge right on them 0.99; share that are also some start's nearest other-class partner 0.04
+
+===== tshirt_dress (judge 0.947)
+   half-distance to nearest image (any / same class / other class), ratio other:same
+      n= 100: 4.451 / 4.489 / 6.303   ratio 1.40
+      n=1000: 3.766 / 3.786 / 5.237   ratio 1.38
+      n=3000: 3.502 / 3.516 / 5.030   ratio 1.43
+   at equal onset relative to each list's own spacing (log-linear interpolation between grid onsets):
+      r0 = 0.50 h_n: n=100: r0 2.23 chi 0.037 inv 0.060 beta 0.162 | n=1000: r0 1.88 chi 0.028 inv 0.053 beta 0.213 | n=3000: r0 1.75 chi 0.032 inv 0.059 beta 0.229
+      r0 = 0.75 h_n: n=100: r0 3.34 chi 0.106 inv 0.147 beta 0.233 | n=1000: r0 2.82 chi 0.107 inv 0.146 beta 0.264 | n=3000: r0 2.63 chi 0.098 inv 0.137 beta 0.281
+      r0 = 1.00 h_n: n=100: r0 4.45 chi 0.167 inv 0.218 beta 0.240 | n=1000: r0 3.77 chi 0.172 inv 0.224 beta 0.294 | n=3000: r0 3.50 chi 0.163 inv 0.213 beta 0.298
+      r0 = 1.25 h_n: n=100: r0 5.56 chi 0.225 inv 0.281 beta 0.205 | n=1000: r0 4.71 chi 0.223 inv 0.281 beta 0.263 | n=3000: r0 4.38 chi 0.215 inv 0.271 beta 0.284
+      r0 = 1.50 h_n: n=100: r0 6.68 chi 0.273 inv 0.333 beta 0.177 | n=1000: r0 5.65 chi 0.265 inv 0.328 beta 0.230 | n=3000: r0 5.25 chi 0.258 inv 0.318 beta 0.252
+   invalid share at equal blending (mean weight off the largest image), rising branch of beta:
+      beta = 0.05: n=100: r0 1.08 inv 0.026 chi 0.005 | n=1000: r0 0.74 inv 0.023 chi 0.003 | n=3000: r0 0.67 inv 0.022 chi 0.003
+      beta = 0.10: n=100: r0 1.50 inv 0.033 chi 0.013 | n=1000: r0 1.15 inv 0.032 chi 0.009 | n=3000: r0 1.06 inv 0.031 chi 0.006
+      beta = 0.15: n=100: r0 2.08 inv 0.045 chi 0.025 | n=1000: r0 1.43 inv 0.042 chi 0.017 | n=3000: r0 1.28 inv 0.042 chi 0.016
+      beta = 0.20: n=100: r0 2.76 inv 0.106 chi 0.073 | n=1000: r0 1.78 inv 0.051 chi 0.026 | n=3000: r0 1.56 inv 0.053 chi 0.026
+      beta = 0.25: n=100: r0 3.67 inv 0.167 chi 0.122 | n=1000: r0 2.47 inv 0.111 chi 0.077 | n=3000: r0 1.90 inv 0.064 chi 0.036
+   partners at 1000 per class (1000 starts). ink = sum of (pixel+1)/2
+      starts T-shirt/top  -> nearest Dress       : half blend invalid 0.158 (random 0.454); partner ink percentile in its class, median 0.74; ink partner/start median 0.94 (random 0.77); cosine 0.92 (random 0.77); judge right on partner 0.47, partner top prob median 0.86; distinct partners 104
+      starts Dress        -> nearest T-shirt/top : half blend invalid 0.264 (random 0.815); partner ink percentile in its class, median 0.30; ink partner/start median 0.99 (random 1.25); cosine 0.92 (random 0.76); judge right on partner 0.58, partner top prob median 0.91; distinct partners 113
+      nearest-partner half blends, invalid: observed 0.211; predicted from random-partner blends matched on ink ratio only: 0.655 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.211; predicted from random-partner blends matched on overlap (cosine) only: 0.631 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.211; predicted from random-partner blends matched on ink ratio and overlap: 0.676 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      random-partner half blends by ink ratio partner/start, quintiles low to high: 0.39 0.49 0.66 0.79 0.84   (nearest partners fall in quintiles: 0.00 0.11 0.81 0.08 0.00)
+      random-partner half blends by overlap (cosine), quintiles low to high:        0.63 0.62 0.64 0.64 0.64   (nearest partners fall in quintiles: 0.03 0.04 0.05 0.06 0.82)
+      random half blends: judged as the partner's class 0.50; when partner has more ink 0.69, less ink 0.30
+      sampler, last onset, other-class members of the onset pair: 1106 of 3200; ink percentile median 0.53; distinct 709; judge right on them 0.91; share that are also some start's nearest other-class partner 0.12
+
+===== tshirt_shirt (judge 0.855)
+   half-distance to nearest image (any / same class / other class), ratio other:same
+      n= 100: 4.453 / 4.581 / 5.453   ratio 1.19
+      n=1000: 3.814 / 3.874 / 4.757   ratio 1.23
+      n=3000: 3.561 / 3.613 / 4.513   ratio 1.25
+   at equal onset relative to each list's own spacing (log-linear interpolation between grid onsets):
+      r0 = 0.50 h_n: n=100: r0 2.23 chi 0.060 inv 0.092 beta 0.156 | n=1000: r0 1.91 chi 0.071 inv 0.103 beta 0.213 | n=3000: r0 1.78 chi 0.077 inv 0.110 beta 0.227
+      r0 = 0.75 h_n: n=100: r0 3.34 chi 0.140 inv 0.193 beta 0.216 | n=1000: r0 2.86 chi 0.160 inv 0.211 beta 0.259 | n=3000: r0 2.67 chi 0.161 inv 0.213 beta 0.275
+      r0 = 1.00 h_n: n=100: r0 4.45 chi 0.199 inv 0.269 beta 0.227 | n=1000: r0 3.81 chi 0.231 inv 0.296 beta 0.284 | n=3000: r0 3.56 chi 0.234 inv 0.303 beta 0.290
+      r0 = 1.25 h_n: n=100: r0 5.57 chi 0.248 inv 0.334 beta 0.201 | n=1000: r0 4.77 chi 0.279 inv 0.358 beta 0.259 | n=3000: r0 4.45 chi 0.287 inv 0.363 beta 0.279
+      r0 = 1.50 h_n: n=100: r0 6.68 chi 0.287 inv 0.386 beta 0.181 | n=1000: r0 5.72 chi 0.317 inv 0.407 beta 0.232 | n=3000: r0 5.34 chi 0.328 inv 0.405 beta 0.253
+   invalid share at equal blending (mean weight off the largest image), rising branch of beta:
+      beta = 0.05: n=100: r0 1.09 inv 0.023 chi 0.013 | n=1000: r0 0.75 inv 0.024 chi 0.010 | n=3000: r0 0.67 inv 0.026 chi 0.008
+      beta = 0.10: n=100: r0 1.52 inv 0.048 chi 0.029 | n=1000: r0 1.17 inv 0.043 chi 0.025 | n=3000: r0 1.07 inv 0.039 chi 0.018
+      beta = 0.15: n=100: r0 2.13 inv 0.081 chi 0.052 | n=1000: r0 1.45 inv 0.070 chi 0.046 | n=3000: r0 1.31 inv 0.067 chi 0.042
+      beta = 0.20: n=100: r0 3.00 inv 0.166 chi 0.119 | n=1000: r0 1.80 inv 0.096 chi 0.066 | n=3000: r0 1.60 inv 0.095 chi 0.065
+      beta = 0.25: n=100: not reached | n=1000: r0 2.59 inv 0.182 chi 0.136 | n=3000: r0 1.95 inv 0.123 chi 0.088
+   partners at 1000 per class (1000 starts). ink = sum of (pixel+1)/2
+      starts T-shirt/top  -> nearest Shirt       : half blend invalid 0.284 (random 0.752); partner ink percentile in its class, median 0.52; ink partner/start median 0.97 (random 0.96); cosine 0.95 (random 0.77); judge right on partner 0.40, partner top prob median 0.77; distinct partners 170
+      starts Shirt        -> nearest T-shirt/top : half blend invalid 0.202 (random 0.414); partner ink percentile in its class, median 0.50; ink partner/start median 0.94 (random 0.98); cosine 0.90 (random 0.77); judge right on partner 0.40, partner top prob median 0.84; distinct partners 156
+      nearest-partner half blends, invalid: observed 0.243; predicted from random-partner blends matched on ink ratio only: 0.561 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.243; predicted from random-partner blends matched on overlap (cosine) only: 0.509 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      nearest-partner half blends, invalid: observed 0.243; predicted from random-partner blends matched on ink ratio and overlap: 0.519 (share of nearest partners farther than 0.5 sd from every matched random blend: 0.00)
+      random-partner half blends by ink ratio partner/start, quintiles low to high: 0.50 0.52 0.56 0.65 0.69   (nearest partners fall in quintiles: 0.00 0.14 0.76 0.10 0.00)
+      random-partner half blends by overlap (cosine), quintiles low to high:        0.58 0.59 0.62 0.55 0.57   (nearest partners fall in quintiles: 0.03 0.05 0.05 0.07 0.80)
+      random half blends: judged as the partner's class 0.49; when partner has more ink 0.56, less ink 0.43
+      sampler, last onset, other-class members of the onset pair: 1194 of 3200; ink percentile median 0.50; distinct 708; judge right on them 0.77; share that are also some start's nearest other-class partner 0.13
+
+===== trouser_bag (judge 0.998); 1000 per class
+   margin against the start's class, median: nearest other-class partners +0.75, random other-class +6.77; start's own margin +6.76
+   share of partners with margin under 2 (top probability under 0.88, or on the start's side): nearest 0.74, random 0.03
+   half blend invalid: nearest observed 0.050, averaged-logit rule 0.188 | random observed 0.637, averaged-logit rule 0.900
+   nearest-partner half blends predicted from random-partner blends matched on the two margins: 0.236 (observed 0.050; matched within 0.25 sd for 0.02 of them)
+   random-partner half blends, invalid by the partner's margin, quintiles low to high: 0.45 0.53 0.57 0.72 0.92   (quintile edges +5.8 +6.6 +7.0 +7.6; nearest partners below the first edge: 1.00)
+   nearest partners: median distance 17.23; invalid at partner weight 0.25 / 0.5 / 0.75: 0.011 / 0.050 / 0.487; blend's displacement at 0.5: 8.62
+   random partners: median distance 26.52; invalid at partner weight 0.25 / 0.5 / 0.75: 0.100 / 0.627 / 0.986; blend's displacement at 0.5: 13.26
+
+===== sneaker_boot (judge 0.965); 1000 per class
+   margin against the start's class, median: nearest other-class partners -1.13, random other-class +5.35; start's own margin +5.41
+   share of partners with margin under 2 (top probability under 0.88, or on the start's side): nearest 0.94, random 0.14
+   half blend invalid: nearest observed 0.170, averaged-logit rule 0.103 | random observed 0.623, averaged-logit rule 0.734
+   nearest-partner half blends predicted from random-partner blends matched on the two margins: 0.290 (observed 0.170; matched within 0.25 sd for 0.04 of them)
+   random-partner half blends, invalid by the partner's margin, quintiles low to high: 0.39 0.66 0.66 0.67 0.73   (quintile edges +3.0 +4.7 +5.9 +7.0; nearest partners below the first edge: 0.97)
+   nearest partners: median distance 10.64; invalid at partner weight 0.25 / 0.5 / 0.75: 0.057 / 0.170 / 0.379; blend's displacement at 0.5: 5.32
+   random partners: median distance 20.79; invalid at partner weight 0.25 / 0.5 / 0.75: 0.266 / 0.628 / 0.912; blend's displacement at 0.5: 10.39
+
+===== pullover_coat (judge 0.902); 1000 per class
+   margin against the start's class, median: nearest other-class partners +0.62, random other-class +2.93; start's own margin +3.22
+   share of partners with margin under 2 (top probability under 0.88, or on the start's side): nearest 0.67, random 0.37
+   half blend invalid: nearest observed 0.418, averaged-logit rule 0.366 | random observed 0.624, averaged-logit rule 0.573
+   nearest-partner half blends predicted from random-partner blends matched on the two margins: 0.488 (observed 0.418; matched within 0.25 sd for 0.67 of them)
+   random-partner half blends, invalid by the partner's margin, quintiles low to high: 0.28 0.50 0.66 0.76 0.92   (quintile edges +0.6 +2.2 +3.6 +5.0; nearest partners below the first edge: 0.47)
+   nearest partners: median distance 9.11; invalid at partner weight 0.25 / 0.5 / 0.75: 0.176 / 0.418 / 0.661; blend's displacement at 0.5: 4.56
+   random partners: median distance 18.58; invalid at partner weight 0.25 / 0.5 / 0.75: 0.255 / 0.608 / 0.842; blend's displacement at 0.5: 9.29
+
+===== sandal_dress (judge 1.000); 1000 per class
+   margin against the start's class, median: nearest other-class partners +2.13, random other-class +6.86; start's own margin +6.90
+   share of partners with margin under 2 (top probability under 0.88, or on the start's side): nearest 0.43, random 0.01
+   half blend invalid: nearest observed 0.144, averaged-logit rule 0.230 | random observed 0.634, averaged-logit rule 0.936
+   nearest-partner half blends predicted from random-partner blends matched on the two margins: 0.223 (observed 0.144; matched within 0.25 sd for 0.09 of them)
+   random-partner half blends, invalid by the partner's margin, quintiles low to high: 0.41 0.52 0.71 0.77 0.76   (quintile edges +5.9 +6.6 +7.1 +7.8; nearest partners below the first edge: 0.93)
+   nearest partners: median distance 16.25; invalid at partner weight 0.25 / 0.5 / 0.75: 0.009 / 0.144 / 0.809; blend's displacement at 0.5: 8.13
+   random partners: median distance 24.77; invalid at partner weight 0.25 / 0.5 / 0.75: 0.210 / 0.635 / 0.975; blend's displacement at 0.5: 12.38
+
+===== tshirt_dress (judge 0.947); 1000 per class
+   margin against the start's class, median: nearest other-class partners -0.29, random other-class +4.53; start's own margin +4.65
+   share of partners with margin under 2 (top probability under 0.88, or on the start's side): nearest 0.80, random 0.20
+   half blend invalid: nearest observed 0.211, averaged-logit rule 0.209 | random observed 0.634, averaged-logit rule 0.695
+   nearest-partner half blends predicted from random-partner blends matched on the two margins: 0.322 (observed 0.211; matched within 0.25 sd for 0.26 of them)
+   random-partner half blends, invalid by the partner's margin, quintiles low to high: 0.26 0.62 0.69 0.76 0.85   (quintile edges +2.0 +3.9 +5.1 +6.2; nearest partners below the first edge: 0.79)
+   nearest partners: median distance 10.50; invalid at partner weight 0.25 / 0.5 / 0.75: 0.087 / 0.211 / 0.458; blend's displacement at 0.5: 5.25
+   random partners: median distance 18.80; invalid at partner weight 0.25 / 0.5 / 0.75: 0.277 / 0.639 / 0.885; blend's displacement at 0.5: 9.40
+
+===== tshirt_shirt (judge 0.855); 1000 per class
+   margin against the start's class, median: nearest other-class partners -0.97, random other-class +1.97; start's own margin +2.40
+   share of partners with margin under 2 (top probability under 0.88, or on the start's side): nearest 0.97, random 0.51
+   half blend invalid: nearest observed 0.243, averaged-logit rule 0.174 | random observed 0.583, averaged-logit rule 0.514
+   nearest-partner half blends predicted from random-partner blends matched on the two margins: 0.320 (observed 0.243; matched within 0.25 sd for 0.55 of them)
+   random-partner half blends, invalid by the partner's margin, quintiles low to high: 0.15 0.48 0.57 0.78 0.93   (quintile edges -0.4 +1.3 +2.6 +3.9; nearest partners below the first edge: 0.62)
+   nearest partners: median distance 9.48; invalid at partner weight 0.25 / 0.5 / 0.75: 0.090 / 0.243 / 0.399; blend's displacement at 0.5: 4.74
+   random partners: median distance 19.87; invalid at partner weight 0.25 / 0.5 / 0.75: 0.269 / 0.604 / 0.796; blend's displacement at 0.5: 9.94

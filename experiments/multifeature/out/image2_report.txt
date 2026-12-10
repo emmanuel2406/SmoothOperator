@@ -1,0 +1,130 @@
+Experiment A, image confirmation run. Report written 2026-12-09 21:41.
+
+Written 2026-12-09 21:22, before any result of the confirmation run existed.
+
+PREDICTIONS for the image confirmation run (fixed before any result of this run existed; pass marks set from the
+first run, out/image2_calibration.txt; class pairs Sandal/Dress, T-shirt/Dress, T-shirt/Shirt, none used before)
+ (C1) Blends. At 1000 per class, a half blend of an image with a RANDOM other-class image is invalid in at least 0.5
+      of cases, and at least twice as often as a half blend with its nearest same-class image, in every class pair.
+      Against: under 0.5, or under twice the same-class share, in any pair.
+ (C2) The predictor. Predicted invalid share of a cell = mean over its samples of chi_hat, the weight on other-class
+      images of the nearest pair at the noised start, held fixed. No fitted number. Over the active cells (invalid
+      share at least 0.02) its median absolute error is at most 0.05 and below that of each baseline on the same
+      cells. Baselines, both fitted on this run's own cells: the share of onset pairs that contain another class
+      times a fitted scale; the onset alone through a fitted monotone curve.
+      Against: median error above 0.05, or not below either baseline's. Undecided under 15 active cells.
+ (C3) Class changes are the other-class weight. Over all cells, the share of outputs whose judged class changed is
+      within 0.03 of mean chi_hat in at least 0.9 of the cells, and within 0.06 in every cell.
+      Against: either fails.
+ (C4) More examples do not make blending safer. At each of the last two onsets and in every class pair, the invalid
+      share at 3000 per class is not more than 0.02 below the invalid share at 100 per class.
+      Against: lower by more than 0.02 in any pair at either onset.
+ (C5) Closeness of the classes orders the pairs. Closeness = median distance to the nearest other-class image over
+      median distance to the nearest same-class image, at 1000 per class. At each of the last two onsets (1000 per
+      class) the pair with the smaller ratio has the larger invalid share, for all three pairs.
+      Against: the order is broken at either onset.
+
+
+== Blends at 1000 per class (or the list given): invalid share by partner and partner weight
+   sandal_dress: judge held-out accuracy 1.0000; median distance to nearest same-class 8.41, other-class 16.25 (ratio 1.93)
+      nearest same-class   0.25: 0.003  0.5: 0.003  0.75: 0.005  1.0: 0.004
+      nearest other-class  0.25: 0.009  0.5: 0.144  0.75: 0.809  1.0: 0.997
+      random other-class   0.25: 0.193  0.5: 0.638  0.75: 0.974  1.0: 0.998
+      nearest other-class partners: 5 images serve 0.79 of the starts; the judge puts 0.994 of them in their labelled class (0.998 over the list)
+   tshirt_dress: judge held-out accuracy 0.9467; median distance to nearest same-class 7.64, other-class 10.50 (ratio 1.37)
+      nearest same-class   0.25: 0.039  0.5: 0.068  0.75: 0.086  1.0: 0.091
+      nearest other-class  0.25: 0.087  0.5: 0.211  0.75: 0.458  1.0: 0.633
+      random other-class   0.25: 0.304  0.5: 0.653  0.75: 0.874  1.0: 0.923
+      nearest other-class partners: 5 images serve 0.22 of the starts; the judge puts 0.527 of them in their labelled class (0.947 over the list)
+   tshirt_shirt: judge held-out accuracy 0.8550; median distance to nearest same-class 7.69, other-class 9.48 (ratio 1.23)
+      nearest same-class   0.25: 0.065  0.5: 0.131  0.75: 0.189  1.0: 0.205
+      nearest other-class  0.25: 0.090  0.5: 0.243  0.75: 0.399  1.0: 0.481
+      random other-class   0.25: 0.280  0.5: 0.581  0.75: 0.804  1.0: 0.848
+      nearest other-class partners: 5 images serve 0.19 of the starts; the judge puts 0.399 of them in their labelled class (0.868 over the list)
+
+== Cells (h = median nearest-neighbour half-distance of the 1000-per-class list)
+   set            n/class  r0/h    r0   invalid   src    val   chi_hat   chi    beta  |chi_hat - invalid|
+   sandal_dress     100  0.020  0.084  0.000  0.000  0.000   0.000  0.000  0.001   0.000
+   sandal_dress     100  0.039  0.162  0.000  0.000  0.000   0.000  0.000  0.003   0.000
+   sandal_dress     100  0.075  0.313  0.000  0.000  0.000   0.000  0.000  0.008   0.000
+   sandal_dress     100  0.144  0.604  0.000  0.000  0.000   0.000  0.000  0.018   0.000
+   sandal_dress     100  0.278  1.166  0.000  0.000  0.000   0.000  0.000  0.052   0.000
+   sandal_dress     100  0.537  2.251  0.005  0.003  0.002   0.006  0.004  0.156   0.001
+   sandal_dress     100  1.036  4.347  0.048  0.042  0.006   0.047  0.044  0.249   0.000
+   sandal_dress     100  2.000  8.392  0.169  0.164  0.006   0.166  0.166  0.161   0.004
+   sandal_dress    1000  0.020  0.084  0.000  0.000  0.000   0.000  0.000  0.002   0.000
+   sandal_dress    1000  0.039  0.162  0.000  0.000  0.000   0.000  0.000  0.004   0.000
+   sandal_dress    1000  0.075  0.313  0.000  0.000  0.000   0.000  0.000  0.010   0.000
+   sandal_dress    1000  0.144  0.604  0.000  0.000  0.000   0.000  0.000  0.026   0.000
+   sandal_dress    1000  0.278  1.166  0.000  0.000  0.000   0.000  0.000  0.083   0.000
+   sandal_dress    1000  0.537  2.251  0.006  0.005  0.001   0.005  0.005  0.240   0.000
+   sandal_dress    1000  1.036  4.347  0.061  0.051  0.011   0.053  0.053  0.303   0.009
+   sandal_dress    1000  2.000  8.392  0.186  0.172  0.014   0.176  0.173  0.177   0.010
+   sandal_dress    3000  0.020  0.084  0.000  0.000  0.000   0.000  0.000  0.002   0.000
+   sandal_dress    3000  0.039  0.162  0.000  0.000  0.000   0.000  0.000  0.004   0.000
+   sandal_dress    3000  0.075  0.313  0.000  0.000  0.000   0.000  0.000  0.011   0.000
+   sandal_dress    3000  0.144  0.604  0.000  0.000  0.000   0.000  0.000  0.030   0.000
+   sandal_dress    3000  0.278  1.166  0.000  0.000  0.000   0.000  0.000  0.105   0.000
+   sandal_dress    3000  0.537  2.251  0.006  0.006  0.001   0.006  0.005  0.276   0.000
+   sandal_dress    3000  1.036  4.347  0.064  0.059  0.006   0.056  0.059  0.310   0.009
+   sandal_dress    3000  2.000  8.392  0.200  0.186  0.014   0.190  0.186  0.177   0.010
+   tshirt_dress     100  0.020  0.075  0.011  0.003  0.008   0.000  0.000  0.001   0.011
+   tshirt_dress     100  0.039  0.145  0.014  0.006  0.009   0.000  0.000  0.003   0.014
+   tshirt_dress     100  0.075  0.281  0.016  0.006  0.009   0.001  0.001  0.007   0.015
+   tshirt_dress     100  0.144  0.542  0.019  0.009  0.010   0.002  0.001  0.017   0.017
+   tshirt_dress     100  0.278  1.047  0.025  0.013  0.012   0.006  0.004  0.045   0.019
+   tshirt_dress     100  0.537  2.021  0.039  0.024  0.015   0.027  0.020  0.145   0.012
+   tshirt_dress     100  1.036  3.901  0.181  0.139  0.041   0.143  0.132  0.261   0.037
+   tshirt_dress     100  2.000  7.532  0.367  0.310  0.058   0.304  0.304  0.158   0.064
+   tshirt_dress    1000  0.020  0.075  0.011  0.003  0.007   0.000  0.000  0.002   0.010
+   tshirt_dress    1000  0.039  0.145  0.011  0.003  0.007   0.000  0.000  0.004   0.010
+   tshirt_dress    1000  0.075  0.281  0.013  0.006  0.007   0.001  0.001  0.010   0.012
+   tshirt_dress    1000  0.144  0.542  0.018  0.007  0.011   0.002  0.001  0.026   0.016
+   tshirt_dress    1000  0.278  1.047  0.028  0.013  0.015   0.007  0.005  0.078   0.021
+   tshirt_dress    1000  0.537  2.021  0.056  0.031  0.026   0.038  0.031  0.229   0.019
+   tshirt_dress    1000  1.036  3.901  0.233  0.174  0.059   0.182  0.180  0.297   0.051
+   tshirt_dress    1000  2.000  7.532  0.403  0.329  0.073   0.339  0.331  0.178   0.063
+   tshirt_dress    3000  0.020  0.075  0.011  0.004  0.007   0.000  0.000  0.002   0.011
+   tshirt_dress    3000  0.039  0.145  0.012  0.004  0.008   0.000  0.000  0.004   0.012
+   tshirt_dress    3000  0.075  0.281  0.014  0.006  0.008   0.001  0.000  0.010   0.014
+   tshirt_dress    3000  0.144  0.542  0.019  0.008  0.011   0.002  0.001  0.028   0.016
+   tshirt_dress    3000  0.278  1.047  0.031  0.016  0.014   0.008  0.005  0.098   0.022
+   tshirt_dress    3000  0.537  2.021  0.068  0.042  0.026   0.045  0.039  0.266   0.022
+   tshirt_dress    3000  1.036  3.901  0.242  0.189  0.053   0.193  0.188  0.305   0.049
+   tshirt_dress    3000  2.000  7.532  0.409  0.346  0.064   0.348  0.344  0.187   0.061
+   tshirt_shirt     100  0.020  0.076  0.013  0.000  0.013   0.000  0.000  0.001   0.012
+   tshirt_shirt     100  0.039  0.147  0.013  0.000  0.013   0.001  0.001  0.003   0.012
+   tshirt_shirt     100  0.075  0.284  0.013  0.000  0.013   0.002  0.002  0.007   0.011
+   tshirt_shirt     100  0.144  0.549  0.015  0.000  0.015   0.005  0.004  0.016   0.010
+   tshirt_shirt     100  0.278  1.060  0.021  0.003  0.018   0.015  0.012  0.046   0.006
+   tshirt_shirt     100  0.537  2.047  0.071  0.026  0.045   0.055  0.043  0.144   0.015
+   tshirt_shirt     100  1.036  3.951  0.235  0.142  0.092   0.181  0.173  0.241   0.054
+   tshirt_shirt     100  2.000  7.629  0.424  0.290  0.134   0.321  0.316  0.166   0.103
+   tshirt_shirt    1000  0.020  0.076  0.013  0.000  0.013   0.000  0.000  0.002   0.012
+   tshirt_shirt    1000  0.039  0.147  0.012  0.000  0.012   0.001  0.001  0.004   0.011
+   tshirt_shirt    1000  0.075  0.284  0.013  0.001  0.013   0.002  0.002  0.010   0.011
+   tshirt_shirt    1000  0.144  0.549  0.018  0.002  0.016   0.006  0.004  0.024   0.011
+   tshirt_shirt    1000  0.278  1.060  0.032  0.012  0.020   0.021  0.016  0.078   0.011
+   tshirt_shirt    1000  0.537  2.047  0.111  0.056  0.055   0.089  0.078  0.229   0.022
+   tshirt_shirt    1000  1.036  3.951  0.307  0.210  0.097   0.244  0.240  0.287   0.063
+   tshirt_shirt    1000  2.000  7.629  0.485  0.355  0.130   0.374  0.376  0.189   0.111
+   tshirt_shirt    3000  0.020  0.076  0.013  0.000  0.013   0.000  0.000  0.002   0.012
+   tshirt_shirt    3000  0.039  0.147  0.012  0.000  0.012   0.001  0.001  0.005   0.011
+   tshirt_shirt    3000  0.075  0.284  0.013  0.001  0.013   0.002  0.002  0.011   0.011
+   tshirt_shirt    3000  0.144  0.549  0.021  0.004  0.018   0.006  0.004  0.030   0.015
+   tshirt_shirt    3000  0.278  1.060  0.038  0.013  0.026   0.024  0.017  0.098   0.014
+   tshirt_shirt    3000  0.537  2.047  0.129  0.068  0.061   0.105  0.094  0.262   0.024
+   tshirt_shirt    3000  1.036  3.951  0.336  0.220  0.116   0.264  0.260  0.296   0.072
+   tshirt_shirt    3000  2.000  7.629  0.487  0.350  0.138   0.406  0.407  0.202   0.081
+
+== The predictions
+   (C1) HOLDS: sandal_dress: random other 0.638, same 0.003; tshirt_dress: random other 0.653, same 0.068; tshirt_shirt: random other 0.581, same 0.131
+   (C2) HOLDS: 31 active cells; median error predictor (mean chi_hat, nothing fitted) 0.0222, crossing share x fitted scale 0.0452, onset alone, fitted monotone curve 0.0512
+   (C3) HOLDS: within 0.03 in 0.903 of 72 cells; largest 0.0561
+   (C4) HOLDS: invalid at 3000 minus at 100 per class: sandal_dress onset 6: +0.017, sandal_dress onset 7: +0.031, tshirt_dress onset 6: +0.061, tshirt_dress onset 7: +0.042, tshirt_shirt onset 6: +0.101, tshirt_shirt onset 7: +0.063
+   (C5) HOLDS: pairs from far to close: sandal_dress (ratio 1.93), tshirt_dress (ratio 1.37), tshirt_shirt (ratio 1.23); invalid share onset 6: 0.061, 0.233, 0.307; onset 7: 0.186, 0.403, 0.485
+
+== Absolute error of the predicted invalid share, all cells / active cells
+   predictor (mean chi_hat, nothing fitted)   median 0.0113, largest 0.1109  /  median 0.0222, mean 0.0346, largest 0.1109
+   crossing share x fitted scale              median 0.0299, largest 0.1482  /  median 0.0452, mean 0.0588, largest 0.1460
+   onset alone, fitted monotone curve         median 0.0091, largest 0.1785  /  median 0.0512, mean 0.0644, largest 0.1785
