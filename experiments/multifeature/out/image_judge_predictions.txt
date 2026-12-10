@@ -1,0 +1,88 @@
+Written 2026-12-09 23:26, before anything was scored with the new judge.
+
+CRITERIA for the check of the image judge (image_judge_check.py). Fixed before anything was scored with the new judge:
+it had not been trained in its final form, and no blend, no sampler output and no list image had been shown to any
+version of it. Its design was chosen on an inner split of the reserved training images only (see the script's
+header): there it was 0 to 3 points above the old recipe, so a clearly stronger judge is NOT expected, and the
+criteria say what follows in that case.
+The old values below are the old judges', from the saved samples (the first two also in out/image_audit.txt).
+
+The two numbers, per close pair (tshirt_shirt, pullover_coat, coat_shirt, sandal_sneaker):
+   A = share judged as a change of class among outputs with no other-class weight (chi < 0.01) and weight
+       0.3 to 0.5 off the largest image ("same-class blends").
+   B = share judged as a change of class among outputs with at least 0.9 of their weight on other-class images.
+      tshirt_shirt    old judge accuracy 0.855   A_old 0.087 (rebuilt subset 0.083)   B_old 0.604 (rebuilt subset 0.623)
+      pullover_coat   old judge accuracy 0.902   A_old 0.066 (rebuilt subset 0.066)   B_old 0.801 (rebuilt subset 0.804)
+      coat_shirt      old judge accuracy 0.902   A_old 0.048 (rebuilt subset 0.047)   B_old 0.780 (rebuilt subset 0.793)
+      sandal_sneaker  old judge accuracy 0.972   A_old 0.026 (rebuilt subset 0.027)   B_old 0.931 (rebuilt subset 0.917)
+      sandal_dress    old judge accuracy 1.000   A_old 0.001 (rebuilt subset 0.000)   B_old 0.997 (rebuilt subset 1.000)
+      bag_boot        old judge accuracy 0.997   A_old 0.001 (rebuilt subset 0.001)   B_old 0.980 (rebuilt subset 0.980)
+   The new judge scores the rebuilt samples only, so every comparison is old against new on that same subset.
+
+First reading: does the number move with the judge's accuracy?
+   rho = (new judge's error) / (old judge's error) on the pair's 3000-per-class list: 6000 images no judge trained on.
+   If the old numbers are the judge's errors they should shrink with its error on real images, to first order
+   A_new / A_old = rho and (1 - B_new) / (1 - B_old) = rho. (This proportionality is my assumption, not a derived law.)
+   If they are real ambiguity of the images, a better judge leaves them where they are: both ratios 1.
+   q = (1 - ratio) / (1 - rho), the share of the judge-error prediction that is seen.
+      q >= 0.67 "mostly judge error";  q <= 0.33 "real ambiguity";  between "mixed".  A and B each get a reading.
+   The cut-offs split the distance between the two predictions in thirds: a convention, set here.
+   Undecided for a pair when the new judge is not materially stronger there: rho > 0.8 (under a fifth of the errors
+   removed), or the paired test of the two judges on the 6000 list images gives p >= 0.01. Also marked undecided
+   when the 95% interval of the ratio (resampling the 200 start images) covers both cut-offs.
+   If no close pair has a materially stronger judge, the result of this reading is: a materially better judge cannot
+   be had from the reserved images, and comparing two judges' accuracy cannot separate the readings.
+
+Second reading, which needs no stronger judge: the old judge's cases, one by one, under the new judge.
+   Each same-class blend the OLD judge called a change (the cases behind A_old) falls in one of three groups:
+      own   the new judge calls no change. The old judge's own error.
+      real  the new judge calls a change, and it does not read the real images involved (the start and the two
+            blended list images) as one class. Blending made nothing: the change is how the judge reads real images
+            of this pair, either its error or a real image that looks like the other class. This check cannot say
+            which of those two.
+      made  the new judge calls a change although it reads all the real images involved as one class. The blend
+            itself is read as the other class.
+   made >= 0.67 of the cases: "blends of close classes are ambiguous even inside a class".
+   made <= 0.33: "the earlier figure was not ambiguity made by blending" (it was own + real).  Between: mixed.
+   Beside it, the new judge's rate of "made" changes over all same-class blends, to set against the far pairs'.
+   Seen before this file was written, in the script's self-test, where the OLD judge stands in for the new one: for
+   T-shirt/Shirt 0.94 of the old judge's cases are ones where it reads the real images apart itself. So "not made
+   by blending" is the expected outcome there; what is open is whether a second judge, trained apart, calls the same
+   cases, and what the other three pairs show (not looked at).
+   The same for B: each output with chi >= 0.9 the old judge did NOT call a change is
+      own   the new judge calls a change;
+      real  it calls none, and reads the heavier of the two real images in the start's class (a real other-class
+            image that both judges put in the start's class: a look-alike, misread or truly ambiguous);
+      made  it calls none although it reads the heavier image in the other class.
+   own >= 0.67: "the shortfall was the old judge's own error".  real >= 0.67: "the shortfall comes from real
+   other-class images that judges read as the start's class".  Otherwise mixed.
+
+Third reading: seed noise. The new judge's 3 networks differ only by seed. Among same-class blends one network calls a
+   change, the share another also calls a change (mean over ordered pairs of networks), against one network's base
+   rate. >= 0.67: the verdict belongs to the image, not to the seed. <= 0.33: mostly seed noise. Same for the shortfall
+   in B. Agreement across seeds does not show a verdict is right: networks trained on the same images share errors.
+
+Controls. For the far pairs (Sandal/Dress, Bag/Ankle boot) the new judge must give A <= 0.01 and B >= 0.95; if not,
+it is suspect and no reading is drawn from it.
+
+The rebuild is used only if, for every pair, the largest pixel difference on the saved example outputs is at most
+0.02 (pixel range 2) and the old judge's verdicts on the rebuilt outputs agree with the saved ones in at least
+0.99 of the samples. Checked with the old judge before this file was written:
+      tshirt_shirt    pixel difference 0.0006, agreement 1.0000, 0.68 of samples rebuilt, 3126 of 3904 in A, 628 of 2115 in B -> holds
+      pullover_coat   pixel difference 0.0005, agreement 1.0000, 0.70 of samples rebuilt, 3001 of 3587 in A, 868 of 2558 in B -> holds
+      coat_shirt      pixel difference 0.0005, agreement 1.0000, 0.61 of samples rebuilt, 11984 of 13150 in A, 1346 of 2630 in B -> holds
+      sandal_sneaker  pixel difference 0.0005, agreement 1.0000, 0.61 of samples rebuilt, 15644 of 17085 in A, 1446 of 2520 in B -> holds
+      sandal_dress    pixel difference 0.0005, agreement 1.0000, 0.69 of samples rebuilt, 5103 of 6000 in A, 307 of 959 in B -> holds
+      bag_boot        pixel difference 0.0005, agreement 1.0000, 0.62 of samples rebuilt, 17230 of 18854 in A, 637 of 1285 in B -> holds
+
+Not decided by any rule: the shares with a confidence drop. The new judge averages 3 networks, so its confidence is
+not on the old judge's scale and the 0.8 threshold does not mean the same. They are reported only. The half blends
+of part 2a (nearest same-class, nearest other-class, random other-class partner, every image of the 1000-per-class
+list) are reported with the same splits and carry no rule of their own.
+
+What the write-up may then say about a close pair:
+   "Same-class blends stay in class; the earlier figure was judge error": A reads "mostly judge error" in the first
+      reading, or, where that is undecided, "made" <= 0.33 in the second.
+   "Blends of close classes are ambiguous even inside a class": "made" >= 0.67 in the second reading and the verdicts
+      hold across seeds (third reading >= 0.67).
+   Anything else: say plainly that the check could not decide.
