@@ -9,9 +9,9 @@ window: with all ten classes in one list, the list as a whole behaves like the c
 
 ## Why
 
-The three finished image runs (`REFRAME_3_alignment.md`, Section 10) each blended images of two classes. With all
+The three finished image runs (`history/REFRAME_3_alignment.md`, Section 10) each blended images of two classes. With all
 ten classes every image has close neighbours in several classes, and nearest pairs cross classes far more often
-(`RESULTS_fmnist_neighbours.md`). So the two-class results could have been a best case.
+(`history/RESULTS_fmnist_neighbours.md`). So the two-class results could have been a best case.
 
 ## What was run
 

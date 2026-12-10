@@ -1,0 +1,76 @@
+Experiment A, test of the proof from tracked weights (2026-12-09 21:33). Nearest-pair blending, kappa = 0.5, 1000 samples per onset.
+   ok   eps of a hand-built average: got [0.3, 0.1], want [0.3, 0.1]
+   ok   theta: got [0.2, 0.1], want [0.2, 0.1]
+   k16_A10_N4000_rep0 r0 0.223: 311 steps, 8 s
+   k16_A10_N4000_rep0 r0 0.496: 391 steps, 10 s
+   k16_A10_N4000_rep0 r0 1.099: 470 steps, 12 s
+   k16_A10_N4000_rep0 r0 2.439: 550 steps, 14 s
+   k16_A10_N4000_rep0 r0 5.410: 630 steps, 16 s
+   k16_A10_N4000_rep0 r0 12.000: 710 steps, 18 s
+   k16_A3_N4000_rep0 r0 0.209: 305 steps, 12 s
+   k16_A3_N4000_rep0 r0 0.407: 371 steps, 9 s
+   k16_A3_N4000_rep0 r0 0.792: 438 steps, 11 s
+   k16_A3_N4000_rep0 r0 1.542: 504 steps, 12 s
+   k16_A3_N4000_rep0 r0 3.000: 571 steps, 13 s
+   k8_A10_N1000_rep0 r0 0.223: 311 steps, 3 s
+   k8_A10_N1000_rep0 r0 0.496: 391 steps, 3 s
+   k8_A10_N1000_rep0 r0 1.099: 470 steps, 3 s
+   k8_A10_N1000_rep0 r0 2.439: 550 steps, 4 s
+   k8_A10_N1000_rep0 r0 5.410: 630 steps, 5 s
+   k8_A10_N1000_rep0 r0 12.000: 710 steps, 6 s
+   k16_A10_N4000_G64 r0 0.223: 311 steps, 12 s
+   k16_A10_N4000_G64 r0 0.496: 391 steps, 10 s
+   k16_A10_N4000_G64 r0 1.099: 470 steps, 11 s
+   k16_A10_N4000_G64 r0 2.439: 550 steps, 14 s
+   k16_A10_N4000_G64 r0 5.410: 630 steps, 25 s
+   k16_A10_N4000_G64 r0 12.000: 710 steps, 30 s
+
+== 1. Identities, largest over all samples and onsets (each should be zero up to float32 rounding; the three
+      theorem columns are 'left side minus right side', so they should not be positive)
+   list                    tracked weights  weights sum  Lemma 2   sum eps = W_non dbar   means (1)   max theta   max eps
+   k16_A10_N4000_rep0        4.7e-05       4.8e-07    1.8e-05        5.1e-06          +1.9e-06   +2.3e-07   +3.0e-07
+   k16_A3_N4000_rep0         2.4e-05       4.8e-07    4.8e-07        3.8e-06          +1.9e-06   +2.5e-07   +2.5e-07
+   k8_A10_N1000_rep0         5.0e-05       6.0e-07    2.6e-05        3.6e-06          +1.3e-06   +2.1e-07   +5.3e-07
+   k16_A10_N4000_G64         1.3e-04       4.8e-07    5.7e-05        1.5e-05          +7.7e-07   +2.1e-07   +4.6e-07
+
+== 2. Corollary 1 on starts with no sibling in the list (target moved = some target split moved 0.2a or more)
+   list                    r0      n   W_sib   premise holds (any / mu / dbar)  target   of those: premise  kept moved more    corner  smallest     mu     pair
+                                         max    among samples that moved         moved              holds  where it holds /         kept/target  median  changed
+                                                                                                                       where not             ratio  (min)
+   k16_A10_N4000_rep0      0.223   938  0.000    1.000 /  1.000 /  0.433          0.000                n/a      n/a /    n/a    0.000        n/a     n/a (  n/a)     n/a
+   k16_A10_N4000_rep0      0.496   948  0.000    1.000 /  1.000 /  0.454          0.000                n/a      n/a /    n/a    0.000        n/a     n/a (  n/a)     n/a
+   k16_A10_N4000_rep0      1.099   941  0.000    1.000 /  1.000 /  0.523          0.018              1.000    1.000 /    n/a    0.000      10.00   1.000 (1.000)   0.000
+   k16_A10_N4000_rep0      2.439   936  0.000    1.000 /  1.000 /  0.602          0.204              1.000    1.000 /    n/a    0.000      10.00   1.000 (0.955)   0.010
+   k16_A10_N4000_rep0      5.410   938  0.000    1.000 /  1.000 /  0.717          0.579              1.000    1.000 /    n/a    0.000       9.62   1.000 (0.503)   0.039
+   k16_A10_N4000_rep0     12.000   952  0.000    1.000 /  1.000 /  0.962          0.955              1.000    1.000 /    n/a    0.000       5.00   0.650 (0.500)   0.211
+   k16_A3_N4000_rep0       0.209   940  0.000    1.000 /  1.000 /  0.000          0.000                n/a      n/a /    n/a    0.000        n/a     n/a (  n/a)     n/a
+   k16_A3_N4000_rep0       0.407   944  0.000    1.000 /  1.000 /  0.000          0.021              1.000    1.000 /    n/a    0.000       3.00   1.000 (1.000)   0.000
+   k16_A3_N4000_rep0       0.792   955  0.000    1.000 /  1.000 /  0.000          0.200              1.000    1.000 /    n/a    0.000       3.00   1.000 (0.966)   0.010
+   k16_A3_N4000_rep0       1.542   936  0.000    1.000 /  1.000 /  0.004          0.579              1.000    1.000 /    n/a    0.000       1.72   1.000 (0.419)   0.033
+   k16_A3_N4000_rep0       3.000   942  0.000    1.000 /  1.000 /  0.113          0.892              1.000    1.000 /    n/a    0.000       1.51   0.895 (0.500)   0.135
+
+== 3. Starts with a sibling (corner = a target split moved 0.2a or more and no kept split moved more than 0.2a)
+   list                    r0      n   W_sib   W_non   target moved   corner   largest W_non in the corner   a kept split moved
+   k16_A10_N4000_rep0      0.223    62   0.006   0.000      0.016       0.016          0.0000                 0.000
+   k16_A10_N4000_rep0      0.496    52   0.028   0.000      0.077       0.077          0.0000                 0.000
+   k16_A10_N4000_rep0      1.099    59   0.071   0.000      0.237       0.237          0.0000                 0.000
+   k16_A10_N4000_rep0      2.439    64   0.249   0.000      0.438       0.438          0.0000                 0.000
+   k16_A10_N4000_rep0      5.410    62   0.190   0.085      0.306       0.177          0.0000                 0.129
+   k16_A10_N4000_rep0     12.000    48   0.075   0.832      0.938       0.042          0.0001                 0.896
+   k16_A3_N4000_rep0       0.209    60   0.007   0.000      0.000       0.000             n/a                 0.000
+   k16_A3_N4000_rep0       0.407    56   0.015   0.002      0.054       0.036          0.0000                 0.018
+   k16_A3_N4000_rep0       0.792    45   0.019   0.004      0.089       0.067          0.0000                 0.022
+   k16_A3_N4000_rep0       1.542    64   0.074   0.050      0.422       0.281          0.0151                 0.141
+   k16_A3_N4000_rep0       3.000    58   0.084   0.575      0.810       0.103          0.0000                 0.707
+   k8_A10_N1000_rep0       0.223   994   0.017   0.000      0.043       0.043          0.0000                 0.000
+   k8_A10_N1000_rep0       0.496   986   0.050   0.000      0.190       0.190          0.0000                 0.000
+   k8_A10_N1000_rep0       1.099   993   0.178   0.000      0.379       0.379          0.0000                 0.000
+   k8_A10_N1000_rep0       2.439   988   0.420   0.001      0.488       0.487          0.0000                 0.001
+   k8_A10_N1000_rep0       5.410   986   0.450   0.237      0.701       0.444          0.0075                 0.259
+   k8_A10_N1000_rep0      12.000   992   0.103   0.856      0.955       0.097          0.0094                 0.864
+   k16_A10_N4000_G64       0.223  1000   0.019   0.000      0.035       0.035          0.0000                 0.000
+   k16_A10_N4000_G64       0.496  1000   0.065   0.000      0.269       0.269          0.0000                 0.000
+   k16_A10_N4000_G64       1.099  1000   0.307   0.000      0.641       0.641          0.0000                 0.000
+   k16_A10_N4000_G64       2.439  1000   0.766   0.000      0.844       0.844          0.0000                 0.000
+   k16_A10_N4000_G64       5.410  1000   0.937   0.002      0.939       0.937          0.0000                 0.002
+   k16_A10_N4000_G64      12.000  1000   0.694   0.289      0.983       0.691          0.0022                 0.292

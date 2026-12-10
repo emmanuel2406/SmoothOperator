@@ -1,0 +1,71 @@
+Experiment A, image run (REFRAME_3_alignment.md, Section 7, item 5). Report written 2026-12-09 20:45.
+
+Written 2026-12-09 20:44, before any result of the image run existed.
+
+PREDICTIONS (fixed before any result of this run existed; each with what would count against it)
+ (1) Same-class blends at partner weight 0.5 are invalid in at most 0.1 of cases, and other-class blends in at least
+     0.5 (5a, 1000 per class, every class set).
+     Against: g_same(0.5) > 0.1, or g_cross(0.5) < 0.5, in any class set; g_same as high as g_cross (validity at the
+     class level would not be about partners); g_cross flat for a close class set (that boundary has no gap).
+ (2) Per cell, predicted and judged invalid shares agree with median absolute error at most 0.03, and under half the
+     median absolute error of each baseline (crossing share x fitted scale; onset alone, fitted monotone curve).
+     Against: median error above 0.03, or at least half of either baseline's.
+ (3) At equal exact other-class weight chi the invalid share differs by less than a factor of 2 between list sizes
+     (same class set, samples pooled over onsets, chi bins with at least 30 samples and an invalid share of at least
+     0.05 in both lists).
+     Against: a ratio of 2 or more in any such bin.
+ (4) With 3000 per class and far-apart classes (Trouser/Bag) the mean exact chi is at most 0.05 at every useful onset
+     (an onset where at least 0.1 of outputs put weight 0.05 or more off their largest image). Shrinking the list or
+     choosing close classes raises chi and the invalid share together.
+     Against: mean chi above 0.05 at a useful onset for Trouser/Bag at 3000 per class; or, across the nine lists, a
+     rank correlation between mean chi and invalid share of zero or below at most useful onsets.
+
+Settings: kappa 0.5, RHO 0.01, 100 steps per e-fold, judge threshold 0.8, 2 noise draws per start, starts = the 12-per-class list. Exact rule: g_cross(chi) where chi >= 0.01.
+
+== 5a. Blend curves: invalid share (source + validity) against partner weight; headline list 1000 per class
+   sneaker_boot: judge held-out accuracy 0.9650
+     n= 100  same (median partner distance 8.72): 0.05:0.000 0.10:0.010 0.20:0.015 0.30:0.030 0.40:0.035 0.50:0.040
+     n= 100 cross (median partner distance 12.61): 0.05:0.025 0.10:0.035 0.20:0.080 0.30:0.125 0.40:0.215 0.50:0.330 0.60:0.490 0.70:0.720 0.80:0.780 0.90:0.780 1.00:0.805
+            source / validity at 0.5: same 0.015 / 0.025, cross 0.120 / 0.210
+     n=1000  same (median partner distance 7.35): 0.05:0.005 0.10:0.010 0.20:0.015 0.30:0.035 0.40:0.050 0.50:0.045
+     n=1000 cross (median partner distance 10.43): 0.05:0.025 0.10:0.035 0.20:0.060 0.30:0.090 0.40:0.150 0.50:0.210 0.60:0.280 0.70:0.365 0.80:0.430 0.90:0.505 1.00:0.550
+            source / validity at 0.5: same 0.015 / 0.030, cross 0.070 / 0.140
+     n=3000  same (median partner distance 6.98): 0.05:0.005 0.10:0.015 0.20:0.020 0.30:0.030 0.40:0.040 0.50:0.045
+     n=3000 cross (median partner distance 10.05): 0.05:0.025 0.10:0.035 0.20:0.040 0.30:0.075 0.40:0.115 0.50:0.180 0.60:0.235 0.70:0.360 0.80:0.490 0.90:0.565 1.00:0.645
+            source / validity at 0.5: same 0.015 / 0.030, cross 0.045 / 0.135
+     prediction (1) at 1000 per class: g_same(0.5) = 0.045 (<= 0.1?), g_cross(0.5) = 0.210 (>= 0.5?)
+   (1) FAILS
+
+== 5b. Per cell (h = median nearest-neighbour half-distance of the 1000-per-class list)
+   sneaker_boot: h = 3.754, onsets r0 = 0.075, 0.145, 0.280, 0.540, 1.043, 2.014, 3.888, 7.507
+   set            n/class  r0/h    r0   invalid   src   val  cross  chi_hat   chi  beta  copy  switched  pred  pred_exact
+   sneaker_boot      100  0.075  0.280  0.000  0.000 0.000  0.08  0.002  0.002 0.008 0.75   0.17   0.002  0.002
+   sneaker_boot      100  1.036  3.888  0.167  0.146 0.021  0.19  0.120  0.120 0.280 0.21   0.31   0.089  0.083
+
+== The test over 2 cells: absolute error of the predicted invalid share
+   predictor (onset pair, held fixed)     median 0.0398   largest 0.0778
+   predictor with the exact weight        median 0.0423   largest 0.0832
+   crossing share x 0.742 (fitted)        median 0.0447   largest 0.0619
+   onset alone, monotone fit              median 0.0000   largest 0.0000
+   (2) FAILS: median 0.0398 (<= 0.03?), half the baselines' 0.0223 and 0.0000
+       with the exact weight: median 0.0423, against half the baselines' 0.0223 and 0.0000
+
+== Predicted against exact other-class weight, all samples
+   pair never changed        73 samples: mean |chi_hat - chi| 0.0002, correlation 1.000
+   pair changed              23 samples: mean |chi_hat - chi| 0.0001, correlation 1.000
+
+== Prediction (3): invalid share at equal exact chi, between list sizes (pooled over onsets)
+   sneaker_boot   chi in [0.01, 0.05): n=100: 0.000 (2)
+   sneaker_boot   chi in [0.05, 0.15): n=100: nan (0)
+   sneaker_boot   chi in [0.15, 0.30): n=100: nan (0)
+   sneaker_boot   chi in [0.30, 0.50): n=100: 0.500 (2)
+   sneaker_boot   chi in [0.50, 0.80): n=100: 1.000 (3)
+   sneaker_boot   chi in [0.80, 1.00): n=100: 1.000 (3)
+   (3) holds: largest ratio 1.00
+
+== Prediction (4): mean exact chi and invalid share per list, at useful onsets
+   onset 2 (not useful; rank corr nan): sneaker_/100: 0.002,0.000
+   onset 6 (useful; rank corr nan): sneaker_/100: 0.120,0.167
+   (4) holds
+
+== Label-tracking identity on every run: largest |a0 x0 + W Y - x| = 5.13e-06

@@ -1,0 +1,2 @@
+start classes of the made cases: Counter({0: 155})
+sandal_sneaker: same-class blends in the bin (rebuilt) 15644; old judge calls a change 424; of those 'made' 155; distinct start images among 'made' 53

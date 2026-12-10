@@ -1,4 +1,12 @@
+> **Moved to `history/` on 2026-12-10. An older document.** The current account of Experiment A is [`REPORT_experiment_A.md`](../REPORT_experiment_A.md), and [`README.md`](../README.md) says what in this document still stands and what is out of date. It is kept as a record and has not been updated. File paths in it are written from `experiments/multifeature/`, one folder up.
+
 # Experiment A: plan
+
+**Superseded on 2026-12-09.** The current plan is Section 7 of `REFRAME_3_alignment.md`. This file is kept for
+its metric definitions and run descriptions. No longer current: the "depth and width" frame, "$4^k$ modes" as
+the count that matters (it is the $2^k$ patterns of the level to keep), R2b and R2c (dropped), the prediction
+that the ball's rule (ii) tracks `box`, pass-mark windows ($P(f \ge c) \ge 1/2$) as the headline, the summary
+grid, and the upper edge quoted as $A/\sqrt{2\ln(2k/\varepsilon)}$.
 
 **The plan in one paragraph.** R1 is the baseline: $k$ features, a smoother that handles each feature on its own,
 a training set with every combination, all features at one scale. There the onset window holds up to $k = 64$.

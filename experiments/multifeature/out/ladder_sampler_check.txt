@@ -1,0 +1,26 @@
+Part 1. pi_i, mean over 5 lists; and L = the number of top features on which the nearest neighbour agrees for
+at least 0.95 of examples.
+   ratio q   features 1-8   9-16    17-24     L
+   1.0       0.146   0.148   0.147     0
+   1.02      0.080   0.151   0.227     1
+   1.05      0.028   0.179   0.340     4
+             per feature at q = 1.05: 0.00 0.00 0.01 0.01 0.03 0.04 0.06 0.07 0.09 0.12 0.15 0.17 0.19 0.22 0.24 0.26 0.29 0.30 0.32 0.34 0.35 0.37 0.37 0.38
+   1.1       0.003   0.214   0.434     8
+   1.2       0.000   0.245   0.484     10
+
+Part 2. Nearest-pair blending on one list (seed 0), 400 starts x 2 noise draws.
+   q = 1.0: h = 20.00; sizes 10.0 down to 10.00; count pi (features 1-8, 9-16, 17-24): 0.148   0.147   0.146
+      onset     blending   moved: 1-8    9-16    17-24      weight: 1-8    9-16    17-24     largest identity error
+      0.5 h = 10.00   0.324      0.228   0.237   0.242       0.112   0.118   0.119     4.7e-05
+      0.7 h = 14.00   0.377      0.355   0.357   0.363       0.231   0.234   0.236     4.8e-05
+      1.0 h = 20.00   0.340      0.432   0.458   0.462       0.319   0.339   0.340     4.9e-05
+   q = 1.05: h = 10.05; sizes 10.0 down to 3.26; count pi (features 1-8, 9-16, 17-24): 0.028   0.178   0.339
+      onset     blending   moved: 1-8    9-16    17-24      weight: 1-8    9-16    17-24     largest identity error
+      0.5 h = 5.02   0.238      0.074   0.174   0.274       0.033   0.071   0.110     4.4e-05
+      0.7 h = 7.03   0.330      0.167   0.298   0.410       0.106   0.179   0.239     4.4e-05
+      1.0 h = 10.05   0.336      0.277   0.413   0.520       0.207   0.299   0.366     4.5e-05
+   q = 1.1: h = 5.14; sizes 10.0 down to 1.12; count pi (features 1-8, 9-16, 17-24): 0.003   0.213   0.438
+      onset     blending   moved: 1-8    9-16    17-24      weight: 1-8    9-16    17-24     largest identity error
+      0.5 h = 2.57   0.144      0.014   0.123   0.221       0.005   0.041   0.073     4.0e-05
+      0.7 h = 3.60   0.224      0.043   0.206   0.328       0.025   0.109   0.168     4.3e-05
+      1.0 h = 5.14   0.267      0.115   0.324   0.463       0.085   0.222   0.309     4.1e-05

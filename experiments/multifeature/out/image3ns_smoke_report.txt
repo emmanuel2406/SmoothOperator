@@ -1,0 +1,18 @@
+Experiment A, control for the third image run: exact score, no smoothing. Report written 2026-12-10 02:14:47.
+Paired with image3_: same lists, starts, noise and onsets. 3 cells. Largest identity error 6.6e-06.
+Share of no-smoothing outputs that are copies (weight off the largest image below 0.01): 1.000 to 1.000 over cells.
+chi = other-class weight of the smoothed run; chi0 = of this run; count = noised starts whose nearest list image is
+already of another class; invalid = judged invalid (smoothed / no smoothing).
+
+sandal_sneaker, 100 per class:   onset   blending    chi     chi0    count   chi-chi0   invalid     invalid, no smoothing
+        1.10   0.059     0.006   0.000   0.000   +0.006     0.014       0.005
+        2.42   0.207     0.049   0.034   0.033   +0.016     0.093       0.038
+        5.49   0.234     0.245   0.228   0.239   +0.017     0.293       0.252
+
+At blending 0.20 (95% intervals resample starts within each class, 1000 times):
+   pair              per class   onset    chi     chi0    count   chi-chi0 (interval)
+   sandal_sneaker      100       2.35   0.047   0.032   0.031   +0.015 (+0.010 to +0.020)
+
+Verdicts on out/image3ns_predictions.txt:
+   (N1) HOLDS: |chi0 - count| <= 0.02 in 1.00 of 2 cells (median 0.006, largest 0.010)
+   (N2 to N4) not evaluated: not every pair and list size is present.

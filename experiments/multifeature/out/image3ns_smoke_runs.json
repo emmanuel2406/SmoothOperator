@@ -1,0 +1,58 @@
+{
+ "config": {
+  "paired_with": "image3_",
+  "rho": 0.01,
+  "spe": 100,
+  "score": "exact, no smoothing"
+ },
+ "cells": {
+  "sandal_sneaker_n100_o0": {
+   "set": "sandal_sneaker",
+   "size": 100,
+   "onset_i": 0,
+   "r0": 1.0987482070922852,
+   "steps": 470,
+   "secs": 3.2,
+   "chi0": 2.5500704325942536e-10,
+   "beta0": 3.837049078470045e-08,
+   "copy": 1.0,
+   "top_other": 0.0,
+   "inv": 0.005,
+   "err_id_max": 5.7220458984375e-06,
+   "chi_smoothed": 0.0055458443239331245,
+   "beta_smoothed": 0.058741115033626556
+  },
+  "sandal_sneaker_n100_o5": {
+   "set": "sandal_sneaker",
+   "size": 100,
+   "onset_i": 5,
+   "r0": 2.4172460556030275,
+   "steps": 549,
+   "secs": 3.6,
+   "chi0": 0.033611007034778595,
+   "beta0": 0.000978676718659699,
+   "copy": 1.0,
+   "top_other": 0.03375,
+   "inv": 0.038125,
+   "err_id_max": 6.079673767089844e-06,
+   "chi_smoothed": 0.04911898076534271,
+   "beta_smoothed": 0.20736852288246155
+  },
+  "sandal_sneaker_n100_o10": {
+   "set": "sandal_sneaker",
+   "size": 100,
+   "onset_i": 10,
+   "r0": 5.493741035461426,
+   "steps": 631,
+   "secs": 4.0,
+   "chi0": 0.22838683426380157,
+   "beta0": 0.0026895625051110983,
+   "copy": 1.0,
+   "top_other": 0.22875,
+   "inv": 0.251875,
+   "err_id_max": 6.556510925292969e-06,
+   "chi_smoothed": 0.24539250135421753,
+   "beta_smoothed": 0.23389439284801483
+  }
+ }
+}

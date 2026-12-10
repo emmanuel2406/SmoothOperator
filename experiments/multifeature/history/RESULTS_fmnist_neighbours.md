@@ -1,3 +1,5 @@
+> **Moved to `history/` on 2026-12-10. An older document.** The current account of Experiment A is [`REPORT_experiment_A.md`](../REPORT_experiment_A.md), and [`README.md`](../README.md) says what in this document still stands and what is out of date. It is kept as a record and has not been updated. File paths in it are written from `experiments/multifeature/`, one folder up.
+
 # Nearest pairs on FashionMNIST: how often do they differ in class?
 
 A check that ties S1 to the image experiments. Numbers are in `out/fmnist_neighbours.txt`, written by

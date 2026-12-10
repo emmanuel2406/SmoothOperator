@@ -1,0 +1,85 @@
+Smoke test of image_ten.py (2026-12-09 23:10).
+
+== The list: 2 classes (Sneaker, Ankle boot); judge held-out accuracy 0.9650
+   judge accuracy per class: Sneake 0.98, boot 0.95
+   list spacing (median half-distance to the nearest image: any class / same / other; other over same; share of images whose nearest image is another class):
+      n=  100: 4.329 / 4.361 / 6.303; 1.45; 0.055
+      n=  300: 4.058 / 4.066 / 5.723; 1.41; 0.055
+   per class at 300 per class, other-class over same-class nearest distance: Sneake 1.49, boot 1.35
+   class of the nearest other-class image, 300 per class (rows: the image's class; no sampler)
+             Sneake   boot
+      Sneake   0.00   1.00
+      boot     1.00   0.00
+
+== Per cell (all start classes together; maj = share of outputs whose largest class weight is another class)
+   n/class  r0/h_n    r0    beta    chi  chi_hat    src    val  invalid    maj  switched
+      100   0.400  1.732  0.089  0.012   0.012  0.000  0.042   0.042  0.000    0.33
+      100   0.700  3.030  0.206  0.026   0.053  0.042  0.083   0.125  0.042    0.38
+      100   1.000  4.329  0.264  0.088   0.103  0.125  0.042   0.167  0.125    0.46
+      300   0.400  1.623  0.122  0.027   0.028  0.000  0.042   0.042  0.000    0.33
+      300   0.700  2.840  0.291  0.117   0.113  0.083  0.083   0.167  0.083    0.21
+      300   1.000  4.058  0.292  0.120   0.138  0.208  0.000   0.208  0.083    0.33
+
+== Read off at equal blending and at r0 = h_n
+   n=  100: largest beta 0.264
+      blending 0.15: r0 2.318 (0.54 h_n), chi 0.019, chi_hat 0.033, src 0.022, val 0.063, invalid 0.085
+      blending 0.20: r0 2.946 (0.68 h_n), chi 0.025, chi_hat 0.051, src 0.040, val 0.081, invalid 0.121
+      blending 0.25: r0 3.978 (0.92 h_n), chi 0.073, chi_hat 0.091, src 0.105, val 0.052, invalid 0.157
+      r0 = h_n     : r0 4.329 (1.00 h_n), chi 0.088, chi_hat 0.103, src 0.125, val 0.042, invalid 0.167
+   n=  300: largest beta 0.292
+      blending 0.15: r0 1.781 (0.44 h_n), chi 0.042, chi_hat 0.042, src 0.014, val 0.049, invalid 0.062
+      blending 0.20: r0 2.101 (0.52 h_n), chi 0.069, chi_hat 0.067, src 0.038, val 0.061, invalid 0.099
+      blending 0.25: r0 2.480 (0.61 h_n), chi 0.095, chi_hat 0.093, src 0.063, val 0.073, invalid 0.136
+      r0 = h_n     : r0 4.058 (1.00 h_n), chi 0.120, chi_hat 0.138, src 0.208, val 0.000, invalid 0.208
+   two-class runs for comparison, chi at blending 0.20 and 1000 per class: 0.001 to 0.073 over ten pairs, median 0.024 (out/image10_calibration.txt)
+
+== Per start class at blending 0.20 (the onset where the list's mean beta reaches it)
+   n=100:  class     beta    chi  chi_hat    src    val
+           Sneake  0.244  0.050   0.076  0.079  0.004
+           boot    0.156  0.000   0.025  0.000  0.158
+   n=300:  class     beta    chi  chi_hat    src    val
+           Sneake  0.256  0.109   0.110  0.077  0.083
+           boot    0.144  0.028   0.025  0.000  0.038
+
+   mean weight from start class (rows) to class (columns), 300 per class, at blending 0.20
+             Sneake   boot
+      Sneake  0.891  0.109
+      boot    0.028  0.972
+      largest: Sneake->boot 0.109, boot->Sneake 0.028
+   judged class of the output by start class, 300 per class, at blending 0.20
+             Sneake   boot
+      Sneake  0.923  0.077
+      boot    0.167  0.833
+
+   mean weight from start class (rows) to class (columns), 300 per class, at r0 = h_n
+             Sneake   boot
+      Sneake  0.796  0.204
+      boot    0.037  0.963
+      largest: Sneake->boot 0.204, boot->Sneake 0.037
+   judged class of the output by start class, 300 per class, at r0 = h_n
+             Sneake   boot
+      Sneake  0.750  0.250
+      boot    0.000  1.000
+
+== The judge against the weights, samples pooled over onsets
+   n=  100: outputs with chi >= 0.9 judged as changed class: 1.000 of 1; outputs with chi < 0.01 judged as changed class: 0.000 of 65
+   n=  300: outputs with chi >= 0.9 judged as changed class: 1.000 of 4; outputs with chi < 0.01 judged as changed class: 0.017 of 60
+
+== 95% intervals over starts (1000 resamples within each class)
+   chi at blending 0.20, n=100: 0.000 to 0.101 (defined in 0.98 of resamples)
+   chi at blending 0.20, n=300: 0.011 to 0.150 (defined in 1.00 of resamples)
+   T4 ratio, largest over smallest list: 0.878 to 1380.361 (defined in 0.88 of resamples)
+   T5 share from upper-body starts: n/a (defined in 0.00 of resamples)
+   T5 share landing on upper-body: n/a (defined in 0.00 of resamples)
+
+== Guesses (not pass marks)
+   chi at r0 = h_n, guessed 0.30 to 0.45: n=100: 0.088, n=300: 0.120
+   chi at blending 0.20, 300 per class, guessed under 0.03: 
+
+== The predictions
+   (T1) UNDECIDED: chi_hat over chi in the 3 of 6 cells with chi >= 0.05: 0.97 to 1.18 (median 1.15); |chi_hat - chi| median 0.016, largest 0.018; mark 0.8 to 1.3
+   (T2) UNDECIDED: src over chi in the 3 of 6 cells with chi >= 0.05: 0.71 to 1.73 (median 1.43); |src - chi| median 0.037, largest 0.088; mark 0.7 to 1.3
+   (T3) HOLDS: chi at blending 0.20, 300 per class: 0.069; mark 0.04 to 0.15
+   (T4) FAILS: chi at blending 0.20, 100 / 300 per class: 0.025 / 0.069; largest over smallest list 2.73; mark 0.75
+   (T5) UNDECIDED: at blending 0.20, 300 per class: upper-body starts carry n/a (not reached, or the class set has no such group)
+   label-tracking identity on every run: largest |a0 x0 + W Y - x| = 2.68e-06

@@ -1,3 +1,5 @@
+> **Moved to `history/` on 2026-12-10. An older document.** The current account of Experiment A is [`REPORT_experiment_A.md`](../REPORT_experiment_A.md), and [`README.md`](../README.md) says what in this document still stands and what is out of date. It is kept as a record and has not been updated. File paths in it are written from `experiments/multifeature/`, one folder up.
+
 # Experiment A, step 1: sparse data (S1, S1b) and nearest pair at full coverage (R2a)
 
 Results of the first three runs in `PLAN.md`. Every number below is in `out/s1_r2a_report.txt` (the line is given

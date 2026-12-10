@@ -1,0 +1,25 @@
+Smoke test of image_confirm.py (2026-12-09 21:21).
+
+== Blends at 1000 per class (or the list given): invalid share by partner and partner weight
+   sneaker_boot: judge held-out accuracy 0.9650; median distance to nearest same-class 8.72, other-class 12.61 (ratio 1.45)
+      nearest same-class   0.25: 0.025  0.5: 0.040  0.75: 0.050  1.0: 0.050
+      nearest other-class  0.25: 0.095  0.5: 0.330  0.75: 0.760  1.0: 0.805
+      random other-class   0.25: 0.320  0.5: 0.645  0.75: 0.920  1.0: 0.960
+      nearest other-class partners: 5 images serve 0.68 of the starts; the judge puts 0.795 of them in their labelled class (0.980 over the list)
+
+== Cells (h = median nearest-neighbour half-distance of the 1000-per-class list)
+   set            n/class  r0/h    r0   invalid   src    val   chi_hat   chi    beta  |chi_hat - invalid|
+   sneaker_boot     100  0.537  2.014  0.062  0.021  0.042   0.024  0.024  0.168   0.038
+   sneaker_boot     100  2.000  7.507  0.354  0.250  0.104   0.222  0.247  0.128   0.132
+
+== The predictions
+   (C1) HOLDS: sneaker_boot: random other 0.645, same 0.040
+   (C2) UNDECIDED: 2 active cells; median error predictor (mean chi_hat, nothing fitted) 0.0851, crossing share x fitted scale 0.0288, onset alone, fitted monotone curve 0.0000
+   (C3) HOLDS: within 0.03 in 1.000 of 2 cells; largest 0.0276
+   (C4) UNDECIDED: invalid at 3000 minus at 100 per class: 
+   (C5) UNDECIDED: pairs from far to close: sneaker_boot (ratio 1.45); invalid share onset 6: n/a; onset 7: n/a
+
+== Absolute error of the predicted invalid share, all cells / active cells
+   predictor (mean chi_hat, nothing fitted)   median 0.0851, largest 0.1318  /  median 0.0851, mean 0.0851, largest 0.1318
+   crossing share x fitted scale              median 0.0288, largest 0.0439  /  median 0.0288, mean 0.0288, largest 0.0439
+   onset alone, fitted monotone curve         median 0.0000, largest 0.0000  /  median 0.0000, mean 0.0000, largest 0.0000

@@ -1,0 +1,202 @@
+Experiment A, third image run, stage all (2026-12-09 22:08, 4 threads)
+== check: blend weights and partner choice (hand-built list)
+   ok   blend of 0 and 3 at partner weight 0.3: got [0.9, 0.0], want [0.9, 0.0]
+   ok   nearest same-class (not itself) for rows 0, 1, 3: got [1.0, 0.0, 4.0], want [1.0, 0.0, 4.0]
+   ok   nearest other-class for rows 0, 1, 3: got [4.0, 3.0, 1.0], want [4.0, 3.0, 1.0]
+   ok   median nearest-neighbour half-distance (0.4, 0.5, 0.5, 0.4, 1.5 halved): got 0.25, want 0.25
+== check: the judge's invalid rule on fixed inputs
+   ok   source loss: same / flipped / same / same / flipped / same: got [0.0, 1.0, 0.0, 0.0, 1.0, 0.0], want [0.0, 1.0, 0.0, 0.0, 1.0, 0.0]
+   ok   validity loss: none / (source) / under 0.8 from 0.95 / start under 0.8 too / (source) / 0.80 not under: got [0.0, 0.0, 1.0, 0.0, 0.0, 0.0], want [0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+== check: the tracked denoiser equals esf.spl_denoise (resolved and unresolved rows)
+   ok   sigma = 0.3 h (0 of 64 unresolved): largest |D - esf|, |Wd Y - D|, |sum Wd - 1|: got [0.0, 0.0, 0.0], want [0.0, 0.0, 0.0]
+   ok   sigma = 2.5 h (51 of 64 unresolved): largest |D - esf|, |Wd Y - D|, |sum Wd - 1|: got [0.0, 0.0, 0.0], want [0.0, 0.0, 0.0]
+== check: label-tracking identity (tracked weights reproduce the output position)
+   ok   r0 = 0.1 h, 377 steps: largest |a0 x0 + W Y - x|, |a0 + sum W - 1|, |label sum - 1|, most negative weight: got [3e-06, 0.0, 0.0, 0.0], want [0.0, 0.0, 0.0, 0.0]
+   ok   r0 = 1.0 h, 608 steps: largest |a0 x0 + W Y - x|, |a0 + sum W - 1|, |label sum - 1|, most negative weight: got [4e-06, 0.0, 0.0, 0.0], want [0.0, 0.0, 0.0, 0.0]
+   ok   r0 = 3.0 h, 717 steps: largest |a0 x0 + W Y - x|, |a0 + sum W - 1|, |label sum - 1|, most negative weight: got [2e-06, 0.0, 0.0, 0.0], want [0.0, 0.0, 0.0, 0.0]
+   ok   a list of one class: exact other-class weight is 0: got 0.0, want 0.0
+== check: the predictor against report_reframe.predict (the tested reference) on the 100-per-class list
+   ok   r0 = 0.1 h: same pair share, largest |lam - ref|, largest |x_hat - ref|: got [1.0, 0.0, 0.0], want [1.0, 0.0, 0.0]
+   ok   r0 = 0.8 h: same pair share, largest |lam - ref|, largest |x_hat - ref|: got [1.0, 0.0, 0.0], want [1.0, 0.0, 0.0]
+   ok   r0 = 2.0 h: same pair share, largest |lam - ref|, largest |x_hat - ref|: got [1.0, 0.0, 1e-06], want [1.0, 0.0, 0.0]
+== check: the predictor against a real integration on a two-image list (the pair cannot change)
+   ok   r0 = 0.3 h (0 unresolved): largest |(x_int - leftover noise) - x_hat| / h, largest |weight on image 0, tracked - predicted| (tolerance 0.005): got [0.001963, 0.000982], want [0.0, 0.0]
+        leftover noise norm / h: 0.0250
+   ok   r0 = 1.0 h (0 unresolved): largest |(x_int - leftover noise) - x_hat| / h, largest |weight on image 0, tracked - predicted| (tolerance 0.005): got [0.00164, 0.00082], want [0.0, 0.0]
+        leftover noise norm / h: 0.0246
+   ok   r0 = 1.6 h (0 unresolved): largest |(x_int - leftover noise) - x_hat| / h, largest |weight on image 0, tracked - predicted| (tolerance 0.005): got [0.001025, 0.000513], want [0.0, 0.0]
+        leftover noise norm / h: 0.0244
+== check: the test's pieces
+   ok   g interpolates: g(0.05), g(0.3), g(0.7): got [0.1, 0.4, 0.6], want [0.1, 0.4, 0.6]
+   ok   cell prediction: mean of g_cross(0.4), g_same(0.25), g_same(0.25): got 0.166667, want 0.16666666666666666
+   ok     exact rule: g_cross(0.5), g_same(0.2) (chi under 0.01), g_same(0.5 capped): got 0.213333, want 0.21333333333333335
+   ok   isotonic fit of 1, 3, 2, 4 on x = 0..3: got [1.0, 2.5, 2.5, 4.0], want [1.0, 2.5, 2.5, 4.0]
+   ok   isotonic fit with x unsorted: got [4.0, 1.0, 2.5, 2.5], want [4.0, 1.0, 2.5, 2.5]
+   ok   fitted scale of y = 0.5 x: got 0.5, want 0.5
+   checks passed
+== check: first reach of a level, by straight lines
+   ok   0.2 is first reached halfway between the first two points; 0.35 only on the last rise; 0.5 never; 0.05 before the grid: got [0.5000000000000001, 2.75, nan, nan], want [0.5, 2.75, nan, nan]
+== check: measures on hand-built cells (beta and chi straight in log r0)
+   ok   blending 0.20 is reached at log r0 = 1.5, 1.0, 0.75; chi there = 0.02 log r0; at r0 = h_n chi = 0.02: got [0.030000000000000013, 0.020000000000000004, 0.015, 0.02, 0.02, 0.02], want [0.03, 0.02, 0.015, 0.02, 0.02, 0.02]
+   ok   the 100 list is capped at 0.22 and never reaches blending 0.25; the others do at log r0 = 4/3 and 1: got [nan, 0.02666666666666667, 0.02], want [nan, 0.02666666666666667, 0.02]
+   ok   a resample of identical starts changes nothing: got 0.019999999999999997, want 0.02
+== check: the verdict logic
+   ok   a well-behaved run: every prediction holds: got [True, True, True, True], want [True, True, True, True]
+   ok   chi at 1000 per class 0.8 of that at 100 fails E1 only: got [False, True, True, True], want [False, True, True, True]
+   ok   invalid not lower at 1000 per class fails E1b only: got [True, False, True, True], want [True, False, True, True]
+   ok   3000 per class 0.02 above 1000 at blending 0.25 fails E2 only: got [True, True, False, True], want [True, True, False, True]
+   ok   3000 per class level with 1000 (not lower) at blending 0.25 fails E2: got False, want False
+   ok   0.08 apart at r0 = h_n fails E3 only: got [True, True, True, False], want [True, True, True, False]
+   ok   100 per class never reaches the blending: E1 and E1b undecided: got [None, None], want [None, None]
+   ok   one pair under the floor is not counted; three remain, E1 still decided: got True, want True
+   ok   two pairs under the floor: E1 undecided: got None, want None
+   ok   two pairs only: everything undecided: got [None, None, None, None], want [None, None, None, None]
+== check: per-start means
+   ok   two starts, two draws each: chi, invalid, in-class blend share: got [[np.float64(0.5), np.float64(0.0)], [np.float64(0.5), np.float64(0.5)], [np.float64(0.5), np.float64(0.5)]], want [[0.5, 0.0], [0.5, 0.5], [0.5, 0.5]]
+   checks passed
+   checks passed, 6 s
+   judge bag_boot: held-out accuracy 0.9967 on 600 reserved images (8 s)
+   bag_boot: h_n 100: 5.473, 1000: 4.655, 3000: 4.309; other-class over same-class 1.64, 1.78, 1.88
+   bag_boot_n100_o0: r0 1.368 = 0.25 h_n, beta 0.054, chi 0.001, invalid 0.000, 6 s (total 14 s)
+   bag_boot_n100_o1: r0 1.916 = 0.35 h_n, beta 0.098, chi 0.002, invalid 0.004, 6 s (total 20 s)
+   bag_boot_n100_o2: r0 2.189 = 0.40 h_n, beta 0.123, chi 0.004, invalid 0.004, 6 s (total 26 s)
+   bag_boot_n100_o3: r0 2.463 = 0.45 h_n, beta 0.145, chi 0.007, invalid 0.006, 6 s (total 32 s)
+   bag_boot_n100_o4: r0 2.737 = 0.50 h_n, beta 0.168, chi 0.010, invalid 0.010, 6 s (total 38 s)
+   bag_boot_n100_o5: r0 3.010 = 0.55 h_n, beta 0.187, chi 0.014, invalid 0.014, 6 s (total 45 s)
+   bag_boot_n100_o6: r0 3.284 = 0.60 h_n, beta 0.203, chi 0.019, invalid 0.021, 6 s (total 51 s)
+   bag_boot_n100_o7: r0 3.831 = 0.70 h_n, beta 0.226, chi 0.035, invalid 0.041, 6 s (total 57 s)
+   bag_boot_n100_o8: r0 4.652 = 0.85 h_n, beta 0.237, chi 0.073, invalid 0.087, 7 s (total 64 s)
+   bag_boot_n100_o9: r0 5.473 = 1.00 h_n, beta 0.238, chi 0.118, invalid 0.136, 7 s (total 71 s)
+   bag_boot_n100_o10: r0 6.842 = 1.25 h_n, beta 0.217, chi 0.185, invalid 0.199, 7 s (total 78 s)
+   bag_boot_n1000_o0: r0 1.164 = 0.25 h_n, beta 0.066, chi 0.000, invalid 0.000, 17 s (total 94 s)
+   bag_boot_n1000_o1: r0 1.629 = 0.35 h_n, beta 0.127, chi 0.001, invalid 0.001, 14 s (total 109 s)
+   bag_boot_n1000_o2: r0 1.862 = 0.40 h_n, beta 0.160, chi 0.002, invalid 0.002, 15 s (total 123 s)
+   bag_boot_n1000_o3: r0 2.095 = 0.45 h_n, beta 0.192, chi 0.003, invalid 0.003, 15 s (total 138 s)
+   bag_boot_n1000_o4: r0 2.327 = 0.50 h_n, beta 0.221, chi 0.005, invalid 0.004, 16 s (total 154 s)
+   bag_boot_n1000_o5: r0 2.560 = 0.55 h_n, beta 0.245, chi 0.007, invalid 0.007, 16 s (total 169 s)
+   bag_boot_n1000_o6: r0 2.793 = 0.60 h_n, beta 0.263, chi 0.011, invalid 0.011, 16 s (total 185 s)
+   bag_boot_n1000_o7: r0 3.258 = 0.70 h_n, beta 0.284, chi 0.026, invalid 0.029, 16 s (total 201 s)
+   bag_boot_n1000_o8: r0 3.957 = 0.85 h_n, beta 0.303, chi 0.059, invalid 0.064, 17 s (total 219 s)
+   bag_boot_n1000_o9: r0 4.655 = 1.00 h_n, beta 0.300, chi 0.098, invalid 0.109, 18 s (total 237 s)
+   bag_boot_n1000_o10: r0 5.819 = 1.25 h_n, beta 0.274, chi 0.166, invalid 0.177, 19 s (total 256 s)
+   bag_boot_n3000_o0: r0 1.077 = 0.25 h_n, beta 0.073, chi 0.000, invalid 0.000, 32 s (total 288 s)
+   bag_boot_n3000_o1: r0 1.508 = 0.35 h_n, beta 0.139, chi 0.001, invalid 0.001, 34 s (total 321 s)
+   bag_boot_n3000_o2: r0 1.723 = 0.40 h_n, beta 0.177, chi 0.002, invalid 0.002, 34 s (total 355 s)
+   bag_boot_n3000_o3: r0 1.939 = 0.45 h_n, beta 0.213, chi 0.003, invalid 0.003, 35 s (total 390 s)
+   bag_boot_n3000_o4: r0 2.154 = 0.50 h_n, beta 0.242, chi 0.004, invalid 0.004, 35 s (total 425 s)
+   bag_boot_n3000_o5: r0 2.370 = 0.55 h_n, beta 0.269, chi 0.006, invalid 0.007, 36 s (total 461 s)
+   bag_boot_n3000_o6: r0 2.585 = 0.60 h_n, beta 0.287, chi 0.009, invalid 0.011, 37 s (total 498 s)
+   bag_boot_n3000_o7: r0 3.016 = 0.70 h_n, beta 0.313, chi 0.022, invalid 0.027, 37 s (total 535 s)
+   bag_boot_n3000_o8: r0 3.662 = 0.85 h_n, beta 0.322, chi 0.050, invalid 0.057, 38 s (total 574 s)
+   bag_boot_n3000_o9: r0 4.309 = 1.00 h_n, beta 0.316, chi 0.085, invalid 0.093, 40 s (total 614 s)
+   bag_boot_n3000_o10: r0 5.386 = 1.25 h_n, beta 0.293, chi 0.142, invalid 0.154, 41 s (total 655 s)
+   judge trouser_dress: held-out accuracy 0.9850 on 600 reserved images (7 s)
+   trouser_dress: h_n 100: 3.984, 1000: 3.165, 3000: 2.950; other-class over same-class 1.48, 1.71, 1.77
+   trouser_dress_n100_o0: r0 0.996 = 0.25 h_n, beta 0.049, chi 0.004, invalid 0.004, 5 s (total 667 s)
+   trouser_dress_n100_o1: r0 1.395 = 0.35 h_n, beta 0.088, chi 0.007, invalid 0.007, 5 s (total 673 s)
+   trouser_dress_n100_o2: r0 1.594 = 0.40 h_n, beta 0.110, chi 0.009, invalid 0.010, 5 s (total 678 s)
+   trouser_dress_n100_o3: r0 1.793 = 0.45 h_n, beta 0.131, chi 0.013, invalid 0.016, 5 s (total 683 s)
+   trouser_dress_n100_o4: r0 1.992 = 0.50 h_n, beta 0.153, chi 0.019, invalid 0.028, 6 s (total 689 s)
+   trouser_dress_n100_o5: r0 2.191 = 0.55 h_n, beta 0.170, chi 0.027, invalid 0.033, 6 s (total 694 s)
+   trouser_dress_n100_o6: r0 2.391 = 0.60 h_n, beta 0.184, chi 0.035, invalid 0.044, 6 s (total 700 s)
+   trouser_dress_n100_o7: r0 2.789 = 0.70 h_n, beta 0.209, chi 0.057, invalid 0.068, 6 s (total 706 s)
+   trouser_dress_n100_o8: r0 3.387 = 0.85 h_n, beta 0.227, chi 0.096, invalid 0.114, 6 s (total 712 s)
+   trouser_dress_n100_o9: r0 3.984 = 1.00 h_n, beta 0.232, chi 0.138, invalid 0.159, 6 s (total 718 s)
+   trouser_dress_n100_o10: r0 4.981 = 1.25 h_n, beta 0.215, chi 0.201, invalid 0.224, 6 s (total 724 s)
+   trouser_dress_n1000_o0: r0 0.791 = 0.25 h_n, beta 0.061, chi 0.001, invalid 0.001, 12 s (total 736 s)
+   trouser_dress_n1000_o1: r0 1.108 = 0.35 h_n, beta 0.109, chi 0.003, invalid 0.006, 13 s (total 749 s)
+   trouser_dress_n1000_o2: r0 1.266 = 0.40 h_n, beta 0.134, chi 0.004, invalid 0.009, 14 s (total 763 s)
+   trouser_dress_n1000_o3: r0 1.424 = 0.45 h_n, beta 0.161, chi 0.007, invalid 0.010, 14 s (total 777 s)
+   trouser_dress_n1000_o4: r0 1.583 = 0.50 h_n, beta 0.185, chi 0.010, invalid 0.014, 14 s (total 791 s)
+   trouser_dress_n1000_o5: r0 1.741 = 0.55 h_n, beta 0.208, chi 0.014, invalid 0.019, 14 s (total 805 s)
+   trouser_dress_n1000_o6: r0 1.899 = 0.60 h_n, beta 0.228, chi 0.019, invalid 0.024, 15 s (total 820 s)
+   trouser_dress_n1000_o7: r0 2.216 = 0.70 h_n, beta 0.255, chi 0.036, invalid 0.046, 15 s (total 835 s)
+   trouser_dress_n1000_o8: r0 2.691 = 0.85 h_n, beta 0.275, chi 0.068, invalid 0.078, 15 s (total 850 s)
+   trouser_dress_n1000_o9: r0 3.165 = 1.00 h_n, beta 0.289, chi 0.112, invalid 0.126, 16 s (total 866 s)
+   trouser_dress_n1000_o10: r0 3.957 = 1.25 h_n, beta 0.270, chi 0.179, invalid 0.197, 16 s (total 883 s)
+   trouser_dress_n3000_o0: r0 0.738 = 0.25 h_n, beta 0.069, chi 0.001, invalid 0.002, 28 s (total 911 s)
+   trouser_dress_n3000_o1: r0 1.033 = 0.35 h_n, beta 0.124, chi 0.002, invalid 0.004, 30 s (total 941 s)
+   trouser_dress_n3000_o2: r0 1.180 = 0.40 h_n, beta 0.154, chi 0.004, invalid 0.007, 32 s (total 973 s)
+   trouser_dress_n3000_o3: r0 1.328 = 0.45 h_n, beta 0.182, chi 0.006, invalid 0.011, 32 s (total 1005 s)
+   trouser_dress_n3000_o4: r0 1.475 = 0.50 h_n, beta 0.208, chi 0.009, invalid 0.015, 33 s (total 1037 s)
+   trouser_dress_n3000_o5: r0 1.623 = 0.55 h_n, beta 0.231, chi 0.013, invalid 0.017, 33 s (total 1070 s)
+   trouser_dress_n3000_o6: r0 1.770 = 0.60 h_n, beta 0.250, chi 0.017, invalid 0.022, 34 s (total 1104 s)
+   trouser_dress_n3000_o7: r0 2.065 = 0.70 h_n, beta 0.275, chi 0.029, invalid 0.037, 36 s (total 1140 s)
+   trouser_dress_n3000_o8: r0 2.508 = 0.85 h_n, beta 0.288, chi 0.061, invalid 0.077, 37 s (total 1177 s)
+   trouser_dress_n3000_o9: r0 2.950 = 1.00 h_n, beta 0.291, chi 0.101, invalid 0.113, 39 s (total 1216 s)
+   trouser_dress_n3000_o10: r0 3.688 = 1.25 h_n, beta 0.284, chi 0.168, invalid 0.185, 40 s (total 1256 s)
+   judge sandal_sneaker: held-out accuracy 0.9717 on 600 reserved images (8 s)
+   sandal_sneaker: h_n 100: 4.395, 1000: 3.985, 3000: 3.718; other-class over same-class 1.30, 1.26, 1.28
+   sandal_sneaker_n100_o0: r0 1.099 = 0.25 h_n, beta 0.059, chi 0.006, invalid 0.014, 6 s (total 1270 s)
+   sandal_sneaker_n100_o1: r0 1.538 = 0.35 h_n, beta 0.105, chi 0.012, invalid 0.031, 6 s (total 1275 s)
+   sandal_sneaker_n100_o2: r0 1.758 = 0.40 h_n, beta 0.133, chi 0.019, invalid 0.042, 6 s (total 1281 s)
+   sandal_sneaker_n100_o3: r0 1.978 = 0.45 h_n, beta 0.160, chi 0.025, invalid 0.058, 5 s (total 1286 s)
+   sandal_sneaker_n100_o4: r0 2.197 = 0.50 h_n, beta 0.186, chi 0.036, invalid 0.073, 6 s (total 1292 s)
+   sandal_sneaker_n100_o5: r0 2.417 = 0.55 h_n, beta 0.207, chi 0.049, invalid 0.093, 6 s (total 1299 s)
+   sandal_sneaker_n100_o6: r0 2.637 = 0.60 h_n, beta 0.224, chi 0.062, invalid 0.110, 6 s (total 1305 s)
+   sandal_sneaker_n100_o7: r0 3.076 = 0.70 h_n, beta 0.252, chi 0.094, invalid 0.140, 6 s (total 1311 s)
+   sandal_sneaker_n100_o8: r0 3.736 = 0.85 h_n, beta 0.262, chi 0.142, invalid 0.193, 6 s (total 1317 s)
+   sandal_sneaker_n100_o9: r0 4.395 = 1.00 h_n, beta 0.257, chi 0.186, invalid 0.236, 6 s (total 1323 s)
+   sandal_sneaker_n100_o10: r0 5.494 = 1.25 h_n, beta 0.234, chi 0.245, invalid 0.293, 7 s (total 1330 s)
+   sandal_sneaker_n1000_o0: r0 0.996 = 0.25 h_n, beta 0.074, chi 0.005, invalid 0.018, 13 s (total 1343 s)
+   sandal_sneaker_n1000_o1: r0 1.395 = 0.35 h_n, beta 0.143, chi 0.012, invalid 0.032, 14 s (total 1358 s)
+   sandal_sneaker_n1000_o2: r0 1.594 = 0.40 h_n, beta 0.181, chi 0.020, invalid 0.044, 14 s (total 1372 s)
+   sandal_sneaker_n1000_o3: r0 1.793 = 0.45 h_n, beta 0.216, chi 0.030, invalid 0.066, 15 s (total 1387 s)
+   sandal_sneaker_n1000_o4: r0 1.993 = 0.50 h_n, beta 0.244, chi 0.046, invalid 0.090, 15 s (total 1402 s)
+   sandal_sneaker_n1000_o5: r0 2.192 = 0.55 h_n, beta 0.268, chi 0.064, invalid 0.112, 15 s (total 1418 s)
+   sandal_sneaker_n1000_o6: r0 2.391 = 0.60 h_n, beta 0.285, chi 0.081, invalid 0.136, 16 s (total 1434 s)
+   sandal_sneaker_n1000_o7: r0 2.790 = 0.70 h_n, beta 0.308, chi 0.111, invalid 0.167, 16 s (total 1450 s)
+   sandal_sneaker_n1000_o8: r0 3.387 = 0.85 h_n, beta 0.318, chi 0.159, invalid 0.227, 17 s (total 1467 s)
+   sandal_sneaker_n1000_o9: r0 3.985 = 1.00 h_n, beta 0.312, chi 0.205, invalid 0.275, 17 s (total 1484 s)
+   sandal_sneaker_n1000_o10: r0 4.981 = 1.25 h_n, beta 0.280, chi 0.272, invalid 0.338, 18 s (total 1501 s)
+   sandal_sneaker_n3000_o0: r0 0.930 = 0.25 h_n, beta 0.079, chi 0.003, invalid 0.016, 30 s (total 1531 s)
+   sandal_sneaker_n3000_o1: r0 1.301 = 0.35 h_n, beta 0.156, chi 0.011, invalid 0.033, 32 s (total 1563 s)
+   sandal_sneaker_n3000_o2: r0 1.487 = 0.40 h_n, beta 0.197, chi 0.018, invalid 0.045, 32 s (total 1596 s)
+   sandal_sneaker_n3000_o3: r0 1.673 = 0.45 h_n, beta 0.233, chi 0.028, invalid 0.060, 33 s (total 1629 s)
+   sandal_sneaker_n3000_o4: r0 1.859 = 0.50 h_n, beta 0.260, chi 0.042, invalid 0.079, 34 s (total 1663 s)
+   sandal_sneaker_n3000_o5: r0 2.045 = 0.55 h_n, beta 0.284, chi 0.060, invalid 0.099, 35 s (total 1698 s)
+   sandal_sneaker_n3000_o6: r0 2.231 = 0.60 h_n, beta 0.300, chi 0.079, invalid 0.122, 36 s (total 1734 s)
+   sandal_sneaker_n3000_o7: r0 2.603 = 0.70 h_n, beta 0.323, chi 0.116, invalid 0.164, 37 s (total 1770 s)
+   sandal_sneaker_n3000_o8: r0 3.161 = 0.85 h_n, beta 0.335, chi 0.166, invalid 0.208, 38 s (total 1808 s)
+   sandal_sneaker_n3000_o9: r0 3.718 = 1.00 h_n, beta 0.328, chi 0.211, invalid 0.259, 39 s (total 1847 s)
+   sandal_sneaker_n3000_o10: r0 4.648 = 1.25 h_n, beta 0.302, chi 0.272, invalid 0.324, 41 s (total 1888 s)
+   judge coat_shirt: held-out accuracy 0.9017 on 600 reserved images (7 s)
+   coat_shirt: h_n 100: 4.661, 1000: 3.935, 3000: 3.640; other-class over same-class 1.21, 1.18, 1.21
+   coat_shirt_n100_o0: r0 1.165 = 0.25 h_n, beta 0.054, chi 0.011, invalid 0.024, 5 s (total 1901 s)
+   coat_shirt_n100_o1: r0 1.631 = 0.35 h_n, beta 0.095, chi 0.022, invalid 0.039, 6 s (total 1906 s)
+   coat_shirt_n100_o2: r0 1.865 = 0.40 h_n, beta 0.118, chi 0.029, invalid 0.051, 6 s (total 1912 s)
+   coat_shirt_n100_o3: r0 2.098 = 0.45 h_n, beta 0.144, chi 0.042, invalid 0.071, 6 s (total 1918 s)
+   coat_shirt_n100_o4: r0 2.331 = 0.50 h_n, beta 0.166, chi 0.056, invalid 0.093, 6 s (total 1924 s)
+   coat_shirt_n100_o5: r0 2.564 = 0.55 h_n, beta 0.187, chi 0.072, invalid 0.116, 6 s (total 1930 s)
+   coat_shirt_n100_o6: r0 2.797 = 0.60 h_n, beta 0.207, chi 0.093, invalid 0.149, 6 s (total 1936 s)
+   coat_shirt_n100_o7: r0 3.263 = 0.70 h_n, beta 0.231, chi 0.128, invalid 0.188, 6 s (total 1943 s)
+   coat_shirt_n100_o8: r0 3.962 = 0.85 h_n, beta 0.245, chi 0.180, invalid 0.264, 6 s (total 1949 s)
+   coat_shirt_n100_o9: r0 4.661 = 1.00 h_n, beta 0.240, chi 0.229, invalid 0.324, 7 s (total 1956 s)
+   coat_shirt_n100_o10: r0 5.827 = 1.25 h_n, beta 0.225, chi 0.296, invalid 0.399, 7 s (total 1963 s)
+   coat_shirt_n1000_o0: r0 0.984 = 0.25 h_n, beta 0.065, chi 0.008, invalid 0.019, 13 s (total 1976 s)
+   coat_shirt_n1000_o1: r0 1.377 = 0.35 h_n, beta 0.123, chi 0.020, invalid 0.039, 14 s (total 1990 s)
+   coat_shirt_n1000_o2: r0 1.574 = 0.40 h_n, beta 0.154, chi 0.030, invalid 0.053, 14 s (total 2004 s)
+   coat_shirt_n1000_o3: r0 1.771 = 0.45 h_n, beta 0.182, chi 0.041, invalid 0.076, 15 s (total 2019 s)
+   coat_shirt_n1000_o4: r0 1.967 = 0.50 h_n, beta 0.209, chi 0.057, invalid 0.098, 15 s (total 2035 s)
+   coat_shirt_n1000_o5: r0 2.164 = 0.55 h_n, beta 0.234, chi 0.072, invalid 0.131, 16 s (total 2051 s)
+   coat_shirt_n1000_o6: r0 2.361 = 0.60 h_n, beta 0.255, chi 0.092, invalid 0.163, 15 s (total 2066 s)
+   coat_shirt_n1000_o7: r0 2.754 = 0.70 h_n, beta 0.283, chi 0.138, invalid 0.219, 16 s (total 2082 s)
+   coat_shirt_n1000_o8: r0 3.344 = 0.85 h_n, beta 0.301, chi 0.201, invalid 0.295, 17 s (total 2099 s)
+   coat_shirt_n1000_o9: r0 3.935 = 1.00 h_n, beta 0.300, chi 0.254, invalid 0.357, 17 s (total 2116 s)
+   coat_shirt_n1000_o10: r0 4.918 = 1.25 h_n, beta 0.278, chi 0.318, invalid 0.432, 18 s (total 2134 s)
+   coat_shirt_n3000_o0: r0 0.910 = 0.25 h_n, beta 0.069, chi 0.009, invalid 0.022, 30 s (total 2164 s)
+   coat_shirt_n3000_o1: r0 1.274 = 0.35 h_n, beta 0.132, chi 0.022, invalid 0.037, 33 s (total 2197 s)
+   coat_shirt_n3000_o2: r0 1.456 = 0.40 h_n, beta 0.166, chi 0.032, invalid 0.055, 34 s (total 2231 s)
+   coat_shirt_n3000_o3: r0 1.638 = 0.45 h_n, beta 0.200, chi 0.045, invalid 0.076, 35 s (total 2266 s)
+   coat_shirt_n3000_o4: r0 1.820 = 0.50 h_n, beta 0.229, chi 0.062, invalid 0.096, 34 s (total 2301 s)
+   coat_shirt_n3000_o5: r0 2.002 = 0.55 h_n, beta 0.252, chi 0.077, invalid 0.122, 35 s (total 2336 s)
+   coat_shirt_n3000_o6: r0 2.184 = 0.60 h_n, beta 0.273, chi 0.099, invalid 0.163, 36 s (total 2372 s)
+   coat_shirt_n3000_o7: r0 2.548 = 0.70 h_n, beta 0.301, chi 0.144, invalid 0.225, 37 s (total 2409 s)
+   coat_shirt_n3000_o8: r0 3.094 = 0.85 h_n, beta 0.322, chi 0.207, invalid 0.311, 39 s (total 2448 s)
+   coat_shirt_n3000_o9: r0 3.640 = 1.00 h_n, beta 0.322, chi 0.258, invalid 0.369, 41 s (total 2489 s)
+   coat_shirt_n3000_o10: r0 4.550 = 1.25 h_n, beta 0.305, chi 0.312, invalid 0.425, 42 s (total 2531 s)
+== The predictions
+   (E1) HOLDS: chi at blending 0.20, 1000 over 100 per class: bag_boot 0.20 (0.018 -> 0.004), trouser_dress 0.25 (0.049 -> 0.012), sandal_sneaker 0.57 (0.045 -> 0.026), coat_shirt 0.61 (0.085 -> 0.051); 4 counted pairs
+   (E1b) HOLDS: invalid at blending 0.20, 100 -> 1000 per class: bag_boot 0.019 -> 0.003, trouser_dress 0.059 -> 0.018, sandal_sneaker 0.086 -> 0.056, coat_shirt 0.137 -> 0.091
+   (E2) HOLDS: chi at 3000 minus at 1000 per class; blending 0.20: bag_boot -0.001, trouser_dress -0.004, sandal_sneaker -0.007, coat_shirt -0.006; blending 0.25: bag_boot -0.004, trouser_dress -0.016, sandal_sneaker -0.014, coat_shirt -0.011
+   (E3) HOLDS: chi at r0 = h_n, 3000 minus 100 per class: bag_boot -0.034, trouser_dress -0.037, sandal_sneaker +0.026, coat_shirt +0.029
