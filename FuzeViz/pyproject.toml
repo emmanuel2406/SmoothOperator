@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuzeviz"
+version = "0.1.0"
+description = "Record diffusion sampling trajectories and visualise where particles land: memorised, interpolated or novel"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch", "numpy", "matplotlib", "pillow"]
+
+[project.optional-dependencies]
+umap = ["umap-learn"]
+modal = ["modal"]
+
+# The package directory is this folder itself (FuzeViz/ holds __init__.py next to pyproject.toml).
+[tool.setuptools]
+packages = ["FuzeViz"]
+package-dir = { "FuzeViz" = "." }
+
+[tool.setuptools.package-data]
+FuzeViz = ["README.md"]
