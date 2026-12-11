@@ -142,7 +142,7 @@ def stats(xo):
     d12 = (esf.Y[idx[:, 0].to(dev)] - esf.Y[idx[:, 1].to(dev)]).norm(dim=1).cpu()
     logits = batched(lambda xx: clf(xx.clamp(-1, 1).to(dev)).cpu(), xo)
     return {"nn1": idx[:, 0].int(), "rho": (d[:, 0] / d12.clamp_min(1e-8)).half(), "d1": d[:, 0].half(),
-            "pred": logits.argmax(1).to(torch.int8)}
+            "d2": d[:, 1].half(), "pred": logits.argmax(1).to(torch.int8), "prob": logits.softmax(1).half()}
 
 
 def keep(xo):
@@ -152,10 +152,10 @@ def keep(xo):
 cells = ["ref"] + [f"cap_k{k:g}" for k in a.kappa]
 res = {"seeds": seeds, "cells": cells, "kappa": a.kappa, "onsets": onsets, "classes": cfg["classes"],
        "class_idx": cfg["class_idx"], "args": vars(a), "probe": probe_g}
-for key in ["nn1", "rho", "d1", "pred", "img", "move"]:
+for key in ["nn1", "rho", "d1", "d2", "pred", "prob", "img", "move"]:
     res[key] = []
 for c, k in zip(cells, ["ref"] + a.kappa):
-    rows = {key: [] for key in ["nn1", "rho", "d1", "pred", "img", "move"]}
+    rows = {key: [] for key in ["nn1", "rho", "d1", "d2", "pred", "prob", "img", "move"]}
     for o in range(len(onsets)):
         xo = ends[k][o]
         st = stats(xo)

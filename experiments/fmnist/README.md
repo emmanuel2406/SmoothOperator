@@ -70,6 +70,18 @@ Two more views need umap-learn too:
 - `cap_onset_gif.py` makes one GIF per κ, with one panel per onset. It also writes `between_groups.csv`, which counts endpoints between the coarse groups under two offline tests: (a) kNN, where fewer than 70% of the 10 nearest training images come from one group; (b) classifier, where the run's classifier puts less than 80% on any one group.
 - `cap_seed_gif.py --seed S --kappa ... --r0_range lo hi` replays one seed of the `cap_grid_seed<S>.png` grid. It reuses the shared prefix, the schedule and the power-iteration start of `cap_sweep.py`, then checks the endpoints against the grid images. It animates every (κ, onset) path on the shared UMAP, next to the D(x_t) images, and writes to `<run>/gaincap/seed<S>/`.
 
+### Between-group mixing index (`cap_mixing.py`)
+
+This is an offline measure of how often a sampler setting ends between the two coarse groups (shoes vs tops) without copying a training image. Each endpoint x gets p = P(shoe | x) from the run's classifier, and a score c(x) = 4p(1−p) · 1[d(x, NN1)/d(x, NN2) ≥ 1/3]. The score is 0 for a clean shoe, a clean top, or a near-copy, and 1 for a new 50/50 blend. The index C of a (κ, onset) setting is the average of c over pure-noise seeds.
+
+Every setting uses the same seeds, so each one is compared with uncapped D_θ on those seeds (paired bootstrap 95% intervals). The script uses every seed when the shards carry per-seed class probabilities (`prob`) and second-neighbour distances (`d2`); `cap_sweep.py` saves both from this version on. Older shards fall back to the 256 stored endpoint images.
+
+```bash
+.venv/bin/python experiments/fmnist/cap_mixing.py --run experiments/sd_out/fmnist/s2c2 --shards experiments/sd_out/fmnist/s2c2/gaincap_prob
+```
+
+It writes `<shards>/mixing/mixing_index.png`, `mixing.csv` and `per_sample.pt`. On s2c2 (8,192 seeds per cell), uncapped D_θ scores C ≈ 0.021. The cap raises C at every κ, and a smaller κ (stronger cap) raises it more: about +0.022 for κ = 0.25 and +0.003 for κ = 2. The gain grows with the onset between r₀ ≈ 1.5 and 6 and levels off above that. There is no memorisation in any cell. A within-group version (Sneaker/Sandal, Shirt/Coat) is in the CSV, but it mostly reflects the classifier's Shirt/Coat confusion, so read it with care.
+
 ## Run names
 
 The format is `s<number of shoe classes>c<number of clothing classes>`, plus `_lbl` for `--cond label` runs. For example:
