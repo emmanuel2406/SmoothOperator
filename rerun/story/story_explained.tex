@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=4pt}
+\setlist[description]{leftmargin=1.5em, labelindent=0pt, style=unboxed}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\DeclareMathOperator{\clip}{clip}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\simple}{\paragraph{Simple version.}}
+\newcommand{\themath}{\paragraph{The math.}}
+
+\title{Smooth Operator: the story of the talk, explained simply}
+\author{Davin Yin, with Emmanuel Rassou, Kitty Wang and Daniel Wang}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{The story in one paragraph}
+
+A perfectly trained diffusion model only copies its training images. Smoothing its score makes new images, but smoothing too early blends classes into ghosts. So the question is when to start smoothing. Diffusion models decide coarse to fine: first the group, then the class, then the exact image. Each decision happens at a noise level, its critical window, that can be computed from distances between training images. Smoothing makes the most new images when it starts just after the class decision and just before the image decision, at about $1.2$ fine windows on real data. With class changes capped at $10\%$, the best start on FashionMNIST is lower, $0.89$ fine windows, because the cap comes first. Trained networks stop following the exact score at $1.05$ to $1.40$ fine windows, near the peak.
+
+\section*{Notation}
+
+Take a photo and add fog (noise) until it is pure fog. A diffusion model learns to clear the fog one step at a time. To make a new picture it starts from pure fog and clears it.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\sigma$ & amount of fog (noise level); $t = \sigma^2$ \\
+$r$ & noise level in Stable Diffusion, $r = \sigma/\alpha$ \\
+$y_1, \dots, y_N$ & training photos \\
+$x$ & the current foggy picture \\
+$D(x)$ & the model's guess of the clean picture under the fog \\
+$s(x) = (D(x) - x)/\sigma^2$ & the score, which points from $x$ toward the data \\
+$\kappa$ & core width of the smoother \\
+$\sigma_0$ & onset, the noise level at which smoothing starts \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fine window is the noise level of the last decision, which exact photo. It is the unit of most results below.
+
+%===============================================================================
+\section{The problem}
+
+\subsection{A perfect model copies: 0 new images in 1.6 million samples}
+
+\simple
+If the model memorised every training photo perfectly, its best guess of what lies under the fog is always a mix of photos it has seen. As the fog clears it grows more sure and ends exactly on one of them. It never makes anything new.
+
+\themath
+The perfect denoiser is a weighted average of the training photos,
+\begin{equation}
+  D(x) = \sum_{k=1}^{N} w_k(x)\, y_k,
+  \qquad
+  w_k(x) = \frac{\exp\!\bigl(-\norm{x - y_k}^2 / 2\sigma^2\bigr)}{\sum_{j=1}^{N} \exp\!\bigl(-\norm{x - y_j}^2 / 2\sigma^2\bigr)} .
+\end{equation}
+As $\sigma \to 0$ the weight of the nearest photo tends to $1$ and every other weight to $0$. The team's pilot ran $1.6$ million samples and found $0$ new images.
+
+\subsection{Smoothing stops between two photos, and the blend freezes at the onset}
+
+\simple
+Take two cat photos, $A$ and $B$. The copying model always runs to $A$ or to $B$. Smoothing builds a ramp between them. Near $A$ you go to $A$, near $B$ you go to $B$, and in the middle you stay where you are. You end as a cross-fade of $A$ and $B$, which is a new picture.
+
+\themath
+Write the midpoint, the half-difference, the half-gap and the position along the gap as
+\begin{equation}
+  m = \frac{A + B}{2}, \qquad e = \frac{A - B}{2}, \qquad h = \norm{e}, \qquad u = \frac{\ip{x - m}{e}}{h^2},
+\end{equation}
+so $u = 1$ at $A$ and $u = -1$ at $B$. Chen's smoothed piecewise-linear denoiser (S-PL) is
+\begin{equation}
+  \tilde D(x) = m + e \, \clip\!\left( \frac{u}{1 - \kappa\sigma/h},\, -1,\, 1 \right).
+\end{equation}
+Within $\kappa\sigma$ of a photo the sample snaps to it; that zone is the core. In the middle it slides along a straight ramp.
+
+The key quantity is the gain $g$, how hard the denoiser pushes a sample away from the midpoint. Near the midpoint $D(x) \approx m + g\,(x - m)$, and the sampler moves the gap coordinate as
+\begin{equation}
+  \frac{d}{dt}(x - m) = -\frac{1}{2}\,(g - 1)\,\frac{x - m}{t}, \qquad t = \sigma^2 .
+\end{equation}
+With $g > 1$ the sample is pushed to one side and commits to a photo. With $g < 1$ it is pulled to the middle and blurs. With $g \to 1$ it stays put and keeps its blend. The two denoisers differ exactly here:
+\begin{equation}
+  g_{\text{exact}} = \frac{h^2}{\sigma^2} \xrightarrow[\sigma \to 0]{} \infty,
+  \qquad
+  g_{\text{S-PL}} = \frac{h}{h - \kappa\sigma} \xrightarrow[\sigma \to 0]{} 1 .
+\end{equation}
+The exact model shoves harder and harder until the sample lands on a photo. S-PL stops shoving. Along the S-PL flow $u/(1 - \kappa\sigma/h)$ stays constant, so the blend is frozen at the onset $\sigma_0$:
+\begin{equation}
+  \lambda = \frac{1}{2}\left(1 + \frac{u_0}{b_0}\right), \qquad b_0 = 1 - \frac{\kappa\sigma_0}{h},
+  \qquad \text{output} = \lambda A + (1 - \lambda) B .
+\end{equation}
+
+\subsection{The model decides big things first: Stable Diffusion commits at \texorpdfstring{$r = 3.7$, $2.1$ and $1.6$}{r = 3.7, 2.1 and 1.6}}
+
+\simple
+As the fog clears, big differences show first and small ones last. The model decides ``animal, not helicopter'', then ``dog, not cat'', then ``this exact labrador photo''. Start smoothing while the fog is thick and the sample has not even picked dog or helicopter, and you get dog--helicopter ghosts. Start too late and it has already picked one photo, so nothing is left to blend. Each decision happens at its own noise level, its critical window.
+
+Emmanuel measured these levels in Stable Diffusion by switching prompts. Say ``cat'', then switch to ``dog'' partway through. Switch early and you get a dog; switch late and it is already a cat. The switch level where the outcome is $50/50$ is the decision moment. It is $3.7$ for helicopter against animal, $2.1$ for cat against dog and $1.6$ for labrador against poodle. My 8-seed rerun keeps the order: $3.55$ for helicopter against cat, $1.82$ for cat against dog and $1.33$ for labrador against poodle, with dragon against donkey at $1.88$. The team's crossing estimate on my seeds gives $3.45$, $1.99$ and $1.31$.
+
+\themath
+The two knobs of the smoother do different jobs. The core width $\kappa$ sets how much mass leaves a photo, whatever the timing:
+\begin{equation}
+  \text{mass leaving a photo} = 1 - \Phi(\kappa), \qquad 1 - \Phi(1.2) = 0.115 .
+\end{equation}
+The onset sets how far that mass travels, a depth that scales like $\sigma_0/h$. A gap inside a class has a small $h$ and a gap between classes a large $H$. The same $\sigma_0$ is a large fraction of $h$ and a small fraction of $H$, so one onset fills small gaps and leaves large ones alone. In Emmanuel's hierarchy toy the best onset gives $12$ to $15\%$ blends inside a class and at most $1\%$ across classes at $\kappa = 0.5$.
+
+%===============================================================================
+\section{The theory}
+
+\subsection{The four-point toy has an exact best onset, \texorpdfstring{$0.60a$ at $\kappa = 0.5$}{0.60a at kappa = 0.5}}
+
+\simple
+In the smallest world, four photos in two groups, the best start time can be solved exactly. It sits just before the ``which photo'' decision.
+
+\themath
+The photos sit at $-A \pm a$ and $A \pm a$. The best onset is
+\begin{equation}
+  \sigma_0^\star = \frac{2a}{\kappa + \sqrt{\kappa^2 + 2\Lambda}},
+\end{equation}
+where $\Lambda$ is set by how far from the photos an output must land to count as new. At $\kappa = 0.5$ this is $0.60a$. The fine window sits at $1.02a$ to $1.08a$, so the best onset is about $0.55$ fine windows. Starting there gives $28\%$ new images. Smoothing from the very start gives at most $0.5\%$.
+
+\subsection{Kitty's theorems guarantee blends without group changes, and my exact runs find no failed bound in 140 cases}
+
+\simple
+This is not only ``it worked when we tried it''. It is a promise. When the groups are far enough apart, a whole band of start times is guaranteed to make some blends and to almost never move a sample out of its group.
+
+\themath
+Kitty's smoother averages the score over a window of half-width $h$:
+\begin{equation}
+  S^h_v(x) = \frac{\log p_v(x + h) - \log p_v(x - h)}{2h}, \qquad \frac{dX_v}{dv} = -\frac{1}{2}\, S^{h(v)}_v(X_v) .
+\end{equation}
+Her three main results:
+\begin{itemize}
+  \item Theorem 5.1. For every onset in a band $[c_- H, c_+ H]$, the chance of ending between two fine photos is at least $p^\star > 0$.
+  \item Corollary 5.2. The chance of ending more than $\delta$ outside the source group is at most $\varepsilon$ once $M = A/H$ is large, that is, once the groups are far apart compared with their width.
+  \item Theorem 8.1. In a deep tree, one sample visits a gap at every level with probability at least $p_0 \Lambda^{-(n-1)}$, with $p_0 = 0.0756$ and $\Lambda = 6.86$.
+\end{itemize}
+My exact runs find no failed bound. Each extra level really costs a factor of about $2$, not $6.86$. The tree result already holds when each level is $10$ times smaller than the one above, where her certificate asks for $94$.
+
+\subsection{The decision moment follows from distances: \texorpdfstring{$\sigma = h/\sqrt{\ln K}$}{sigma = h / sqrt(ln K)}, slope 1.03 over 91 windows}
+
+\simple
+Your photo sits in the fog among $K$ look-alikes. Each look-alike has a small chance of stealing the foggy picture, and more look-alikes give more chances. The decision moment is the noise level at which the total chance of a steal reaches one half.
+
+\themath
+A competitor at distance $D$ steals with odds about $e^{-D^2/4\sigma^2}$. With $K$ competitors the total odds reach $1$ when
+\begin{equation}
+  K\, e^{-D^2/4\sigma^2} = 1
+  \quad\Longrightarrow\quad
+  \sigma_K = \frac{D}{2\sqrt{\ln K}} = \frac{h}{\sqrt{\ln K}}, \qquad h = \frac{D}{2} .
+\end{equation}
+Over 91 measured windows, predicted against measured has slope $1.03$ and correlation $0.999$. On FashionMNIST the law lands at $0.96$, $0.89$ and $0.91$ of the measured image, class and group windows, with no sampling. Theorem~7 explains why: $\sigma_K$ is the freezing point of a random energy model, so with many competitors the change from ``the source wins'' to ``a competitor wins'' becomes sharp.
+
+%===============================================================================
+\section{Real data}
+
+\subsection{New images peak at 1.22 fine windows in both data families}
+
+\simple
+In Gaussian hierarchies and FashionMNIST, smoothing makes the most new images when it starts right around the last decision moment. The cap on class changes can pull the best start lower.
+
+\themath
+Fine windows are predicted within $7\%$. All $91$ windows land at $0.87$ to $1.33$ times the prediction, with median $1.11$ and slope $1.03$. At $\kappa = 0.5$ new images peak at $1.22$ fine windows in both data families. Under the damage limit the best onset is $1.24$ fine windows in the hierarchies and $0.89$ on FashionMNIST, where the limit comes first in $8$ of $11$ sets. The fine window alone lands within one grid step of the best onset in $48$ of $54$ runs.
+
+The toy said $0.55$ windows and images say $1.2$ because the unit drifts. Measured in half-gaps, the peak is $0.7$ to $0.9$ in every dimension:
+\begin{equation}
+  \frac{\sigma_0^{\mathrm{peak}}}{h} \approx 0.7 \text{ to } 0.9 .
+\end{equation}
+The window $h/\sqrt{\ln K}$ falls as images get high-dimensional and the number of effective competitors grows, so the same onset reads as a larger number of windows.
+
+\subsection{More photos lower the window from 3.18 to 2.10, and the peak follows with slope 0.86}
+
+\simple
+Give the model more photos per class. There are more look-alikes, so the decision moment comes later in the cleanup, at less fog. The start that makes the most new images moves with it.
+
+\themath
+From $100$ to $6{,}000$ photos per class the fine window falls from $3.18$ to $2.10$, and the peak blend rate rises from $0.52$ to $0.73$. Across $11$ FashionMNIST sets the interpolation peak follows the fine window with slope $0.86$. Daniel finds the same thing in his own terms: a longer list reaches the same amount of blending at a lower noise level.
+
+\subsection{Close classes set the latest safe onset: 0.65 fine windows at 21\% cross-class pairs, 2.46 at 3\%}
+
+\simple
+If a sneaker's nearest look-alike is often a sandal, blending risks turning sneakers into sandals. The onset then has to come later, at less fog.
+
+\themath
+When $21\%$ of nearest pairs cross class, the damage limit sits at $0.65$ fine windows. At $3\%$ it sits at $2.46$. Daniel's closeness ratio
+\begin{equation}
+  \rho_{\text{sep}} = \frac{\text{distance to the nearest image of another class}}{\text{distance to the nearest image of the same class}}
+\end{equation}
+runs from $1.16$ for Pullover and Coat to $2.18$ for Trouser and Bag, and orders which pairs leak. One onset can pick out one level only when the class window sits at least $1.6$ fine windows above the fine window.
+
+\subsection{Daniel: with 16 independent features a random list puts 38\% of samples in gaps}
+
+\simple
+Picture faces with $16$ yes-or-no features: glasses, hat, beard and so on. Blending two faces is safe only if they agree on all the big features. Otherwise you get half a hat. Sixteen features make $65{,}536$ combinations, far more than $4{,}000$ photos, so most photos have no twin to blend with.
+
+\themath
+Each feature has a big part of size $A$ (its group) and a small part of size $a$ (its fine value). Put weight $\beta$ on a partner photo that differs in both parts of a feature. Then
+\begin{equation}
+  \text{big part moves } 2A\beta, \qquad \text{small part moves } 2a\beta, \qquad \frac{2A\beta}{2a\beta} = \frac{A}{a},
+\end{equation}
+so the big part always moves $A/a$ times as far, unless the partner matches every big part. With $k$ features there are $2^k$ combinations against $N$ photos. A random list puts $38\%$ of samples in gaps. A list built with $62$ photos per combination fills $20\%$ of features and puts none in gaps. I checked the proof by hand and numerically, and it holds.
+
+%===============================================================================
+\section{Practice}
+
+\subsection{S-PL blends look fake: 17\% pass a blend detector, against 90\% of real photos}
+
+\simple
+The S-PL output $\lambda A + (1 - \lambda) B$ is a see-through double exposure, a ghost of two photos.
+
+\themath
+$17\%$ of S-PL blends pass a blend detector, against $90\%$ of unseen real photos. Midpoint blends pass $8$ times as often with $3{,}000$ photos per class as with $30$.
+
+\subsection{Trained networks smooth on their own, at 1.05 to 1.40 fine windows}
+
+\simple
+A real trained network cannot make the giant final shove onto one exact photo. It stops committing at about the point where the theory says smoothing should start.
+
+\themath
+The exact gain $h^2/\sigma^2$ passes $100$ near the end of sampling, while the gain of every trained net stays below $3$. The $21$ trained nets leave the exact model's path at $1.05$ to $1.40$ fine windows, against $0.90$ to $1.13$ predicted by Proposition~12. That range brackets the exact model's interpolation peak at $1.22$. Using the network below the onset raises the best blend rate under the damage limit from $0.70$ to $0.99$, and $0.75$ of those outputs pass the realism check.
+
+\subsection{Emmanuel's gain cap runs S-PL from the network alone}
+
+\simple
+Find the one direction in which the network pushes hardest toward a photo, the ``cat or dog'' direction. Turn that push down to the S-PL amount, and leave every other direction alone.
+
+\themath
+Power iteration on the network's Jacobian $J$ gives the push direction $\hat v$ and its gain $\hat g$. Since the exact gain is $h^2/\sigma^2$, the gap size is estimated from the gain, and the cap follows:
+\begin{align}
+  \hat v &= \arg\max_{\norm{v} = 1} v^\top \tfrac{1}{2}\bigl(J + J^\top\bigr) v, \qquad \hat g = \hat v^\top J \hat v, \\
+  \hat\Delta &= \sigma\sqrt{\hat g}, \qquad \tilde g = \frac{\hat\Delta}{\hat\Delta - \kappa\sigma}, \qquad \rho = \frac{\tilde g - 1}{\hat g - 1}, \\
+  \tilde D(x) &= D(x) - (1 - \rho)\, \hat v \hat v^\top \bigl(D(x) - x\bigr).
+\end{align}
+The gain along $\hat v$ becomes exactly $\tilde g$, the S-PL gain. By the previous result the cap should act only above about one fine window, where the network still commits.
+
+\subsection{In Stable Diffusion, timing matters more than the gate}
+
+\simple
+Each $8 \times 8$ patch votes ``cat'' or ``dog'' according to which prompt explains its fog better. Undecided patches get a mix.
+
+\themath
+With $\varepsilon_a$ and $\varepsilon_b$ the two prompts' noise predictions for a patch,
+\begin{equation}
+  u = \frac{\norm{\varepsilon_b}^2 - \norm{\varepsilon_a}^2}{\norm{\varepsilon_a - \varepsilon_b}^2},
+  \qquad
+  \lambda = \frac{1}{2}\left(1 + \clip\!\left(\frac{u}{w},\, -1,\, 1\right)\right),
+  \qquad
+  \varepsilon = \lambda \varepsilon_a + (1 - \lambda) \varepsilon_b ,
+\end{equation}
+with ramp width $w = \kappa r / r_{\text{ref}}$. A $\kappa$ from $0.5$ to $4$ gives hybrids with at most $17\%$ of patches undecided. Smoothing after the decision moment changes little.
+
+%===============================================================================
+\section{The ending}
+
+The model decides big things first and small things last, and each decision moment can be computed from distances. Start smoothing just after the class decision and just before the photo decision. Trained networks already stop following the exact score there, at $1.05$ to $1.40$ fine windows. That switch point is measured. Reading it as the source of a network's new images is my interpretation, and the measurements are consistent with it.
+
+%===============================================================================
+\appendix
+\section{Glossary of 81 terms}
+
+Each entry gives the plain meaning first and then the precise definition. The terms run in an order where each one builds on the ones before it.
+
+\subsection*{The basic setup}
+\begin{description}
+  \item[Training photo ($y_k$).] One of the $N$ real images the model learned from.
+  \item[Noise or fog.] Random static added to a picture: $x = y + \sigma z$, where $z$ is pure random noise.
+  \item[Noise level ($\sigma$, also $r$ or $\sqrt{t}$).] How much fog there is. Large $\sigma$ is almost pure fog and $\sigma = 0$ is a clean picture. Stable Diffusion's $r = \sigma/\alpha$ is the same idea, and $t = \sigma^2$.
+  \item[Generating (sampling).] Start from pure fog and clear it a little at a time. The picture follows $dx/d\sigma = (x - D(x))/\sigma$ from large $\sigma$ down to about $0$.
+  \item[Trajectory.] The path one picture takes from pure fog to its final image.
+  \item[Seed.] The random number that fixes the starting fog. Different seeds give different trajectories.
+  \item[Denoiser $D(x)$.] The model's best guess of the clean picture hidden under the fog in $x$.
+  \item[Score.] The direction that makes $x$ look more like real data: $s = (D(x) - x)/\sigma^2$.
+\end{description}
+
+\subsection*{The perfect model and its weights}
+\begin{description}
+  \item[Exact (empirical) score.] The denoiser you get by memorising the training set exactly, also called the perfect model. Its guess is a weighted average of training photos, $D(x) = \sum_k w_k y_k$.
+  \item[Weight $w_k$ (posterior).] How strongly the model believes the foggy $x$ came from photo $k$. The weights are positive and sum to $1$, with $w_k \propto \exp\bigl(-\norm{x - y_k}^2 / 2\sigma^2\bigr)$. A nearer photo gets more weight, and less fog lets the nearest one dominate.
+  \item[Copy (memorised).] An output that lands on a training photo or almost on it. Its distance to the nearest photo is under $2.5\%$ of the gap to the second nearest.
+  \item[Near-copy.] An output close to a training photo but not on it.
+\end{description}
+
+\subsection*{Levels}
+\begin{description}
+  \item[Level.] One layer of a family tree of the data: group (shoes or clothes), then class (sneaker or sandal), then image (one exact sneaker photo).
+  \item[Node.] One box in that tree, such as ``shoes'', ``sneaker'' or one particular photo.
+  \item[Coarse level.] A level the output should keep, such as the class. Coarse levels are far apart, so the model decides them early.
+  \item[Fine level.] A level we allow blending across, usually the individual photo inside a class. Fine levels are close together, so the model decides them late.
+  \item[Chance level.] The weight a node gets under total fog, which is its share of the data. One of four equal classes has chance $1/4$.
+\end{description}
+
+\subsection*{Decision moments}
+\begin{description}
+  \item[Source.] The photo we started from when we fog a real photo to measure something.
+  \item[Competitor.] Any photo outside the source's node at the level being measured.
+  \item[Steal.] A competitor steals the picture when the weight moves off the source and onto competitors. After that, clearing the fog leads to a competitor. The source node's total weight has dropped below its halfway point.
+  \item[Decision moment (critical window).] The noise level at which a level gets decided. Above it the model has not chosen, and below it the model has. It is the $\sigma$ at which the source node's average weight falls halfway from $1$ to chance, $P(\sigma) = (1 + \text{chance})/2$. That gives the thresholds $0.5$ for the image, $0.625$ for the class and $0.75$ for the group.
+  \item[Fine window.] The decision moment for the exact photo. It is the last decision and the main unit of the talk. On FashionMNIST it is $2.10$.
+  \item[Class window and group window.] The decision moments for the class ($4.22$ on FashionMNIST) and the group ($9.19$).
+  \item[Commit level.] The decision moment measured in Stable Diffusion by prompt switching.
+  \item[Prompt switching.] Generate with prompt A, switch to prompt B partway through, and check which prompt the final image matches.
+  \item[Retention.] The share of seeds whose final image still matches the first prompt when the switch happens at level $r$.
+  \item[Spearman--K\"arber mean.] One commit level read off a retention curve. It averages the noise levels at which individual seeds commit.
+\end{description}
+
+\subsection*{The window law}
+\begin{description}
+  \item[Distance $D$ and half-gap $h$.] $D$ is the distance from the source to its nearest competitor outside the node, and $h = D/2$.
+  \item[$K$.] The number of competitors.
+  \item[Window law.] The prediction of a decision moment from distances alone, with no sampling. Each competitor steals with odds about $e^{-D^2/4\sigma^2}$. With $K$ of them the total odds reach $1$ when $K e^{-D^2/4\sigma^2} = 1$, which gives $\sigma = h/\sqrt{\ln K}$.
+  \item[Random energy model.] A physics model of many random competitors. Above its freezing point the weight spreads over many competitors, and below it one competitor dominates. The decision moment sits at that freezing point, which makes it sharp.
+\end{description}
+
+\subsection*{Smoothing}
+\begin{description}
+  \item[Smoothing.] Replacing the perfect denoiser with one that does not fully commit to a single photo, so outputs can land between photos.
+  \item[Onset ($\sigma_0$).] The noise level where the sampler switches from the perfect denoiser to the smoother.
+  \item[Switched sampler.] The perfect denoiser above the onset and the smoother below it.
+  \item[S-PL.] Chen's smoothed piecewise-linear score, the smoother studied most here. It uses the two nearest photos $A$ and $B$, with midpoint $m = (A+B)/2$, half-difference $e = (A-B)/2$, half-gap $h = \norm{e}$ and position $u = \ip{x - m}{e}/h^2$, which is $+1$ at $A$ and $-1$ at $B$. The smoothed guess is $\tilde D = m + e \clip(u/b, -1, 1)$ with $b = 1 - \kappa\sigma/h$.
+  \item[Core.] The zone around each photo where S-PL copies. Its width is $\kappa\sigma$.
+  \item[Ramp.] The region between two cores, $|u| < b$, where S-PL blends in a straight line.
+  \item[$\kappa$.] The core width in units of fog. A larger $\kappa$ means more copying and less blending.
+  \item[Effective onset.] S-PL smooths a gap only once the fog is small enough for the gap to have a ramp, so the effective onset is $\min(\sigma_0, h/\kappa)$.
+  \item[Box smoother.] Kitty's smoother, which averages the score over a small window: $S(x) = \bigl[\log p(x+h) - \log p(x-h)\bigr]/2h$.
+\end{description}
+
+\subsection*{Gain}
+\begin{description}
+  \item[Gain $g$.] How hard the denoiser pushes a picture away from the midpoint between two photos, the slope of $D$ along the line from $B$ to $A$. A gain $g > 1$ pushes toward one photo, so the picture commits. A gain $g < 1$ pulls it to the middle, so it blurs. A gain $g = 1$ keeps the blend it has.
+  \item[Exact gain.] $h^2/\sigma^2$, which grows without bound as the fog clears.
+  \item[S-PL gain.] $h/(h - \kappa\sigma)$, which sinks toward $1$ as the fog clears.
+  \item[Total stretch $\Gamma$.] How much the offset from the midpoint grows over the rest of sampling, by the factor $e^{\Gamma/2}$ with $\Gamma = \int (g-1)\,dt/t$. $\Gamma$ is infinite for the perfect model and finite for S-PL.
+  \item[Onset state.] Where each picture sits at the moment smoothing starts. Under S-PL it fixes the picture's fate.
+\end{description}
+
+\subsection*{Outcomes}
+\begin{description}
+  \item[Blend (interpolant).] An output between two photos, $\lambda A + (1-\lambda) B$, more than a small tolerance $\tau$ of the gap away from each photo.
+  \item[$\lambda$.] The blend's share of photo $A$, fixed at the onset: $\lambda = \tfrac{1}{2}(1 + u_0/b_0)$.
+  \item[Partner and $\beta$.] The partner is the second photo in the blend, and $\beta = 1 - \lambda$ is its share.
+  \item[Nearest pair.] The two training photos nearest the current picture. A partner change means this pair changes during sampling.
+  \item[Bridge.] Kitty's word for the region between two fine photos where a blend counts.
+  \item[Depth.] How far a blend gets across its gap. It scales like $\sigma_0/h$.
+  \item[Mass leaving a photo.] The share of pictures that start near a photo and end up blending away from it, $\Phi(-\kappa)$, where $\Phi$ is the standard normal probability.
+  \item[Interpolation rate $I$.] The share of outputs that are blends and still keep their class.
+  \item[Coarse loss (damage) $L$.] The share of outputs that land in the wrong class or group, or outside their group's range. On images it is the share whose classifier label differs from what the perfect model gives from the same start.
+  \item[Damage limit.] The latest onset that keeps $L \le 0.1$.
+  \item[Best onset.] The onset that gives the most blends $I$ while keeping $L \le 0.1$.
+  \item[Interpolation peak.] The onset that gives the most blends $I$ with no limit on $L$.
+  \item[Fine-window units.] The onset divided by the fine window. ``$1.2$ fine windows'' means $1.2$ times the fine window.
+  \item[Half-gap units.] The onset divided by $h$. ``$0.8$ half-gaps'' means $0.8\,h$.
+  \item[Grid step.] The onset grid steps by $27\%$ to $30\%$. ``Within one grid step'' means within that much.
+\end{description}
+
+\subsection*{Daniel's terms}
+\begin{description}
+  \item[Feature.] One independent property, such as ``wears a hat''. Each has a big part $A$ (its group) and a small part $a$ (its fine value).
+  \item[Coarse mode.] A photo's pattern of groups across all its features. With $k$ features there are $2^k$ modes.
+  \item[Same-mode example (sibling).] A photo that matches on every big feature.
+  \item[In a gap.] An output that lands between groups, where no real data lives. Blending photos from different modes puts the output there.
+  \item[Other-class weight.] The share of an output that comes from photos of another class.
+  \item[Separation ratio.] The distance to the nearest photo of another class divided by the distance to the nearest photo of the same class. A small ratio means the classes are close and leak into each other.
+\end{description}
+
+\subsection*{Trained networks and the gain cap}
+\begin{description}
+  \item[Trained network ($D_\theta$).] A neural-net denoiser, here a U-Net, learned from the photos. It never memorises them perfectly.
+  \item[Implicit smoother.] A trained network stops committing on its own at $1.05$ to $1.40$ fine windows, because its gain stays below $3$.
+  \item[Sampling rule.] The team's rule from 10 December: only the trained network may run while generating. Training photos may only train it and score the results.
+  \item[Jacobian $J$.] How much each pixel of the network's guess changes when each pixel of $x$ changes.
+  \item[Power iteration.] A cheap way to find the direction $\hat v$ in which the network pushes hardest, and its gain $\hat g$.
+  \item[Gain cap.] Emmanuel's smoother. It turns the network's push along $\hat v$ down to the S-PL gain and leaves every other direction alone. With learned gap $\hat\Delta = \sigma\sqrt{\hat g}$, target gain $\tilde g = \hat\Delta/(\hat\Delta - \kappa\sigma)$ and shrink factor $\rho = (\tilde g - 1)/(\hat g - 1)$, the new guess is $\tilde D = D - (1-\rho)\,\hat v \hat v^{\top}(D - x)$.
+\end{description}
+
+\subsection*{Stable Diffusion}
+\begin{description}
+  \item[Prompt.] The text that steers Stable Diffusion, such as ``a photo of a cat''.
+  \item[Noise prediction $\varepsilon$.] Stable Diffusion's guess of the fog, which is equivalent to a guess of the clean image.
+  \item[Per-patch gate.] Emmanuel's method. Each $8 \times 8$ patch blends the two prompts' predictions according to which one explains that patch better, $\lambda = \tfrac{1}{2}\bigl(1 + \clip(u/w, -1, 1)\bigr)$.
+  \item[Hybrid (chimera).] An image that is part one prompt and part the other.
+  \item[DDIM and stochastic samplers.] DDIM clears the fog deterministically, so the same start always gives the same image. A stochastic sampler adds fresh noise at every step.
+\end{description}
+
+\subsection*{Statistics and proofs}
+\begin{description}
+  \item[Bootstrap interval ($90\%$).] Resample the seeds many times and recompute the result. The middle $90\%$ of those answers is the interval.
+  \item[Blend detector.] A test of whether an output looks like a real photo rather than a double exposure.
+  \item[Theorem, proposition, corollary.] Proven results: a major one, a smaller one, and one that follows directly from another.
+  \item[Conjecture.] A claim that every test supports but nobody has proved.
+  \item[Certificate.] Numerical conditions that, once checked, make Kitty's deep-tree theorem apply.
+\end{description}
+
+\end{document}

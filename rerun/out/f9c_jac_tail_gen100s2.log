@@ -1,0 +1,5 @@
+gen100s2  r0 0.003 w_f (0.010): trJ 405.1 | D 0.216 pred 0.192 start 0.306 ratio 1.13 corr 0.96 | rho 0.022 pred 0.020 | near 1.00 pred 1.00 | copies 0.69 pred 0.86 | onset error 0.190 (rho 0.019), tail/error 1.14, tail >= error 1.00
+gen100s2  r0 0.03 w_f (0.096): trJ 74.6 | D 0.892 pred 0.825 start 3.059 ratio 1.09 corr 0.84 | rho 0.093 pred 0.087 | near 1.00 pred 1.00 | copies 0.00 pred 0.00 | onset error 0.670 (rho 0.071), tail/error 1.32, tail >= error 1.00
+gen100s2  r0 0.15 w_f (0.478): trJ 11.8 | D 1.422 pred 1.642 start 15.296 ratio 0.91 corr 0.15 | rho 0.149 pred 0.163 | near 1.00 pred 0.96 | copies 0.00 pred 0.07 | onset error 1.223 (rho 0.130), tail/error 1.15, tail >= error 0.96
+gen100s2  r0 0.39 w_f (1.242): trJ 9.3 | D 1.838 pred 3.783 start 39.770 ratio 0.52 corr 0.10 | rho 0.190 pred 0.393 | near 0.87 pred 0.40 | copies 0.00 pred 0.01 | onset error 2.870 (rho 0.284), tail/error 0.69, tail >= error 0.03
+mem_watch: peak 0.626953 GB

@@ -130,6 +130,6 @@ for a, kp in zip(ax[0], kps):
 ax[0, 0].set_ylabel("Onset with the most interpolation")
 h, l = ax[0, 0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper left", ncol=2, frameon=False, fontsize=9, labelcolor=INK2, bbox_to_anchor=(0.0, 0.945))
-fig.suptitle("The best onset of a class follows the class's own fine window", x=0.01, y=0.995, ha="left", color=INK, fontsize=11)
+fig.suptitle("The interpolation peak of a class follows the class's own fine window", x=0.01, y=0.995, ha="left", color=INK, fontsize=11)
 fig.tight_layout(rect=(0, 0.03, 1, 0.9))
 out = os.path.join(HERE, "out", "gate2_best_onset.png"); fig.savefig(out, dpi=170, facecolor="white"); print(out)

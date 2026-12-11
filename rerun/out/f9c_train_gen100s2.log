@@ -1,0 +1,15 @@
+[train gen100s2] 400 images, 4.45M parameters, 6000 steps, wd 0.0, dropout 0.1 (1s)
+[train gen100s2] step 500/6000 loss 0.6732 (4259s)
+[train gen100s2] step 1000/6000 loss 0.2171 (9781s)
+[train gen100s2] step 1500/6000 loss 0.1899 (15115s)
+[train gen100s2] step 2000/6000 loss 0.1696 (16021s)
+[train gen100s2] step 2500/6000 loss 0.1500 (16862s)
+[train gen100s2] step 3000/6000 loss 0.1333 (18116s)
+[train gen100s2] step 3500/6000 loss 0.1205 (19036s)
+[train gen100s2] step 4000/6000 loss 0.1105 (20076s)
+[train gen100s2] step 4500/6000 loss 0.1008 (21057s)
+[train gen100s2] step 5000/6000 loss 0.0954 (21978s)
+[train gen100s2] step 5500/6000 loss 0.0905 (22722s)
+[train gen100s2] step 6000/6000 loss 0.0865 (23379s)
+DONE
+mem_watch: peak 4.2002 GB

@@ -30,9 +30,10 @@ def crossing(rs, vs, level):
 
 
 def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512, n_r0=20, seed=0, eps=0.1, mem_tol=0.025,
-                  conf_tol=0.8, sigma_max=80.0, sigma_min=SIGMA_MIN, save_out=False, extra=None, device=DEV):
+                  conf_tol=0.8, sigma_max=80.0, sigma_min=SIGMA_MIN, save_out=False, extra=None, device=DEV, sgid=None):
     """Y [N, ...] training set, labels [N] in 0..k-1, gid [k] group of each class or None,
-    classify(x) -> (confidence, predicted class) on CPU tensors."""
+    classify(x) -> (confidence, predicted class) on CPU tensors.
+    sgid [k] super-group of each class (a fourth level above the groups) or None; adds window 'super', L_super and best 'super'."""
     k = len(names); shape = tuple(Y.shape[1:])
     esf = EmpiricalScore(Y, labels, k, device)
     sc = esf.scales(); lab_cpu = labels.cpu(); Yf = Y.reshape(len(Y), -1).float()
@@ -42,7 +43,12 @@ def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512
         mu = torch.stack([esf.Y[esf.labels == c].mean(0) for c in range(k)]).cpu()
         gm = torch.stack([mu[gid == g].mean(0) for g in range(G)])
         sc["h_group"] = torch.pdist(gm).median().item() / 2
-    top_scale = max(sc["h_coarse"], sc["h_mean"], sc.get("h_group", 0))
+    SG = 0
+    if sgid is not None:
+        SG = int(sgid.max()) + 1
+        sgm = torch.stack([mu[sgid == q].mean(0) for q in range(SG)])
+        sc["h_super"] = torch.pdist(sgm).median().item() / 2
+    top_scale = max(sc["h_coarse"], sc["h_mean"], sc.get("h_group", 0), sc.get("h_super", 0))
     T0 = time.time()
     log = lambda s: print(f"[{tag}] {s} ({time.time() - T0:.0f}s)", flush=True)
     log(f"classes {k} groups {G} N {esf.N} h_fine {sc['h_fine']:.3f} h_coarse {sc['h_coarse']:.3f} h_classmean {sc['h_mean']:.3f} "
@@ -61,6 +67,7 @@ def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512
         deg = (pred != ref[1]) | ((conf < conf_tol) & (ref[0] >= conf_tol))
         out = dict(deg=deg, mem=~deg & (rho < mem_tol), itp=~deg & ~(rho < mem_tol), rho=rho, pred=pred, conf=conf, idx=idx)
         if gid is not None: out["deg_group"] = gid[pred] != gid[ref[1]]
+        if sgid is not None: out["deg_super"] = sgid[pred] != sgid[ref[1]]
         return out
 
     # starts and noise exactly as the team's onset.py
@@ -74,6 +81,7 @@ def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512
     # windows: measured and predicted from distances
     r_grid = np.geomspace(0.02 * sc["h_fine"], 4 * top_scale, 40)
     oh = esf.onehot.cpu(); same_g = (gid[None] == gid[c0][:, None]).float() if gid is not None else None
+    same_s = (sgid[None] == sgid[c0][:, None]).float() if sgid is not None else None
     with torch.no_grad():
         D2 = esf.sqdist(y0.to(device)).cpu().double()
     meas, pred = [], []
@@ -85,10 +93,12 @@ def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512
                 post = W @ oh; row = [W[ar, starts].mean().item(), post[ar, c0].mean().item()]
                 row.append((post * same_g).sum(1).mean().item() if gid is not None else float("nan"))
                 row += [W[ar, starts][c0 == c].mean().item() for c in range(k)]
+                if sgid is not None: row.append((post * same_s).sum(1).mean().item())
                 acc.append(row)
     meas, pred = np.array(meas), np.array(pred)
     levels = [0.5, (1 + 1 / k) / 2, (1 + 1 / G) / 2 if G else 2.0] + [0.5] * k
     wnames = ["fine", "class", "group"] + [f"fine_{names[c]}" for c in range(k)]
+    if sgid is not None: levels.append((1 + 1 / SG) / 2); wnames.append("super")
     windows = {nm: crossing(r_grid, meas[:, j], levels[j]) for j, nm in enumerate(wnames)}
     windows_pred = {nm: crossing(r_grid, pred[:, j], levels[j]) for j, nm in enumerate(wnames)}
     fmt = lambda v: "none" if v is None else f"{v:.2f}"
@@ -214,6 +224,7 @@ def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512
             c1, c2 = cnn[r0]; early = m["deg"] & (c1 != ref[r0][1])     # damage split: nearest image at onset already off-class, or not
             row.update(mismatch=frac(c1 != ref[r0][1]), cross_onset=frac(c1 != c2), L_early=frac(early), L_blend=frac(m["deg"] & ~early))
             if gid is not None: row.update(L_group=frac(m["deg_group"]), L_group_relax=frac(mr["deg_group"]))
+            if sgid is not None: row.update(L_super=frac(m["deg_super"]), L_super_relax=frac(mr["deg_super"]))
             for c in range(k):
                 sel = ref[r0][1] == c
                 row[f"I_{names[c]}"] = frac(m["itp"][sel]); row[f"L_{names[c]}"] = frac(m["deg"][sel])
@@ -246,6 +257,7 @@ def run_condition(Y, labels, names, gid, classify, tag, kappas=(0.5, 1.0), n=512
                  events=best(rr, "I_event", "L_event"), events_forward=best(rr, "I_event_fwd", "L_event_fwd"),
                  forward=best(rr, "I_fwd", "L_fwd"), relaxed_forward=best(rr, "I_relax_fwd", "L_relax_fwd"))
         if gid is not None: b["group"] = best(rr, "I", "L_group")
+        if sgid is not None: b["super"] = best(rr, "I", "L_super")
         for c in range(k): b[f"class_{names[c]}"] = best(rr, f"I_{names[c]}", f"L_{names[c]}")
         summary["best"][f"{kp:g}"] = b
         log(f"kappa {kp:g} best onset: " + " | ".join(f"{nm} r0 {f2(v['r0'])} I {f2(v['I'])} L=eps at {f2(v['r_L'])} peak at {f2(v['r_peak'])}" for nm, v in b.items()))

@@ -13,7 +13,7 @@ The window prediction uses the distances from each start image to every training
 | Four-point toy, A/a 3 to 50 | 5 | 1.02a to 1.08a | 0.95a | 0.57a to 0.63a | 0.60a |
 | Gaussian hierarchies | 16 | 0.30 to 0.32 | 0.28 to 0.30 | 0.33 to 0.43 | 0.33 to 0.41 |
 | FashionMNIST | 11 | 1.89 to 3.18 | 1.84 to 3.14 | 1.30 to 2.71 | 1.10 to 2.71 |
-| Stable Diffusion | 0 | | | | |
+| Stable Diffusion, commit levels | 4 pairs, 8 seeds each | 1.33 to 3.55 | | | |
 
 | Setting | κ | Window ratio | Best onset ratio | Same grid onset | Best I error, mean | Best I error, max | Best onset over fine window |
 |---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ The windows follow from distances within 7% in the hierarchies and on FashionMNI
 
 The best onset over the fine window differs between settings for two reasons. The toy is one-dimensional, and B2 puts the peak at 0.53 fine windows in 2 dimensions. On FashionMNIST the damage limit comes before the peak in 8 of 11 sets at κ = 0.5. In the hierarchies it never does.
 
-The Stable Diffusion row needs the team GPU.
+The Stable Diffusion row holds commit levels only. `run_sd_commit.sh` measures them on this Mac with 25 DDIM steps, where the team used 50. At 8 seeds helicopter × cat commits at 3.55 (90% interval 3.19 to 3.99), dragon × donkey at 1.88 (1.70 to 2.06), cat × dog at 1.82 (1.65 to 2.01) and labrador × poodle at 1.33 (1.27 to 1.40). That is the team's coarse-to-fine order. The team's levels are first crossings of one half. The same crossing on my seeds gives 3.45 for helicopter × cat, within 7% of the team's 3.7, and 1.99 for cat × dog, within 7% of 2.12. Labrador × poodle crosses at 1.31, 18% below the team's 1.59 and outside my interval. The Spearman–Kärber mean of cat × dog sits lower because that pair depends on the order: cat then dog commits at 2.73, dog then cat at 1.21. Dragon × donkey gives 2.10 and 1.69, labrador × poodle 1.53 and 1.17, helicopter × cat 3.41 and 3.69. Divided by its own commit level, three pairs fall on one retention curve within 0.12, under one binomial standard error of 0.125. Cat × dog sits 0.33 off that curve because its order effect doubles the width of its transition. Its best-onset cells stay empty, since the two-prompt gate makes the mix with no smoothing.
 
 ## C1. Real distances predict the three FashionMNIST windows within 11%
 
@@ -315,6 +315,35 @@ Outputs `out/hier_spread{1,2,4,8}.json`. Same construction with C = 2 and R = 10
 The best onset of a class follows that class's own fine window. One shared onset cannot serve both groups. At spread 8 it loses a third of the interpolants. At the onset that suits the tight classes, the wide classes interpolate 0.17. At the onset that suits the wide classes, the tight ones are past their resolution limit and interpolate 0.33.
 
 This is the per-gap onset of T5. The fine window can be computed per class from distances with the window law. Across these runs the law gives the per-class fine window within 5%.
+
+## H4. With four levels the interpolation peak stays at 1.15 to 1.19 fine windows, and each coarser level changes less, at most 0.064, 0.020 and 0.005
+
+Script `hier4_cond.py` with `onset_lib.py` (`sgid` adds the supergroup score). Queue `run_h4.sh`. Outputs `out/hier4_S2G2C2M128_ratio3_d32_s{0,1,2}.json`. Figure `fig_hier4_levels.py`.
+
+Each training set has 2 supergroups, 2 groups per supergroup, 2 classes per group and 128 points per class in 32 dimensions. The gaps are 1, 3, 9 and 27. I ran 3 seeds at κ = 0.5 and κ = 1. Each run took 23 seconds and peaked at 0.15 GB.
+
+| κ = 0.5 | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Class window (fine windows) | 14.3 | 12.8 | 12.3 |
+| Group window (fine windows) | 32.8 | 29.9 | 27.4 |
+| Supergroup window (fine windows) | 54.9 | 57.4 | 52.6 |
+| Onset of the I peak (fine windows) | 1.19 | 1.18 | 1.15 |
+| I at the peak | 0.859 | 0.846 | 0.811 |
+| Class, group and supergroup changes at the peak | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+| First onset with a class change (class windows) | 0.20 | 0.35 | 0.18 |
+| First onset with a group change (group windows) | 0.27 | 0.30 | 0.20 |
+| First onset with a supergroup change (supergroup windows) | 0.78 | 0.74 | 0.39 |
+| Most class changes | 0.074 | 0.057 | 0.066 |
+| Most group changes | 0.018 | 0.023 | 0.027 |
+| Most supergroup changes | 0.006 | 0.006 | 0.004 |
+
+The peak sits where the three-level run and Gate 2 put it. The three-level run peaks at 1.17 fine windows with I = 0.814. Gate 2 puts the peak at 1.22 over 202 classes. At κ = 1 the four-level peak is at 0.92 to 0.95 fine windows with I = 0.62 to 0.65, inside B3's range of 0.89 to 1.12.
+
+The gaps grow by 3 per level, but the windows do not. Measured in fine windows they sit at 1, 13, 30 and 55. The ratio is 13 from fine to class, 2.3 from class to group and 1.8 from group to supergroup. Divided by each level's own gap the windows are 0.32, 1.3 to 1.5, 1.0 to 1.2 and 0.63 to 0.69. The window law predicts every window within 6% to 15%, always below the measured value.
+
+Each coarser level changes less. Over the seed means the most class changes are 0.064, group 0.020 and supergroup 0.005. Changes stay small because past the class window 0.78 to 0.90 of samples are copies of a training image. A copy keeps every level of its source. The full-noise onset is left out of these maxima. There the seed means are I = 0.20, class changes 0.05 and copies 0.74.
+
+The exact solution from the onset state matches I within 0.035 to 0.043 on average and L within 0.022 everywhere. It puts 92% of trajectories in the right category.
 
 ## T5. One onset picks one level once the class window sits 1.6 fine windows up, which needs a separation ratio of about 0.7 to 1.0
 
@@ -699,7 +728,7 @@ F3 splits each class into M k-means components and fits a Gaussian to each. M = 
 
 The split share is the share of nearest same-class pairs whose two images fall in different components. Γ changes sign between a split share of 0.51 and 0.58 at 100 per class, and between 0.50 and 0.64 at 300. From 1,000 per class up no ladder M reaches a split share above 0.52, and Γ stays negative. Corollary 14.1 of `THEORY_extension.md` derives the threshold. Pairs inside one component stretch in at most 4% of cases, and p + u stays at most 0.99, so the median gain needs more than half of the pairs split.
 
-M_eff is the M at which a net's gain matches the ladder's below 1.3 fine windows. The table for all 12 nets at 100 per class is in `THEORY_extension.md`. Every net with Γ > 0 matches the ladder between 50 and 60 components per class, the step in which the ladder's Γ changes sign. Every net with Γ < 0 matches it at a split share of 0.02 to 0.39. At 6,000 per class M = 64 matches the general U-Net's gain with ratio 0.99, Γ −1.88 against −1.86 and onset 1.05 against 1.05.
+M_eff is the M at which a net's gain matches the ladder's below 1.3 fine windows. The table for every net at 100 per class is in `THEORY_extension.md`. Every net with Γ > 0 matches the ladder between 50 and 60 components per class, the step in which the ladder's Γ changes sign. Every net with Γ < 0 matches it at a split share of 0.02 to 0.39. At 6,000 per class M = 64 matches the general U-Net's gain with ratio 0.99, Γ −1.88 against −1.86 and onset 1.05 against 1.05.
 
 The tails on the full set pair with D3.
 
@@ -871,6 +900,32 @@ A fine grid adds five onsets from 0.0015 to 0.012 fine windows for seven nets. S
 | Width (48, 96, 96) | 0.96 | 0.80 | 0.48 | 0.14 | 0 | 0 | 0 |
 
 The share never rises along the grid in any of the seven nets. Half the samples are copies at 0.0036, 0.0061, 0.0031, 0.0034, 0.0032, 0.0030 and 0.0029 fine windows, in the order of the rows. The memorising net copies to the highest onset. The three contracting 100-per-class nets stop below the full-width net's 0.0036. Corollary 15.2 of `THEORY_extension.md` gives all seven copy onsets within 4% from each net's Jacobian and the factor by which its tails overshoot the formula. At each net's copy onset, 89% to 94% of the images are copied in all of 4 noise draws or in none. The six nets on 100 per class copy the same images. Their copy calls at their own onsets agree on 92.5% to 99% of the 200 images, and the most isolated images copy first, at rank correlation 0.87 to 0.97 between the copy ratio and the inverse gap. Corollary 15.3 of `THEORY_extension.md` explains the agreement.
+
+## F9. Over three initialisation seeds the 100-per-class U-Net's onset moves by 0.007 fine windows, 26 times less than weight decay and width move it
+
+Scripts `f9_seed.py`, `mode_count.py`, `f4_near.py`, `copy_onset_table.py` and `jac_tail_table.py`. Output `out/f9_seed.json`. Queue `run_f9c.sh`, done on 11 December.
+
+F9 retrains the 100-per-class U-Net at init seeds 1 and 2, on the same 400 images with the same recipe. It repeats the D5 gains, the F4 switched runs and the F8 tails on each. The last column is the range over weight decay 0.3 to 3 and widths (32, 64, 64) and (48, 96, 96), from F5 and F7.
+
+| | Seed 0 | Seed 1 | Seed 2 | Seed spread | Weight decay and width |
+|---|---|---|---|---|---|
+| Training loss | 0.089 | 0.088 | 0.121 | 0.033 | 0.091 to 0.160 |
+| Onset (fine windows) | 1.33 | 1.32 | 1.32 | 0.007 | 1.22 to 1.40 |
+| Γ up to the fine window | +0.45 | +0.49 | +0.47 | 0.03 | −1.48 to +0.54 |
+| M_eff per class | 50.1 | 50.7 | 50.2 | 0.5 | 3.2 to 50.9 |
+| Near copies | 0.20 | 0.21 | 0.23 | 0.03 | 0 to 0.21 |
+| Copies at 0.003 fine windows | 0.69 | 0.64 | 0.69 | 0.05 | 0.48 to 0.75 |
+| Median copy ratio at 0.15 fine windows | 0.148 | 0.149 | 0.149 | 0.001 | 0.152 to 0.336 |
+| Best far interpolants with L ≤ 0.1 | 0.205 | 0.208 | 0.195 | 0.012 | 0.20 to 0.71 |
+| Half copies at (fine windows) | 0.0036 | 0.0035 | 0.0036 | 0.00014 | 0.0029 to 0.0032 |
+
+Every quantity but one varies 6 to 150 times less across seeds than across weight decay and width. So the F5 and F7 effects are not seed noise. The closest calls are near copies and copies at 0.003 fine windows, where the seed spread is a sixth of the range.
+
+The exception is the copy onset, measured on the fine grid for weight decay 3 and the two widths only. They move it from 0.0036 to 0.0029 to 0.0032 fine windows, 2 to 5 times its seed spread of 0.00014. All three seeds still copy later than all three of those nets, so the F8 ordering holds. The margin is 0.00024 fine windows, 1.7 seed spreads.
+
+Seed 2 ends training at a higher loss, 0.121 against 0.088 and 0.089. It still matches the other two seeds on every other row.
+
+The two new nets join the onset count: 22 nets now sit at 1.05 to 1.40 fine windows. At 0.8 fine windows both sit 5.6 to 5.7 times below the exact gain, past the factor 2.8 that Proposition 12 needs.
 
 ## C5. From 100 to 6,000 images per class the fine window falls from 3.18 to 2.10 and peak interpolation rises from 0.52 to 0.73
 
@@ -1264,7 +1319,7 @@ The report fixes two of my four open decisions. Its coarse loss counts outputs m
 
 `THEORY_extension.md` proves four theorems and a proposition on top of the report, with checks from `theory_ext_check.py`. Terminal bridge mass of the box smoother is pathwise monotone in the onset. Staying in the bridge has best onset H√(β / artanh β). The multilevel path costs 1.979 per level in the limit m → ∞, reached by m = 10. It adds three theorems and three propositions for many competing images, with checks from `theory_ext2_check.py`. A random energy model gives the law constant 1.03, the fall of the fine window with dimension within 0.04, the ramp share, the S-PL plateau and the onset of a trained U-Net. The reverse SDE returns to y_j with probability w_j(x).
 
-## Paper figures. Seven of the eight planned figures exist
+## Paper figures. All eight planned figures exist
 
 | Figure | File | Script |
 |---|---|---|
@@ -1275,7 +1330,7 @@ The report fixes two of my four open decisions. Its coarse loss counts outputs m
 | 5. FashionMNIST I and L curves | `out/fmnist_cond_s2c2_full_curves_event.png` | `fig_fmnist_curves.py` |
 | 6. Best onset against window | `out/gate2_best_onset.png` | `fig_gate2.py` |
 | 7. Learned smoothers | `out/fig7_learned.png` | `fig7_learned.py` |
-| 8. Stable Diffusion | none | needs the team GPU |
+| 8. Stable Diffusion | `out/fig8_sd_commit.png` | `fig8_sd_commit.py` |
 | Table 1. Headline table | `out/headline_table.json` | `headline_table.py` |
 | D5. Training-length ladder | `out/fig_d5_ladder.png` | `fig_d5_ladder.py` |
 
@@ -1290,6 +1345,7 @@ Six checkers re-derived the proofs and recomputed the numbers from the code and 
 - Proposition 5 part 1 failed when the field contracts. At onset H the old lower bound was 0.253 against a stay probability of 0.242. It now uses the largest partial integral of L, and at λ = 0 it equals the stay probability.
 - Conjecture 6 fails at A = 1.5H, where coarse loss goes 0.50, 0.40, 0.50 as the onset grows. It now assumes A ≥ 2H. All 24 tested groups meet that.
 - Proposition 11 used 1/(2T) as the escape rate, which holds only for a high barrier. With the principal eigenvalue the predicted SDE fall is within 0.004 of the measured one at all four κ. Before, it missed by 0.13 at κ = 0.25.
+- Daniel's whole-example proof (`PROOF_whole_example.md` on the team's `main`) holds by hand and numerically (`audit_1210/daniel_proof_check.py`). Formula (F) matches the integrated flow to 3·10⁻¹⁵. Fixes for the team's own files are in `TEAM_DOC_FIXES.md`.
 - Added hypotheses: a kernel with finite first moment, central symmetry in ℝ^D, the source-averaged limit and J ⊂ S(J) in Theorem 4, and the nearest-atom convention in Theorem 3.
 
 ### Code
@@ -1304,7 +1360,7 @@ Six checkers re-derived the proofs and recomputed the numbers from the code and 
 
 - Every table reproduces from the stored outputs. Most edits were headings that claimed more than their tables and last-digit numbers.
 - The 51 of 54 in the headline is a consistency check of the exact S-PL solution from the exact sampler's onset state. The fine window alone lands within one grid step in 48 of 54.
-- Gate 2's slope over all classes mixes the scale of two data families. Within FashionMNIST the best onset follows the class's fine window with slope 0.86.
+- Gate 2's slope over all classes mixes the scale of two data families. Within FashionMNIST the interpolation peak follows the class's fine window with slope 0.86.
 - The four hierarchies with spread fine gaps sit outside the headline. Seven of their eight best onsets are within one grid step, and one misses by four.
 - C11 has no exact-score SDE baseline. C12's autoencoder trained on the images the sampler held out. T5's cross-pair share is measured on sampler outputs.
 - Each trained net has one seed. Onset grids step by a factor of 1.27 for the trained nets and 1.3 on FashionMNIST, so one grid step is 27% to 30%.

@@ -1,0 +1,12 @@
+reference (24000, 1, 32, 32)
+exact {'r0': None, 'copy_ratio': [0.0071, 0.0039, 0.0044, 0.0027, 0.0051, 0.0031], 'nearest_class': ['Sandal', 'Sandal', 'Shirt', 'Sandal', 'Coat', 'Sandal']}
+best {'r0': 2.562, 'copy_ratio': [0.0071, 0.0571, 0.4036, 0.1867, 0.408, 0.0518], 'nearest_class': ['Sandal', 'Sandal', 'Shirt', 'Sandal', 'Coat', 'Sandal']}
+early {'r0': 6.300000000000001, 'copy_ratio': [0.0071, 0.0835, 0.0014, 0.1775, 0.0051, 0.0773], 'nearest_class': ['Sandal', 'Sandal', 'Shirt', 'Sandal', 'Coat', 'Sandal']}
+done
+mem_watch: peak 0.258789 GB
+reference (24000, 1, 32, 32)
+exact {'r0': None, 'new': 0, 'class_changed': 0}
+best {'r0': 2.562, 'new': 19, 'class_changed': 0}
+early {'r0': 6.300000000000001, 'new': 17, 'class_changed': 6}
+done
+mem_watch: peak 0.256836 GB

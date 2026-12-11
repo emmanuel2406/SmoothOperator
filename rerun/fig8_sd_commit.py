@@ -60,10 +60,10 @@ for i, (k, lab, col, mk, c) in enumerate(rows):
         a.plot(ci, [ym, ym], color=col, lw=2, solid_capstyle="round")
     if rc:
         a.plot([rc], [ym], marker=mk, ms=9, color=col, mec="white", mew=1.5, zorder=5)
-        a.text(rc * 1.06, ym, f"{rc:.2f}", color=INK, fontsize=8, va="center")
+        a.text(max(rc, ci[1] if ci else rc) * 1.06, ym, f"{rc:.2f}", color=INK, fontsize=8, va="center")
     if k in TEAM:
         a.plot([TEAM[k]], [yt], marker=mk, ms=9, mfc="none", mec=INK2, mew=1.2, zorder=4)
-        a.text(TEAM[k] * 1.06, yt, f"{TEAM[k]:.2f}", color=INK2, fontsize=8, va="center")
+        a.text(TEAM[k] * 1.09, yt, f"{TEAM[k]:.2f}", color=INK2, fontsize=8, va="center")
 a.plot([], [], marker="o", ms=8, color=INK2, ls="none", label="Mine, 90% interval over seeds")
 a.plot([], [], marker="o", ms=8, mfc="none", mec=INK2, ls="none", label="Team, 16 seeds")
 a.set_yticks(range(len(rows))); a.set_yticklabels([lab for _, lab, *_ in rows][::-1], color=INK)
@@ -71,7 +71,7 @@ a.set_ylim(-0.6, len(rows) - 0.4)
 a.set_xscale("log"); a.set_xlim(0.8, 6); a.set_xticks([1, 2, 4]); a.set_xticklabels(["1", "2", "4"]); a.minorticks_off()
 a.grid(axis="x", color=GRID, lw=1); a.set_axisbelow(True)
 a.set_xlabel("Commit level r"); a.set_title("Commit level by pair", color=INK, fontsize=10, loc="left")
-a.legend(frameon=False, fontsize=8, labelcolor=INK2, loc="lower right")
+a.legend(frameon=False, fontsize=8, labelcolor=INK2, loc="upper right")
 
 fig.tight_layout()
 out = os.path.join(HERE, "out", "fig8_sd_commit.png")

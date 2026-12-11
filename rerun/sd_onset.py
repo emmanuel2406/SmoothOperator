@@ -179,12 +179,25 @@ def step(trs, i, t, pa, pb):
             tr.x = sched.step(em.to(dtype), t, tr.x).prev_sample
 
 
+def skip(nm, seed, d, where, secs):
+    """fp16 on MPS can give non-finite latents, and once a process does, it tends to give them on every later seed. So the
+    process exits with code 5 and run_sd_commit.sh starts a fresh one, which resumes. A seed that fails in two processes
+    is marked and left out. sd_eval.py reads only seeds with done.json, so a left-out seed drops out."""
+    first = os.path.join(d, "nonfinite_once.json")
+    json.dump(dict(pair=nm, seed=seed, where=where, secs=secs), open(first if not os.path.exists(first) else
+                                                                         os.path.join(d, "nonfinite.json"), "w"))
+    print(f"{nm} s{seed}: non-finite latents at {where}, restarting the process", flush=True)
+    sys.exit(5)
+
+
 @torch.no_grad()
 def run_seed(nm, seed, rc):
     pa, pb = PAIRS[nm]
     d = os.path.join(OUT, nm, args.mode + ("" if args.rref_scale == 1 else f"_rref{args.rref_scale:g}"), f"s{seed}")
     if os.path.exists(os.path.join(d, "done.json")):
         print(f"{nm} {args.mode} s{seed} kept", flush=True); return
+    if os.path.exists(os.path.join(d, "nonfinite.json")):
+        print(f"{nm} {args.mode} s{seed} non-finite in two processes, left out", flush=True); return
     os.makedirs(d, exist_ok=True)
     ref = os.path.join(OUT, nm, "switch", f"s{seed}")
     roots, branches = [], []
@@ -212,12 +225,12 @@ def run_seed(nm, seed, rc):
                 br.x = byname[br.parent].x.clone()
         step(roots + [br for br in branches if br.x is not None], i, t, pa, pb)
         if i == 1 and not all(torch.isfinite(tr.x).all() for tr in roots):
-            print(f"{nm} s{seed}: non-finite latents at step 1, stopping", flush=True); sys.exit(4)
+            return skip(nm, seed, d, "step 1", time.time() - t0)
         peak = max(peak, guard(f"{nm} s{seed} step {i}"))
     cells = roots + branches
     bad = [tr.name for tr in cells if not torch.isfinite(tr.x).all()]
     if bad:
-        print(f"{nm} s{seed}: non-finite latents in {bad}, stopping", flush=True); sys.exit(4)
+        return skip(nm, seed, d, f"the end, in {bad}", time.time() - t0)
     for tr in cells:
         np.save(os.path.join(d, tr.name + ".npy"), tr.x[0].float().cpu().numpy().astype(np.float16))
         if tr.lam is not None:

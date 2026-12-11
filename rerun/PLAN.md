@@ -9,7 +9,7 @@ The project claims that critical windows predict the right time to start smoothi
 | Four-point toy | | | | |
 | Gaussian hierarchy | | | | |
 | FashionMNIST | | | | |
-| Stable Diffusion | | | | |
+| Stable Diffusion | 1.33 to 3.55 | | | |
 
 The project is done when every cell is filled and the last two columns agree. Everything below serves that table.
 
@@ -18,19 +18,19 @@ The project is done when every cell is filled and the last two columns agree. Ev
 1. The exact score only copies. The pilot ran 1.6 million trials and found zero new outputs.
 2. The S-PL flow has a closed form. Mass leaving a mode is 1 − Φ(κ), which is 11.5% at κ = 1.2. Onset sets depth, not mass.
 3. In the toy hierarchy the best onset is 0.5 to 0.7 times the fine half-gap. It gives 12 to 15% interpolants with at most 1% coarse blending.
-4. Stable Diffusion commits coarse to fine. The measured levels are 3.7, 2.1 and 1.6. Smoothing that starts after commitment changes nothing.
+4. Stable Diffusion commits coarse to fine. The team measured 3.7, 2.1 and 1.6. My 8-seed rerun gives 3.55, 1.82 and 1.33, with dragon × donkey at 1.88. Smoothing that starts after commitment changes nothing.
 5. FashionMNIST windows are 2.10, 4.22 and 9.19 for image, class and group. The best onset is 1.72 to 2.24. The interpolation rate falls from 0.75 to 0.20 as κ rises from 0.25 to 2.
 6. My rerun gives an exact interpolation rate of 0.52 where the bound guarantees 0.089. It gives a window rule r = D · c(N) with c(10) = 0.38 and c(50) = 0.27. It shows 14 to 34% leakage when one onset serves two gap sizes.
 
-## 7 gaps between the proposal and the evidence
+## 7 gaps between the proposal and the evidence, 6 of them closed
 
-1. The four-point theorem has no final statement in the proposal's own setting, A = 50 and a = 1.
-2. The link to Li and Chen's windows is a picture. It is not yet a theorem.
-3. Nobody has predicted the interpolation curve I(t₀) or the damage curve L(t₀) on images. They have only been measured.
-4. The best onset has been found on one class set. Nothing shows it moves when the window moves.
-5. Interpolants are counted but not checked for realism.
-6. The learned-score experiments in the proposal, sections 4.2 and 4.3, have no reported results.
-7. The Stable Diffusion metric misses partial hybrids, and one prompt pair borrows another pair's reference level.
+1. The four-point theorem has no final statement in the proposal's own setting, A = 50 and a = 1. Closed by T1: the best onset is 2a / (κ + √(κ² + 2Λ)), 0.60a at κ = 0.5.
+2. The link to Li and Chen's windows is a picture. It is not yet a theorem. Closed by T2: the output law is the noised training set pushed through one map, and Li and Chen's theorem is its κ → ∞ case.
+3. Nobody has predicted the interpolation curve I(t₀) or the damage curve L(t₀) on images. They have only been measured. Closed from the onset state by T3 and Gate 1, within 0.03 in I and 0.012 in L. From distances alone the fine window lands within one grid step of the best onset in 48 of 54 runs.
+4. The best onset has been found on one class set. Nothing shows it moves when the window moves. Closed by C5, C6 and Gate 2: over 11 FashionMNIST sets the interpolation peak follows the class's fine window with slope 0.86.
+5. Interpolants are counted but not checked for realism. Closed by C9, T9 and D3: 17% of S-PL interpolants pass a blend detector, against 90% of unseen real images and 0.75 to 0.77 of trained U-Net outputs.
+6. The learned-score experiments in the proposal, sections 4.2 and 4.3, have no reported results. Closed by D1 to D5 and F1 to F9. F9 checks seeds on the 100-per-class net: over 3 seeds its onset moves by 0.007 fine windows, 26 times less than weight decay and width move it.
+7. The Stable Diffusion metric misses partial hybrids, and one prompt pair borrows another pair's reference level. Half closed: dragon × donkey now has its own commit level from `run_sd_commit.sh`, 1.88 on 8 seeds. E3, the metric for partial hybrids, was not run.
 
 ## Theory in 11 items, 4 of them core
 
@@ -239,7 +239,7 @@ D2 to D4 answer whether the best onset stays in the window when the smoother is 
 | E7 | Per-patch windows | 4 leaves | GPU |
 | E8 | Memorised prompts | 20 prompts | GPU |
 
-The Stable Diffusion row holds commit levels only. `run_sd_commit.sh` measures them for all four pairs on this Mac's GPU, alone and under a 10 GB memory limit (`sd_onset.py --mode switch`, `sd_eval.py commit`, `mem_watch.sh`), with 25 DDIM steps and 8 seeds. The level is the Spearman–Kärber mean of the retention drop, with a bootstrap interval over seeds. `run_sd.sh` ran E4 at κ = 1 with the team's levels 1.59, 2.12 and 3.7 and stopped after 12 of its 24 runs. E1 adds coat and pose below breed, as the proposal planned, and puts intervals on 3.7, 2.1 and 1.6. E3 replaces CLIP labels with a distance to each prompt-alone image of the same seed, checked against hand labels. E4 is the Stable Diffusion row of the table. It plots mixing against onset divided by the pair's commit level. All four pairs should fall on one curve with a step at 1. Two facts limit what E4 can show. The mixed image comes from the two-prompt gate and needs no smoothing: at 4 seeds the minority share of CLIP tiles is 0.17, 0.11 and 0.25 for cat × dog, labrador × poodle and helicopter × cat with the exact gate alone, against 0.00 to 0.11 for one prompt, and smoothing from any onset leaves it at 0.11 to 0.28 (`out/sd/tile_mix_prelim.json`). The gate's reference level is set to the commit level, so the step at 1 follows from that setting. E5 moves the reference level and is the test that does not assume it. E5 sets the gate's reference level to 0.5, 1 and 2 times the measured value. Quality should peak at 1. E6 to E8 are stretch runs.
+The Stable Diffusion row holds commit levels only. `run_sd_commit.sh` measures them for all four pairs on this Mac's GPU, alone and under a 10 GB memory limit (`sd_onset.py --mode switch`, `sd_eval.py commit`, `mem_watch.sh`), with 25 DDIM steps and 8 seeds. All four pairs finished on 11 December: helicopter × cat 3.55, dragon × donkey 1.88, cat × dog 1.82, labrador × poodle 1.33. The level is the Spearman–Kärber mean of the retention drop, with a bootstrap interval over seeds. fp16 on this GPU can give non-finite latents. On 10 December a process that had run three to seven seeds gave them on every later seed, and a fresh process ran the same seeds. So `sd_onset.py` exits with code 5 and the queue starts a fresh process, which resumes. A seed that fails in two processes is left out, so a pair can end with fewer than 8 seeds. `run_sd.sh` ran E4 at κ = 1 with the team's levels 1.59, 2.12 and 3.7 and stopped after 12 of its 24 runs. E1 adds coat and pose below breed, as the proposal planned, and puts intervals on 3.7, 2.1 and 1.6. E3 replaces CLIP labels with a distance to each prompt-alone image of the same seed, checked against hand labels. E4 is the Stable Diffusion row of the table. It plots mixing against onset divided by the pair's commit level. All four pairs should fall on one curve with a step at 1. Two facts limit what E4 can show. The mixed image comes from the two-prompt gate and needs no smoothing: at 4 seeds the minority share of CLIP tiles is 0.17, 0.11 and 0.25 for cat × dog, labrador × poodle and helicopter × cat with the exact gate alone, against 0.00 to 0.11 for one prompt, and smoothing from any onset leaves it at 0.11 to 0.28 (`out/sd/tile_mix_prelim.json`). The gate's reference level is set to the commit level, so the step at 1 follows from that setting. E5 moves the reference level and is the test that does not assume it. E5 sets the gate's reference level to 0.5, 1 and 2 times the measured value. Quality should peak at 1. E6 to E8 are stretch runs.
 
 ### F. Gaussian-mixture tails and the last D5 knob
 
@@ -287,9 +287,11 @@ Phase 3. D1 to D5 and T7. E1, E3, E4 and E5.
 
 Gate 3. The four Stable Diffusion pairs collapse onto one curve. If they do not, Stable Diffusion stays qualitative.
 
+Gate 3 passes for three of four pairs. Retention against r divided by each pair's commit level puts dragon × donkey, helicopter × cat and labrador × poodle within 0.12 of each other from 0.55 to 1.82 times the level. One binomial standard error at 16 trials is 0.125. Before rescaling the four curves sit up to 0.87 apart. Cat × dog stays 0.33 away because its transition is twice as wide: 0.8 to 0.2 retention spans a factor of 3.3 in r against 1.6 to 1.9 for the others. That width comes from the order effect, with cat then dog committing at 2.73 and dog then cat at 1.21.
+
 Phase 4. T8 and T9. B1, B2 and B5. C11 and C12. E2 and E6 to E8. Writing.
 
-Phase 5. T10 to T16. F1 to F8 and F3b are done. T15 and its 4-draw test are done on 7 nets, and T16 on the six of them on 100 per class. F9 (`run_f9.sh`, two more seeds of the 100-per-class net) stopped when the Mac restarted, with seed 1 trained and its F8 tails done and seed 2 at step 3,500 of 6,000. It waits until the Stable Diffusion row is done, since only one heavy job runs at a time under the 10 GB limit. `run_f9c.sh` then runs the rest, each step under the watchdog. Seed 2 retrains from step 0, since training keeps no optimizer state.
+Phase 5. T10 to T16. F1 to F8 and F3b are done. T15 and its 4-draw test are done on 7 nets, and T16 on the six of them on 100 per class. F9 is done: `run_f9c.sh` finished on 11 December at 16:25, and its section is in `RESULTS_plan.md`. H4 is done: `run_h4.sh` ran four-level Gaussian hierarchies over 3 seeds on 11 December, and its section is in `RESULTS_plan.md`. The peak stays at 1.15 to 1.19 fine windows, and each coarser level changes less.
 
 ## The paper in 8 figures and 1 table
 
@@ -327,9 +329,9 @@ The table is the one at the top of this plan.
 
 The part-combination study stays in RESULTS_composition.md. The paper keeps one sentence from it: S-PL outputs are blends of two neighbouring training images.
 
-## 4 open decisions
+## 4 open decisions, 2 of them settled
 
 1. Deadline and format of the final deliverable.
-2. Access to the team's sweep outputs and checkpoints.
-3. The definition of coarse damage in the theorem.
-4. The smoother the theorem is stated for.
+2. Access to the team's sweep outputs and checkpoints. Settled: C1 re-measures their windows with their loader. Their exact-score sweeps left `main` on 10 December (commit 50780fb).
+3. The definition of coarse damage in the theorem. Settled by the team's theory report: outputs more than δ outside the source class's hull. In the toy that is my L with δ = τa. On images it is the team's classifier label.
+4. The smoother the theorem is stated for. The report's theorems cover the box smoother, mine cover S-PL, and the gain cap uses S-PL's gain. The team still has to pick one for the paper.

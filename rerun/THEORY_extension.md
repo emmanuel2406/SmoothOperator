@@ -20,7 +20,7 @@ Theorems 7 to 9 and Propositions 10 to 15 explain what my experiments measure wh
 | Theorem 9 | With many competitors S-PL interpolates every state from τ fine windows up | Peak moves from 0.39 to 1.13 fine windows as K grows from 2 to 127 |
 | Proposition 10 | The reverse SDE ends at y_j with probability w_j(x), so the windows are SDE return levels | 20,000 paths within 0.0031 |
 | Proposition 11 | The escape rate of the T8 diffusion and the SDE fall it predicts | Within 0.004 at all four κ |
-| Proposition 12 | The exact gain at a gap's midpoint is at least (h/r)² times the pair's posterior mass, so a net whose gain stays below 3 has its onset at or above the fall of that gain at the fine window | Model onset 0.90 to 1.13 fine windows against 1.05 to 1.40 over 21 nets, low by 0.01 to 0.28 |
+| Proposition 12 | The exact gain at a gap's midpoint is at least (h/r)² times the pair's posterior mass, so a net whose gain stays below 3 has its onset at or above the fall of that gain at the fine window | Model onset 0.90 to 1.13 fine windows against 1.05 to 1.40 over 22 nets, low by 0.01 to 0.28 |
 | Proposition 13 | A Gaussian mixture's gain is a part inside the components, below 1, plus the variance between them, and one Gaussian has a closed tail map and copy distance | Onset from the data alone within 0.08 fine windows of 5 U-Nets, I and L of a regularised U-Net within 0.06 |
 | Proposition 14 | Two Gaussian modes stretch along their gap exactly below r* = √(δ² − s²), with Γ in closed form | Within 1.3·10⁻⁶ in 6 cases |
 | Corollary 14.1 | A mixture's median gain passes 1 only when more than a share q* of nearest pairs sit in different modes, and q* ≥ ½ when unsplit pairs rarely stretch | On the ladder Γ < 0 up to a split share of 0.52 and Γ > 0 from 0.58 |
@@ -453,9 +453,9 @@ The predicted fall is within 0.004 of the measured one at all four κ. From κ =
 
 **Checks.** Script `theory_ext2_check.py kramers`. Adaptive quadrature for T. Finite differences for λ₁, unchanged to 4 digits when the absorbing wall moves from 8 to 12 past the top.
 
-## Proposition 12. The exact gain falls from 100 to 1 below the fine window, and the 21 trained nets, whose gain stays below 3, leave it at 1.05 to 1.40 fine windows
+## Proposition 12. The exact gain falls from 100 to 1 below the fine window, and the 22 trained nets, whose gain stays below 3, leave it at 1.05 to 1.40 fine windows
 
-D4 and D5 find the onset of a trained net by scanning down from high noise. It is the first level at which the net's gain along a nearest gap, after agreeing with the exact gain within a factor 2, leaves it by more. Over 21 nets the onset sits at 1.05 to 1.40 fine windows. It holds still over 10 training checkpoints, 4 weight decays and 3 widths, and follows the fine window as data grow. Proposition 12 says why.
+D4 and D5 find the onset of a trained net by scanning down from high noise. It is the first level at which the net's gain along a nearest gap, after agreeing with the exact gain within a factor 2, leaves it by more. Over 22 nets the onset sits at 1.05 to 1.40 fine windows. It holds still over 10 training checkpoints, 4 weight decays, 3 widths and 3 initialisation seeds, and follows the fine window as data grow. Proposition 12 says why.
 
 The probe is the midpoint m of a training image y₀ and its nearest image y₁, at half-gap h, plus noise rz orthogonal to the gap direction ê. The gain is g = ê·J·ê, with J the Jacobian of the exact denoiser. Put u = h/r.
 
@@ -479,7 +479,7 @@ with G₀ and the Z_k independent standard normals.
 
 (iii) Scanning down from the agreeing level, the first level at which the two gains part lies at r or above. ∎
 
-At small noise w₀ + w₁ → 1 and g → u², which is 100 at 0.15 fine windows. The competitors take the pair's mass in a random energy transition at the fine window (Theorem 7). So the exact gain falls from about 100 to 1 between 0.15 and 0.9 fine windows. A trained net's gain stays between 0.01 and 3 over the whole range. That is a measurement and not part of the proposition. At 0.8 to 0.9 fine windows every one of the 21 nets sits below the exact gain by a factor 2.8 or more, so (iii) puts every onset above that level. Above each measured onset the two measured gains agree within a factor 1.8. So the net leaves the exact score during the last part of the exact fall.
+At small noise w₀ + w₁ → 1 and g → u², which is 100 at 0.15 fine windows. The competitors take the pair's mass in a random energy transition at the fine window (Theorem 7). So the exact gain falls from about 100 to 1 between 0.15 and 0.9 fine windows. A trained net's gain stays between 0.01 and 3 over the whole range. That is a measurement and not part of the proposition. At 0.8 to 0.9 fine windows every one of the 22 nets sits below the exact gain by a factor 2.8 or more, so (iii) puts every onset above that level. Above each measured onset the two measured gains agree within a factor 1.8. So the net leaves the exact score during the last part of the exact fall.
 
 **Checks.** Script `theory_ext2_check.py probe`. I read K for each data size from its fine window over the half-gap, as in Corollary 7.1. It is 16 at 100 images per class, 17 at 300, 23 at 1,000 and 29 at 3,000 and 6,000. Nothing else is fitted. The measured gains are the D4 and D5 probes, 256 pairs each.
 
@@ -529,7 +529,7 @@ The model puts all 16 onsets at 0.90 to 1.13 fine windows, 0.01 to 0.28 below th
 | Onset of the general U-Net, model | 1.05 | 1.07 | 1.00 | 0.91 | 0.90 |
 | Onset of the general U-Net, full exact gain | 1.33 | 1.08 | 1.12 | 1.06 | 1.05 |
 
-Below 0.65 fine windows the pair term carries at least 98% of the gain. Above the window the rest takes over. It is the spread along the gap of images off the pair's bisector, which the simplex model sets to zero. With the pair term alone the onsets sit at 0.87 to 1.06 fine windows in 19 of the 21 nets, where the model puts them. In the other two the pair term is never within a factor 2 of the net's gain. So the model's onsets sit low because it lacks this spread.
+Below 0.65 fine windows the pair term carries at least 98% of the gain. Above the window the rest takes over. It is the spread along the gap of images off the pair's bisector, which the simplex model sets to zero. With the pair term alone the onsets sit at 0.87 to 1.06 fine windows in 19 of the first 21 nets, where the model puts them. In the other two the pair term is never within a factor 2 of the net's gain. So the model's onsets sit low because it lacks this spread.
 
 The jump at 100 per class comes from the pair term. At 1.12 fine windows the pair there still holds 0.14 of the mass, and the model with K = 16 gives 0.16. With the spread on top, the exact gain there is 2.3 to 2.7 times the net's gain. On the larger sets the pair has lost most of its mass by 1.14 to 1.26 fine windows, and the exact gain there stays within a factor 1.7 of the net's.
 
@@ -670,6 +670,8 @@ Script `mode_count.py`. For each net I take its gain over the ladder's gain, as 
 | Weight decay 1 | 100 | +0.25 | 44.6 | 2.2 | 0.49 | 0.13 |
 | Memorising, 5,000 steps | 100 | +0.38 | 50.5 | 2.0 | 0.51 | 0.34 |
 | General | 100 | +0.45 | 50.1 | 2.0 | 0.51 | 0.20 |
+| General, seed 2 | 100 | +0.47 | 50.2 | 2.0 | 0.51 | 0.23 |
+| General, seed 1 | 100 | +0.49 | 50.7 | 2.0 | 0.51 | 0.21 |
 | Weight decay 0.3 | 100 | +0.54 | 50.9 | 2.0 | 0.51 | 0.21 |
 | Memorising, 6,000 steps | 100 | +0.86 | 52.2 | 1.9 | 0.53 | 0.36 |
 | Memorising, 7,000 steps | 100 | +1.09 | 53.1 | 1.9 | 0.53 | 0.52 |
@@ -683,7 +685,7 @@ Script `mode_count.py`. For each net I take its gain over the ladder's gain, as 
 | General | 3,000 | −1.82 | 43.9 | 68 | 0.29 | 0 |
 | General | 6,000 | −1.86 | 57.1 | 105 | 0.25 | 0 |
 
-Near copies are those of whole samples, from D5, F5 and F7. Ten of the 11 nets with Γ > 0 have M_eff between 50 and 56, inside the ladder step from 50 to 60 components in which Γ changes sign. So their split share at M_eff is 0.51 to 0.55, and their images per mode 1.8 to 2.0. The eleventh has weight decay 1, Γ = +0.25 and M_eff 44.6, at a split share of 0.49. Every net with Γ < 0 matches the ladder at a split share of 0.02 to 0.39. Over the 17 nets at 100 per class M_eff rises with Γ at Spearman 0.998, and with near copies at 0.99 over the 16 with a measured share. Training moves the memorising net from 10.8 modes per class to 55.8. Weight decay 3 moves the general net from 50.1 to 7.0, and narrowing it to (32, 64, 64) moves it to 3.2. The general nets on 300 to 6,000 per class hold 49 to 105 images per mode, and M_eff grows as n^0.80.
+Near copies are those of whole samples, from D5, F5 and F7. Twelve of the 13 nets with Γ > 0 have M_eff between 50 and 56, inside the ladder step from 50 to 60 components in which Γ changes sign. So their split share at M_eff is 0.51 to 0.55, and their images per mode 1.8 to 2.0. The thirteenth has weight decay 1, Γ = +0.25 and M_eff 44.6, at a split share of 0.49. Every net with Γ < 0 matches the ladder at a split share of 0.02 to 0.39. Over the 17 nets at 100 per class M_eff rises with Γ at Spearman 0.998, and with near copies at 0.99 over the 16 with a measured share. Training moves the memorising net from 10.8 modes per class to 55.8. Weight decay 3 moves the general net from 50.1 to 7.0, and narrowing it to (32, 64, 64) moves it to 3.2. The general nets on 300 to 6,000 per class hold 49 to 105 images per mode, and M_eff grows as n^0.80.
 
 The match is in strength and not in shape. The general net at 100 per class has gain 2.20 at 0.15 fine windows and 0.97 at 0.41. The ladder at 60 components per class has 0.99 and 1.99 there. Its split pairs stop stretching at low noise, as the remark on unequal modes says, and the net's gain keeps rising.
 
@@ -896,13 +898,13 @@ So six nets that differ in training length, regularisation and width copy one li
 | The peak moves up in fine windows and I rises with dimension (B2, Gate 2) | 0.53 to 1.25 fine windows, I 0.35 to 0.83 | Theorem 9: the fine window falls as h/√(ln K) while the peak stays between 0.5 and 0.6 half-gaps |
 | Doubt bounds early commitment (T4 rule 3) | Doubt above it at all 7 onsets | Proposition 10: doubt is the exact early commitment of an SDE completion |
 | SDE interpolation falls with the copy tolerance (T8) | 0.054 per factor e at κ = 1 | Proposition 11: escape rate, within 0.004 at all four κ |
-| A trained U-Net leaves the exact score near the fine window (D4) | 1.05 to 1.40 fine windows over 21 nets | Proposition 12: the exact gain falls from 100 to 1 below the window, model 0.90 to 1.13 |
+| A trained U-Net leaves the exact score near the fine window (D4) | 1.05 to 1.40 fine windows over 22 nets | Proposition 12: the exact gain falls from 100 to 1 below the window, model 0.90 to 1.13 |
 | Training moves the strength below the onset and not the onset (D5 ladder) | Onset 1.24 to 1.32 while the gain at 0.15 fine windows rises from 1.57 to 2.93 | Proposition 12: the exact gain there is 93, model onset 0.98 to 1.08 |
 | The learned onset follows the fine window as data grow (D5 data size) | 1.05 to 1.12 fine windows from 300 to 6,000 per class | Proposition 12 with K from 17 to 29, model 0.90 to 1.07 |
 | A regularised U-Net, or a general one from 300 per class up, has median gain below 1 below its onset (D4) | Γ = −1.67 to −1.97 | Proposition 13: one Gaussian per class has gain below 1 everywhere and Γ = −2.07 to −2.23 |
 | A regularised U-Net tail interpolates and never copies (D2x) | I 0.89 to 0.46 over 16 onsets, no copies | Proposition 13: the per-class Gaussian tail gives I and L within 0.06 with no training |
 | A k-means mixture turns from contracting to stretching at a sharp number of modes (F3) | Γ from −0.42 to +0.65 between 50 and 60 modes per class at 100 per class | Corollary 14.1: split pairs stretch, pairs inside a mode do not, and the median needs more than half split |
-| A U-Net that stretches falls on the ladder's step where it turns (D5, F3, F5, F7) | M_eff 50 to 56 per class for 10 of the 11 nets with Γ > 0 and 44.6 for the eleventh, 1.1 to 29.6 for the 6 with Γ < 0 | Corollary 14.1: a mixture with Γ > 0 splits more than half of the nearest pairs |
+| A U-Net that stretches falls on the ladder's step where it turns (D5, F3, F5, F7) | M_eff 50 to 56 per class for 12 of the 13 nets with Γ > 0 and 44.6 for the thirteenth, 1.1 to 29.6 for the 6 with Γ < 0 | Corollary 14.1: a mixture with Γ > 0 splits more than half of the nearest pairs |
 | Mixtures and U-Nets that contract still near-copy at low onsets (F3, F4) | 0.004 to 0.96 near copies at 0.17 fine windows as modes narrow from rank 765 to 8 | Proposition 15: the copy ratio is r₀√(Σb_i²) over the gap |
 | U-Nets copy at most 1.5% from 0.03 fine windows up, and all copy at 0.003 (D2, D5, F8) | At most 0.015 copies from 0.03 fine windows, 0.48 to 0.96 at 0.003 | Corollary 15.1: a Gaussian tail ends r₀√(tr J) out and never inside the onset error |
 | Weight decay 3 moves the 100-per-class tail past near-copy distance (F5) | Best far interpolants with L ≤ 0.1 from 0.21 to 0.59, copy ratio at 0.15 fine windows from 0.15 to 0.28 | Corollary 15.1: tr J at 0.03 fine windows doubles from 75 to 163, and the formula gives 0.30 |

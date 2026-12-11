@@ -14,7 +14,8 @@ has_net() { $PY -c "import json,sys; d=json.load(open('out/$1.json')); sys.exit(
 trained() { $PY -c "import torch,sys; sys.exit(0 if torch.load('out/fmnist_net_$1.pt', map_location='cpu')['steps'] >= 6000 else 1)" 2>/dev/null }
 
 log "f9c waiting for the Stable Diffusion queue"
-until grep -qE "sdc ALL DONE|sdc stopped" out/queue_sd.log 2>/dev/null; do sleep 120; done
+n0=$(wc -l < out/queue_sd.log)  # only lines the queue writes after this point count
+until tail -n +$((n0 + 1)) out/queue_sd.log | grep -qE "sdc ALL DONE|sdc stopped"; do sleep 120; done
 sleep 30
 if pgrep -f "jac_tail.py|fmnist_net.py|copy_onset.py|mem_check.py|sd_onset.py|sd_eval.py" > /dev/null; then
   log "another heavy job is running, not starting"; exit 1

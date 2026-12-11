@@ -1,0 +1,18 @@
+W1210 20:59:41.703000 39176 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 45186.72it/s]
+cat_dog        seeds 5 refs read right 1.00 | r_commit 1.8403388935949907 (A to B 3.141298970364125, B to A 1.078167750103024) 90% [1.6330431324217, 2.0739484316350874]
+   r     0.67  0.90  1.17  1.52  1.99  2.65  3.63  5.13  7.56
+   ret   1.00  1.00  0.60  0.50  0.50  0.30  0.20  0.00  0.00
+dragon_donkey  seeds 5 refs read right 1.00 | r_commit 1.8498612273885615 (A to B 2.070137735135823, B to A 1.653023614088652) 90% [1.6129720250224957, 2.077138833478404]
+   r     0.67  0.90  1.17  1.52  1.99  2.65  3.63  5.13  7.56
+   ret   1.00  1.00  1.00  0.70  0.40  0.10  0.00  0.00  0.00
+mem_watch: peak 0.109375 GB
+W1210 22:42:39.922000 48175 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 59493.67it/s]
+cat_dog        seeds 8 refs read right 1.00 | r_commit 1.817423920129449 (A to B 2.7321535190878876, B to A 1.2089473312471073) 90% [1.6522107605224496, 2.007343486247901]
+   r     0.67  0.90  1.17  1.52  1.99  2.65  3.63  5.13  7.56
+   ret   1.00  1.00  0.62  0.50  0.50  0.25  0.19  0.00  0.00
+dragon_donkey  seeds 8 refs read right 1.00 | r_commit 1.8813597387726966 (A to B 2.09754255935736, B to A 1.6874577590260182) 90% [1.6999481526014002, 2.0567026049977324]
+   r     0.67  0.90  1.17  1.52  1.99  2.65  3.63  5.13  7.56
+   ret   1.00  1.00  0.94  0.69  0.44  0.19  0.00  0.00  0.00
+mem_watch: peak 0.307617 GB
