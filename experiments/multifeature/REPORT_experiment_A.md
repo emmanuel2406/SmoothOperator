@@ -142,7 +142,9 @@ one sharp has no nested counterpart, and no onset reaches it. Section 6 takes it
 sign of $A$ is the feature's *group*, the sign of $a$ its *fine value*. The features are independent, so all $4^k$
 combinations are valid. The groups are the level to keep and the fine values the level to fill in. The training
 list is all combinations or a random $N \le 4000$ of them. A sample starts from a training example, gets noise of
-size $r_0$ (the *onset*), and the sampler runs from there to almost zero noise with a smoothed score.
+size $r_0$ (the *onset*), and the sampler runs from there to almost zero noise with a smoothed score. The
+sampler is deterministic: Heun steps on the probability-flow equation, with no noise added after the onset
+(Section 8 says what that leaves out).
 
 Two kinds of smoother are compared.
 
@@ -773,6 +775,11 @@ Test data and method:
 - Every combination is valid by construction, so a new combination is never wrong here.
 - The per-feature smoother is handed the directions and the true values.
 - Sampling starts from a noised training example, not from pure noise.
+- The sampler is deterministic, as in the theory report and the rest of the project. With the exact score it
+  reproduces the noised data's distribution at every noise level. With a smoothed score it does not solve for
+  the distribution of any diffusion: the outputs are the onset distribution carried along a changed flow, and a
+  sampler that adds noise at each step would give a different distribution with the same score. None was run
+  with smoothing. The onsets of Sections 1 and 2 and the predictor read at the onset are for this sampler.
 - Nearest-pair blending at one strength ($\kappa = 0.5$). An average over all examples within a fixed distance was run at one
   radius on one list, where it copies.
 - The proof is not yet checked by the theory report's author.
@@ -789,7 +796,8 @@ Images:
   have levels made of many independent features.
 - **Ten class pairs and one ten-class list.** The unit of evidence is the pair or the start image, not the
   cell. The ten-class run has one list seed, 25 start images per class and lists up to 1000 per class.
-- **One smoothing strength, pixel distance, one dataset.** Sampling starts from a noised training image.
+- **One smoothing strength, pixel distance, one dataset.** Sampling starts from a noised training image and is
+  deterministic.
 - **The split into starting noise and blending was made afterwards,** on the third run's four pairs at one
   amount of blending. The sampler without smoothing was run on three cells only, where it matched the count.
 - **The judge is weak for the closest classes, and no stronger one could be trained** (4.3). Judged results for

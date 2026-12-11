@@ -1,15 +1,19 @@
 # Experiment A: what a whole-example smoother can reach
 
 Item 2 of the merged plan (`history/REFRAME_3_alignment.md`, Section 7). It replaces "try more smoothers" with a proof.
-Written 2026-12-09, revised the same day after an independent review (Section 7). **Not yet checked by the theory
-report's author**; Section 6 lists what to check first.
+Written 2026-12-09, revised the same day after an independent review and on 2026-12-10 after a second (Section 7).
+**Not yet checked by the theory report's author**; Section 6 lists what to check first.
 
 **In plain words.** A smoother that blends whole training examples always outputs a weighted average of training
-examples. A feature of the output moves by exactly the weight on the examples that differ from the start in that
-feature. So the only way to move a small feature and leave a large one alone is to put weight on *partners*:
-examples that match the start on every large feature. Without partners, moving a small feature by some distance
-moves a large one by more, as long as the weight is not spread thinly over many examples. In every run measured
-it was not. What the output *looks like* is a weaker statement, because in the test data one
+examples. Each feature of the output, large or small, moves by the share of its gap equal to the weight, averaged
+over the run, on the examples that differ from the start in that feature (up to the leftover noise and a small
+pull back to the start, Section 2). So the only way to move a small feature and leave a large one alone is to put
+weight on *partners*: examples that match the start on every large feature. Without partners, moving a small
+feature by some distance moves a large one by more, as long as the heaviest example that is not a partner carries
+more than $a/A$ of the weight on such examples, or they differ from the start in more than $a/A$ of the large
+features on average. That condition is measured, not proved: it held in every sample that moved on the two
+random lists where weights were tracked for starts without a partner (Section 5). What the output *looks like*
+is a weaker statement, because in the test data one
 coordinate carries a large and a small feature at once. Section 4 gives the exact size of that gap.
 
 Terms are those of `history/REFRAME_1_frame.md`: kept split (size $A$), target split (size $a$), sibling (a list point
@@ -23,7 +27,9 @@ that agrees with the start on every kept split), cell (one pattern of kept signs
 - **Whole-example smoother.** Any denoiser of the form
   $$D_t(x) = \sum_n w_n(x, t)\, y_n, \qquad w_n \ge 0, \quad \sum_n w_n = 1 .$$
   The weights may depend on anything. The exact list score, nearest-pair blending (which falls back to the exact
-  score where its gap is unresolved) and a plain neighbourhood average of the exact score all have this form.
+  score where its gap is unresolved) and a plain average of the exact score over a neighbourhood centred on $x$
+  all have this form. The centring is needed: averaging over offsets $u$ gives
+  $\tilde D(x) = \mathbb{E}_u D(x + u) - \mathbb{E}\,u$, an average of list points only if $\mathbb{E}\,u = 0$.
 - **Data.** Each coordinate $i$ of a list point is $y_{n,i} = A\,\sigma_{n,i} + a\,\tau_{n,i}$ with signs
   $\sigma, \tau = \pm 1$. So a coordinate carries one kept split and one target split. $k$ is the number of
   coordinates. The start has signs $\sigma^0, \tau^0$. For list point $n$, $d^A_n$ and $d^a_n$ count the kept and
@@ -41,7 +47,9 @@ $\int_{r_1}^{r_0} r^{-2}\,\mathrm{d}r = 1/r_1 - 1/r_0$, the measure $\nu(\mathrm
 on $[r_1, r_0]$ is a probability measure, and the claim holds with
 $\bar w_n = \int w_n(x(r), r^2)\,\nu(\mathrm{d}r)$. $\qquad\blacksquare$
 
-**The integrators satisfy it exactly.** With $\rho = r_\text{next}/r < 1$:
+**The integrators satisfy it exactly.** Nearest-pair weights jump where the pair changes, so the continuous
+equation need not have a classical solution. The statement used from here on is the discrete one, which needs no
+such solution. With $\rho = r_\text{next}/r < 1$:
 
 - Euler: $x \leftarrow \rho\,x + (1 - \rho)\,D(x)$.
 - Heun as coded in `simulator.integrate` (a step in $r$ on a geometric grid), with
@@ -104,9 +112,13 @@ $\qquad\blacksquare$
 any step that uses the exact score gives the sibling some weight. The same argument then gives the weaker
 $W_\text{non} \ge \delta/2a - W_\text{sib}$, because $\theta_i \le W_\text{non} + W_\text{sib}$.
 
-For nearest-pair blending whose pair never changes and which never falls back to the exact score, $\mu = 1$: with
-weight $\beta$ on one non-sibling partner, every kept split in which the partner differs moves $2A\beta$ and
-every target split in which it differs moves $2a\beta$. Kept movement is exactly $A/a$ times target movement.
+For nearest-pair blending whose pair never changes, which never falls back to the exact score, and whose pair is
+the start and one non-sibling partner, $\mu = 1$: with weight $\beta$ on the partner, every kept split in which
+the partner differs moves $2A\beta$ and every target split in which it differs moves $2a\beta$. Kept movement is
+exactly $A/a$ times target movement. If the pair is two other examples, with weights $\lambda$ and $1 - \lambda$,
+then $\mu = \max(\lambda, 1 - \lambda) \ge 1/2$ and the largest kept movement is at least $A/2a$ times the largest
+target movement. The smallest ratios measured in Section 5, $5.0$ at $A = 10$ and $1.5$ at $A = 3$, sit at that
+bound.
 
 Why the premise is a share of weight and not a count: any step that uses the exact score gives every list point a
 positive weight, however small. A count of the points with positive weight is then $N$, and a premise on the count
@@ -120,8 +132,9 @@ ideal plan used, holds for $0.39$ of starts without a sibling at $k = 16$, $N = 
 $A = 3$ (`out/reframe_report.txt`, Section 1). $\varrho$ is not small either: its median is 7 and its maximum 15 on that list. So the means of
 statement 1 hide the effect, and statement 2 is the one to use.
 
-**Corollary 2 (no new combinations).** If every $\epsilon_i$ and every $\theta_i$ is 0 or 1, the output's sign
-pattern is in the list.
+**Corollary 2 (no new combinations).** If every $\epsilon_i$ and every $\theta_i$ is 0 or 1, the sign pattern of
+the average $\bar y$ is in the list. The output has the same pattern when its pull back to the start, at most
+$2(A + a)\,r_\text{end}/r_0$ in a coordinate (Section 2), is under $a$.
 
 *Proof.* Let $p$ be the pattern that differs from the start exactly where $\epsilon_i$ or $\theta_i$ is 1. For
 each sign, the list points that disagree with $p$ there have total weight 0. There are $2k$ signs, so the points
@@ -180,11 +193,16 @@ that used the exact score.
 
 | Statement | Measured |
 |---|---|
-| Outputs are averages (Lemma 1) | The tracked weights reproduce every output to $10^{-4}$ and sum to 1 to $10^{-6}$ |
-| Lemma 2 and both statements of the theorem | Hold for every sample, to rounding ($10^{-4}$ and $10^{-6}$) |
+| Outputs are averages (Lemma 1) | The tracked weights reproduce every output to $1.3 \times 10^{-4}$ and sum to 1 to $10^{-6}$ |
+| Lemma 2 and both statements of the theorem | Hold for every sample, to float32 rounding: the identities to $6 \times 10^{-5}$, the theorem's inequalities to $2 \times 10^{-6}$ |
 | Corollary 1's premise, starts without a sibling | $\mu > a/A$ in $1.000$ of the samples that moved, at every onset, at $A = 10$ and $A = 3$. The smallest $\mu$ among samples whose target level moved is $0.50$ at $A = 10$ and $0.42$ at $A = 3$. The other premise holds in $0.43$ to $0.96$ of samples at $A = 10$ and $0.00$ to $0.11$ at $A = 3$ |
 | Corollary 1's conclusion, starts without a sibling | Where a target split moved $0.2a$ or more, a kept split moved more in $1.000$ of samples. The smallest ratio of kept to target movement is $5.0$ at $A = 10$ and $1.5$ at $A = 3$. The share with a target split moved and no kept split moved is $0.000$ at every onset |
 | With siblings the target level moves alone | Starts with a sibling: a target split moved $0.2a$ or more with no kept split moved in up to $0.44$ of samples on the random list, $0.49$ at $k = 8$ and $0.94$ on the list built with 62 partners. The weight on non-siblings in those samples is at most $0.015$ |
+
+The first, second and fourth rows are identities or follow from the theorem once the premise holds. They check
+the code and the bookkeeping, not the mathematics. The evidence is the third row, the premise, on two random
+lists ($k = 16$, $N = 4000$, $A = 10$ and $A = 3$). The premise never failed, so the runs say nothing about what
+happens when it does.
 
 **From the saved samples** (`report_reframe.py`, `out/reframe_summary.json`; 330 nearest-pair runs). These are
 read from positions.
@@ -206,9 +224,12 @@ kept $= (A/a)\,\times$ target. The tracked-weight test above replaces it.
 **Not covered.**
 
 - A denoiser that is not an average of training examples. A trained network is one.
+- A sampler that adds noise at each step. Lemma 1 is for the deterministic sampler of Section 1. A stochastic
+  step is still a weighted average of the iterate and $D$ plus fresh noise, so a version of the lemma with an
+  extra noise term should hold. It is not written out, and no such run was made.
 - `simulator.Ball` as coded. It estimates the ball average from 16 random directions; one call returns
   $\sum_m P_m \bar D_m$ with matrices $P_m$ that sum to the identity. Its expectation is an average of training
-  examples; one call is not. A neighbourhood average of the exact score is covered.
+  examples; one call is not. An average of the exact score over a neighbourhood centred on $x$ is covered.
 - The per-feature smoother it is compared with. It averages over all $4^k$ combinations, not over the list, so
   it is not a whole-example smoother and nothing here applies to it.
 - Data with features of mixed sizes or tilted directions.
@@ -216,6 +237,13 @@ kept $= (A/a)\,\times$ target. The tracked-weight test above replaces it.
   $\bar d^A/k \le a/A$). Averaging many of them can stay valid.
 - Data in which a kept and a target split do not share a coordinate. There Section 4's gap closes, and positions
   equal weights.
+
+**Not tested in `proof_check.py`.**
+
+- That the tracked weights are non-negative. Lemma 1 says so and the update makes it so, but the script checks
+  only that they reproduce the output and sum to 1.
+- That its sampler matches the simulator's. It runs `image_run.integrate_track`, a float32 copy of
+  `simulator.integrate` with the weights carried along. The two were compared by reading, not by a run.
 
 **For the theory report's author to check.**
 
@@ -240,6 +268,20 @@ now corrected above:
 
 Before that review the premise was a count of the examples with positive weight ($M < A/a$). It was replaced by
 the share $\mu$ because any exact-score step gives every example a positive weight.
+
+A second independent review on 2026-12-10 derived every step again, the Heun weights from `simulator.py` and the
+appendix from the report's Theorem 11.1, and found no error in any result. It found these faults of wording and
+scope, all now corrected above:
+
+- The plain-words summary said "exactly the weight" and "not spread thinly", and "in every run measured" for a
+  premise tracked on two lists.
+- The neighbourhood average is an average of list points only if the neighbourhood is centred on $x$.
+- $\mu = 1$ for a fixed pair needs the pair to contain the start.
+- Corollary 2 is about the average $\bar y$, not the output.
+- Section 5 quoted rounding tolerances that the data slightly exceed, and did not say which rows are evidence.
+- The appendix said the theory report makes two points of which it makes one.
+
+It left two things open, listed in Section 6 under "Not tested in `proof_check.py`".
 
 ## Appendix: the partner's weight under nearest-pair blending
 
@@ -272,7 +314,7 @@ It matches the predictor to $0.0003$ over 200000 draws.
 the same distance. The pair is the nearest two to the *noised* start, so the noise picks the partner it points
 towards, and the share on a ramp passes $\Phi(-\kappa)$. The pair can also change during the run. The predictor
 handles the first by reading the pair at the noised start; it does not handle the second, and is too high where
-the pair changes often (`history/REFRAME_3_alignment.md`, Sections 5.2 and 10). The report makes the same two points:
-its Proposition 11.2 shows the nearest pair need not stay fixed, and it notes that a start in the exact-score
+the pair changes often (`history/REFRAME_3_alignment.md`, Sections 5.2 and 10). The report makes the second point:
+its Proposition 11.2 shows the nearest pair need not stay fixed. It also notes that a start in the exact-score
 fallback ($b \le 0$) needs its own analysis. The predictor takes the nearer image there, which is a rule of thumb
 and not part of the claim.
