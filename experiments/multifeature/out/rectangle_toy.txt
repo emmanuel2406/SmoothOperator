@@ -83,8 +83,19 @@ factored, covariance directions       0.151           0.000         0.000       
   1.41               0.037     0.081              1.000     0.998
      2               0.031     0.055              1.000     1.000
 Leak: move along the estimated direction by the feature's half-size; the largest displacement of any other
-feature, in units of that feature's half-size. By table 5 the list's own score loses nothing at a leak of 0.2
-and half at 1, while the factored smoother leaves the other feature off by roughly the leak itself.
+feature, in units of that feature's half-size. A factored smoother leaves the other feature off by roughly the
+leak itself. Table 5's tolerance for the list's own score does not carry over: it was measured on a list that
+holds every corner, and a list this sparse does not hold the mirror images that smoother needs.
 Own share: the eigenvector's component along its own feature; 1 if the covariance finds the feature.
 
-92 s
+9. Direction and half-gap from the covariance, over 12 lists of 400 that hold every corner; onset as in table 1
+small sharp: of the samples with the large feature in between. error: their median distance from the nearest
+small value, in units of a.
+                              smallest    median   largest
+direction error (rad)           0.0010    0.0046    0.0087
+dir: small sharp                0.9947    1.0000    1.0000
+dir: error                      0.0066    0.0074    0.0079
+factored: small sharp           0.1082    0.5846    1.0000
+factored: error                 0.0111    0.0464    0.0861
+
+120 s

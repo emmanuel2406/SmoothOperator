@@ -73,10 +73,14 @@ random direction, spread thinly over all 24 features, so no single leak is large
 Added after a review, with no prediction: the factored smoother's own tolerance to a wrong direction. Table 5 was
 first run for `dir` alone, and its tolerance (about a / A) was read as if it held for `factored` too. It does not:
 `factored` ends each coordinate on one of the list's values along its direction, so a turned direction leaves the
-small feature off by about eps times the distance travelled along the large one. Table 5 now runs both smoothers
-and reports the small feature's median error, and table 1 has a row for `factored` with the covariance's direction.
+small feature off by eps times the sample's distance, along the large direction, from the list example whose value
+the small coordinate landed on. Table 5 now runs both smoothers and reports the small feature's median error, and
+table 1 has rows for `factored` with the directions handed over and from the covariance. Neither had a prediction.
+Table 9, added after a second review and also with no prediction: `factored` and `dir` with the covariance's
+direction and half-gap over 12 lists, because the one list of table 1 sits where the expected error, about
+a / sqrt(N), equals the sharpness tolerance, so its share says little alone.
 
-  .venv/bin/python experiments/multifeature/rectangle_toy.py          (about two minutes)
+  .venv/bin/python experiments/multifeature/rectangle_toy.py          (about three minutes)
 Writes out/rectangle_toy.txt.
 """
 import math
@@ -335,9 +339,30 @@ def main():
                 worst.append(leak.max())
         say(f"{q:6g}{np.median(worst):20.3f}{np.max(worst):10.3f}{np.median(own):19.3f}{np.min(own):10.3f}")
     say("Leak: move along the estimated direction by the feature's half-size; the largest displacement of any other")
-    say("feature, in units of that feature's half-size. By table 5 the list's own score loses nothing at a leak of 0.2")
-    say("and half at 1, while the factored smoother leaves the other feature off by roughly the leak itself.")
+    say("feature, in units of that feature's half-size. A factored smoother leaves the other feature off by roughly the")
+    say("leak itself. Table 5's tolerance for the list's own score does not carry over: it was measured on a list that")
+    say("holds every corner, and a list this sparse does not hold the mirror images that smoother needs.")
     say("Own share: the eigenvector's component along its own feature; 1 if the covariance finds the feature.")
+
+    say("\n9. Direction and half-gap from the covariance, over 12 lists of 400 that hold every corner; onset as in table 1")
+    say("small sharp: of the samples with the large feature in between. error: their median distance from the nearest")
+    say("small value, in units of a.")
+    res = []
+    for sd in range(12):
+        idx9, lw9, u9, gap9, tilt9 = make_list(N_LIST, 300 + sd)
+        x9 = starts(idx9, R0_MAIN, N_SWEEP)
+        out = [tilt9]
+        for S in (lambda x, v: score_seg(x, v, lw9, u9, gap9), lambda x, v: score_factored(x, v, lw9, u9, gap9)):
+            x = flow(x9, R0_MAIN, RHO, S)
+            lb = np.abs(x @ E_L) <= 0.5 * A
+            err = np.abs(np.abs(x @ E_S) - a)[lb] / a
+            out += [(err <= 0.05).mean(), np.median(err)]
+        res.append(out)
+    res = np.array(res)
+    say(f"{'':28s}{'smallest':>10s}{'median':>10s}{'largest':>10s}")
+    for label, col in (("direction error (rad)", 0), ("dir: small sharp", 1), ("dir: error", 2),
+                       ("factored: small sharp", 3), ("factored: error", 4)):
+        say(f"{label:28s}{res[:, col].min():10.4f}{np.median(res[:, col]):10.4f}{res[:, col].max():10.4f}")
 
     say(f"\n{time.time() - t0:.0f} s")
     with open(os.path.join(D, "out", "rectangle_toy.txt"), "w") as f:
