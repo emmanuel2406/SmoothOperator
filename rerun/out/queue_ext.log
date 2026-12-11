@@ -1,0 +1,23 @@
+=== fmnist_net_switch_d3n100 start Wed Dec  9 14:33:33 EST 2026
+=== fmnist_net_switch_d3n100 exit 0 Wed Dec  9 15:19:03 EST 2026
+=== fmnist_net_switch_d3n300 start Wed Dec  9 15:19:03 EST 2026
+=== fmnist_net_switch_d3n300 exit 0 Wed Dec  9 16:13:49 EST 2026
+=== fmnist_net_switch_d3n1000 start Wed Dec  9 16:13:50 EST 2026
+=== fmnist_net_switch_d3n1000 exit 0 Wed Dec  9 17:11:11 EST 2026
+=== fmnist_validity_d3n100 start Wed Dec  9 17:11:11 EST 2026
+=== fmnist_validity_d3n100 exit 0 Wed Dec  9 17:17:50 EST 2026
+=== fmnist_validity_d3n300 start Wed Dec  9 17:17:50 EST 2026
+=== fmnist_validity_d3n300 exit 0 Wed Dec  9 17:23:36 EST 2026
+=== fmnist_validity_d3n1000 start Wed Dec  9 17:23:36 EST 2026
+=== fmnist_validity_d3n1000 exit 0 Wed Dec  9 17:28:55 EST 2026
+=== fmnist_validity_w_n100 start Wed Dec  9 17:28:55 EST 2026
+=== fmnist_validity_w_n100 exit 0 Wed Dec  9 17:34:49 EST 2026
+=== fmnist_validity_w_n3000 start Wed Dec  9 17:34:49 EST 2026
+=== fmnist_validity_w_n3000 exit 0 Wed Dec  9 17:38:41 EST 2026
+=== fmnist_net_switch_d3wd03 start Thu Dec 10 00:21:11 EST 2026
+=== fmnist_net_switch_d3wd03 exit 0 Thu Dec 10 00:47:03 EST 2026
+=== fmnist_net_switch_d3wd1 start Thu Dec 10 00:47:03 EST 2026
+=== fmnist_net_switch_d3wd1 exit 0 Thu Dec 10 01:12:02 EST 2026
+=== fmnist_net_switch_d3wd3 start Thu Dec 10 01:12:02 EST 2026
+=== fmnist_net_switch_d3wd3 exit 0 Thu Dec 10 01:26:25 EST 2026
+=== ext ALL DONE Thu Dec 10 01:26:25 EST 2026

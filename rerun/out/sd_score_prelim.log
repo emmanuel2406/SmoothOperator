@@ -1,0 +1,46 @@
+W1210 17:30:58.766000 19049 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 47848.34it/s]
+Traceback (most recent call last):
+  File "/Users/davinyin1/Downloads/CS 2243/project/rerun/sd_eval.py", line 146, in <module>
+    {"commit": commit, "onset": onset}[MODE]()
+  File "/Users/davinyin1/Downloads/CS 2243/project/rerun/sd_eval.py", line 117, in onset
+    pw = p_first(imgs, pa, pb)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/davinyin1/Downloads/CS 2243/project/rerun/sd_eval.py", line 40, in p_first
+    tf = clip.get_text_features(**t); tf = tf / tf.norm(dim=-1, keepdim=True)
+                                                ^^^^^^^
+AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'norm'
+mem_watch: peak 0.110352 GB
+W1210 17:31:32.059000 19143 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 30833.63it/s]
+cat_dog        seeds 4 r_commit 2.12 r_gate 0.335485133392631 q_half 1.1144968371654747 None
+   soft         r0  0.00 change 0.000 copy 0.711 amb 0.00 hybrid 1.00 both 0.00
+   splt_q0.25   r0  0.48 change 0.008 copy 0.711 amb 0.00 hybrid 1.00 both 1.00
+   splt_q0.5    r0  1.02 change 0.031 copy 0.710 amb 0.00 hybrid 1.00 both 1.00
+   splt_q0.75   r0  1.52 change 0.086 copy 0.706 amb 0.00 hybrid 1.00 both 1.00
+   splt_q1      r0  1.99 change 0.190 copy 0.713 amb 0.00 hybrid 1.00 both 1.00
+   splt_q1.5    r0  3.09 change 0.362 copy 0.734 amb 0.00 hybrid 1.00 both 1.00
+   splt_q2      r0  3.63 change 0.341 copy 0.717 amb 0.00 hybrid 1.00 both 1.00
+   splt_q4      r0  7.56 change 0.472 copy 0.735 amb 0.25 hybrid 0.75 both 1.00
+heli_cat       seeds 3 r_commit 3.70 r_gate 0.20179356634616855 q_half 1.1140636872695784 None
+   soft         r0  0.00 change 0.000 copy 0.821 amb 0.33 hybrid 1.00 both 0.00
+   splt_q0.25   r0  0.90 change 0.020 copy 0.822 amb 0.33 hybrid 1.00 both 1.00
+   splt_q0.5    r0  1.74 change 0.082 copy 0.821 amb 0.33 hybrid 1.00 both 1.00
+   splt_q0.75   r0  2.65 change 0.142 copy 0.818 amb 0.33 hybrid 1.00 both 1.00
+   splt_q1      r0  3.63 change 0.234 copy 0.805 amb 0.33 hybrid 1.00 both 1.00
+   splt_q1.5    r0  5.13 change 0.370 copy 0.813 amb 0.00 hybrid 1.00 both 1.00
+   splt_q2      r0  6.20 change 0.567 copy 0.777 amb 0.00 hybrid 1.00 both 0.67
+   splt_q4      r0 11.68 change 0.540 copy 0.776 amb 0.00 hybrid 1.00 both 1.00
+lab_poodle     seeds 4 r_commit 1.59 r_gate 0.5275421544383875 q_half 2.032614468548965 None
+   soft         r0  0.00 change 0.000 copy 0.749 amb 0.00 hybrid 1.00 both 0.00
+   splt_q0.25   r0  0.39 change 0.007 copy 0.749 amb 0.00 hybrid 1.00 both 1.00
+   splt_q0.5    r0  0.78 change 0.010 copy 0.749 amb 0.00 hybrid 1.00 both 1.00
+   splt_q0.75   r0  1.17 change 0.025 copy 0.748 amb 0.00 hybrid 0.75 both 1.00
+   splt_q1      r0  1.52 change 0.046 copy 0.746 amb 0.00 hybrid 0.75 both 1.00
+   splt_q1.5    r0  2.29 change 0.084 copy 0.734 amb 0.00 hybrid 1.00 both 1.00
+   splt_q2      r0  3.09 change 0.151 copy 0.720 amb 0.00 hybrid 1.00 both 1.00
+   splt_q4      r0  6.20 change 0.309 copy 0.713 amb 0.00 hybrid 0.75 both 1.00
+mem_watch: peak 0.303711 GB

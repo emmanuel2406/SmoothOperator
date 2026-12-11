@@ -1,0 +1,3 @@
+gen100s1  r0 0.0015 w_f (0.005): trJ 972.7 | D 0.139 pred 0.149 start 0.153 ratio 0.93 corr 0.18 | rho 0.015 pred 0.016 | near 1.00 pred 1.00 | copies 1.00 pred 0.98 | onset error 0.150 (rho 0.016), tail/error 0.93, tail >= error 0.00
+gen100s1  r0 0.002 w_f (0.006): trJ 578.0 | D 0.171 pred 0.153 start 0.204 ratio 1.12 corr 0.86 | rho 0.018 pred 0.016 | near 1.00 pred 1.00 | copies 0.93 pred 0.99 | onset error 0.141 (rho 0.014), tail/error 1.22, tail >= error 1.00
+gen100s1  r0 0.0045 w_f (0.014): trJ 344.9 | D 0.291 pred 0.266 start 0.459 ratio 1.09 corr 0.96 | rho 0.030 pred 0.027 | near 1.00 pred 1.00 | copies 0.25 pred 0.38 | onset error 0.263 (rho 0.027), tail/error 1.11, tail >= error 1.00

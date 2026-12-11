@@ -1,0 +1,4 @@
+kappa 0.25: escape rate 0.2437 (wider wall 0.2437)  1/(2T) 0.645  Kramers 0.150  predicted fall 0.130  measured fall per factor e 0.134
+kappa 0.5: escape rate 0.1639 (wider wall 0.1639)  1/(2T) 0.252  Kramers 0.124  predicted fall 0.107  measured fall per factor e 0.106
+kappa 1.0: escape rate 0.0615 (wider wall 0.0615)  1/(2T) 0.066  Kramers 0.059  predicted fall 0.052  measured fall per factor e 0.054
+kappa 2.0: escape rate 0.0029 (wider wall 0.0029)  1/(2T) 0.003  Kramers 0.003  predicted fall 0.003  measured fall per factor e 0.005

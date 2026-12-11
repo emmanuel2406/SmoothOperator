@@ -2,3 +2,6 @@
 K=14: 500 training images 28x42, M = 7.70, sd = 0.272
 overlap judges: held-out accuracy left 0.986 right 0.962
 training images under the judge: confident 0.86, both labels right 0.90, unseen share 0.028 (misreads)
+step 3000 loss 0.220 (502s)
+step 6000 loss 0.182 (1223s)
+step 9000 loss 0.143 (1899s)

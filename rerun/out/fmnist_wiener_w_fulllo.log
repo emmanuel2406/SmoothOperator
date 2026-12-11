@@ -1,0 +1,13 @@
+[wiener w_fulllo] 4 Gaussian components, sizes 6000 to 6000; reference set 24000 images, h_fine 3.54 (23s)
+[wiener w_fulllo] exact prefix done (83s)
+[wiener w_fulllo] onset   0.00: I 0.010 L 0.002 copies 0.988 near 1.000 copy ratio median 0.011 | paired net: I 0.020 L 0.004 ratio 0.013; distance to it 0.06 = 0.63 of its nearest-image distance, same nearest image 1.00 (127s)
+[wiener w_fulllo] onset   0.01: I 0.297 L 0.004 copies 0.699 near 0.998 copy ratio median 0.021 | paired net: I 0.354 L 0.004 ratio 0.022; distance to it 0.09 = 0.61 of its nearest-image distance, same nearest image 1.00 (172s)
+[wiener w_fulllo] onset   0.01: I 0.939 L 0.006 copies 0.055 near 0.998 copy ratio median 0.040 | paired net: I 0.854 L 0.004 ratio 0.035; distance to it 0.16 = 0.64 of its nearest-image distance, same nearest image 1.00 (224s)
+[wiener w_fulllo] onset   0.02: I 0.988 L 0.012 copies 0.000 near 0.998 copy ratio median 0.077 | paired net: I 0.990 L 0.010 ratio 0.059; distance to it 0.30 = 0.75 of its nearest-image distance, same nearest image 1.00 (274s)
+[wiener w_fulllo] onset   0.05: I 0.975 L 0.025 copies 0.000 near 0.990 copy ratio median 0.144 | paired net: I 0.990 L 0.010 ratio 0.103; distance to it 0.61 = 0.85 of its nearest-image distance, same nearest image 1.00 (324s)
+[wiener w_fulllo] onset   0.09: I 0.945 L 0.055 copies 0.000 near 0.807 copy ratio median 0.257 | paired net: I 0.986 L 0.014 ratio 0.177; distance to it 1.15 = 0.93 of its nearest-image distance, same nearest image 1.00 (369s)
+[wiener w_fulllo] onset   0.18: I 0.885 L 0.115 copies 0.000 near 0.152 copy ratio median 0.428 | paired net: I 0.975 L 0.025 ratio 0.295; distance to it 2.03 = 0.99 of its nearest-image distance, same nearest image 1.00 (418s)
+[wiener w_fulllo] onset   0.35: I 0.828 L 0.172 copies 0.000 near 0.004 copy ratio median 0.648 | paired net: I 0.943 L 0.057 ratio 0.459; distance to it 3.19 = 0.99 of its nearest-image distance, same nearest image 1.00 (465s)
+[wiener w_fulllo] onset  80.00: I 0.559 L 0.441 copies 0.000 near 0.000 copy ratio median 1.263 | paired net: I 0.572 L 0.428 ratio 1.027; distance to it 9.10 = 1.13 of its nearest-image distance, same nearest image 0.09 (509s)
+[wiener w_fulllo] best onset 0.02 I 0.988 L 0.012 (510s)
+DONE

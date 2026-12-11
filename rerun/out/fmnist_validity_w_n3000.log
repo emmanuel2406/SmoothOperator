@@ -1,0 +1,26 @@
+reference 12000, held-out H1 6000, H2 6000
+real held-out images: {'n': 6000, 'conf': 0.8932626247406006, 'called_real': 0.8999999761581421, 'auc': 0.5, 'p_real': 0.8595203161239624, 'nn_dist': 1.0038320560851681, 'hf': 1.0}
+reference images: {'n': 2000, 'conf': 0.8900787234306335, 'called_real': 0.8899999856948853, 'auc': 0.5060902083333334, 'p_real': 0.8556872606277466, 'nn_dist': 1.001722717726182, 'hf': 0.9839111941744818}
+reference blends at depth 0.05: {'n': 2000, 'conf': 0.8937232494354248, 'called_real': 0.8069999814033508, 'auc': 0.6301468333333333, 'p_real': 0.7955343127250671, 'nn_dist': 0.9857642095234558, 'hf': 0.9364084775797922}
+reference blends at depth 0.1: {'n': 2000, 'conf': 0.8903583288192749, 'called_real': 0.6675000190734863, 'auc': 0.73589925, 'p_real': 0.7236839532852173, 'nn_dist': 0.9595592574640404, 'hf': 0.8898987025672024}
+reference blends at depth 0.2: {'n': 2000, 'conf': 0.8884475827217102, 'called_real': 0.3865000009536743, 'auc': 0.87124125, 'p_real': 0.5819147825241089, 'nn_dist': 0.9310576392535355, 'hf': 0.8015634780977304}
+reference blends at depth 0.3: {'n': 2000, 'conf': 0.8920019268989563, 'called_real': 0.19449999928474426, 'auc': 0.9340628333333333, 'p_real': 0.4654313921928406, 'nn_dist': 0.9057115533387533, 'hf': 0.7359916703777428}
+reference blends at depth 0.5: {'n': 2000, 'conf': 0.8918859958648682, 'called_real': 0.09049999713897705, 'auc': 0.9632564166666666, 'p_real': 0.384468674659729, 'nn_dist': 0.8500851699579067, 'hf': 0.6608848517114846}
+kappa 0 r0   0.37 I 0.82 | interpolants: n 421 conf 0.91 real 0.16 auc 0.95 dist 1.05 hf 1.05 | shallow: - | mid: - | deep: n 421 conf 0.91 real 0.16 auc 0.95 dist 1.05 hf 1.05 | copies: -
+kappa 0 r0   0.48 I 0.80 | interpolants: n 411 conf 0.91 real 0.13 auc 0.96 dist 1.07 hf 1.05 | shallow: - | mid: - | deep: n 411 conf 0.91 real 0.13 auc 0.96 dist 1.07 hf 1.05 | copies: -
+kappa 0 r0   0.61 I 0.79 | interpolants: n 403 conf 0.91 real 0.11 auc 0.96 dist 1.09 hf 1.05 | shallow: - | mid: - | deep: n 403 conf 0.91 real 0.11 auc 0.96 dist 1.09 hf 1.05 | copies: -
+kappa 0 r0   0.79 I 0.78 | interpolants: n 398 conf 0.90 real 0.11 auc 0.97 dist 1.11 hf 1.05 | shallow: - | mid: - | deep: n 398 conf 0.90 real 0.11 auc 0.97 dist 1.11 hf 1.05 | copies: -
+kappa 0 r0   1.01 I 0.74 | interpolants: n 379 conf 0.90 real 0.10 auc 0.97 dist 1.13 hf 1.06 | shallow: - | mid: - | deep: n 379 conf 0.90 real 0.10 auc 0.97 dist 1.13 hf 1.06 | copies: -
+kappa 0 r0   1.31 I 0.71 | interpolants: n 363 conf 0.90 real 0.10 auc 0.97 dist 1.17 hf 1.06 | shallow: - | mid: - | deep: n 363 conf 0.90 real 0.10 auc 0.97 dist 1.17 hf 1.06 | copies: -
+kappa 0 r0   1.68 I 0.67 | interpolants: n 345 conf 0.91 real 0.09 auc 0.97 dist 1.20 hf 1.07 | shallow: - | mid: - | deep: n 345 conf 0.91 real 0.09 auc 0.97 dist 1.20 hf 1.07 | copies: -
+kappa 0 r0   2.17 I 0.65 | interpolants: n 333 conf 0.91 real 0.07 auc 0.98 dist 1.25 hf 1.09 | shallow: - | mid: - | deep: n 333 conf 0.91 real 0.07 auc 0.98 dist 1.25 hf 1.09 | copies: -
+kappa 0 r0   2.79 I 0.63 | interpolants: n 321 conf 0.91 real 0.06 auc 0.98 dist 1.27 hf 1.09 | shallow: - | mid: - | deep: n 321 conf 0.91 real 0.06 auc 0.98 dist 1.27 hf 1.09 | copies: -
+kappa 0 r0   3.59 I 0.60 | interpolants: n 305 conf 0.91 real 0.05 auc 0.98 dist 1.28 hf 1.09 | shallow: - | mid: - | deep: n 305 conf 0.91 real 0.05 auc 0.98 dist 1.28 hf 1.09 | copies: -
+kappa 0 r0   4.63 I 0.58 | interpolants: n 299 conf 0.90 real 0.06 auc 0.98 dist 1.30 hf 1.09 | shallow: - | mid: - | deep: n 299 conf 0.90 real 0.06 auc 0.98 dist 1.30 hf 1.09 | copies: -
+kappa 0 r0   5.96 I 0.58 | interpolants: n 298 conf 0.90 real 0.06 auc 0.98 dist 1.31 hf 1.09 | shallow: - | mid: - | deep: n 298 conf 0.90 real 0.06 auc 0.98 dist 1.31 hf 1.09 | copies: -
+kappa 0 r0   7.67 I 0.58 | interpolants: n 296 conf 0.90 real 0.05 auc 0.98 dist 1.32 hf 1.09 | shallow: - | mid: - | deep: n 296 conf 0.90 real 0.05 auc 0.98 dist 1.32 hf 1.09 | copies: -
+kappa 0 r0   9.87 I 0.57 | interpolants: n 293 conf 0.90 real 0.05 auc 0.98 dist 1.33 hf 1.10 | shallow: - | mid: - | deep: n 293 conf 0.90 real 0.05 auc 0.98 dist 1.33 hf 1.10 | copies: -
+kappa 0 r0  12.71 I 0.57 | interpolants: n 292 conf 0.90 real 0.05 auc 0.98 dist 1.34 hf 1.10 | shallow: - | mid: - | deep: n 292 conf 0.90 real 0.05 auc 0.98 dist 1.34 hf 1.10 | copies: -
+kappa 0 r0  16.37 I 0.57 | interpolants: n 291 conf 0.90 real 0.05 auc 0.98 dist 1.34 hf 1.11 | shallow: - | mid: - | deep: n 291 conf 0.90 real 0.05 auc 0.98 dist 1.34 hf 1.11 | copies: -
+kappa 0 r0  80.00 I 0.57 | interpolants: n 290 conf 0.90 real 0.07 auc 0.98 dist 1.36 hf 1.14 | shallow: - | mid: - | deep: n 290 conf 0.90 real 0.07 auc 0.98 dist 1.36 hf 1.14 | copies: -
+DONE

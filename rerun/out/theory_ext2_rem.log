@@ -1,0 +1,16 @@
+K     1 q 0.625: s_true 1.129 s_annealed 1.429 ratio r_true / r_annealed 1.266
+K     1 q 0.75: s_true 1.839 s_annealed 2.096 ratio r_true / r_annealed 1.140
+K     3 q 0.625: s_true 2.264 s_annealed 2.537 ratio r_true / r_annealed 1.121
+K     3 q 0.75: s_true 2.843 s_annealed 2.965 ratio r_true / r_annealed 1.043
+K     7 q 0.625: s_true 2.925 s_annealed 3.135 ratio r_true / r_annealed 1.072
+K    99 q 0.5: s_true 4.014 s_annealed 4.287 ratio r_true / r_annealed 1.068
+K   127 q 0.5: s_true 4.141 s_annealed 4.402 ratio r_true / r_annealed 1.063
+K   299 q 0.5: s_true 4.527 s_annealed 4.775 ratio r_true / r_annealed 1.055
+K   999 q 0.5: s_true 5.037 s_annealed 5.256 ratio r_true / r_annealed 1.043
+K  2999 q 0.5: s_true 5.444 s_annealed 5.659 ratio r_true / r_annealed 1.039
+K  5999 q 0.5: s_true 5.713 s_annealed 5.899 ratio r_true / r_annealed 1.033
+K     10: E w0 at r / r* = 0.8 .. 1.25: [0.772, 0.679, 0.594, 0.519, 0.428]
+K    100: E w0 at r / r* = 0.8 .. 1.25: [0.833, 0.708, 0.58, 0.465, 0.328]
+K   1000: E w0 at r / r* = 0.8 .. 1.25: [0.869, 0.725, 0.566, 0.422, 0.259]
+K  10000: E w0 at r / r* = 0.8 .. 1.25: [0.901, 0.752, 0.568, 0.401, 0.216]
+DONE

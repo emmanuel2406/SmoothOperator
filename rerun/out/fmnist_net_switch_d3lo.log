@@ -1,0 +1,12 @@
+[switch d3lo] prefix with 'exact' done; reference set 24000 images, h_fine 3.54; network 'gen' trained 6000 steps (6s)
+[switch d3lo] onset   0.00: I 0.021 L 0.004 memorised 0.975 copy ratio median 0.013 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (83s)
+[switch d3lo] onset   0.01: I 0.359 L 0.004 memorised 0.637 copy ratio median 0.022 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (203s)
+[switch d3lo] onset   0.01: I 0.855 L 0.004 memorised 0.141 copy ratio median 0.035 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (308s)
+[switch d3lo] onset   0.02: I 0.990 L 0.010 memorised 0.000 copy ratio median 0.059 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (416s)
+[switch d3lo] onset   0.05: I 0.990 L 0.010 memorised 0.000 copy ratio median 0.104 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (508s)
+[switch d3lo] onset   0.09: I 0.986 L 0.014 memorised 0.000 copy ratio median 0.177 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (603s)
+[switch d3lo] onset   0.18: I 0.975 L 0.025 memorised 0.000 copy ratio median 0.295 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (707s)
+[switch d3lo] onset   0.35: I 0.943 L 0.057 memorised 0.000 copy ratio median 0.459 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (802s)
+[switch d3lo] onset  80.00: I 0.572 L 0.428 memorised 0.000 copy ratio median 1.027 | no switch: I 0.000 memorised 1.000 | same nearest image 0.08 (896s)
+[switch d3lo] best onset 0.02 I 0.99 L 0.01; throughout I 0.572 L 0.428 memorised 0.000 (897s)
+DONE

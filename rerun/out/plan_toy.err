@@ -1,0 +1,24 @@
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:173: RuntimeWarning: Mean of empty slice.
+  return dict(hist=(np.histogram(d, edges)[0] / z.size).tolist(), I=float((d > 0.025).mean() * inside.mean()),
+/opt/anaconda3/lib/python3.12/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:174: RuntimeWarning: Mean of empty slice.
+  ge10=float((d >= 0.1).mean() * inside.mean()), ge25=float((d >= 0.25).mean() * inside.mean()),
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:173: RuntimeWarning: Mean of empty slice.
+  return dict(hist=(np.histogram(d, edges)[0] / z.size).tolist(), I=float((d > 0.025).mean() * inside.mean()),
+/opt/anaconda3/lib/python3.12/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:174: RuntimeWarning: Mean of empty slice.
+  ge10=float((d >= 0.1).mean() * inside.mean()), ge25=float((d >= 0.25).mean() * inside.mean()),
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:173: RuntimeWarning: Mean of empty slice.
+  return dict(hist=(np.histogram(d, edges)[0] / z.size).tolist(), I=float((d > 0.025).mean() * inside.mean()),
+/opt/anaconda3/lib/python3.12/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:174: RuntimeWarning: Mean of empty slice.
+  ge10=float((d >= 0.1).mean() * inside.mean()), ge25=float((d >= 0.25).mean() * inside.mean()),
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:173: RuntimeWarning: Mean of empty slice.
+  return dict(hist=(np.histogram(d, edges)[0] / z.size).tolist(), I=float((d > 0.025).mean() * inside.mean()),
+/opt/anaconda3/lib/python3.12/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/davinyin1/Downloads/CS 2243/project/rerun/plan_toy.py:174: RuntimeWarning: Mean of empty slice.
+  ge10=float((d >= 0.1).mean() * inside.mean()), ge25=float((d >= 0.25).mean() * inside.mean()),

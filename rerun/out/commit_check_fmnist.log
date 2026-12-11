@@ -1,0 +1,15 @@
+[fmnist_n6000] h_fine 3.50 h_coarse 4.48
+onset | mismatch (nearest image's class != exact completion's), group mismatch | per kappa: L = early commitment + blend, cross-class pair share
+  1.050 | 0.000 0.000 cross 0.113 | k 0.1: 0.045 = 0.000 + 0.045 (out = nn class 0.97) | k 0.5: 0.031 = 0.000 + 0.031 (out = nn class 0.98) | k 1: 0.023 = 0.000 + 0.023 (out = nn class 0.98) | k 2: 0.006 = 0.000 + 0.006 (out = nn class 1.00)
+  1.350 | 0.000 0.000 cross 0.121 | k 0.1: 0.068 = 0.000 + 0.068 (out = nn class 0.96) | k 0.5: 0.057 = 0.000 + 0.057 (out = nn class 0.97) | k 1: 0.041 = 0.000 + 0.041 (out = nn class 0.98) | k 2: 0.023 = 0.000 + 0.023 (out = nn class 0.99)
+  1.734 | 0.012 0.000 cross 0.152 | k 0.1: 0.092 = 0.008 + 0.084 (out = nn class 0.95) | k 0.5: 0.082 = 0.008 + 0.074 (out = nn class 0.95) | k 1: 0.062 = 0.008 + 0.055 (out = nn class 0.96) | k 2: 0.031 = 0.008 + 0.023 (out = nn class 0.98)
+  2.229 | 0.021 0.002 cross 0.180 | k 0.1: 0.113 = 0.016 + 0.098 (out = nn class 0.93) | k 0.5: 0.107 = 0.016 + 0.092 (out = nn class 0.94) | k 1: 0.090 = 0.018 + 0.072 (out = nn class 0.95) | k 2: 0.045 = 0.016 + 0.029 (out = nn class 0.97)
+  2.865 | 0.047 0.010 cross 0.201 | k 0.1: 0.174 = 0.037 + 0.137 (out = nn class 0.91) | k 0.5: 0.156 = 0.037 + 0.119 (out = nn class 0.92) | k 1: 0.129 = 0.039 + 0.090 (out = nn class 0.94) | k 2: 0.064 = 0.039 + 0.025 (out = nn class 0.98)
+  3.682 | 0.076 0.016 cross 0.244 | k 0.1: 0.207 = 0.064 + 0.143 (out = nn class 0.92) | k 0.5: 0.193 = 0.064 + 0.129 (out = nn class 0.92) | k 1: 0.150 = 0.066 + 0.084 (out = nn class 0.94) | k 2: 0.094 = 0.057 + 0.037 (out = nn class 0.97)
+  4.732 | 0.162 0.033 cross 0.277 | k 0.1: 0.281 = 0.135 + 0.146 (out = nn class 0.87) | k 0.5: 0.262 = 0.137 + 0.125 (out = nn class 0.88) | k 1: 0.238 = 0.141 + 0.098 (out = nn class 0.91) | k 2: 0.135 = 0.100 + 0.035 (out = nn class 0.92)
+  6.082 | 0.213 0.066 cross 0.312 | k 0.1: 0.301 = 0.188 + 0.113 (out = nn class 0.90) | k 0.5: 0.297 = 0.186 + 0.111 (out = nn class 0.91) | k 1: 0.285 = 0.195 + 0.090 (out = nn class 0.95) | k 2: 0.143 = 0.100 + 0.043 (out = nn class 0.86)
+  7.817 | 0.264 0.084 cross 0.330 | k 0.1: 0.361 = 0.244 + 0.117 (out = nn class 0.88) | k 0.5: 0.350 = 0.252 + 0.098 (out = nn class 0.91) | k 1: 0.309 = 0.250 + 0.059 (out = nn class 0.96) | k 2: 0.137 = 0.102 + 0.035 (out = nn class 0.80)
+ 10.047 | 0.332 0.123 cross 0.348 | k 0.1: 0.414 = 0.307 + 0.107 (out = nn class 0.88) | k 0.5: 0.400 = 0.320 + 0.080 (out = nn class 0.92) | k 1: 0.352 = 0.299 + 0.053 (out = nn class 0.94) | k 2: 0.137 = 0.104 + 0.033 (out = nn class 0.72)
+ 12.912 | 0.377 0.150 cross 0.352 | k 0.1: 0.439 = 0.365 + 0.074 (out = nn class 0.92) | k 0.5: 0.436 = 0.369 + 0.066 (out = nn class 0.97) | k 1: 0.371 = 0.326 + 0.045 (out = nn class 0.91) | k 2: 0.135 = 0.107 + 0.027 (out = nn class 0.68)
+ 16.595 | 0.402 0.164 cross 0.363 | k 0.1: 0.457 = 0.379 + 0.078 (out = nn class 0.91) | k 0.5: 0.461 = 0.402 + 0.059 (out = nn class 0.97) | k 1: 0.373 = 0.326 + 0.047 (out = nn class 0.87) | k 2: 0.131 = 0.105 + 0.025 (out = nn class 0.65)
+DONE

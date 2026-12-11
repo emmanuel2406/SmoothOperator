@@ -1,0 +1,220 @@
+d3n100       n   100 | best I with L <= 0.1 0.948 at 0.241 w_f (near 0.99) | best far interpolants 0.205 at 0.491 w_f | L reaches 0.1 at 0.62 w_f
+    0.149 w_f | I 0.943 L 0.058 copies 0.000 near 1.000 far 0.000 rho_med 0.150
+    0.190 w_f | I 0.945 L 0.055 copies 0.000 near 0.998 far 0.003 rho_med 0.157
+    0.241 w_f | I 0.948 L 0.052 copies 0.000 near 0.990 far 0.010 rho_med 0.165
+    0.305 w_f | I 0.948 L 0.052 copies 0.000 near 0.963 far 0.037 rho_med 0.175
+    0.387 w_f | I 0.948 L 0.052 copies 0.000 near 0.902 far 0.095 rho_med 0.191
+    0.491 w_f | I 0.930 L 0.070 copies 0.000 near 0.765 far 0.205 rho_med 0.214
+    0.623 w_f | I 0.865 L 0.135 copies 0.000 near 0.632 far 0.287 rho_med 0.260
+    0.791 w_f | I 0.782 L 0.217 copies 0.000 near 0.475 far 0.357 rho_med 0.343
+    1.003 w_f | I 0.733 L 0.268 copies 0.000 near 0.365 far 0.430 rho_med 0.421
+d3n300       n   300 | best I with L <= 0.1 0.93 at 0.152 w_f (near 0.395) | best far interpolants 0.693 at 0.193 w_f | L reaches 0.1 at 0.25 w_f
+    0.152 w_f | I 0.930 L 0.070 copies 0.000 near 0.395 far 0.559 rho_med 0.352
+    0.193 w_f | I 0.914 L 0.086 copies 0.000 near 0.236 far 0.693 rho_med 0.402
+    0.246 w_f | I 0.898 L 0.102 copies 0.000 near 0.131 far 0.773 rho_med 0.462
+    0.313 w_f | I 0.873 L 0.127 copies 0.000 near 0.074 far 0.801 rho_med 0.530
+    0.398 w_f | I 0.863 L 0.137 copies 0.000 near 0.035 far 0.830 rho_med 0.607
+    0.507 w_f | I 0.824 L 0.176 copies 0.000 near 0.016 far 0.809 rho_med 0.678
+    0.645 w_f | I 0.783 L 0.217 copies 0.000 near 0.004 far 0.779 rho_med 0.753
+    0.820 w_f | I 0.766 L 0.234 copies 0.000 near 0.002 far 0.764 rho_med 0.810
+    1.044 w_f | I 0.721 L 0.279 copies 0.000 near 0.002 far 0.719 rho_med 0.849
+d3n1000      n  1000 | best I with L <= 0.1 0.918 at 0.161 w_f (near 0.135) | best far interpolants 0.844 at 0.207 w_f | L reaches 0.1 at 0.26 w_f
+    0.161 w_f | I 0.918 L 0.082 copies 0.000 near 0.135 far 0.795 rho_med 0.427
+    0.207 w_f | I 0.900 L 0.100 copies 0.000 near 0.061 far 0.844 rho_med 0.489
+    0.264 w_f | I 0.889 L 0.111 copies 0.000 near 0.023 far 0.865 rho_med 0.562
+    0.339 w_f | I 0.873 L 0.127 copies 0.000 near 0.004 far 0.869 rho_med 0.635
+    0.434 w_f | I 0.852 L 0.148 copies 0.000 near 0.000 far 0.852 rho_med 0.715
+    0.556 w_f | I 0.818 L 0.182 copies 0.000 near 0.000 far 0.818 rho_med 0.790
+    0.712 w_f | I 0.793 L 0.207 copies 0.000 near 0.000 far 0.793 rho_med 0.846
+    0.912 w_f | I 0.762 L 0.238 copies 0.000 near 0.000 far 0.762 rho_med 0.909
+    1.168 w_f | I 0.727 L 0.273 copies 0.000 near 0.000 far 0.727 rho_med 0.937
+d3           n  6000 | best I with L <= 0.1 0.941 at 0.168 w_f (near 0.094) | best far interpolants 0.91 at 0.285 w_f | L reaches 0.1 at 0.37 w_f
+    0.168 w_f | I 0.941 L 0.059 copies 0.000 near 0.094 far 0.854 rho_med 0.462
+    0.219 w_f | I 0.926 L 0.074 copies 0.000 near 0.037 far 0.893 rho_med 0.539
+    0.285 w_f | I 0.916 L 0.084 copies 0.000 near 0.008 far 0.910 rho_med 0.619
+    0.372 w_f | I 0.895 L 0.105 copies 0.000 near 0.002 far 0.893 rho_med 0.700
+    0.483 w_f | I 0.865 L 0.135 copies 0.000 near 0.002 far 0.863 rho_med 0.783
+    0.630 w_f | I 0.838 L 0.162 copies 0.000 near 0.002 far 0.836 rho_med 0.851
+    0.820 w_f | I 0.809 L 0.191 copies 0.000 near 0.000 far 0.809 rho_med 0.935
+    1.068 w_f | I 0.770 L 0.230 copies 0.000 near 0.000 far 0.770 rho_med 1.000
+    1.390 w_f | I 0.723 L 0.277 copies 0.000 near 0.000 far 0.723 rho_med 1.020
+d2x          n   100 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.15 w_f
+    0.149 w_f | I 0.885 L 0.115 copies 0.000 near 0.168 far 0.730 rho_med 0.405
+    0.190 w_f | I 0.873 L 0.128 copies 0.000 near 0.070 far 0.810 rho_med 0.464
+    0.241 w_f | I 0.835 L 0.165 copies 0.000 near 0.030 far 0.807 rho_med 0.526
+    0.305 w_f | I 0.797 L 0.203 copies 0.000 near 0.013 far 0.785 rho_med 0.598
+    0.387 w_f | I 0.765 L 0.235 copies 0.000 near 0.005 far 0.760 rho_med 0.672
+    0.491 w_f | I 0.728 L 0.273 copies 0.000 near 0.003 far 0.725 rho_med 0.742
+    0.623 w_f | I 0.665 L 0.335 copies 0.000 near 0.000 far 0.665 rho_med 0.806
+    0.791 w_f | I 0.620 L 0.380 copies 0.000 near 0.000 far 0.620 rho_med 0.868
+    1.003 w_f | I 0.565 L 0.435 copies 0.000 near 0.000 far 0.565 rho_med 0.902
+w_n100       n   100 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.15 w_f
+    0.149 w_f | I 0.863 L 0.138 copies 0.000 near 0.237 far 0.655 rho_med 0.394
+    0.190 w_f | I 0.828 L 0.172 copies 0.000 near 0.092 far 0.748 rho_med 0.468
+    0.241 w_f | I 0.807 L 0.193 copies 0.000 near 0.013 far 0.795 rho_med 0.544
+    0.305 w_f | I 0.785 L 0.215 copies 0.000 near 0.003 far 0.782 rho_med 0.628
+    0.387 w_f | I 0.752 L 0.247 copies 0.000 near 0.003 far 0.750 rho_med 0.711
+    0.491 w_f | I 0.700 L 0.300 copies 0.000 near 0.003 far 0.698 rho_med 0.781
+    0.623 w_f | I 0.657 L 0.343 copies 0.000 near 0.000 far 0.657 rho_med 0.853
+    0.791 w_f | I 0.588 L 0.412 copies 0.000 near 0.000 far 0.588 rho_med 0.916
+    1.003 w_f | I 0.555 L 0.445 copies 0.000 near 0.000 far 0.555 rho_med 0.977
+w_n100M5     n   100 | best I with L <= 0.1 0.93 at 0.149 w_f (near 0.897) | best far interpolants 0.228 at 0.19 w_f | L reaches 0.1 at 0.24 w_f
+    0.149 w_f | I 0.930 L 0.068 copies 0.003 near 0.897 far 0.100 rho_med 0.225
+    0.190 w_f | I 0.905 L 0.092 copies 0.003 near 0.757 far 0.228 rho_med 0.275
+    0.241 w_f | I 0.882 L 0.115 copies 0.003 near 0.495 far 0.440 rho_med 0.335
+    0.305 w_f | I 0.860 L 0.138 copies 0.003 near 0.265 far 0.630 rho_med 0.402
+    0.387 w_f | I 0.830 L 0.168 copies 0.003 near 0.110 far 0.740 rho_med 0.480
+    0.491 w_f | I 0.797 L 0.200 copies 0.003 near 0.062 far 0.748 rho_med 0.558
+    0.623 w_f | I 0.752 L 0.245 copies 0.003 near 0.020 far 0.740 rho_med 0.642
+    0.791 w_f | I 0.700 L 0.297 copies 0.003 near 0.010 far 0.695 rho_med 0.705
+    1.003 w_f | I 0.642 L 0.357 copies 0.000 near 0.013 far 0.635 rho_med 0.756
+w_n100M20    n   100 | best I with L <= 0.1 0.905 at 0.149 w_f (near 0.998) | best far interpolants 0.185 at 0.305 w_f | L reaches 0.1 at 0.39 w_f
+    0.149 w_f | I 0.905 L 0.037 copies 0.058 near 0.998 far 0.003 rho_med 0.114
+    0.190 w_f | I 0.892 L 0.055 copies 0.052 near 0.975 far 0.025 rho_med 0.144
+    0.241 w_f | I 0.880 L 0.075 copies 0.045 near 0.915 far 0.083 rho_med 0.181
+    0.305 w_f | I 0.870 L 0.092 copies 0.037 near 0.805 far 0.185 rho_med 0.225
+    0.387 w_f | I 0.850 L 0.113 copies 0.037 near 0.667 far 0.297 rho_med 0.272
+    0.491 w_f | I 0.835 L 0.130 copies 0.035 near 0.530 far 0.398 rho_med 0.325
+    0.623 w_f | I 0.810 L 0.150 copies 0.040 near 0.383 far 0.502 rho_med 0.385
+    0.791 w_f | I 0.770 L 0.190 copies 0.040 near 0.275 far 0.560 rho_med 0.458
+    1.003 w_f | I 0.735 L 0.230 copies 0.035 near 0.190 far 0.598 rho_med 0.525
+w_n100M40    n   100 | best I with L <= 0.1 0.74 at 0.491 w_f (near 0.787) | best far interpolants 0.258 at 0.623 w_f | L reaches 0.1 at 0.79 w_f
+    0.149 w_f | I 0.688 L 0.022 copies 0.290 near 1.000 far 0.000 rho_med 0.064
+    0.190 w_f | I 0.703 L 0.035 copies 0.263 near 0.995 far 0.005 rho_med 0.081
+    0.241 w_f | I 0.720 L 0.043 copies 0.237 near 0.960 far 0.040 rho_med 0.101
+    0.305 w_f | I 0.725 L 0.058 copies 0.217 near 0.932 far 0.068 rho_med 0.127
+    0.387 w_f | I 0.730 L 0.062 copies 0.207 near 0.875 far 0.110 rho_med 0.159
+    0.491 w_f | I 0.740 L 0.068 copies 0.193 near 0.787 far 0.193 rho_med 0.196
+    0.623 w_f | I 0.730 L 0.085 copies 0.185 near 0.700 far 0.258 rho_med 0.236
+    0.791 w_f | I 0.700 L 0.120 copies 0.180 near 0.590 far 0.330 rho_med 0.278
+    1.003 w_f | I 0.680 L 0.155 copies 0.165 near 0.505 far 0.378 rho_med 0.332
+w_n100M50    n   100 | best I with L <= 0.1 0.665 at 0.491 w_f (near 0.88) | best far interpolants 0.237 at 0.791 w_f | L reaches 0.1 at 1.0 w_f
+    0.149 w_f | I 0.580 L 0.015 copies 0.405 near 1.000 far 0.000 rho_med 0.040
+    0.190 w_f | I 0.603 L 0.020 copies 0.378 near 1.000 far 0.000 rho_med 0.051
+    0.241 w_f | I 0.640 L 0.025 copies 0.335 near 0.985 far 0.015 rho_med 0.063
+    0.305 w_f | I 0.645 L 0.037 copies 0.318 near 0.965 far 0.035 rho_med 0.079
+    0.387 w_f | I 0.647 L 0.043 copies 0.310 near 0.938 far 0.058 rho_med 0.097
+    0.491 w_f | I 0.665 L 0.045 copies 0.290 near 0.880 far 0.113 rho_med 0.117
+    0.623 w_f | I 0.652 L 0.062 copies 0.285 near 0.807 far 0.170 rho_med 0.144
+    0.791 w_f | I 0.635 L 0.087 copies 0.278 near 0.710 far 0.237 rho_med 0.186
+    1.003 w_f | I 0.615 L 0.120 copies 0.265 near 0.625 far 0.292 rho_med 0.245
+w_n100M60    n   100 | best I with L <= 0.1 0.573 at 0.491 w_f (near 0.925) | best far interpolants 0.212 at 1.003 w_f | L reaches 0.1 at 1.27 w_f
+    0.149 w_f | I 0.468 L 0.010 copies 0.522 near 1.000 far 0.000 rho_med 0.022
+    0.190 w_f | I 0.505 L 0.013 copies 0.482 near 1.000 far 0.000 rho_med 0.028
+    0.241 w_f | I 0.545 L 0.013 copies 0.443 near 0.993 far 0.007 rho_med 0.035
+    0.305 w_f | I 0.547 L 0.025 copies 0.427 near 0.988 far 0.013 rho_med 0.044
+    0.387 w_f | I 0.550 L 0.030 copies 0.420 near 0.970 far 0.030 rho_med 0.058
+    0.491 w_f | I 0.573 L 0.037 copies 0.390 near 0.925 far 0.072 rho_med 0.070
+    0.623 w_f | I 0.573 L 0.052 copies 0.375 near 0.873 far 0.115 rho_med 0.089
+    0.791 w_f | I 0.568 L 0.072 copies 0.360 near 0.802 far 0.163 rho_med 0.111
+    1.003 w_f | I 0.557 L 0.100 copies 0.343 near 0.725 far 0.212 rho_med 0.145
+w_n100M70    n   100 | best I with L <= 0.1 0.435 at 0.623 w_f (near 0.925) | best far interpolants 0.163 at 2.047 w_f | L reaches 0.1 at 2.6 w_f
+    0.149 w_f | I 0.335 L 0.010 copies 0.655 near 1.000 far 0.000 rho_med 0.005
+    0.190 w_f | I 0.357 L 0.013 copies 0.630 near 1.000 far 0.000 rho_med 0.005
+    0.241 w_f | I 0.380 L 0.013 copies 0.608 near 1.000 far 0.000 rho_med 0.005
+    0.305 w_f | I 0.393 L 0.018 copies 0.590 near 0.998 far 0.003 rho_med 0.005
+    0.387 w_f | I 0.405 L 0.020 copies 0.575 near 0.993 far 0.007 rho_med 0.005
+    0.491 w_f | I 0.430 L 0.022 copies 0.547 near 0.970 far 0.028 rho_med 0.006
+    0.623 w_f | I 0.435 L 0.033 copies 0.532 near 0.925 far 0.065 rho_med 0.007
+    0.791 w_f | I 0.435 L 0.048 copies 0.517 near 0.887 far 0.095 rho_med 0.006
+    1.003 w_f | I 0.412 L 0.065 copies 0.522 near 0.840 far 0.122 rho_med 0.005
+w_n100M80    n   100 | best I with L <= 0.1 0.318 at 0.623 w_f (near 0.953) | best far interpolants 0.107 at 2.047 w_f | L reaches 0.1 at None w_f
+    0.149 w_f | I 0.235 L 0.007 copies 0.757 near 1.000 far 0.000 rho_med 0.004
+    0.190 w_f | I 0.247 L 0.010 copies 0.743 near 1.000 far 0.000 rho_med 0.004
+    0.241 w_f | I 0.258 L 0.013 copies 0.730 near 1.000 far 0.000 rho_med 0.004
+    0.305 w_f | I 0.270 L 0.013 copies 0.718 near 1.000 far 0.000 rho_med 0.004
+    0.387 w_f | I 0.287 L 0.015 copies 0.698 near 0.995 far 0.005 rho_med 0.004
+    0.491 w_f | I 0.305 L 0.018 copies 0.677 near 0.983 far 0.018 rho_med 0.004
+    0.623 w_f | I 0.318 L 0.020 copies 0.662 near 0.953 far 0.043 rho_med 0.004
+    0.791 w_f | I 0.318 L 0.025 copies 0.657 near 0.925 far 0.068 rho_med 0.004
+    1.003 w_f | I 0.297 L 0.040 copies 0.662 near 0.900 far 0.083 rho_med 0.004
+w_n300       n   300 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.15 w_f
+    0.152 w_f | I 0.805 L 0.195 copies 0.000 near 0.029 far 0.785 rho_med 0.528
+    0.193 w_f | I 0.779 L 0.221 copies 0.000 near 0.010 far 0.771 rho_med 0.607
+    0.246 w_f | I 0.740 L 0.260 copies 0.000 near 0.004 far 0.736 rho_med 0.685
+    0.313 w_f | I 0.713 L 0.287 copies 0.000 near 0.000 far 0.713 rho_med 0.764
+    0.398 w_f | I 0.678 L 0.322 copies 0.000 near 0.000 far 0.678 rho_med 0.834
+    0.507 w_f | I 0.646 L 0.354 copies 0.000 near 0.000 far 0.646 rho_med 0.902
+    0.645 w_f | I 0.621 L 0.379 copies 0.000 near 0.000 far 0.621 rho_med 0.981
+    0.820 w_f | I 0.596 L 0.404 copies 0.000 near 0.000 far 0.596 rho_med 1.021
+    1.044 w_f | I 0.549 L 0.451 copies 0.000 near 0.000 far 0.549 rho_med 1.077
+w_n1000      n  1000 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.16 w_f
+    0.161 w_f | I 0.812 L 0.188 copies 0.000 near 0.006 far 0.807 rho_med 0.583
+    0.207 w_f | I 0.803 L 0.197 copies 0.000 near 0.000 far 0.803 rho_med 0.658
+    0.264 w_f | I 0.789 L 0.211 copies 0.000 near 0.000 far 0.789 rho_med 0.728
+    0.339 w_f | I 0.768 L 0.232 copies 0.000 near 0.000 far 0.768 rho_med 0.807
+    0.434 w_f | I 0.738 L 0.262 copies 0.000 near 0.000 far 0.738 rho_med 0.882
+    0.556 w_f | I 0.705 L 0.295 copies 0.000 near 0.000 far 0.705 rho_med 0.969
+    0.712 w_f | I 0.660 L 0.340 copies 0.000 near 0.000 far 0.660 rho_med 1.037
+    0.912 w_f | I 0.635 L 0.365 copies 0.000 near 0.000 far 0.635 rho_med 1.101
+    1.168 w_f | I 0.604 L 0.396 copies 0.000 near 0.000 far 0.604 rho_med 1.139
+w_n3000      n  3000 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.17 w_f
+    0.168 w_f | I 0.822 L 0.178 copies 0.000 near 0.000 far 0.822 rho_med 0.624
+    0.217 w_f | I 0.803 L 0.197 copies 0.000 near 0.000 far 0.803 rho_med 0.705
+    0.279 w_f | I 0.787 L 0.213 copies 0.000 near 0.000 far 0.787 rho_med 0.784
+    0.360 w_f | I 0.777 L 0.223 copies 0.000 near 0.000 far 0.777 rho_med 0.867
+    0.463 w_f | I 0.740 L 0.260 copies 0.000 near 0.000 far 0.740 rho_med 0.945
+    0.596 w_f | I 0.709 L 0.291 copies 0.000 near 0.000 far 0.709 rho_med 1.021
+    0.768 w_f | I 0.674 L 0.326 copies 0.000 near 0.000 far 0.674 rho_med 1.100
+    0.989 w_f | I 0.650 L 0.350 copies 0.000 near 0.000 far 0.650 rho_med 1.160
+    1.273 w_f | I 0.627 L 0.373 copies 0.000 near 0.000 far 0.627 rho_med 1.181
+w_full       n  6000 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.17 w_f
+    0.168 w_f | I 0.826 L 0.174 copies 0.000 near 0.004 far 0.822 rho_med 0.652
+    0.219 w_f | I 0.816 L 0.184 copies 0.000 near 0.000 far 0.816 rho_med 0.742
+    0.285 w_f | I 0.779 L 0.221 copies 0.000 near 0.000 far 0.779 rho_med 0.830
+    0.372 w_f | I 0.754 L 0.246 copies 0.000 near 0.000 far 0.754 rho_med 0.927
+    0.483 w_f | I 0.713 L 0.287 copies 0.000 near 0.000 far 0.713 rho_med 0.996
+    0.630 w_f | I 0.695 L 0.305 copies 0.000 near 0.000 far 0.695 rho_med 1.079
+    0.820 w_f | I 0.662 L 0.338 copies 0.000 near 0.000 far 0.662 rho_med 1.150
+    1.068 w_f | I 0.617 L 0.383 copies 0.000 near 0.000 far 0.617 rho_med 1.199
+    1.390 w_f | I 0.596 L 0.404 copies 0.000 near 0.000 far 0.596 rho_med 1.225
+w_fullM4     n  6000 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.17 w_f
+    0.168 w_f | I 0.848 L 0.152 copies 0.000 near 0.004 far 0.844 rho_med 0.596
+    0.219 w_f | I 0.822 L 0.178 copies 0.000 near 0.000 far 0.822 rho_med 0.680
+    0.285 w_f | I 0.797 L 0.203 copies 0.000 near 0.000 far 0.797 rho_med 0.765
+    0.372 w_f | I 0.760 L 0.240 copies 0.000 near 0.000 far 0.760 rho_med 0.844
+    0.483 w_f | I 0.740 L 0.260 copies 0.000 near 0.000 far 0.740 rho_med 0.924
+    0.630 w_f | I 0.740 L 0.260 copies 0.000 near 0.000 far 0.740 rho_med 1.006
+    0.820 w_f | I 0.719 L 0.281 copies 0.000 near 0.000 far 0.719 rho_med 1.088
+    1.068 w_f | I 0.686 L 0.314 copies 0.000 near 0.000 far 0.686 rho_med 1.139
+    1.390 w_f | I 0.646 L 0.354 copies 0.000 near 0.000 far 0.646 rho_med 1.156
+w_fullM16    n  6000 | best I with L <= 0.1 None at None w_f (near None) | best far interpolants None at None w_f | L reaches 0.1 at 0.17 w_f
+    0.168 w_f | I 0.891 L 0.109 copies 0.000 near 0.057 far 0.844 rho_med 0.527
+    0.219 w_f | I 0.855 L 0.145 copies 0.000 near 0.012 far 0.846 rho_med 0.614
+    0.285 w_f | I 0.834 L 0.166 copies 0.000 near 0.004 far 0.830 rho_med 0.695
+    0.372 w_f | I 0.807 L 0.193 copies 0.000 near 0.000 far 0.807 rho_med 0.774
+    0.483 w_f | I 0.779 L 0.221 copies 0.000 near 0.000 far 0.779 rho_med 0.859
+    0.630 w_f | I 0.758 L 0.242 copies 0.000 near 0.000 far 0.758 rho_med 0.925
+    0.820 w_f | I 0.736 L 0.264 copies 0.000 near 0.000 far 0.736 rho_med 1.009
+    1.068 w_f | I 0.682 L 0.318 copies 0.000 near 0.000 far 0.682 rho_med 1.054
+    1.390 w_f | I 0.674 L 0.326 copies 0.000 near 0.000 far 0.674 rho_med 1.087
+w_fullM64    n  6000 | best I with L <= 0.1 0.924 at 0.168 w_f (near 0.295) | best far interpolants 0.775 at 0.219 w_f | L reaches 0.1 at 0.29 w_f
+    0.168 w_f | I 0.924 L 0.076 copies 0.000 near 0.295 far 0.654 rho_med 0.409
+    0.219 w_f | I 0.912 L 0.088 copies 0.000 near 0.152 far 0.775 rho_med 0.487
+    0.285 w_f | I 0.887 L 0.113 copies 0.000 near 0.064 far 0.830 rho_med 0.572
+    0.372 w_f | I 0.873 L 0.127 copies 0.000 near 0.018 far 0.855 rho_med 0.656
+    0.483 w_f | I 0.852 L 0.148 copies 0.000 near 0.004 far 0.848 rho_med 0.737
+    0.630 w_f | I 0.826 L 0.174 copies 0.000 near 0.000 far 0.826 rho_med 0.826
+    0.820 w_f | I 0.783 L 0.217 copies 0.000 near 0.000 far 0.783 rho_med 0.896
+    1.068 w_f | I 0.764 L 0.236 copies 0.000 near 0.000 far 0.764 rho_med 0.953
+    1.390 w_f | I 0.734 L 0.266 copies 0.000 near 0.000 far 0.734 rho_med 0.985
+w_fullM256   n  6000 | best I with L <= 0.1 0.955 at 0.168 w_f (near 0.74) | best far interpolants 0.73 at 0.372 w_f | L reaches 0.1 at 0.48 w_f
+    0.168 w_f | I 0.955 L 0.037 copies 0.008 near 0.740 far 0.252 rho_med 0.253
+    0.219 w_f | I 0.941 L 0.051 copies 0.008 near 0.582 far 0.400 rho_med 0.316
+    0.285 w_f | I 0.916 L 0.076 copies 0.008 near 0.344 far 0.607 rho_med 0.387
+    0.372 w_f | I 0.893 L 0.100 copies 0.008 near 0.186 far 0.730 rho_med 0.467
+    0.483 w_f | I 0.873 L 0.121 copies 0.006 near 0.107 far 0.775 rho_med 0.559
+    0.630 w_f | I 0.844 L 0.150 copies 0.006 near 0.047 far 0.803 rho_med 0.665
+    0.820 w_f | I 0.809 L 0.186 copies 0.006 near 0.029 far 0.785 rho_med 0.732
+    1.068 w_f | I 0.777 L 0.217 copies 0.006 near 0.016 far 0.768 rho_med 0.806
+    1.390 w_f | I 0.740 L 0.254 copies 0.006 near 0.012 far 0.734 rho_med 0.846
+w_fullM1024  n  6000 | best I with L <= 0.1 0.906 at 0.219 w_f (near 0.891) | best far interpolants 0.447 at 0.483 w_f | L reaches 0.1 at 0.63 w_f
+    0.168 w_f | I 0.904 L 0.025 copies 0.070 near 0.963 far 0.037 rho_med 0.129
+    0.219 w_f | I 0.906 L 0.033 copies 0.061 near 0.891 far 0.105 rho_med 0.165
+    0.285 w_f | I 0.891 L 0.053 copies 0.057 near 0.771 far 0.209 rho_med 0.212
+    0.372 w_f | I 0.887 L 0.061 copies 0.053 near 0.629 far 0.330 rho_med 0.269
+    0.483 w_f | I 0.879 L 0.072 copies 0.049 near 0.496 far 0.447 rho_med 0.338
+    0.630 w_f | I 0.848 L 0.104 copies 0.049 near 0.367 far 0.543 rho_med 0.423
+    0.820 w_f | I 0.812 L 0.143 copies 0.045 near 0.258 far 0.613 rho_med 0.522
+    1.068 w_f | I 0.791 L 0.166 copies 0.043 near 0.172 far 0.666 rho_med 0.578
+    1.390 w_f | I 0.760 L 0.203 copies 0.037 near 0.115 far 0.686 rho_med 0.633

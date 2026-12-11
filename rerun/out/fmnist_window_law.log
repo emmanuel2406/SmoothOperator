@@ -1,0 +1,11 @@
+classes ['Sneaker', 'Sandal', 'Shirt', 'Coat'], N = 24000, d = 1024, per class [6000, 6000, 6000, 6000]
+scales: h_fine 3.536 h_coarse 4.449 h_classmean 8.638 h_group 9.268 (theirs: 3.54 / 4.45 / - / 9.27)
+step 1, measured windows (forward posterior, their definitions): fine 2.07  class 4.06  group 9.00   (theirs: fine 2.10, class 4.22, group 9.19)
+mean distances: same class 17.76, sibling class 19.01, other group 26.33; effective level distances fine 17.76  class 6.76  group 18.22
+constants c(N, q): fine 0.1740  class 0.9056  group 0.5404
+
+ level | theirs | re-measured | team 0.75L | our law (mean dist) | our law (real dist)
+ fine  |   2.10 |        2.07 |   5.30 (2.56x) |   3.09 (1.49x) |   1.99 (0.96x)
+ class |   4.22 |        4.06 |   5.15 (1.27x) |   6.12 (1.51x) |   3.62 (0.89x)
+ group |   9.19 |        9.00 |  13.90 (1.54x) |   9.84 (1.09x) |   8.22 (0.91x)
+DONE

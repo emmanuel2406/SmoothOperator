@@ -1,0 +1,327 @@
+[1/85] A/a 3 kappa 0.25 exact (67s, total 69s)
+[2/85] A/a 3 kappa 0.25 spl_aware (114s, total 116s)
+[3/85] A/a 3 kappa 0.25 spl_blind (142s, total 144s)
+[4/85] A/a 3 kappa 0.25 spl_nn2 (168s, total 170s)
+[5/85] A/a 3 kappa 0.5 spl_aware (132s, total 276s)
+[6/85] A/a 3 kappa 0.5 spl_blind (161s, total 278s)
+[7/85] A/a 3 kappa 0.5 spl_nn2 (154s, total 324s)
+[8/85] A/a 3 kappa 0.25 box (273s, total 342s)
+[9/85] A/a 3 kappa 1.0 spl_blind (122s, total 399s)
+[10/85] A/a 3 kappa 1.0 spl_aware (105s, total 430s)
+[11/85] A/a 3 kappa 1.0 spl_nn2 (131s, total 472s)
+[12/85] A/a 3 kappa 0.5 box (213s, total 490s)
+[13/85] A/a 3 kappa 2.0 spl_blind (130s, total 560s)
+[14/85] A/a 3 kappa 2.0 spl_aware (126s, total 599s)
+[15/85] A/a 3 kappa 1.0 box (235s, total 635s)
+[16/85] A/a 3 kappa 2.0 spl_nn2 (160s, total 650s)
+[17/85] A/a 5 kappa 0.25 exact (72s, total 671s)
+[18/85] A/a 5 kappa 0.25 spl_aware (106s, total 755s)
+[19/85] A/a 5 kappa 0.25 spl_blind (121s, total 756s)
+[20/85] A/a 3 kappa 2.0 box (231s, total 791s)
+[21/85] A/a 5 kappa 0.25 spl_nn2 (139s, total 811s)
+[22/85] A/a 5 kappa 0.5 spl_blind (122s, total 878s)
+[23/85] A/a 5 kappa 0.5 spl_aware (100s, total 891s)
+[24/85] A/a 5 kappa 0.5 spl_nn2 (130s, total 941s)
+[25/85] A/a 5 kappa 0.25 box (215s, total 971s)
+[26/85] A/a 5 kappa 1.0 spl_blind (125s, total 1017s)
+[27/85] A/a 5 kappa 1.0 spl_aware (106s, total 1047s)
+[28/85] A/a 5 kappa 0.5 box (214s, total 1093s)
+[29/85] A/a 5 kappa 1.0 spl_nn2 (132s, total 1102s)
+[30/85] A/a 5 kappa 2.0 spl_blind (212s, total 1262s)
+[31/85] A/a 5 kappa 2.0 spl_aware (206s, total 1299s)
+[32/85] A/a 5 kappa 1.0 box (320s, total 1336s)
+[33/85] A/a 5 kappa 2.0 spl_nn2 (245s, total 1348s)
+[34/85] A/a 10 kappa 0.25 exact (97s, total 1397s)
+[35/85] A/a 10 kappa 0.25 spl_aware (158s, total 1507s)
+[36/85] A/a 10 kappa 0.25 spl_blind (187s, total 1525s)
+[37/85] A/a 5 kappa 2.0 box (325s, total 1587s)
+[38/85] A/a 10 kappa 0.25 spl_nn2 (224s, total 1621s)
+[39/85] A/a 10 kappa 0.5 spl_blind (216s, total 1741s)
+[40/85] A/a 10 kappa 0.5 spl_aware (186s, total 1774s)
+[41/85] A/a 10 kappa 0.5 spl_nn2 (241s, total 1863s)
+[42/85] A/a 10 kappa 0.25 box (391s, total 1898s)
+[43/85] A/a 10 kappa 1.0 spl_blind (204s, total 1979s)
+[44/85] A/a 10 kappa 1.0 spl_aware (160s, total 2024s)
+[45/85] A/a 10 kappa 0.5 box (344s, total 2085s)
+[46/85] A/a 10 kappa 1.0 spl_nn2 (198s, total 2097s)
+[47/85] A/a 10 kappa 2.0 spl_blind (176s, total 2200s)
+[48/85] A/a 10 kappa 2.0 spl_aware (151s, total 2236s)
+[49/85] A/a 10 kappa 2.0 spl_nn2 (184s, total 2281s)
+[50/85] A/a 10 kappa 1.0 box (303s, total 2281s)
+[51/85] A/a 25 kappa 0.25 exact (87s, total 2324s)
+[52/85] A/a 25 kappa 0.25 spl_aware (112s, total 2394s)
+[53/85] A/a 25 kappa 0.25 spl_blind (130s, total 2411s)
+[54/85] A/a 10 kappa 2.0 box (245s, total 2445s)
+[55/85] A/a 25 kappa 0.25 spl_nn2 (137s, total 2461s)
+[56/85] A/a 25 kappa 0.5 spl_blind (129s, total 2540s)
+[57/85] A/a 25 kappa 0.5 spl_aware (118s, total 2563s)
+[58/85] A/a 25 kappa 0.5 spl_nn2 (157s, total 2618s)
+[59/85] A/a 25 kappa 0.25 box (241s, total 2635s)
+[60/85] A/a 25 kappa 1.0 spl_blind (146s, total 2709s)
+[61/85] A/a 25 kappa 1.0 spl_aware (147s, total 2767s)
+[62/85] A/a 25 kappa 0.5 box (273s, total 2814s)
+[63/85] A/a 25 kappa 1.0 spl_nn2 (179s, total 2815s)
+[64/85] A/a 25 kappa 2.0 spl_blind (177s, total 2944s)
+[65/85] A/a 25 kappa 2.0 spl_aware (163s, total 2977s)
+[66/85] A/a 25 kappa 2.0 spl_nn2 (204s, total 3019s)
+[67/85] A/a 25 kappa 1.0 box (315s, total 3024s)
+[68/85] A/a 50 kappa 0.25 exact (97s, total 3074s)
+[69/85] A/a 50 kappa 0.25 spl_aware (159s, total 3183s)
+[70/85] A/a 50 kappa 0.25 spl_blind (186s, total 3205s)
+[71/85] A/a 25 kappa 2.0 box (294s, total 3239s)
+[72/85] A/a 50 kappa 0.25 spl_nn2 (204s, total 3278s)
+[73/85] A/a 50 kappa 0.5 spl_blind (208s, total 3414s)
+[74/85] A/a 50 kappa 0.5 spl_aware (182s, total 3421s)
+[75/85] A/a 50 kappa 0.5 spl_nn2 (215s, total 3493s)
+[76/85] A/a 50 kappa 0.25 box (323s, total 3506s)
+[77/85] A/a 50 kappa 1.0 spl_blind (159s, total 3581s)
+[78/85] A/a 50 kappa 1.0 spl_aware (135s, total 3629s)
+[79/85] A/a 50 kappa 1.0 spl_nn2 (162s, total 3669s)
+[80/85] A/a 50 kappa 0.5 box (258s, total 3672s)
+[81/85] A/a 50 kappa 2.0 spl_blind (145s, total 3775s)
+[82/85] A/a 50 kappa 2.0 spl_aware (144s, total 3813s)
+[83/85] A/a 50 kappa 1.0 box (265s, total 3846s)
+[84/85] A/a 50 kappa 2.0 spl_nn2 (176s, total 3849s)
+[85/85] A/a 50 kappa 2.0 box (195s, total 3970s)
+
+Windows of the exact score (forward posterior): A/a 3: fine 1.021 class 3.09  A/a 5: fine 1.084 class 5.33  A/a 10: fine 1.084 class 10.79  A/a 25: fine 1.084 class 27.08  A/a 50: fine 1.084 class 54.20
+
+T1 closed form against the ODE, largest absolute error over all onsets (I and L against the exact completion, tolerance 0.05)
+  exact     : I 0.000  L 0.000  deep I 0.000   (Monte Carlo noise about 0.022)
+  spl_blind : I 0.012  L 0.010  deep I 0.011   (Monte Carlo noise about 0.022)
+  spl_aware : I 0.012  L 0.000  deep I 0.011   (Monte Carlo noise about 0.022)
+  spl_nn2   : I 0.012  L 0.005  deep I 0.011   (Monte Carlo noise about 0.022)
+
+Best onset: largest interpolation at tolerance 0.05 with L <= 0.1; range = onsets with L <= 0.1 and I at least half the best
+  A/a  3 kappa 0.25 spl_blind  measured r0 0.09 I 0.198 L 0.100 range [0.05, 0.09] | closed form r0 0.07 I 0.182 L 0.090 range [0.05, 0.07]
+  A/a  3 kappa 0.25 spl_aware  measured r0 0.72 I 0.370 L 0.000 range [0.09, 1.82] | closed form r0 0.63 I 0.373 L 0.000 range [0.09, 1.82]
+  A/a  3 kappa 0.25 spl_nn2    measured r0 0.72 I 0.370 L 0.031 range [0.09, 1.40] | closed form r0 0.63 I 0.373 L 0.021 range [0.09, 1.40]
+  A/a  3 kappa 0.25 box        measured r0 2.72 I 0.443 L 0.001 range [0.11, 30.00]
+  A/a  3 kappa 0.50 spl_blind  measured r0 0.15 I 0.207 L 0.095 range [0.07, 0.15] | closed form r0 0.13 I 0.193 L 0.095 range [0.07, 0.13]
+  A/a  3 kappa 0.50 spl_aware  measured r0 0.63 I 0.288 L 0.000 range [0.09, 1.22] | closed form r0 0.63 I 0.285 L 0.000 range [0.09, 1.22]
+  A/a  3 kappa 0.50 spl_nn2    measured r0 0.63 I 0.288 L 0.015 range [0.09, 1.22] | closed form r0 0.63 I 0.285 L 0.016 range [0.09, 1.22]
+  A/a  3 kappa 0.50 box        measured r0 3.10 I 0.345 L 0.000 range [0.11, 30.00]
+  A/a  3 kappa 1.00 spl_blind  measured r0 0.55 I 0.148 L 0.072 range [0.11, 0.82] | closed form r0 0.48 I 0.145 L 0.070 range [0.11, 0.82]
+  A/a  3 kappa 1.00 spl_aware  measured r0 0.55 I 0.148 L 0.000 range [0.11, 0.82] | closed form r0 0.48 I 0.145 L 0.000 range [0.11, 0.82]
+  A/a  3 kappa 1.00 spl_nn2    measured r0 0.55 I 0.148 L 0.006 range [0.11, 0.82] | closed form r0 0.48 I 0.145 L 0.003 range [0.11, 0.82]
+  A/a  3 kappa 1.00 box        measured r0 0.82 I 0.190 L 0.000 range [0.15, 30.00]
+  A/a  3 kappa 2.00 spl_blind  measured r0 0.32 I 0.018 L 0.009 range [0.13, 0.42] | closed form r0 0.37 I 0.021 L 0.009 range [0.13, 0.42]
+  A/a  3 kappa 2.00 spl_aware  measured r0 0.32 I 0.018 L 0.000 range [0.13, 0.42] | closed form r0 0.37 I 0.021 L 0.000 range [0.13, 0.42]
+  A/a  3 kappa 2.00 spl_nn2    measured r0 0.32 I 0.018 L 0.000 range [0.13, 0.42] | closed form r0 0.37 I 0.021 L 0.000 range [0.13, 0.42]
+  A/a  3 kappa 2.00 box        measured r0 0.55 I 0.031 L 0.000 range [0.22, 30.00]
+  A/a  5 kappa 0.25 spl_blind  measured r0 0.08 I 0.198 L 0.090 range [0.05, 0.08] | closed form r0 0.08 I 0.189 L 0.093 range [0.05, 0.08]
+  A/a  5 kappa 0.25 spl_aware  measured r0 0.70 I 0.381 L 0.000 range [0.08, 1.67] | closed form r0 0.70 I 0.373 L 0.000 range [0.08, 1.67]
+  A/a  5 kappa 0.25 spl_nn2    measured r0 0.70 I 0.381 L 0.000 range [0.08, 1.67] | closed form r0 0.70 I 0.373 L 0.000 range [0.08, 1.67]
+  A/a  5 kappa 0.25 box        measured r0 1.08 I 0.447 L 0.000 range [0.10, 50.00]
+  A/a  5 kappa 0.50 spl_blind  measured r0 0.12 I 0.185 L 0.095 range [0.07, 0.12] | closed form r0 0.14 I 0.202 L 0.098 range [0.07, 0.14]
+  A/a  5 kappa 0.50 spl_aware  measured r0 0.60 I 0.282 L 0.000 range [0.09, 1.25] | closed form r0 0.60 I 0.285 L 0.000 range [0.09, 1.25]
+  A/a  5 kappa 0.50 spl_nn2    measured r0 0.60 I 0.282 L 0.000 range [0.09, 1.25] | closed form r0 0.60 I 0.285 L 0.000 range [0.09, 1.25]
+  A/a  5 kappa 0.50 box        measured r0 1.25 I 0.346 L 0.000 range [0.12, 50.00]
+  A/a  5 kappa 1.00 spl_blind  measured r0 0.52 I 0.142 L 0.066 range [0.10, 0.80] | closed form r0 0.52 I 0.145 L 0.070 range [0.10, 0.80]
+  A/a  5 kappa 1.00 spl_aware  measured r0 0.52 I 0.142 L 0.000 range [0.10, 0.80] | closed form r0 0.52 I 0.145 L 0.000 range [0.10, 0.80]
+  A/a  5 kappa 1.00 spl_nn2    measured r0 0.52 I 0.142 L 0.000 range [0.10, 0.80] | closed form r0 0.52 I 0.145 L 0.000 range [0.10, 0.80]
+  A/a  5 kappa 1.00 box        measured r0 2.59 I 0.192 L 0.000 range [0.16, 50.00]
+  A/a  5 kappa 2.00 spl_blind  measured r0 0.39 I 0.021 L 0.008 range [0.14, 0.45] | closed form r0 0.39 I 0.021 L 0.009 range [0.12, 0.45]
+  A/a  5 kappa 2.00 spl_aware  measured r0 0.39 I 0.021 L 0.000 range [0.14, 0.45] | closed form r0 0.39 I 0.021 L 0.000 range [0.12, 0.45]
+  A/a  5 kappa 2.00 spl_nn2    measured r0 0.39 I 0.021 L 0.000 range [0.14, 0.45] | closed form r0 0.39 I 0.021 L 0.000 range [0.12, 0.45]
+  A/a  5 kappa 2.00 box        measured r0 8.36 I 0.030 L 0.000 range [0.19, 50.00]
+  A/a 10 kappa 0.25 spl_blind  measured r0 0.08 I 0.208 L 0.097 range [0.05, 0.08] | closed form r0 0.08 I 0.198 L 0.098 range [0.05, 0.08]
+  A/a 10 kappa 0.25 spl_aware  measured r0 0.59 I 0.378 L 0.000 range [0.08, 1.57] | closed form r0 0.69 I 0.373 L 0.000 range [0.08, 1.85]
+  A/a 10 kappa 0.25 spl_nn2    measured r0 0.59 I 0.378 L 0.000 range [0.08, 1.57] | closed form r0 0.69 I 0.373 L 0.000 range [0.08, 1.85]
+  A/a 10 kappa 0.25 box        measured r0 100.00 I 0.447 L 0.000 range [0.10, 100.00]
+  A/a 10 kappa 0.50 spl_blind  measured r0 0.11 I 0.180 L 0.091 range [0.06, 0.11] | closed form r0 0.13 I 0.198 L 0.096 range [0.07, 0.13]
+  A/a 10 kappa 0.50 spl_aware  measured r0 0.59 I 0.287 L 0.000 range [0.10, 1.13] | closed form r0 0.59 I 0.285 L 0.000 range [0.10, 1.33]
+  A/a 10 kappa 0.50 spl_nn2    measured r0 0.59 I 0.287 L 0.000 range [0.10, 1.13] | closed form r0 0.59 I 0.285 L 0.000 range [0.10, 1.33]
+  A/a 10 kappa 0.50 box        measured r0 2.56 I 0.344 L 0.000 range [0.11, 100.00]
+  A/a 10 kappa 1.00 spl_blind  measured r0 0.50 I 0.151 L 0.065 range [0.11, 0.81] | closed form r0 0.50 I 0.145 L 0.068 range [0.11, 0.81]
+  A/a 10 kappa 1.00 spl_aware  measured r0 0.50 I 0.151 L 0.000 range [0.11, 0.81] | closed form r0 0.50 I 0.145 L 0.000 range [0.11, 0.81]
+  A/a 10 kappa 1.00 spl_nn2    measured r0 0.50 I 0.151 L 0.000 range [0.11, 0.81] | closed form r0 0.50 I 0.145 L 0.000 range [0.11, 0.81]
+  A/a 10 kappa 1.00 box        measured r0 0.81 I 0.190 L 0.000 range [0.13, 100.00]
+  A/a 10 kappa 2.00 spl_blind  measured r0 0.36 I 0.021 L 0.009 range [0.11, 0.42] | closed form r0 0.36 I 0.021 L 0.008 range [0.13, 0.42]
+  A/a 10 kappa 2.00 spl_aware  measured r0 0.36 I 0.021 L 0.000 range [0.11, 0.42] | closed form r0 0.36 I 0.021 L 0.000 range [0.13, 0.42]
+  A/a 10 kappa 2.00 spl_nn2    measured r0 0.36 I 0.021 L 0.000 range [0.11, 0.42] | closed form r0 0.36 I 0.021 L 0.000 range [0.13, 0.42]
+  A/a 10 kappa 2.00 box        measured r0 0.59 I 0.033 L 0.000 range [0.22, 100.00]
+  A/a 25 kappa 0.25 spl_blind  measured r0 0.07 I 0.180 L 0.089 range [0.05, 0.07] | closed form r0 0.07 I 0.177 L 0.087 range [0.05, 0.07]
+  A/a 25 kappa 0.25 spl_aware  measured r0 0.69 I 0.379 L 0.000 range [0.09, 1.76] | closed form r0 0.69 I 0.373 L 0.000 range [0.09, 1.76]
+  A/a 25 kappa 0.25 spl_nn2    measured r0 0.69 I 0.379 L 0.000 range [0.09, 1.76] | closed form r0 0.69 I 0.373 L 0.000 range [0.09, 1.76]
+  A/a 25 kappa 0.25 box        measured r0 75.00 I 0.445 L 0.000 range [0.11, 250.00]
+  A/a 25 kappa 0.50 spl_blind  measured r0 0.13 I 0.201 L 0.096 range [0.06, 0.13] | closed form r0 0.13 I 0.193 L 0.093 range [0.07, 0.13]
+  A/a 25 kappa 0.50 spl_aware  measured r0 0.57 I 0.292 L 0.000 range [0.09, 1.21] | closed form r0 0.57 I 0.285 L 0.000 range [0.09, 1.21]
+  A/a 25 kappa 0.50 spl_nn2    measured r0 0.57 I 0.292 L 0.000 range [0.09, 1.21] | closed form r0 0.57 I 0.285 L 0.000 range [0.09, 1.21]
+  A/a 25 kappa 0.50 box        measured r0 62.18 I 0.349 L 0.000 range [0.11, 250.00]
+  A/a 25 kappa 1.00 spl_blind  measured r0 0.47 I 0.142 L 0.070 range [0.11, 0.83] | closed form r0 0.47 I 0.145 L 0.068 range [0.11, 0.83]
+  A/a 25 kappa 1.00 spl_aware  measured r0 0.47 I 0.142 L 0.000 range [0.11, 0.83] | closed form r0 0.47 I 0.145 L 0.000 range [0.11, 0.83]
+  A/a 25 kappa 1.00 spl_nn2    measured r0 0.47 I 0.142 L 0.000 range [0.11, 0.83] | closed form r0 0.47 I 0.145 L 0.000 range [0.11, 0.83]
+  A/a 25 kappa 1.00 box        measured r0 250.00 I 0.186 L 0.000 range [0.15, 250.00]
+  A/a 25 kappa 2.00 spl_blind  measured r0 0.33 I 0.019 L 0.008 range [0.13, 0.39] | closed form r0 0.39 I 0.020 L 0.009 range [0.13, 0.39]
+  A/a 25 kappa 2.00 spl_aware  measured r0 0.33 I 0.019 L 0.000 range [0.13, 0.39] | closed form r0 0.39 I 0.020 L 0.000 range [0.13, 0.39]
+  A/a 25 kappa 2.00 spl_nn2    measured r0 0.33 I 0.019 L 0.000 range [0.13, 0.39] | closed form r0 0.39 I 0.020 L 0.000 range [0.13, 0.39]
+  A/a 25 kappa 2.00 box        measured r0 1.46 I 0.031 L 0.000 range [0.22, 250.00]
+  A/a 50 kappa 0.25 spl_blind  measured r0 0.08 I 0.190 L 0.088 range [0.05, 0.08] | closed form r0 0.08 I 0.184 L 0.090 range [0.05, 0.08]
+  A/a 50 kappa 0.25 spl_aware  measured r0 0.72 I 0.371 L 0.000 range [0.08, 1.64] | closed form r0 0.72 I 0.373 L 0.000 range [0.09, 1.64]
+  A/a 50 kappa 0.25 spl_nn2    measured r0 0.72 I 0.371 L 0.000 range [0.08, 1.64] | closed form r0 0.72 I 0.373 L 0.000 range [0.09, 1.64]
+  A/a 50 kappa 0.25 box        measured r0 15.68 I 0.442 L 0.000 range [0.09, 500.00]
+  A/a 50 kappa 0.50 spl_blind  measured r0 0.11 I 0.178 L 0.091 range [0.06, 0.11] | closed form r0 0.14 I 0.202 L 0.098 range [0.08, 0.14]
+  A/a 50 kappa 0.50 spl_aware  measured r0 0.59 I 0.279 L 0.000 range [0.09, 1.09] | closed form r0 0.59 I 0.285 L 0.000 range [0.09, 1.09]
+  A/a 50 kappa 0.50 spl_nn2    measured r0 0.59 I 0.279 L 0.000 range [0.09, 1.09] | closed form r0 0.59 I 0.285 L 0.000 range [0.09, 1.09]
+  A/a 50 kappa 0.50 box        measured r0 99.49 I 0.349 L 0.000 range [0.11, 500.00]
+  A/a 50 kappa 1.00 spl_blind  measured r0 0.48 I 0.146 L 0.067 range [0.11, 0.72] | closed form r0 0.48 I 0.145 L 0.068 range [0.11, 0.72]
+  A/a 50 kappa 1.00 spl_aware  measured r0 0.48 I 0.146 L 0.000 range [0.11, 0.72] | closed form r0 0.48 I 0.145 L 0.000 range [0.11, 0.72]
+  A/a 50 kappa 1.00 spl_nn2    measured r0 0.48 I 0.146 L 0.000 range [0.11, 0.72] | closed form r0 0.48 I 0.145 L 0.000 range [0.11, 0.72]
+  A/a 50 kappa 1.00 box        measured r0 2.01 I 0.196 L 0.000 range [0.17, 500.00]
+  A/a 50 kappa 2.00 spl_blind  measured r0 0.39 I 0.023 L 0.007 range [0.14, 0.39] | closed form r0 0.39 I 0.020 L 0.008 range [0.14, 0.39]
+  A/a 50 kappa 2.00 spl_aware  measured r0 0.39 I 0.023 L 0.000 range [0.14, 0.39] | closed form r0 0.39 I 0.020 L 0.000 range [0.14, 0.39]
+  A/a 50 kappa 2.00 spl_nn2    measured r0 0.39 I 0.023 L 0.000 range [0.14, 0.39] | closed form r0 0.39 I 0.020 L 0.000 range [0.14, 0.39]
+  A/a 50 kappa 2.00 box        measured r0 2.47 I 0.030 L 0.000 range [0.17, 500.00]
+
+Best onset: largest deep interpolation (depth >= 0.25 of the gap) with L <= 0.1; range = onsets with L <= 0.1 and I at least half the best
+  A/a  3 kappa 0.25 spl_blind  measured r0 30.00 I 0.002 L 0.002 range [7.88, 30.00] | closed form none
+  A/a  3 kappa 0.25 spl_aware  measured r0 0.82 I 0.183 L 0.000 range [0.48, 1.82] | closed form r0 0.82 I 0.187 L 0.000 range [0.42, 1.82]
+  A/a  3 kappa 0.25 spl_nn2    measured r0 0.82 I 0.183 L 0.045 range [0.48, 1.40] | closed form r0 0.82 I 0.187 L 0.044 range [0.42, 1.40]
+  A/a  3 kappa 0.25 box        measured r0 9.00 I 0.213 L 0.001 range [0.48, 30.00]
+  A/a  3 kappa 0.50 spl_blind  measured r0 6.90 I 0.004 L 0.001 range [6.90, 30.00] | closed form none
+  A/a  3 kappa 0.50 spl_aware  measured r0 0.72 I 0.138 L 0.000 range [0.42, 1.40] | closed form r0 0.72 I 0.139 L 0.000 range [0.42, 1.22]
+  A/a  3 kappa 0.50 spl_nn2    measured r0 0.72 I 0.138 L 0.025 range [0.42, 1.40] | closed form r0 0.72 I 0.139 L 0.025 range [0.42, 1.22]
+  A/a  3 kappa 0.50 box        measured r0 1.07 I 0.158 L 0.000 range [0.48, 30.00]
+  A/a  3 kappa 1.00 spl_blind  measured r0 0.63 I 0.071 L 0.073 range [0.42, 0.82] | closed form r0 0.63 I 0.068 L 0.073 range [0.42, 0.82]
+  A/a  3 kappa 1.00 spl_aware  measured r0 0.63 I 0.071 L 0.000 range [0.42, 0.82] | closed form r0 0.63 I 0.068 L 0.000 range [0.42, 0.82]
+  A/a  3 kappa 1.00 spl_nn2    measured r0 0.63 I 0.071 L 0.010 range [0.42, 0.82] | closed form r0 0.63 I 0.068 L 0.009 range [0.42, 0.82]
+  A/a  3 kappa 1.00 box        measured r0 0.72 I 0.083 L 0.000 range [0.42, 30.00]
+  A/a  3 kappa 2.00 spl_blind  measured r0 0.42 I 0.008 L 0.009 range [0.32, 0.42] | closed form r0 0.42 I 0.009 L 0.010 range [0.32, 0.42]
+  A/a  3 kappa 2.00 spl_aware  measured r0 0.42 I 0.008 L 0.000 range [0.32, 0.42] | closed form r0 0.42 I 0.009 L 0.000 range [0.32, 0.42]
+  A/a  3 kappa 2.00 spl_nn2    measured r0 0.42 I 0.008 L 0.000 range [0.32, 0.42] | closed form r0 0.42 I 0.009 L 0.000 range [0.32, 0.42]
+  A/a  3 kappa 2.00 box        measured r0 0.55 I 0.013 L 0.000 range [0.37, 30.00]
+  A/a  5 kappa 0.25 spl_blind  measured r0 11.20 I 0.001 L 0.073 range [11.20, 50.00] | closed form none
+  A/a  5 kappa 0.25 spl_aware  measured r0 0.80 I 0.197 L 0.000 range [0.45, 1.67] | closed form r0 0.80 I 0.187 L 0.000 range [0.45, 1.67]
+  A/a  5 kappa 0.25 spl_nn2    measured r0 0.80 I 0.197 L 0.000 range [0.45, 1.67] | closed form r0 0.80 I 0.187 L 0.000 range [0.45, 1.67]
+  A/a  5 kappa 0.25 box        measured r0 1.44 I 0.214 L 0.000 range [0.45, 50.00]
+  A/a  5 kappa 0.50 spl_blind  measured r0 6.24 I 0.002 L 0.083 range [6.24, 8.36] | closed form none
+  A/a  5 kappa 0.50 spl_aware  measured r0 0.80 I 0.139 L 0.000 range [0.45, 1.25] | closed form r0 0.80 I 0.139 L 0.000 range [0.45, 1.25]
+  A/a  5 kappa 0.50 spl_nn2    measured r0 0.80 I 0.139 L 0.000 range [0.45, 1.25] | closed form r0 0.80 I 0.139 L 0.000 range [0.45, 1.25]
+  A/a  5 kappa 0.50 box        measured r0 4.66 I 0.164 L 0.000 range [0.45, 50.00]
+  A/a  5 kappa 1.00 spl_blind  measured r0 0.60 I 0.064 L 0.069 range [0.39, 0.80] | closed form r0 0.60 I 0.069 L 0.071 range [0.39, 0.80]
+  A/a  5 kappa 1.00 spl_aware  measured r0 0.60 I 0.064 L 0.000 range [0.39, 0.80] | closed form r0 0.60 I 0.069 L 0.000 range [0.39, 0.80]
+  A/a  5 kappa 1.00 spl_nn2    measured r0 0.60 I 0.064 L 0.000 range [0.39, 0.80] | closed form r0 0.60 I 0.069 L 0.000 range [0.39, 0.80]
+  A/a  5 kappa 1.00 box        measured r0 8.36 I 0.089 L 0.000 range [0.45, 50.00]
+  A/a  5 kappa 2.00 spl_blind  measured r0 0.39 I 0.008 L 0.008 range [0.33, 0.45] | closed form r0 0.39 I 0.009 L 0.009 range [0.33, 0.45]
+  A/a  5 kappa 2.00 spl_aware  measured r0 0.39 I 0.008 L 0.000 range [0.33, 0.45] | closed form r0 0.39 I 0.009 L 0.000 range [0.33, 0.45]
+  A/a  5 kappa 2.00 spl_nn2    measured r0 0.39 I 0.008 L 0.000 range [0.33, 0.45] | closed form r0 0.39 I 0.009 L 0.000 range [0.33, 0.45]
+  A/a  5 kappa 2.00 box        measured r0 8.36 I 0.014 L 0.000 range [0.39, 50.00]
+  A/a 10 kappa 0.25 spl_blind  measured r0 30.00 I 0.001 L 0.036 range [30.00, 30.00] | closed form none
+  A/a 10 kappa 0.25 spl_aware  measured r0 0.81 I 0.197 L 0.000 range [0.42, 1.57] | closed form r0 0.81 I 0.187 L 0.000 range [0.42, 1.85]
+  A/a 10 kappa 0.25 spl_nn2    measured r0 0.81 I 0.197 L 0.000 range [0.42, 1.57] | closed form r0 0.81 I 0.187 L 0.000 range [0.42, 1.85]
+  A/a 10 kappa 0.25 box        measured r0 1.33 I 0.213 L 0.000 range [0.50, 100.00]
+  A/a 10 kappa 0.50 spl_blind  measured r0 15.57 I 0.003 L 0.051 range [15.57, 30.00] | closed form none
+  A/a 10 kappa 0.50 spl_aware  measured r0 0.81 I 0.138 L 0.000 range [0.42, 1.33] | closed form r0 0.81 I 0.138 L 0.000 range [0.42, 1.33]
+  A/a 10 kappa 0.50 spl_nn2    measured r0 0.81 I 0.138 L 0.000 range [0.42, 1.33] | closed form r0 0.81 I 0.138 L 0.000 range [0.42, 1.33]
+  A/a 10 kappa 0.50 box        measured r0 8.08 I 0.161 L 0.000 range [0.50, 100.00]
+  A/a 10 kappa 1.00 spl_blind  measured r0 0.59 I 0.071 L 0.067 range [0.42, 0.81] | closed form r0 0.59 I 0.068 L 0.070 range [0.42, 0.81]
+  A/a 10 kappa 1.00 spl_aware  measured r0 0.59 I 0.071 L 0.000 range [0.42, 0.81] | closed form r0 0.59 I 0.068 L 0.000 range [0.42, 0.81]
+  A/a 10 kappa 1.00 spl_nn2    measured r0 0.59 I 0.071 L 0.000 range [0.42, 0.81] | closed form r0 0.59 I 0.068 L 0.000 range [0.42, 0.81]
+  A/a 10 kappa 1.00 box        measured r0 0.81 I 0.084 L 0.000 range [0.42, 100.00]
+  A/a 10 kappa 2.00 spl_blind  measured r0 0.36 I 0.009 L 0.009 range [0.30, 0.42] | closed form r0 0.42 I 0.009 L 0.009 range [0.36, 0.42]
+  A/a 10 kappa 2.00 spl_aware  measured r0 0.36 I 0.009 L 0.000 range [0.30, 0.42] | closed form r0 0.42 I 0.009 L 0.000 range [0.36, 0.42]
+  A/a 10 kappa 2.00 spl_nn2    measured r0 0.36 I 0.009 L 0.000 range [0.30, 0.42] | closed form r0 0.42 I 0.009 L 0.000 range [0.36, 0.42]
+  A/a 10 kappa 2.00 box        measured r0 0.59 I 0.013 L 0.000 range [0.36, 100.00]
+  A/a 25 kappa 0.25 spl_blind  measured r0 250.00 I 0.003 L 0.000 range [250.00, 250.00] | closed form none
+  A/a 25 kappa 0.25 spl_aware  measured r0 0.83 I 0.193 L 0.000 range [0.47, 1.76] | closed form r0 0.83 I 0.187 L 0.000 range [0.47, 1.76]
+  A/a 25 kappa 0.25 spl_nn2    measured r0 0.83 I 0.193 L 0.000 range [0.47, 1.76] | closed form r0 0.83 I 0.187 L 0.000 range [0.47, 1.76]
+  A/a 25 kappa 0.25 box        measured r0 250.00 I 0.217 L 0.000 range [0.47, 250.00]
+  A/a 25 kappa 0.50 spl_blind  measured r0 75.00 I 0.003 L 0.000 range [75.00, 250.00] | closed form none
+  A/a 25 kappa 0.50 spl_aware  measured r0 0.69 I 0.144 L 0.000 range [0.47, 1.21] | closed form r0 0.69 I 0.138 L 0.000 range [0.47, 1.21]
+  A/a 25 kappa 0.50 spl_nn2    measured r0 0.69 I 0.144 L 0.000 range [0.47, 1.21] | closed form r0 0.69 I 0.138 L 0.000 range [0.47, 1.21]
+  A/a 25 kappa 0.50 box        measured r0 75.00 I 0.163 L 0.000 range [0.47, 250.00]
+  A/a 25 kappa 1.00 spl_blind  measured r0 0.57 I 0.067 L 0.072 range [0.39, 0.83] | closed form r0 0.57 I 0.068 L 0.070 range [0.39, 0.83]
+  A/a 25 kappa 1.00 spl_aware  measured r0 0.57 I 0.067 L 0.000 range [0.39, 0.83] | closed form r0 0.57 I 0.068 L 0.000 range [0.39, 0.83]
+  A/a 25 kappa 1.00 spl_nn2    measured r0 0.57 I 0.067 L 0.000 range [0.39, 0.83] | closed form r0 0.57 I 0.068 L 0.000 range [0.39, 0.83]
+  A/a 25 kappa 1.00 box        measured r0 13.87 I 0.082 L 0.000 range [0.47, 250.00]
+  A/a 25 kappa 2.00 spl_blind  measured r0 0.39 I 0.008 L 0.009 range [0.33, 0.47] | closed form r0 0.39 I 0.009 L 0.009 range [0.33, 0.47]
+  A/a 25 kappa 2.00 spl_aware  measured r0 0.39 I 0.008 L 0.000 range [0.33, 0.47] | closed form r0 0.39 I 0.009 L 0.000 range [0.33, 0.47]
+  A/a 25 kappa 2.00 spl_nn2    measured r0 0.39 I 0.008 L 0.000 range [0.33, 0.47] | closed form r0 0.39 I 0.009 L 0.000 range [0.33, 0.47]
+  A/a 25 kappa 2.00 box        measured r0 1.21 I 0.013 L 0.000 range [0.39, 250.00]
+  A/a 50 kappa 0.25 spl_blind  measured r0 500.00 I 0.001 L 0.001 range [150.00, 500.00] | closed form none
+  A/a 50 kappa 0.25 spl_aware  measured r0 0.89 I 0.190 L 0.000 range [0.48, 1.64] | closed form r0 0.89 I 0.187 L 0.000 range [0.48, 1.64]
+  A/a 50 kappa 0.25 spl_nn2    measured r0 0.89 I 0.190 L 0.000 range [0.48, 1.64] | closed form r0 0.89 I 0.187 L 0.000 range [0.48, 1.64]
+  A/a 50 kappa 0.25 box        measured r0 99.49 I 0.215 L 0.000 range [0.48, 500.00]
+  A/a 50 kappa 0.50 spl_blind  measured r0 500.00 I 0.003 L 0.002 range [81.03, 500.00] | closed form none
+  A/a 50 kappa 0.50 spl_aware  measured r0 0.72 I 0.141 L 0.000 range [0.48, 1.09] | closed form r0 0.72 I 0.139 L 0.000 range [0.48, 1.34]
+  A/a 50 kappa 0.50 spl_nn2    measured r0 0.72 I 0.141 L 0.000 range [0.48, 1.09] | closed form r0 0.72 I 0.139 L 0.000 range [0.48, 1.34]
+  A/a 50 kappa 0.50 box        measured r0 150.00 I 0.163 L 0.000 range [0.48, 500.00]
+  A/a 50 kappa 1.00 spl_blind  measured r0 0.59 I 0.066 L 0.069 range [0.39, 0.72] | closed form r0 0.59 I 0.068 L 0.070 range [0.39, 0.72]
+  A/a 50 kappa 1.00 spl_aware  measured r0 0.59 I 0.066 L 0.000 range [0.39, 0.72] | closed form r0 0.59 I 0.068 L 0.000 range [0.39, 0.72]
+  A/a 50 kappa 1.00 spl_nn2    measured r0 0.59 I 0.066 L 0.000 range [0.39, 0.72] | closed form r0 0.59 I 0.068 L 0.000 range [0.39, 0.72]
+  A/a 50 kappa 1.00 box        measured r0 122.16 I 0.088 L 0.000 range [0.48, 500.00]
+  A/a 50 kappa 2.00 spl_blind  measured r0 0.39 I 0.010 L 0.007 range [0.39, 0.39] | closed form r0 0.39 I 0.009 L 0.008 range [0.32, 0.39]
+  A/a 50 kappa 2.00 spl_aware  measured r0 0.39 I 0.010 L 0.000 range [0.39, 0.39] | closed form r0 0.39 I 0.009 L 0.000 range [0.32, 0.39]
+  A/a 50 kappa 2.00 spl_nn2    measured r0 0.39 I 0.010 L 0.000 range [0.39, 0.39] | closed form r0 0.39 I 0.009 L 0.000 range [0.32, 0.39]
+  A/a 50 kappa 2.00 box        measured r0 29.03 I 0.015 L 0.000 range [0.39, 500.00]
+
+A5: coarse damage at onset r0 = 0.5 a, A/a = 50 (L against the exact completion, tolerance 0.05); formula (1 - Phi(kappa + tol / r0)) / 2
+  kappa 0.25: formula 0.182 | spl_blind L 0.181 Lrel 0.000 I 0.364 (r0 0.48) | spl_aware L 0.000 Lrel 0.000 I 0.364 (r0 0.48) | spl_nn2 L 0.000 Lrel 0.000 I 0.364 (r0 0.48) | box L 0.000 Lrel 0.000 I 0.381 (r0 0.48)
+  kappa 0.50: formula 0.137 | spl_blind L 0.139 Lrel 0.000 I 0.273 (r0 0.48) | spl_aware L 0.000 Lrel 0.000 I 0.273 (r0 0.48) | spl_nn2 L 0.000 Lrel 0.000 I 0.273 (r0 0.48) | box L 0.000 Lrel 0.000 I 0.290 (r0 0.48)
+  kappa 1.00: formula 0.068 | spl_blind L 0.067 Lrel 0.000 I 0.146 (r0 0.48) | spl_aware L 0.000 Lrel 0.000 I 0.146 (r0 0.48) | spl_nn2 L 0.000 Lrel 0.000 I 0.146 (r0 0.48) | box L 0.000 Lrel 0.000 I 0.163 (r0 0.48)
+  kappa 2.00: formula 0.009 | spl_blind L 0.008 Lrel 0.000 I 0.009 (r0 0.48) | spl_aware L 0.000 Lrel 0.000 I 0.009 (r0 0.48) | spl_nn2 L 0.000 Lrel 0.000 I 0.009 (r0 0.48) | box L 0.000 Lrel 0.000 I 0.029 (r0 0.48)
+
+A3 baselines at A/a = 50: no smoothing, and smoothing throughout (onset 10 A)
+  exact: max I over onsets 0.0000, max L (against exact completion) 0.0000
+  throughout, kappa 0.25 spl_blind : I 0.002 M 0.997 L 0.001 | best single onset I 0.371
+  throughout, kappa 0.25 spl_aware : I 0.002 M 0.998 L 0.000 | best single onset I 0.371
+  throughout, kappa 0.25 spl_nn2   : I 0.002 M 0.998 L 0.000 | best single onset I 0.371
+  throughout, kappa 0.25 box       : I 0.432 M 0.568 L 0.000 | best single onset I 0.442
+  throughout, kappa 0.50 spl_blind : I 0.005 M 0.993 L 0.002 | best single onset I 0.279
+  throughout, kappa 0.50 spl_aware : I 0.005 M 0.995 L 0.000 | best single onset I 0.279
+  throughout, kappa 0.50 spl_nn2   : I 0.005 M 0.995 L 0.000 | best single onset I 0.279
+  throughout, kappa 0.50 box       : I 0.343 M 0.657 L 0.000 | best single onset I 0.349
+  throughout, kappa 1.00 spl_blind : I 0.005 M 0.994 L 0.001 | best single onset I 0.146
+  throughout, kappa 1.00 spl_aware : I 0.005 M 0.995 L 0.000 | best single onset I 0.146
+  throughout, kappa 1.00 spl_nn2   : I 0.005 M 0.995 L 0.000 | best single onset I 0.146
+  throughout, kappa 1.00 box       : I 0.179 M 0.821 L 0.000 | best single onset I 0.196
+  throughout, kappa 2.00 spl_blind : I 0.001 M 0.999 L 0.000 | best single onset I 0.023
+  throughout, kappa 2.00 spl_aware : I 0.001 M 0.999 L 0.000 | best single onset I 0.023
+  throughout, kappa 2.00 spl_nn2   : I 0.001 M 0.999 L 0.000 | best single onset I 0.023
+  throughout, kappa 2.00 box       : I 0.025 M 0.975 L 0.000 | best single onset I 0.030
+
+A2 depth of interpolants at A/a = 50 (share of all samples): I = depth > 0.025, then depth >= 0.1, >= 0.25; median depth of interpolants
+  spl_aware  kappa 0.25 r0 0.125: I 0.263 ge0.1 0.036 ge0.25 0.000 median 0.056 | closed form I 0.262 ge0.1 0.036 ge0.25 0.000 median 0.056
+  spl_aware  kappa 0.25 r0 0.250: I 0.331 ge0.1 0.160 ge0.25 0.016 median 0.097 | closed form I 0.331 ge0.1 0.159 ge0.25 0.017 median 0.096
+  spl_aware  kappa 0.25 r0 0.500: I 0.367 ge0.1 0.274 ge0.25 0.128 median 0.187 | closed form I 0.368 ge0.1 0.274 ge0.25 0.128 median 0.185
+  spl_aware  kappa 0.25 r0 1.000: I 0.343 ge0.1 0.289 ge0.25 0.183 median 0.267 | closed form I 0.343 ge0.1 0.290 ge0.25 0.182 median 0.264
+  spl_aware  kappa 0.25 r0 2.000: I 0.166 ge0.1 0.140 ge0.25 0.087 median 0.261 | closed form I 0.166 ge0.1 0.140 ge0.25 0.088 median 0.264
+  box        kappa 0.25 r0 0.125: I 0.263 ge0.1 0.036 ge0.25 0.000 median 0.056
+  box        kappa 0.25 r0 0.250: I 0.333 ge0.1 0.160 ge0.25 0.016 median 0.097
+  box        kappa 0.25 r0 0.500: I 0.387 ge0.1 0.278 ge0.25 0.128 median 0.176
+  box        kappa 0.25 r0 1.000: I 0.434 ge0.1 0.343 ge0.25 0.206 median 0.236
+  box        kappa 0.25 r0 2.000: I 0.442 ge0.1 0.349 ge0.25 0.209 median 0.237
+  spl_aware  kappa 0.50 r0 0.125: I 0.192 ge0.1 0.023 ge0.25 0.000 median 0.053 | closed form I 0.191 ge0.1 0.023 ge0.25 0.000 median 0.054
+  spl_aware  kappa 0.50 r0 0.250: I 0.250 ge0.1 0.114 ge0.25 0.012 median 0.093 | closed form I 0.250 ge0.1 0.115 ge0.25 0.012 median 0.093
+  spl_aware  kappa 0.50 r0 0.500: I 0.282 ge0.1 0.211 ge0.25 0.102 median 0.190 | closed form I 0.283 ge0.1 0.211 ge0.25 0.103 median 0.189
+  spl_aware  kappa 0.50 r0 1.000: I 0.230 ge0.1 0.195 ge0.25 0.121 median 0.264 | closed form I 0.230 ge0.1 0.193 ge0.25 0.121 median 0.263
+  spl_aware  kappa 0.50 r0 2.000: I 0.005 ge0.1 0.004 ge0.25 0.002 median 0.252 | closed form I nan ge0.1 nan ge0.25 nan median nan
+  box        kappa 0.50 r0 0.125: I 0.192 ge0.1 0.023 ge0.25 0.000 median 0.053
+  box        kappa 0.50 r0 0.250: I 0.252 ge0.1 0.114 ge0.25 0.012 median 0.092
+  box        kappa 0.50 r0 0.500: I 0.302 ge0.1 0.215 ge0.25 0.102 median 0.178
+  box        kappa 0.50 r0 1.000: I 0.341 ge0.1 0.267 ge0.25 0.158 median 0.232
+  box        kappa 0.50 r0 2.000: I 0.344 ge0.1 0.269 ge0.25 0.158 median 0.229
+  spl_aware  kappa 1.00 r0 0.125: I 0.088 ge0.1 0.008 ge0.25 0.000 median 0.051 | closed form I 0.088 ge0.1 0.008 ge0.25 0.000 median 0.050
+  spl_aware  kappa 1.00 r0 0.250: I 0.125 ge0.1 0.055 ge0.25 0.007 median 0.089 | closed form I 0.125 ge0.1 0.055 ge0.25 0.006 median 0.089
+  spl_aware  kappa 1.00 r0 0.500: I 0.146 ge0.1 0.111 ge0.25 0.059 median 0.205 | closed form I 0.145 ge0.1 0.113 ge0.25 0.061 median 0.211
+  spl_aware  kappa 1.00 r0 1.000: I 0.005 ge0.1 0.004 ge0.25 0.003 median 0.297 | closed form I nan ge0.1 nan ge0.25 nan median nan
+  spl_aware  kappa 1.00 r0 2.000: I 0.002 ge0.1 0.002 ge0.25 0.001 median 0.272 | closed form I nan ge0.1 nan ge0.25 nan median nan
+  box        kappa 1.00 r0 0.125: I 0.088 ge0.1 0.008 ge0.25 0.000 median 0.051
+  box        kappa 1.00 r0 0.250: I 0.126 ge0.1 0.055 ge0.25 0.007 median 0.088
+  box        kappa 1.00 r0 0.500: I 0.167 ge0.1 0.118 ge0.25 0.060 median 0.180
+  box        kappa 1.00 r0 1.000: I 0.184 ge0.1 0.140 ge0.25 0.080 median 0.216
+  box        kappa 1.00 r0 2.000: I 0.183 ge0.1 0.139 ge0.25 0.078 median 0.213
+  spl_aware  kappa 2.00 r0 0.125: I 0.011 ge0.1 0.001 ge0.25 0.000 median 0.049 | closed form I 0.011 ge0.1 0.001 ge0.25 0.000 median 0.046
+  spl_aware  kappa 2.00 r0 0.250: I 0.018 ge0.1 0.008 ge0.25 0.001 median 0.095 | closed form I 0.018 ge0.1 0.008 ge0.25 0.001 median 0.093
+  spl_aware  kappa 2.00 r0 0.500: I 0.003 ge0.1 0.002 ge0.25 0.001 median 0.246 | closed form I nan ge0.1 nan ge0.25 nan median nan
+  spl_aware  kappa 2.00 r0 1.000: I 0.002 ge0.1 0.002 ge0.25 0.001 median 0.259 | closed form I nan ge0.1 nan ge0.25 nan median nan
+  spl_aware  kappa 2.00 r0 2.000: I 0.000 ge0.1 0.000 ge0.25 0.000 median nan | closed form I nan ge0.1 nan ge0.25 nan median nan
+  box        kappa 2.00 r0 0.125: I 0.011 ge0.1 0.001 ge0.25 0.000 median 0.049
+  box        kappa 2.00 r0 0.250: I 0.018 ge0.1 0.008 ge0.25 0.001 median 0.093
+  box        kappa 2.00 r0 0.500: I 0.028 ge0.1 0.021 ge0.25 0.012 median 0.203
+  box        kappa 2.00 r0 1.000: I 0.028 ge0.1 0.021 ge0.25 0.012 median 0.202
+  box        kappa 2.00 r0 2.000: I 0.029 ge0.1 0.021 ge0.25 0.012 median 0.204
+
+total 4290s
+DONE

@@ -1,0 +1,15 @@
+gen100wd3 draw 0: r0 0.0032 w_f, copies 0.48
+gen100wd3 draw 1: r0 0.0032 w_f, copies 0.49
+gen100wd3 draw 2: r0 0.0032 w_f, copies 0.48
+gen100wd3 draw 3: r0 0.0032 w_f, copies 0.50
+gen100wd3 r0 0.0032 w_f: copies 0.49 | all-or-none 0.93 vs independent 0.13 | CV 0.023 bound 0.029 (CV <= bound 0.73) | between-image share 0.987, corr 0.99 | rule 0.44 (agree 0.94), kappa 0.964 rule 0.49 (agree 0.97)
+gen100c32 draw 0: r0 0.0030 w_f, copies 0.51
+gen100c32 draw 1: r0 0.0030 w_f, copies 0.52
+gen100c32 draw 2: r0 0.0030 w_f, copies 0.51
+gen100c32 draw 3: r0 0.0030 w_f, copies 0.52
+gen100c32 r0 0.0030 w_f: copies 0.51 | all-or-none 0.94 vs independent 0.13 | CV 0.022 bound 0.030 (CV <= bound 0.78) | between-image share 0.988, corr 0.99 | rule 0.63 (agree 0.88), kappa 1.073 rule 0.52 (agree 0.95)
+gen100c48 draw 0: r0 0.0029 w_f, copies 0.51
+gen100c48 draw 1: r0 0.0029 w_f, copies 0.48
+gen100c48 draw 2: r0 0.0029 w_f, copies 0.49
+gen100c48 draw 3: r0 0.0029 w_f, copies 0.50
+gen100c48 r0 0.0029 w_f: copies 0.49 | all-or-none 0.90 vs independent 0.13 | CV 0.022 bound 0.033 (CV <= bound 0.86) | between-image share 0.988, corr 0.99 | rule 0.83 (agree 0.67), kappa 1.194 rule 0.54 (agree 0.88)
