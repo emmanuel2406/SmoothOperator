@@ -40,7 +40,8 @@ have come out otherwise say *when* a sample's nearest examples share its mode. T
 
 - **The usable onsets are set by the list, not by the sizes of the features.** Whole-example blending starts to
   fill in at $0.40$ to $0.45$ times the half-distance to the nearest example in the same mode, and stays safe up
-  to $0.27$ to $0.43$ times the half-distance to the nearest in another mode. So the one-feature rule (smooth
+  to $0.27$ to $0.43$ times the half-distance to the nearest in another mode (five of the six built lists; on
+  the sixth the grid of onsets ends first, at $0.46$). So the one-feature rule (smooth
   above the fine scale and below the coarse one) holds with those two distances as the scales, and both change
   with the list. *Measured on the lists built with several examples per mode.* (Section 2)
 - **A small spread in feature sizes is enough, and a list covers only so many features.** With sizes 10% apart
@@ -56,8 +57,11 @@ The six findings, in the order of the sections:
 1. **What decides whether blending whole examples is valid is whether a sample's nearest training examples are in
    its own coarse mode, not the size of the list.** Same data, same list size, same smoother: a list built with
    62 examples per mode fills in $0.20$ of features with nothing in a gap; a random list, in which almost every
-   example is alone in its mode, fills in $0.004$ and puts $0.38$ of samples in a gap. *Measured, and proved for
-   smoothers that average a few training examples; the proof is not yet checked by the theory report's author.*
+   example is alone in its mode, fills in $0.004$ and puts $0.38$ of samples in a gap. *Measured. The mechanism is
+   proved in terms of weights, for smoothers whose output is a weighted average of training examples: with no
+   weight on same-mode examples, a fine value cannot move unless some group moves further, provided the heaviest
+   other-mode example carries more than $a/A$ of the other-mode weight. That proviso is measured, for
+   nearest-pair blending on two lists. The proof is not yet checked by the theory report's author.*
    (Section 2)
 2. **Whether they are depends on the data, and the synthetic test data are the worst case.** Many independent
    features of exactly equal size leave almost every example of a random list alone in its mode. A spread of
@@ -144,7 +148,9 @@ Two kinds of smoother are compared.
 
 - A *whole-example* smoother uses only distances to whole training examples. The one run most is nearest-pair
   blending: it blends the two training examples nearest the current point, at one strength ($\kappa = 0.5$ in
-  Chen's smoothed score; every nearest-pair figure in this report is at that value).
+  Chen's smoothed score; every nearest-pair figure in this report is at that value). Its output is a weighted
+  average of training examples, which is what Section 2's proof is about; a whole-example smoother need not be
+  one.
 - A *per-feature* smoother is given the directions of the features and smooths along each on its own.
 
 A sample is a *copy* (a training example), has a *valid in-between value* (some feature between its two fine
@@ -178,6 +184,8 @@ independent features has $2^k$ modes, and a list of $N$ examples holds at most $
 | 8 | 256 | 16 | 1.000 |
 | 16 | 65,536 | 0.06 | 0.057 |
 | 64 | $1.8 \times 10^{19}$ | $2 \times 10^{-16}$ | 0.000 |
+
+The $k = 16$ row is the $A = 10$ list; the $A = 3$ list gives $0.060$.
 
 ## 2. What blending whole examples needs
 
@@ -224,11 +232,17 @@ share their mode with another example:
 For a start alone in its mode the smoother copies or blends into a gap, from the smallest onsets on.
 
 **Why** (`PROOF_whole_example.md`; **not yet checked by the theory report's author**). The smoother's output is
-a weighted average of training examples, and the sampler's steps keep it one. A feature therefore moves by
-exactly the weight on the examples that differ from the start in that feature. So a fine value can move and
-leave every group alone only if the weight sits on examples of the same mode. Where there are none, and if the
-weight is not spread thinly over many examples, any move of a fine value comes with a larger move of some group.
-With weights tracked through the sampler this held in every sample that moved. Section 6 applies the same
+a weighted average of training examples, and the sampler's steps keep the sample one, up to the leftover noise
+(about $0.01$ per coordinate at the end of the run) and a pull of at most $0.07$ of the move back towards the
+start. Each level of a feature, its group and its fine value, therefore moves by the share of its gap equal to
+the weight, averaged over the run, on the examples that differ from the start in that level. So a fine value can
+move and leave every group alone only if the weight sits on examples of the same mode. Where there are none, any
+move of a fine value comes with a larger move of some group, provided the heaviest other-mode example carries
+more than $a/A$ of the weight on other modes. Ten or more equally weighted other-mode examples at $A = 10$, or
+three or more at $A = 3$, each differing from the start in one group, fail that proviso. The proviso is
+measured, not proved: with weights tracked through the sampler on two random lists ($k = 16$, $N = 4000$,
+$A = 10$ and $A = 3$), it held in every sample that moved from a start alone in its mode. The smallest share
+was $0.50$ and $0.42$, against $a/A = 0.10$ and $0.33$. Section 6 applies the same
 arithmetic to a smoother that averages the list's score along one direction.
 
 **What qualifies it.**
@@ -241,9 +255,11 @@ arithmetic to a smoother that averages the list's score along one direction.
 - **The width that counts is that of the level to keep.** The built lists keep all 16 features in the level to
   fill and cut the level to keep to 4, 64 or 1000 modes. Many features in the level to fill do no harm.
 - **Timing follows the list.** Whole-example blending starts to fill in at $0.40$ to $0.45$ times $h_s$ and stays
-  safe up to $0.27$ to $0.43$ times $h_c$.
+  safe up to $0.27$ to $0.43$ times $h_c$. That leaves out the list with $A = 3$ and 1000 per mode, which is
+  still safe where the grid ends, at $0.46$ times $h_c$.
 - **Thin and empty modes.** A start alone in its mode copies at low onset and lands in a gap more as the
-  onset rises. No sample ends in a mode with no training example, on any of the 30 lists.
+  onset rises. Under nearest-pair blending no sample ends in a mode with no training example, on any of the 30
+  lists.
 - **The outcome can be predicted at the onset.** Take the pair nearest the noised start and hold it fixed
   (Theorem 11.1 of `theory/final_theory_report.pdf` gives the blend for a fixed pair). With nothing fitted, on
   the list of Section 5 ($k = 16$, $N = 4000$, $A = 10$) this follows the measured invalid share within $0.01$
@@ -257,9 +273,10 @@ examples a mode holds, and how near the nearest neighbour is. The split inside o
 fixed and compares starts with and without a same-mode example, which separates the two. In that split, "nothing
 validly in between for a start alone in its mode" is by construction of the count; the measured part is the gap
 rows. The scoring leaves a small exception: a coordinate's position mixes its group and its fine value, so up to
-$0.05$ of samples from starts alone in their mode are scored as in between. The proof covers smoothers that
-average training examples with their weight on a few. It does not cover a trained network or an average spread
-thinly over many examples.
+$0.06$ of samples from starts alone in their mode are scored as in between. The proof covers smoothers whose
+output is a weighted average of training examples, and its conclusion needs the proviso above. It does not cover
+a trained network, the fixed-distance average as coded (one call of it is not such an average), or weight spread
+over many other-mode examples that each differ from the start in few groups.
 
 ## 3. When nearby examples share the mode
 
@@ -289,8 +306,9 @@ from the top.
 
 ![When nearby examples share the mode](out/figR4_sizes.png)
 
-*Fig 2. Left: the count above, one curve per size ratio. To see: flat at $0.15$ for equal sizes; at a ratio of
-$1.1$ zero for the largest features and rising to $0.47$ for the smallest; a step from $1.41$. Right: one point
+*Fig 2. Left: the count above, one curve for each of four size ratios (1, 1.1, 1.2 and 2). To see: flat at
+$0.15$ for equal sizes; at a ratio of $1.1$ zero for the largest features and rising to $0.47$ for the smallest;
+at a ratio of 2 a step, zero for the nine largest features and $0.5$ from the sixteenth on. Right: one point
 per training list, nearest-pair blending. Plotted: the best share of features validly in between against the
 share of examples that share their mode with another. To see: rising with that share.*
 
@@ -417,7 +435,7 @@ Two classes at a time, with 100, 1000 and 3000 images per class.
 |---|---|---|---|---|
 | First | Trouser/Bag, Sneaker/Ankle boot, Pullover/Coat | Four, written before the run | **Three failed.** A half blend with the nearest other-class image was to be invalid at least half the time: $0.05$, $0.17$, $0.42$. The predictor was to beat two baselines: it did not. Far-apart classes with a long list were to keep the other-class weight under $0.05$: $0.167$. One held: at equal other-class weight the invalid share does not depend on list size | The claim was that blending is valid wherever a group is well populated. Pullover/Coat with 3000 per class is well populated and $0.4$ of its outputs are invalid. Reworded: valid only for far-apart classes; more examples change nothing |
 | Second | Sandal/Dress, T-shirt/Dress, T-shirt/Shirt | Five, restating the first run's post hoc readings | **All five held as written.** An audit afterwards leaves one as a real test: the other-class weight read at the onset predicts the invalid share, with a median error of $0.022$ against $0.045$ and $0.051$ for two fitted baselines. Two could hardly fail. One passed largely on cells where no output leaves its class, and all its misses are T-shirt/Shirt. One ("more examples do not make blending safer") held as written, but every list was run at the same onsets, so it does not show what it was read to show | Reworded: more examples make a given amount of blending safer. Post hoc at the time |
-| Third | Bag/Ankle boot, Trouser/Dress, Sandal/Sneaker, Coat/Shirt | Four, in weights, committed in git before the launch | **All four held on the point estimates.** At blending $0.20$, the other-class weight at 1000 per class is $0.20$, $0.25$, $0.57$ and $0.61$ times that at 100 per class, against a pass mark of $0.7$. For the two close pairs the 95% intervals are $0.45$ to $0.71$ and $0.52$ to $0.70$, so the first crosses the mark and the second ends just under it. At an onset set from each list's own spacing, list size makes no difference (within $0.04$) | Supports the second rewording: clearly for far-apart pairs, marginally for close ones |
+| Third | Bag/Ankle boot, Trouser/Dress, Sandal/Sneaker, Coat/Shirt | Four, three in weights and one in judged shares, committed in git before the launch | **All four held on the point estimates.** At blending $0.20$, the other-class weight at 1000 per class is $0.20$, $0.25$, $0.57$ and $0.61$ times that at 100 per class, against a pass mark of $0.7$. For the two close pairs the 95% intervals are $0.45$ to $0.71$ and $0.52$ to $0.70$, so the first crosses the mark and the second ends just under it. At an onset set from each list's own spacing, list size makes no difference (within $0.04$) | Supports the second rewording: clearly for far-apart pairs, marginally for close ones |
 
 ![Third image run](out/figR7_images_sizes.png)
 
@@ -623,11 +641,12 @@ Equal sizes are again the hard case: timing cannot order the features and the co
 
 **The toy.** Two crossed two-way features: the corners of a rectangle with half-sides $A = 10$ and $a = 1$. The
 list is 400 draws from the corners and the onset is $0.6A$. The average is a box, an even average over a
-window, as in the first test-data runs. Rows have 2000 samples, and 1000 in the three sweeps (radii, switch-back points, turned
-directions). "In between" is within $0.5A$ of the large feature's midpoint, and "sharp" is within $0.05a$ of a
+window, as in the first test-data runs. Rows have 2000 samples, and 1000 in the four sweeps (radii, switch-back points, other onsets, turned
+directions) and in the twelve-list row. "In between" is within $0.5A$ of the large feature's midpoint, and "sharp" is within $0.05a$ of a
 small value, counted among the in-between samples. Predictions were written before each run, with these exceptions
 (Section 9): the factored smoother's rows on lists that hold every corner, including its direction sweep and the
-twelve-list row, had none; and in the 24-feature count the component along the own feature was added after the
+twelve-list row, had none; the sweep over other onsets and the covariance's direction error against list size
+have none in the script's header; and in the 24-feature count the component along the own feature was added after the
 prediction for equal sizes failed. The full tables are in `out/rectangle_toy.txt`.
 
 | Step of the argument | In the toy |
@@ -794,7 +813,7 @@ and output.
 | Third image run (4.1) | All four hold on the point estimates; one interval crosses the pass mark and one ends just under it | By a git commit (`a145aca`, 22:07:50) made before the first result (22:09:10). The commit was pushed only on 2026-12-10, after the results, so its time is the author's machine's |
 | Ten-class image run (4.2) | All five hold; one interval reaches its pass mark, and one result depends on its cut-off | By a git commit (`e52c8ef`, 23:09:49) made before the first result (23:14). Pushed only on 2026-12-10, after the results. Pass marks came from the class-pair runs |
 | Judge check (4.3) | The planned test is undecided: no stronger judge. A second reading, by criteria fixed in advance, says blending makes few of the cases in three pairs | By a git commit (`4393b70`, 23:26:26) made before the new judges were trained (results 23:44). One outcome was foreseeable from a self-test |
-| Rectangle toy (Section 6) | Schedules: all five hold on the success share, and a sixth for the control (every column within $0.005$). Missing-corner list: all three hold. Many-feature count: three of four hold; the one for equal sizes **fails** (leak predicted above 1, measured $0.43$). Not predicted: the covariance row $0.009$ under the handed one, from its half-size estimate; samples stopping short of a copy at the lowest switch-back point. Run after two reviews, with no prediction: the factored smoother's rows on lists that hold every corner, its direction sweep and the twelve-list row. The count's own-component column was added after the equal-sizes prediction failed | Written in the script's header before each run. Not committed beforehand, so not confirmable from git |
+| Rectangle toy (Section 6) | Schedules: all five hold on the success share, and a sixth for the control (every column within $0.005$). Missing-corner list: all three hold. Many-feature count: three of four hold; the one for equal sizes **fails** (leak predicted above 1, measured $0.43$). The covariance row was predicted to equal the handed one within sampling noise; it is $0.009$ lower, a systematic gap from its half-size estimate and about one standard error of a share on 2000 samples, so that one holds only narrowly. Not predicted: samples stopping short of a copy at the lowest switch-back point. No prediction in the script's header: the sweep over other onsets and the covariance's direction error against list size. Run after two reviews, with no prediction: the factored smoother's rows on lists that hold every corner, its direction sweep and the twelve-list row. The count's own-component column was added after the equal-sizes prediction failed | Written in the script's header before each run. Not committed beforehand, so not confirmable from git |
 | Checks made afterwards: the starting-noise count (Section 4), the sampler on lists with graded sizes and the count at ratios 1.02 and 1.05 (Section 3) | Post hoc: made after every run was in. No predictions | Not applicable |
 
 ## Sources
