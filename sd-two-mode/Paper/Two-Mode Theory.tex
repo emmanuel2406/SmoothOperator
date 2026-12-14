@@ -1,0 +1,773 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\lstset{language=Python, basicstyle=\ttfamily\footnotesize, breaklines=true,
+        columns=fullflexible, keepspaces=true, frame=single,
+        commentstyle=\color{gray}, showstringspaces=false}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\abar}{\bar\alpha}
+\newcommand{\sbar}{\bar\sigma}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\MA}{\mathcal{M}_A}
+\DeclareMathOperator*{\softmax}{softmax}
+
+\title{Replicating a $K$-Mode Diffusion Model with Stable Diffusion:\\
+Theory and Implementation Plan}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe how to sample a pretrained text-conditional latent diffusion model
+(Stable Diffusion) so that the \emph{entire denoising process}, not only the
+distribution of final outputs, is equivalent to that of an ideal diffusion model
+trained unconditionally on data containing only $K$ chosen modes (e.g.\ \emph{cat}
+and \emph{dog}). The construction replaces the target model's noise predictor with
+a posterior-weighted mixture of Stable Diffusion's conditional predictors. No mode
+label is ever sampled: mode uncertainty is carried by the posterior
+$p(\text{mode}\mid z_t)$ and resolved only through the evolving latent, exactly as
+in the target model. We state the assumptions under which the equivalence is
+exact, prove the key results, give a stability bound that quantifies the
+deviation when the assumptions hold only approximately, and specify an
+implementation and validation plan with inference on Modal.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Objective and overview}
+
+\paragraph{Goal.} Given Stable Diffusion (SD) and a set of $K$ modes present in
+its training data, construct a sampler whose denoising dynamics are those of a
+diffusion model $\MA$ that was trained \emph{unconditionally} on a dataset
+containing only those modes. The motivating case is $K=2$ (cat, dog); the
+construction applies to any $K$ and any modes expressible through SD's text
+conditioning.
+
+\paragraph{Key requirement.} The sampler must not commit to a mode before
+denoising begins. Mode uncertainty must exist during denoising and be resolved
+by the dynamics, as in a genuinely unconditional model. Matching the
+distribution of final samples alone is insufficient.
+
+\paragraph{Construction in one line.} At every step, replace the target model's
+noise prediction by
+\[
+\hat\epsilon_A(z_t,t)=\sum_{j}\hat\gamma_j(z_t,t)\,\epsilon_\theta(z_t,t,c_j),
+\]
+where $c_j$ are text conditions describing the modes and $\hat\gamma_j(z_t,t)$
+is the posterior probability of mode $j$ given the current noisy latent.
+Theorem~\ref{thm:decomp} shows that with exact ingredients this equals the
+target model's ideal predictor pointwise.
+
+%======================================================================
+\section{Setup and notation}
+
+\paragraph{Latent diffusion~\cite{ldm,ddpm}.} Let $\mathcal{E},\mathcal{D}$ be SD's VAE encoder
+and decoder; all diffusion quantities live in latent space, $z_0=\mathcal{E}(x)$
+(including SD's latent scaling factor). The forward process is
+\[
+q(z_t\mid z_0)=\N\big(\sqrt{\abar_t}\,z_0,\ \sbar_t^2 I\big),\qquad
+\sbar_t:=\sqrt{1-\abar_t},\quad t=1,\dots,T\ (T=1000),
+\]
+with SD's \texttt{scaled\_linear} schedule. Per-step quantities between
+consecutive sampler timesteps $t>s$ are $\alpha:=\abar_t/\abar_s$,
+$\beta:=1-\alpha$, and the DDPM posterior variance
+$v:=\beta(1-\abar_s)/(1-\abar_t)$. SD's network is a noise predictor
+$\epsilon_\theta(z,t,c)$ with text condition $c$ (CLIP embedding).
+
+\paragraph{Modes as caption distributions.} SD is conditioned on captions, not
+class labels. Mode $k\in\{1,\dots,K\}$ is therefore specified by a distribution
+$\rho_k$ over captions, and its image distribution is
+\[
+p_k(z_0)=\sum_c \rho_k(c)\,p(z_0\mid c).
+\]
+In practice $\rho_k$ is represented by finitely many captions. We flatten
+everything into \emph{components} $j=1,\dots,J$, each with caption $c_j$, mode
+membership $\kappa(j)\in\{1,\dots,K\}$, and prior weight
+\[
+\lambda_j=\pi_{\kappa(j)}\,\rho_{\kappa(j)}(c_j),\qquad \textstyle\sum_j\lambda_j=1,
+\]
+where $\pi_k$ is the proportion of mode $k$ in the hypothetical target dataset.
+For one canonical prompt per mode, $J=K$ and $\lambda_j=\pi_j$.
+
+\paragraph{Target distribution and target model.}
+\[
+p_A(z_0)=\sum_{k}\pi_k\,p_k(z_0)=\sum_j\lambda_j\,p(z_0\mid c_j).
+\]
+$\MA$ denotes the \emph{ideal} latent diffusion model trained unconditionally on
+$p_A$ with SD's VAE, schedule and $\epsilon$-parameterization. Its noise
+predictor is the minimizer of the denoising loss,
+\[
+\epsilon_A^\star(z,t)=\E_A[\epsilon\mid z_t=z]=-\sbar_t\,\nabla_z\log p_{A,t}(z),
+\]
+where $p_{A,t}$ is the forward-noised marginal at time $t$.
+
+\paragraph{Joint model and posteriors.} Introduce the (unobserved) component
+index $j$ and write the joint law of the target data and its forward process as
+\[
+p_A(j,z_{0:T})=\lambda_j\,p(z_0\mid c_j)\prod_{t=1}^T q(z_t\mid z_{t-1}).
+\]
+Define the noised component densities $p_t(z\mid c_j)$, the component posterior,
+and the mode posterior:
+\[
+\gamma_j(z,t)=\frac{\lambda_j\,p_t(z\mid c_j)}{p_{A,t}(z)},\qquad
+w_k(z,t)=\sum_{j:\kappa(j)=k}\gamma_j(z,t).
+\]
+The vector $w(z_t,t)$ is the formal object meaning ``mode uncertainty during
+denoising.''
+
+%======================================================================
+\section{What ``equivalent'' means}
+
+A \emph{sampler} $\mathsf S$ is a rule mapping a noise-prediction function, an
+initial draw $z_{\tau_N}\sim\N(0,I)$, and per-step noises $\xi_{1:N}$ to a
+trajectory $z_{\tau_N},\dots,z_{\tau_0}$ (DDPM ancestral, DDIM, DPM-Solver,
+discretized reverse SDE or probability-flow ODE). Let $\widehat{\mathsf S}$ be our
+procedure and $\mathsf S^\star$ the same sampler driven by $\epsilon_A^\star$.
+
+\begin{definition}[Levels of equivalence]\label{def:equiv}
+\begin{enumerate}[label=(E\arabic*)]
+\item \textbf{Output.} The law of $\hat z_0$ equals the law of $z_0$ under
+$\mathsf S^\star$.
+\item \textbf{Path.} The law of the whole trajectory under $\widehat{\mathsf S}$
+equals that under $\mathsf S^\star$.
+\item \textbf{Mechanism.} No mode variable is sampled; the state of
+$\widehat{\mathsf S}$ at each step is $z_t$ (auxiliary quantities are
+deterministic functions of the trajectory that coincide with functions of $z_t$),
+and its noise prediction equals $\epsilon_A^\star(z_t,t)$ for every $(z_t,t)$.
+\item \textbf{Pathwise.} Given the same $(z_{\tau_N},\xi_{1:N})$, the
+trajectories of $\widehat{\mathsf S}$ and $\mathsf S^\star$ are identical.
+\end{enumerate}
+\end{definition}
+
+For a fixed sampler, (E3)$\Rightarrow$(E4)$\Rightarrow$(E2)$\Rightarrow$(E1).
+\textbf{The requirement of this project is (E3).} It is the level at which mode
+uncertainty during denoising is the same as in $\MA$. A method can satisfy (E1)
+and even (E2) while carrying a hidden mode label from the start
+(Remark~\ref{rem:labelfirst}).
+
+%======================================================================
+\section{Assumptions}
+
+\begin{assumption}[Conditional optimality]\label{as:A1}
+$\epsilon_\theta(z,t,c_j)=\epsilon^\star(z,t,c_j):=-\sbar_t\nabla_z\log p_t(z\mid c_j)$
+for all components $j$, all $t$ and all $z$.
+\end{assumption}
+
+\begin{assumption}[Guidance off]\label{as:A2}
+Every conditional evaluation uses guidance scale $1$: no classifier-free guidance
+and no negative prompt~\cite{cfg}. Any other scale replaces $\epsilon^\star(\cdot,\cdot,c_j)$
+by a predictor that is not the score of $p_t(\cdot\mid c_j)$.
+\end{assumption}
+
+\begin{assumption}[Exact posterior]\label{as:A3}
+The weights used by the sampler satisfy $\hat\gamma_j(z_t,t)=\gamma_j(z_t,t)$.
+\end{assumption}
+
+\begin{assumption}[Shared representation]\label{as:A4}
+$\MA$ uses SD's VAE, noise schedule, parameterization and the same sampler. The
+comparison is in latent space; equality there implies equality of decoded images
+because $\mathcal{D}$ is a fixed deterministic map.
+\end{assumption}
+
+\begin{assumption}[Well-specified modes]\label{as:A5}
+The target dataset's mode-$k$ images have distribution $p_k$ and proportion
+$\pi_k$, and modes are disjoint. Images containing several modes are either
+excluded or modelled as their own mode with their own captions.
+\end{assumption}
+
+\noindent Disjointness is not needed for Theorem~\ref{thm:decomp} or
+Corollary~\ref{cor:equiv}, which hold for any mixture. It is needed only to
+read $w_k$ as the posterior probability of a semantically distinct mode.
+
+%======================================================================
+\section{Theory}
+
+\subsection{Why the other modes in SD's weights are irrelevant}
+
+\begin{lemma}[Locality of the conditional optimum]\label{lem:local}
+Let SD be trained with the conditional denoising loss
+\[
+\mathcal{L}(\theta)=\E_{c}\,\E_{t}\,\E_{z_0\sim p(\cdot\mid c),\,\epsilon}
+\big\|\epsilon_\theta(\sqrt{\abar_t}z_0+\sbar_t\epsilon,t,c)-\epsilon\big\|^2,
+\]
+including classifier-free-guidance dropout, which replaces $c$ by a null
+condition with some probability. For a function class that can choose
+$\epsilon(\cdot,\cdot,c)$ independently for each $c$, the minimizer at condition
+$c$ is $\epsilon^\star(z,t,c)=\E[\epsilon\mid z_t=z,c]=-\sbar_t\nabla\log p_t(z\mid c)$.
+It depends only on $p(z_0\mid c)$.
+\end{lemma}
+
+\begin{proof}
+The loss is an expectation over $c$ of terms each involving only
+$\epsilon(\cdot,\cdot,c)$. Dropout rescales the weight of each term by a positive
+constant and adds a separate term for the null condition. Each term is
+minimized independently. For fixed $(c,t)$ it is an $L^2$ regression of
+$\epsilon$ on $z_t$ under $p(z_0\mid c)$, whose minimizer is the conditional
+expectation. Tweedie's formula~\cite{efron,vincent} gives
+$\E[\epsilon\mid z_t,c]=-\sbar_t\nabla\log p_t(z_t\mid c)$.
+\end{proof}
+
+\noindent\emph{Consequence.} An ideal SD restricted to $c_j$ coincides with an
+ideal model trained only on data with caption $c_j$. Other modes are present in
+the parameters but never enter the function evaluated at $c_j$. Equivalence
+between diffusion models is functional, not parametric.
+
+\subsection{Mixture structure of the target model}
+
+\begin{lemma}[Mixtures and Markov structure under the forward process]\label{lem:markov}
+\begin{enumerate}[label=(\roman*)]
+\item $p_{A,t}(z)=\sum_j\lambda_j\,p_t(z\mid c_j)$ for every $t$.
+\item Under $p_A$, the sequence $j\to z_0\to z_1\to\cdots\to z_T$ is a Markov
+chain. Hence for every trajectory,
+$p_A(j\mid z_t,z_{t+1},\dots,z_T)=p_A(j\mid z_t)=\gamma_j(z_t,t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The forward kernel does not depend on $j$, so noising is linear in the data
+distribution. (ii) The joint factorizes as $\lambda_j\,p(z_0\mid c_j)\prod_t
+q(z_t\mid z_{t-1})$ with label-independent kernels, which is the defining
+factorization of a Markov chain. Conditional independence of $j$ from
+$z_{t+1:T}$ given $z_t$ follows.
+\end{proof}
+
+\begin{theorem}[Mixture decomposition of the ideal denoiser]\label{thm:decomp}
+For every $z$ and $t$,
+\begin{align*}
+\nabla\log p_{A,t}(z)&=\sum_j\gamma_j(z,t)\,\nabla\log p_t(z\mid c_j),\\
+\epsilon_A^\star(z,t)&=\sum_j\gamma_j(z,t)\,\epsilon^\star(z,t,c_j),\\
+\E_A[z_0\mid z_t=z]&=\sum_j\gamma_j(z,t)\,\E[z_0\mid z_t=z,c_j].
+\end{align*}
+Grouping by mode,
+$\epsilon_A^\star=\sum_k w_k\,\epsilon_k^\star$ with
+$\epsilon_k^\star=\sum_{j:\kappa(j)=k}(\gamma_j/w_k)\,\epsilon^\star(\cdot,\cdot,c_j)$.
+The same decomposition holds one level down, with captions inside a mode.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:markov}(i),
+$\nabla p_{A,t}=\sum_j\lambda_j p_t(\cdot\mid c_j)\nabla\log p_t(\cdot\mid c_j)$.
+Dividing by $p_{A,t}$ gives the first identity. Multiplying by $-\sbar_t$ gives
+the second. Tweedie's formula,
+$\E[z_0\mid z_t]=(z_t+\sbar_t^2\nabla\log p_t(z_t))/\sqrt{\abar_t}$, is affine in
+the score with coefficients independent of $j$. Since $\sum_j\gamma_j=1$, the
+third identity follows.
+\end{proof}
+
+\begin{corollary}[Mechanistic equivalence]\label{cor:equiv}
+Under Assumptions~\ref{as:A1}--\ref{as:A5}, define
+$\hat\epsilon_A(z,t)=\sum_j\hat\gamma_j(z,t)\,\epsilon_\theta(z,t,c_j)$. Then
+$\hat\epsilon_A\equiv\epsilon_A^\star$, and for any sampler, (E3) holds and
+therefore (E4), (E2) and (E1) hold. In continuous time, the reverse SDE and the
+probability-flow ODE,
+\[
+dz=\big[f(t)z-g(t)^2\nabla\log p_{A,t}(z)\big]dt+g(t)\,d\bar w,\qquad
+\tfrac{dz}{dt}=f(t)z-\tfrac12 g(t)^2\nabla\log p_{A,t}(z)~\cite{anderson,sde},
+\]
+are identical to those of $\MA$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:decomp} with $\hat\gamma=\gamma$ and $\epsilon_\theta=\epsilon^\star$
+gives $\hat\epsilon_A\equiv\epsilon_A^\star$ as functions of $(z,t)$. A sampler is
+a fixed rule applied to this function and the noise, so identical inputs yield
+identical trajectories.
+\end{proof}
+
+\begin{remark}[Discretization is shared, not a discrepancy]
+Because $\MA$ would be sampled with the same discrete sampler, discretization
+error is common to both procedures. Corollary~\ref{cor:equiv} asserts equality
+with $\MA$ \emph{as sampled}, not merely in the continuous-time limit.
+\end{remark}
+
+\begin{remark}[How mode uncertainty evolves]
+At $t=T$ the latent carries almost no information, so $w_k(z_T,T)\approx\pi_k$.
+As coarse structure forms, $w(z_t,t)$ moves toward the mode the latent
+increasingly supports, and near $t=0$ it is essentially one-hot. The
+intermediate prediction $\E_A[z_0\mid z_t]$ is a posterior-weighted blend of
+per-mode predictions, which is how every unconditional diffusion model averages
+over unresolved modes. The trajectory itself does not end in a blend.
+\end{remark}
+
+\begin{remark}[Two incorrect constructions]\label{rem:labelfirst}
+\textbf{(a) Fixed-weight averaging}, $\sum_j\lambda_j\epsilon^\star(\cdot,\cdot,c_j)$,
+is $-\sbar_t\nabla\log\prod_j p_t(\cdot\mid c_j)^{\lambda_j}$: the score of a
+\emph{product} of the components~\cite{du}, which concentrates on hybrids and satisfies
+none of (E1)--(E4).
+\textbf{(b) Label-first sampling} (draw $j\sim\lambda$, then run the conditional
+sampler for $c_j$) satisfies (E1) and (E2) for ideal continuous-time processes
+(exact solvers). With a fixed discrete sampler $\mathsf S$ its output law is
+$\sum_j\lambda_j\,\mathrm{Law}(\mathsf S[\epsilon^\star(\cdot,\cdot,c_j)])$, which
+in general differs from $\mathrm{Law}(\mathsf S[\epsilon_A^\star])$ because
+discretization errors do not mix linearly; even (E1) then holds only in the
+small-step limit. It violates (E3): a mode variable is fixed at $t=T$ and the update depends on it
+rather than on $z_t$ alone. It also violates (E4), since its noise-to-image map
+differs from that of $\MA$.
+\end{remark}
+
+\subsection{Computing the posterior}
+
+\begin{proposition}[Trajectory Bayes recursion]\label{prop:bayes}
+Let $p(z_{t-1}\mid z_t,c_j)$ be the exact reverse kernel of component $j$. For
+every trajectory,
+\[
+\gamma_j(z_{t-1},t-1)\ \propto\ \gamma_j(z_t,t)\;p(z_{t-1}\mid z_t,c_j).
+\]
+\end{proposition}
+
+\begin{proof}
+By Bayes' rule, $p_A(j\mid z_{t-1:T})\propto p_A(j\mid z_{t:T})\,
+p_A(z_{t-1}\mid z_{t:T},j)$. Given $j$, the chain is Markov, so the second factor
+is $p(z_{t-1}\mid z_t,c_j)$. By Lemma~\ref{lem:markov}(ii), both posteriors
+reduce to functions of the latest latent. The identity concerns conditional
+probabilities evaluated at the realized values, so it holds however the
+trajectory was generated.
+\end{proof}
+
+\paragraph{Practical form and its approximations.} The sampler uses the DDPM
+Gaussian kernel $\N(\mu_\theta(z_t,t,c_j),vI)$ with
+$\mu_\theta=(z_t-\beta\,\epsilon_\theta/\sbar_t)/\sqrt{\alpha}$, and initializes
+$\hat\gamma_j=\lambda_j$. This introduces two errors.
+\begin{enumerate}[label=(\roman*)]
+\item The true reverse kernel is only approximately Gaussian. Its mean is
+exactly $\mu_\theta$ under Assumption~\ref{as:A1}, but its covariance is
+$vI+b^2\,\mathrm{Cov}(z_0\mid z_t,c_j)$ with $b=\sqrt{\abar_s}\,\beta/(1-\abar_t)$,
+and this differs between components. The resulting per-step error in the
+log-odds scales with $\|\mathrm{Cov}(z_0\mid z_t,c_j)-\mathrm{Cov}(z_0\mid z_t,c_i)\|_F$,
+so it grows with the latent dimension. The error vanishes as the step size goes
+to zero, but SD is trained on a discrete grid with $T=1000$, so the step size
+cannot be reduced further and a residual remains at $N=1000$. Phase~0 measures
+it in a Gaussian mixture of SD's latent dimension.
+\item SD's schedule has nonzero terminal signal-to-noise ratio
+($\abar_T\approx4.7\times10^{-3}$; \cite{lin}), so $\gamma_j(z_T,T)\neq\lambda_j$.
+The deviation need not be small: with mode means differing by $\Delta m$ in
+latent space, the log-odds at $t=T$ fluctuate with standard deviation of order
+$\sqrt{\abar_T}\,\|\Delta m\|\approx0.07\,\|\Delta m\|$, which is of order one
+for plausible $\|\Delta m\|$ in $16{,}384$ dimensions. Initializing $\ell_j$ from
+a classifier posterior $q_\phi(j\mid z_T,T)$ (Proposition~\ref{prop:clf})
+removes this error; V1 measures it.
+\end{enumerate}
+When both errors vanish, the tracked log-weights are a deterministic function of
+the trajectory that equals a function of $z_t$, so (E3) holds. With finite steps
+they are a close approximation, quantified by Proposition~\ref{prop:stab}.
+
+\begin{proposition}[Classifier posterior]\label{prop:clf}
+Let $q_\phi(j\mid z,t)$ minimize the cross-entropy
+$\E_{t}\,\E_{(j,z_0)\sim\lambda_j p(z_0\mid c_j)}\,\E_{z_t\sim q(\cdot\mid z_0)}
+[-\log q_\phi(j\mid z_t,t)]$. Then $q_\phi(j\mid z,t)=\gamma_j(z,t)$.
+\end{proposition}
+
+\noindent This posterior is an explicit function of $(z_t,t)$, so the sampler is
+strictly Markov in $z_t$. It is required for deterministic samplers (DDIM with
+$\eta=0$, DPM-Solver), which produce no transition likelihoods. Training
+latents should be drawn from SD's own conditionals at guidance scale $1$, so
+that the posterior matches the mixture of SD's learned components.
+
+\subsection{Stability: deviation when assumptions hold approximately}
+
+\begin{proposition}[Path-KL bound; cf.~\cite{mle,chen}]\label{prop:stab}
+Let $P^\star$ be the DDPM path law of $\MA$ (predictor $\epsilon_A^\star$) and
+$\widehat P$ that of our sampler (predictor $\hat\epsilon_A$, possibly
+history-dependent through tracked weights), both started from $\N(0,I)$ with
+the same variances $v_t$, over steps with $v_t>0$. Then
+\[
+\KL(P^\star\,\|\,\widehat P)=\sum_{t}c_t\,\E_{P^\star}\big\|\epsilon_A^\star(z_t,t)-\hat\epsilon_A(z_t,t)\big\|^2,
+\qquad c_t=\frac{\beta_t^2}{2v_t\,\alpha_t\,\sbar_t^2},
+\]
+and pointwise,
+\[
+\|\epsilon_A^\star-\hat\epsilon_A\|^2\le
+2\underbrace{\sum_j\hat\gamma_j\|\epsilon_\theta(\cdot,\cdot,c_j)-\epsilon^\star(\cdot,\cdot,c_j)\|^2}_{\text{conditional error (A1)}}
++2\underbrace{\Big(\sum_j|\hat\gamma_j-\gamma_j|\,\|\epsilon^\star(\cdot,\cdot,c_j)\|\Big)^2}_{\text{posterior error (A3)}}.
+\]
+By data processing, the KL between the laws of the paths up to the last
+stochastic latent $z_{\tau_1}$ (and hence between the laws of $z_{\tau_1}$) is at
+most $\KL(P^\star\|\widehat P)$, and Pinsker's inequality gives a
+total-variation bound $\sqrt{\KL/2}$. The final step is treated separately
+below, because it applies a different deterministic map under each sampler.
+\end{proposition}
+
+\begin{proof}
+Apply the chain rule for KL over the step-wise kernels. Both kernels are
+Gaussian with covariance $v_tI$, so each step contributes
+$\|\Delta\mu\|^2/(2v_t)$, and
+$\Delta\mu=\beta_t(\hat\epsilon_A-\epsilon_A^\star)/(\sqrt{\alpha_t}\,\sbar_t)$.
+For the decomposition, write
+$\hat\epsilon_A-\epsilon_A^\star=\sum_j\hat\gamma_j(\epsilon_{\theta,j}-\epsilon^\star_j)
++\sum_j(\hat\gamma_j-\gamma_j)\epsilon^\star_j$, use $(a+b)^2\le2a^2+2b^2$,
+Jensen's inequality for the convex weights $\hat\gamma$, and the triangle
+inequality.
+\end{proof}
+
+\noindent The final step ($v=0$) maps $z_{\tau_1}$ to
+$(z_{\tau_1}-\sbar_{\tau_1}\epsilon)/\sqrt{\abar_{\tau_1}}$ with $\epsilon=\epsilon_A^\star$
+under $P^\star$ and $\epsilon=\hat\epsilon_A$ under $\widehat P$. These maps differ,
+so data processing does not extend the bound to $z_0$. Instead, take a maximal
+coupling of the two paths up to $\tau_1$: with probability at least
+$1-\sqrt{\KL(P^\star\|\widehat P)/2}$ the paths coincide, and then the final
+latents differ by exactly
+$(\sbar_{\tau_1}/\sqrt{\abar_{\tau_1}})\,\|\epsilon_A^\star(z_{\tau_1},\tau_1)-\hat\epsilon_A(z_{\tau_1},\tau_1)\|$,
+which is small because $\sbar_{\tau_1}/\sqrt{\abar_{\tau_1}}\approx0.03$ for
+$\tau_1=0$. With Assumptions~\ref{as:A1} and~\ref{as:A3}, both error terms vanish and
+the bound recovers Corollary~\ref{cor:equiv}. The bound separates the two
+sources of non-equivalence: SD's conditional fidelity, which is fixed by the
+model, and posterior accuracy, which this plan controls.
+
+\begin{remark}[Component pruning]
+For large $J$, components with negligible posterior mass can be dropped. If the
+dropped mass at a step is $\delta_t$ and the remaining weights are renormalized,
+$\hat\epsilon_A$ changes by at most $2\delta_t\max_j\|\epsilon_\theta(\cdot,\cdot,c_j)\|$,
+which adds to the posterior-error term. Pruning is irreversible (a pruned
+component cannot regain weight), so use a very conservative threshold, for
+example $\log\hat\gamma_j<-30$.
+\end{remark}
+
+%======================================================================
+\section{Generalization to arbitrary modes}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Any $K$.} Nothing above depends on $K=2$. Cost is $J$ conditional
+UNet evaluations per step, batched into one call.
+\item \textbf{Modes as caption sets.} With $M$ captions per mode drawn i.i.d.\
+from $\rho_k$, give each the weight $\lambda_j=\pi_k/M$ (not $\pi_k\rho_k(c_j)$,
+which would count $\rho_k$ twice). The theory is then exact for the
+finite-caption mode $\frac1M\sum_{m}p(z_0\mid c_m)$, which converges to $p_k$ as
+$M\to\infty$. Alternatively, enumerate a finite support of $\rho_k$ and use
+$\lambda_j=\pi_k\rho_k(c_j)$ with $\rho_k$ normalized on that support. Within-mode caption uncertainty is then also resolved during
+denoising, as in a target trained on those images.
+\item \textbf{Where Assumption~\ref{as:A1} is weakest.} Rarely captioned
+concepts, paraphrases far from training captions (where the network
+extrapolates), and modes SD renders poorly without guidance.
+Proposition~\ref{prop:stab} attributes the resulting deviation to the
+conditional-error term.
+\item \textbf{Proportions.} Set $\pi_k$ to the class fractions of the
+hypothetical dataset. To mimic SD's training data, estimate them from caption
+frequencies. A different $\pi$ is exactly a target trained on a dataset with
+those proportions.
+\item \textbf{Modes defined by image content rather than captions.} Use the
+alternative construction
+$\nabla\log p_t(z\mid A)=\nabla\log p_t(z)+\nabla\log P(A\mid z_t)$: SD's null
+branch plus a noisy classifier~\cite{dhariwal} for ``belongs to $A$'' at guidance scale exactly
+$1$. It is exact under analogous assumptions, but its within-mode structure is
+inherited from SD's weak unconditional branch.
+\item \textbf{Model variants.} SD~1.5 ($\epsilon$-prediction) is the reference.
+For $v$-prediction models (SD~2.x at 768\,px), convert
+$\epsilon=\sqrt{\abar_t}\,v+\sbar_t z_t$; mixing in $v$-space is equivalent
+because the conversion is affine with weights summing to $1$. For SDXL, its
+size and crop conditions are held fixed as part of the mode definition.
+Guidance-distilled and few-step distilled models (Turbo, LCM, guidance-distilled
+checkpoints) are excluded, because their outputs are not conditional scores at
+guidance scale $1$.
+\end{itemize}
+
+%======================================================================
+\section{Implementation plan}
+
+\subsection{Phases}
+
+\begin{enumerate}[label=\textbf{Phase \arabic*},start=0,leftmargin=*]
+\item \textbf{Verification with exact ground truth.}
+\begin{itemize}
+\item \emph{Gaussian mixtures in $d=2$ and $d=16{,}384$.} Analytic component
+scores and posteriors are available. Verify Theorem~\ref{thm:decomp} numerically,
+check that the Bayes recursion recovers the analytic $\gamma_j(z_t,t)$ along
+trajectories as the step count grows, and confirm pathwise equality (E4) with a
+sampler driven by the analytic mixture score under shared noise. The
+high-dimensional case, run with SD's schedule, measures the residual of
+approximation (i) at $N=1000$ and the initialization error (ii).
+\item \emph{Finite-capacity test of Lemma~\ref{lem:local}} (MNIST or CIFAR-10).
+Train a class-conditional DDPM on all classes and two unconditional DDPMs (two
+seeds) on two classes only. Compare the mixture sampler built from the
+conditional model with the two-class models using KID and FID, and posterior
+traces against a noisy classifier. Acceptance criterion: the discrepancy lies
+within the seed-to-seed variation of the two-class models.
+\end{itemize}
+\item \textbf{Mode specification.} Choose modes, caption sets and $\pi$, and
+compute $\lambda_j$. Check disjointness (Assumption~\ref{as:A5}). Encode
+captions once with SD's CLIP text encoder and cache the embeddings.
+\item \textbf{Core sampler} (Algorithm~\ref{alg:mix}, Listing~\ref{lst:core}).
+DDPM ancestral sampling with the fixed-small variance, the full 1000-step
+schedule by default (at least 250 steps with trailing spacing), guidance off,
+fp16 UNet with all posterior arithmetic in fp32 log-space. Log the
+$\hat\gamma$ trace for every sample.
+\item \textbf{Classifier posterior and deterministic sampler.} Generate latents
+from each component at guidance scale $1$ and store them on a Modal Volume.
+Train a time-conditioned noisy classifier $q_\phi(j\mid z_t,t)$
+(Proposition~\ref{prop:clf}) and calibrate it per timestep (expected
+calibration error). Use $\hat\epsilon_A$ with classifier weights in DDIM~\cite{ddim}
+($\eta=0$) or DPM-Solver++~\cite{dpmsolver}.
+\item \textbf{Validation at SD scale} (Section~\ref{sec:val}).
+\item \textbf{Optional standalone student.} Train an unconditional network on
+latents from Phase~2 with the standard denoising loss. By
+Lemma~\ref{lem:local} with no label, its optimum is the score of the
+generated $p_A$, so it is literally a $K$-mode model trained on SD-generated
+data. A regression to $\hat\epsilon_A$ at forward-noised points, using the
+classifier posterior, is a lower-variance alternative.
+\end{enumerate}
+
+\begin{algorithm}[t]
+\caption{Posterior-tracking mixture sampler (DDPM ancestral)}\label{alg:mix}
+\begin{algorithmic}[1]
+\Require components $\{(c_j,\lambda_j)\}_{j=1}^J$; timesteps $\tau_N>\dots>\tau_1$, $\abar_{\tau_0}:=1$
+\State $z\sim\N(0,I)$;\quad $\ell_j\gets\log\lambda_j$ for all $j$
+\For{$i=N,\dots,1$}
+  \State $t\gets\tau_i$,\ $s\gets\tau_{i-1}$;\ $\alpha\gets\abar_t/\abar_s$,\ $\beta\gets1-\alpha$,\ $v\gets\beta(1-\abar_s)/(1-\abar_t)$
+  \State $e_j\gets\epsilon_\theta(z,t,c_j)$ for all $j$ \Comment{one batched call, guidance scale 1}
+  \State $\hat\gamma\gets\softmax(\ell)$;\quad $\hat\epsilon_A\gets\sum_j\hat\gamma_j e_j$ \Comment{Theorem~\ref{thm:decomp}}
+  \State $\mu_j\gets(z-\beta e_j/\sbar_t)/\sqrt\alpha$;\quad $\mu_A\gets(z-\beta\hat\epsilon_A/\sbar_t)/\sqrt\alpha$
+  \If{$i=1$} \State \Return $\mu_A$ \Comment{$v=0$; $\mu_A$ is the final latent}
+  \EndIf
+  \State $z'\gets\mu_A+\sqrt v\,\xi$,\quad $\xi\sim\N(0,I)$
+  \State $\ell_j\gets\ell_j-\|z'-\mu_j\|^2/(2v)$;\quad $\ell\gets\ell-\operatorname{logsumexp}(\ell)$ \Comment{Proposition~\ref{prop:bayes}}
+  \State $z\gets z'$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Core sampler}
+
+\begin{lstlisting}[caption={Core mixture sampler (SD 1.5, epsilon-prediction).},label={lst:core}]
+# torch is provided by `with image.imports()` in Listing 2 (same file), so that
+# `modal run` works on a machine without torch installed.
+
+def mixture_sample(unet, scheduler, comp_emb, log_lambda, num_steps=1000,
+                   batch=32, generator=None, device="cuda"):
+    """comp_emb: [J, 77, 768] CLIP embeddings, one per component (guidance off).
+    log_lambda: [J] log prior weights, log(pi_k * rho_k(c_j))."""
+    assert scheduler.config.prediction_type == "epsilon"
+    J = comp_emb.shape[0]
+    scheduler.set_timesteps(num_steps)
+    ts = scheduler.timesteps.to(device)
+    abar = scheduler.alphas_cumprod.to(device, torch.float32)
+    emb = comp_emb.to(device, torch.float16).repeat(batch, 1, 1)       # [B*J, 77, 768]
+
+    z = torch.randn(batch, 4, 64, 64, generator=generator, device=device)
+    log_g = log_lambda.to(device, torch.float32).expand(batch, J).clone()
+    traces = []
+    with torch.no_grad():
+        for i, t in enumerate(ts):
+            a_t = abar[t]
+            a_prev = abar[ts[i + 1]] if i + 1 < len(ts) else torch.tensor(1.0, device=device)
+            alpha = a_t / a_prev
+            beta = 1 - alpha
+            var = beta * (1 - a_prev) / (1 - a_t)
+
+            z_rep = z.repeat_interleave(J, dim=0).half()                # [B*J, 4, 64, 64]
+            eps = unet(z_rep, t, encoder_hidden_states=emb).sample.float()
+            eps = eps.view(batch, J, *z.shape[1:])                       # [B, J, 4, 64, 64]
+
+            g = log_g.softmax(dim=1)                                     # posterior gamma_j(z_t, t)
+            traces.append(g.cpu())
+            eps_A = (g[:, :, None, None, None] * eps).sum(dim=1)         # Theorem 1
+            mu_A = (z - beta / (1 - a_t).sqrt() * eps_A) / alpha.sqrt()
+            if i + 1 == len(ts):
+                z = mu_A                                                 # var = 0 at the last step
+                break
+            z_next = mu_A + var.sqrt() * torch.randn(z.shape, generator=generator, device=device)
+
+            # Bayes update (Proposition 1): transition log-likelihood under each component,
+            # relative to mu_A to avoid cancellation: -|z'-mu_j|^2/2v = const + <d, D_j>/v - |D_j|^2/2v
+            mu_j = (z[:, None] - beta / (1 - a_t).sqrt() * eps) / alpha.sqrt()
+            D = mu_j - mu_A[:, None]                                     # [B, J, 4, 64, 64]
+            d = (z_next - mu_A)[:, None]
+            log_g = log_g + ((d * D).sum(dim=(2, 3, 4)) - 0.5 * (D ** 2).sum(dim=(2, 3, 4))) / var
+            log_g = log_g - log_g.logsumexp(dim=1, keepdim=True)
+            z = z_next
+    return z, torch.stack(traces)                                        # traces: [N, B, J]
+\end{lstlisting}
+
+\subsection{Inference on Modal}
+
+Model weights are cached on a Modal Volume. A GPU class loads the UNet, VAE, text
+encoder and scheduler once per container in its \texttt{@modal.enter} hook.
+Samples are fanned out over seeds with \texttt{starmap}, and latents, decoded
+images and posterior traces are written to an outputs Volume. Both listings live
+in one file, \texttt{kmode.py}; run it with \texttt{modal run kmode.py}. Pin
+package versions once a configuration has been validated.
+
+\begin{lstlisting}[caption={Modal deployment (same file as Listing 1).},label={lst:modal}]
+import modal   # torch is imported only inside the container (image.imports below)
+
+app = modal.App("kmode-diffusion")
+MODEL_ID = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+CACHE, OUT = "/cache", "/outputs"
+
+image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .uv_pip_install("torch", "diffusers", "transformers", "accelerate")  # pin after validation
+    .env({"HF_HUB_CACHE": CACHE})
+)
+hf_cache = modal.Volume.from_name("hf-hub-cache", create_if_missing=True)
+outputs = modal.Volume.from_name("kmode-outputs", create_if_missing=True)
+
+with image.imports():
+    import torch
+    from diffusers import StableDiffusionPipeline, DDPMScheduler
+
+@app.cls(image=image, gpu="H100", volumes={CACHE: hf_cache, OUT: outputs},
+         timeout=60 * 60)
+class KModeSampler:
+    @modal.enter()
+    def load(self):
+        pipe = StableDiffusionPipeline.from_pretrained(
+            MODEL_ID, torch_dtype=torch.float16, safety_checker=None).to("cuda")
+        self.unet, self.vae = pipe.unet, pipe.vae
+        self.tok, self.te = pipe.tokenizer, pipe.text_encoder
+        self.sched = DDPMScheduler.from_pretrained(
+            MODEL_ID, subfolder="scheduler", timestep_spacing="trailing")
+
+    def encode(self, captions):
+        ids = self.tok(captions, padding="max_length", max_length=self.tok.model_max_length,
+                       truncation=True, return_tensors="pt").input_ids.to("cuda")
+        with torch.no_grad():
+            return self.te(ids)[0]
+
+    @modal.method()
+    def sample(self, components, seed, batch=32, num_steps=1000):
+        lam = torch.tensor([c["weight"] for c in components], dtype=torch.float32)
+        lam = lam / lam.sum()                                # lambda_j = pi_k * rho_k(c_j)
+        emb = self.encode([c["caption"] for c in components])
+        gen = torch.Generator(device="cuda").manual_seed(seed)
+        z0, traces = mixture_sample(self.unet, self.sched, emb, lam.log(),
+                                    num_steps=num_steps, batch=batch, generator=gen)
+        with torch.no_grad():
+            imgs = self.vae.decode((z0 / self.vae.config.scaling_factor).half()).sample
+        imgs = ((imgs.float().clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8).cpu()
+        torch.save({"latents": z0.cpu(), "images": imgs, "traces": traces,
+                    "components": components, "seed": seed, "num_steps": num_steps},
+                   f"{OUT}/seed_{seed:06d}.pt")
+        outputs.commit()
+        return {"seed": seed, "final_posterior": traces[-1].tolist()}
+
+@app.local_entrypoint()
+def main(n_seeds: int = 8, steps: int = 1000):
+    components = [  # one canonical prompt per mode; add captions per mode to model rho_k
+        {"caption": "a photo of a cat", "mode": "cat", "weight": 0.5},
+        {"caption": "a photo of a dog", "mode": "dog", "weight": 0.5},
+    ]
+    sampler = KModeSampler()
+    args = [(components, s, 32, steps) for s in range(n_seeds)]
+    for result in sampler.sample.starmap(args):
+        print(result)
+\end{lstlisting}
+
+\paragraph{Numerics and reproducibility.}
+\begin{itemize}
+\item Keep posterior log-weights in fp32. Over a 16{,}384-dimensional latent,
+per-step log-likelihood differences are large.
+\item Use one seeded generator per call. Record package versions, step count
+and timestep spacing with every output.
+\item Cost is about $J$ times that of standard 1000-step DDPM sampling. Batch
+size $B$ and $J$ trade off against GPU memory.
+\end{itemize}
+
+%======================================================================
+\section{Validation and acceptance criteria}\label{sec:val}
+
+\begin{enumerate}[label=(V\arabic*)]
+\item \textbf{Prior check.} At the first step, $\hat\gamma\approx\lambda$.
+Compare with the classifier posterior at $t=T$ to measure the effect of the
+nonzero terminal signal-to-noise ratio.
+\item \textbf{Posterior traces.} The mode posterior should start near $\pi$ and
+resolve as structure forms. Report the distribution over seeds of the first
+step at which $\max_k w_k>0.99$. Very early collapse or oscillation indicates
+violations of Assumption~\ref{as:A1} or~\ref{as:A3}.
+\item \textbf{Marginal consistency.} Compare outputs of
+Algorithm~\ref{alg:mix} with label-first sampling from the same model. Under
+Assumptions~\ref{as:A1} and~\ref{as:A2}, label-first is exact at level (E1) in
+the small-step limit (Remark~\ref{rem:labelfirst}), so a discrepancy (KID with confidence intervals, mode proportions) mainly reflects
+posterior and discretization error. It also reflects any inconsistency between
+SD's imperfect conditionals and their mixture.
+\item \textbf{Step-count convergence.} Posterior traces and output statistics
+at 250, 500 and 1000 steps should stabilize as the step count grows
+(Proposition~\ref{prop:bayes}).
+\item \textbf{Two independent posteriors.} On shared trajectories, compare
+Bayes-tracked weights with classifier weights.
+\item \textbf{Mode fidelity.} Measure mode proportions and off-mode rates with
+an external zero-shot classifier. This tests Assumption~\ref{as:A1} at guidance
+scale $1$. Report these numbers but do not filter samples: filtering changes the
+sampled distribution.
+\end{enumerate}
+
+%======================================================================
+\section{Summary of guarantees}
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Method & (E1) & (E2) & (E3) & Requires \\
+\midrule
+Fixed-weight averaging & no & no & no & --- \\
+Label-first sampling & yes$^{a}$ & yes$^{a}$ & no & A1, A2 \\
+Mixture + Bayes tracking (SDE) & yes$^{b}$ & yes$^{b}$ & yes$^{b}$ & A1--A5 \\
+Mixture + classifier (SDE/ODE) & yes & yes & yes & A1--A5, exact classifier \\
+Distilled student & yes & yes & yes & A1--A5, optimal student \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent$^{a}$For ideal continuous-time processes; with a fixed discrete
+sampler, only in the small-step limit (Remark~\ref{rem:labelfirst}). \quad
+$^{b}$In the small-step limit with exact initialization; otherwise bounded by
+Proposition~\ref{prop:stab}.
+
+\paragraph{Scope.} All guarantees are relative to the \emph{ideal} $K$-mode
+model. A particular trained $K$-mode network has its own approximation errors;
+Phase~0 measures how large these are relative to seed-to-seed variation.
+
+%======================================================================
+\begin{thebibliography}{99}
+\bibitem{anderson} B.~D.~O. Anderson. Reverse-time diffusion equation models.
+\emph{Stochastic Processes and their Applications}, 1982.
+\bibitem{vincent} P.~Vincent. A connection between score matching and denoising
+autoencoders. \emph{Neural Computation}, 2011.
+\bibitem{efron} B.~Efron. Tweedie's formula and selection bias. \emph{JASA}, 2011.
+\bibitem{ddpm} J.~Ho, A.~Jain, P.~Abbeel. Denoising diffusion probabilistic
+models. \emph{NeurIPS}, 2020.
+\bibitem{ddim} J.~Song, C.~Meng, S.~Ermon. Denoising diffusion implicit models.
+\emph{ICLR}, 2021.
+\bibitem{sde} Y.~Song et al. Score-based generative modeling through stochastic
+differential equations. \emph{ICLR}, 2021.
+\bibitem{mle} Y.~Song, C.~Durkan, I.~Murray, S.~Ermon. Maximum likelihood
+training of score-based diffusion models. \emph{NeurIPS}, 2021.
+\bibitem{dhariwal} P.~Dhariwal, A.~Nichol. Diffusion models beat GANs on image
+synthesis. \emph{NeurIPS}, 2021.
+\bibitem{cfg} J.~Ho, T.~Salimans. Classifier-free diffusion guidance.
+arXiv:2207.12598, 2022.
+\bibitem{ldm} R.~Rombach et al. High-resolution image synthesis with latent
+diffusion models. \emph{CVPR}, 2022.
+\bibitem{dpmsolver} C.~Lu et al. DPM-Solver: a fast ODE solver for diffusion
+probabilistic model sampling in around 10 steps. \emph{NeurIPS}, 2022.
+\bibitem{chen} S.~Chen et al. Sampling is as easy as learning the score.
+\emph{ICLR}, 2023.
+\bibitem{du} Y.~Du et al. Reduce, reuse, recycle: compositional generation with
+energy-based diffusion models and MCMC. \emph{ICML}, 2023.
+\bibitem{lin} S.~Lin, B.~Liu, J.~Li, X.~Yang. Common diffusion noise schedules
+and sample steps are flawed. \emph{WACV}, 2024.
+\end{thebibliography}
+
+\end{document}

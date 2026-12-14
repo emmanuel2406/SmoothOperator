@@ -1,0 +1,98 @@
+{
+ "trunk": {
+  "n_rated": 20,
+  "counts": {
+   "cat": 9,
+   "dog": 10,
+   "hybrid": 0,
+   "other animal": 0,
+   "other content": 1,
+   "degraded": 0
+  },
+  "changed_frac": 1.0
+ },
+ "999|2": {
+  "n_rated": 20,
+  "counts": {
+   "cat": 9,
+   "dog": 6,
+   "hybrid": 0,
+   "other animal": 0,
+   "other content": 1,
+   "degraded": 4
+  },
+  "changed_frac": 0.14453125,
+  "hybrid_per_sample_est": 0.0,
+  "degraded_or_other_per_sample_est": 0.0361328125
+ },
+ "999|8": {
+  "n_rated": 20,
+  "counts": {
+   "cat": 6,
+   "dog": 4,
+   "hybrid": 1,
+   "other animal": 2,
+   "other content": 1,
+   "degraded": 6
+  },
+  "changed_frac": 0.3671875,
+  "hybrid_per_sample_est": 0.018359375,
+  "degraded_or_other_per_sample_est": 0.128515625
+ },
+ "999|32": {
+  "n_rated": 20,
+  "counts": {
+   "cat": 6,
+   "dog": 3,
+   "hybrid": 0,
+   "other animal": 4,
+   "other content": 1,
+   "degraded": 6
+  },
+  "changed_frac": 0.484375,
+  "hybrid_per_sample_est": 0.0,
+  "degraded_or_other_per_sample_est": 0.16953125
+ },
+ "999|inf": {
+  "n_rated": 20,
+  "counts": {
+   "cat": 5,
+   "dog": 2,
+   "hybrid": 1,
+   "other animal": 3,
+   "other content": 3,
+   "degraded": 6
+  },
+  "changed_frac": 0.5390625,
+  "hybrid_per_sample_est": 0.026953125,
+  "degraded_or_other_per_sample_est": 0.242578125
+ },
+ "700|inf": {
+  "n_rated": 20,
+  "counts": {
+   "cat": 4,
+   "dog": 3,
+   "hybrid": 2,
+   "other animal": 0,
+   "other content": 1,
+   "degraded": 10
+  },
+  "changed_frac": 0.39453125,
+  "hybrid_per_sample_est": 0.039453125,
+  "degraded_or_other_per_sample_est": 0.2169921875
+ },
+ "999|snr14": {
+  "n_rated": 17,
+  "counts": {
+   "cat": 3,
+   "dog": 4,
+   "hybrid": 1,
+   "other animal": 2,
+   "other content": 2,
+   "degraded": 5
+  },
+  "changed_frac": 0.06640625,
+  "hybrid_per_sample_est": 0.00390625,
+  "degraded_or_other_per_sample_est": 0.02734375
+ }
+}
