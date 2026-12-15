@@ -1,0 +1,17 @@
+s2c2_n100: fw/h 0.669 cw/fw 1.62 | k0.5 peak 0.556 h = 0.832 fw I 0.526 L 0.146 (flip 0.085 low 0.061) cross_on 0.255 L=0.1 at none fw | k1 peak 0.551 h = 0.824 fw I 0.361 L 0.114 (flip 0.074 low 0.040) cross_on 0.255 L=0.1 at 0.78 fw (13s)
+s2c2_n300: fw/h 0.658 cw/fw 1.60 | k0.5 peak 0.579 h = 0.879 fw I 0.556 L 0.163 (flip 0.107 low 0.057) cross_on 0.253 L=0.1 at none fw | k1 peak 0.561 h = 0.852 fw I 0.397 L 0.136 (flip 0.089 low 0.047) cross_on 0.247 L=0.1 at 0.76 fw (16s)
+DONE
+mem_watch: peak 0.1875 GB
+s2c2_n1000: fw/h 0.620 cw/fw 1.77 | k0.5 peak 0.518 h = 0.836 fw I 0.640 L 0.124 (flip 0.088 low 0.036) cross_on 0.192 L=0.1 at 0.79 fw | k1 peak 0.592 h = 0.955 fw I 0.493 L 0.151 (flip 0.107 low 0.044) cross_on 0.214 L=0.1 at 0.81 fw (16s)
+s2c2_full: fw/h 0.594 cw/fw 2.01 | k0.5 peak 0.636 h = 1.070 fw I 0.638 L 0.212 (flip 0.137 low 0.074) cross_on 0.197 L=0.1 at 0.76 fw | k1 peak 0.614 h = 1.033 fw I 0.524 L 0.190 (flip 0.125 low 0.065) cross_on 0.192 L=0.1 at 0.83 fw (45s)
+tops3: fw/h 0.580 cw/fw 1.28 | k0.5 peak 0.489 h = 0.843 fw I 0.569 L 0.195 (flip 0.111 low 0.083) cross_on 0.325 L=0.1 at none fw | k1 peak 0.469 h = 0.808 fw I 0.456 L 0.140 (flip 0.083 low 0.057) cross_on 0.313 L=0.1 at none fw EDGE (39s)
+shoes3: fw/h 0.579 cw/fw 2.07 | k0.5 peak 0.532 h = 0.918 fw I 0.740 L 0.109 (flip 0.067 low 0.042) cross_on 0.148 L=0.1 at 0.89 fw | k1 peak 0.521 h = 0.900 fw I 0.621 L 0.075 (flip 0.043 low 0.031) cross_on 0.145 L=0.1 at 0.96 fw (31s)
+s2c2_n3000: fw/h 0.593 cw/fw 1.89 | k0.5 peak 0.670 h = 1.129 fw I 0.645 L 0.189 (flip 0.115 low 0.075) cross_on 0.216 L=0.1 at 0.86 fw | k1 peak 0.600 h = 1.012 fw I 0.524 L 0.132 (flip 0.076 low 0.056) cross_on 0.207 L=0.1 at 0.89 fw (24s)
+DONE
+mem_watch: peak 0.258789 GB
+boots_tops: fw/h 0.587 cw/fw 3.34 | k0.5 peak 0.720 h = 1.225 fw I 0.784 L 0.079 (flip 0.042 low 0.037) cross_on 0.098 L=0.1 at 1.33 fw | k1 peak 0.674 h = 1.148 fw I 0.630 L 0.063 (flip 0.036 low 0.027) cross_on 0.097 L=0.1 at 1.36 fw (66s)
+bag_dress: fw/h 0.579 cw/fw 2.86 | k0.5 peak 0.623 h = 1.076 fw I 0.790 L 0.045 (flip 0.030 low 0.016) cross_on 0.066 L=0.1 at 1.35 fw | k1 peak 0.618 h = 1.068 fw I 0.608 L 0.043 (flip 0.031 low 0.011) cross_on 0.065 L=0.1 at 1.36 fw (66s)
+knit_shoes: fw/h 0.584 cw/fw 2.80 | k0.5 peak 0.645 h = 1.105 fw I 0.713 L 0.145 (flip 0.091 low 0.054) cross_on 0.156 L=0.1 at 0.85 fw | k1 peak 0.640 h = 1.095 fw I 0.564 L 0.135 (flip 0.087 low 0.049) cross_on 0.156 L=0.1 at 0.94 fw (69s)
+tops_legs: fw/h 0.602 cw/fw 2.01 | k0.5 peak 0.534 h = 0.886 fw I 0.716 L 0.078 (flip 0.055 low 0.024) cross_on 0.175 L=0.1 at 0.97 fw | k1 peak 0.570 h = 0.946 fw I 0.580 L 0.082 (flip 0.061 low 0.021) cross_on 0.188 L=0.1 at 1.00 fw (63s)
+DONE
+mem_watch: peak 0.27832 GB

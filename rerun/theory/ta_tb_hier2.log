@@ -1,0 +1,14 @@
+L4 M8 R1 s0: h 0.594 fine/h 0.842 class/fine 1.59 | k0.5 peak 0.745 h = 0.884 fw I 0.574 L 0.024 (flip 0.018 low 0.005) cross_on 0.155 cross_out 0.084 | k1 peak 0.611 h = 0.726 fw I 0.346 L 0.010 (4s)
+L4 M8 R1 s1: h 0.607 fine/h 0.837 class/fine 1.53 | k0.5 peak 0.758 h = 0.906 fw I 0.579 L 0.033 (flip 0.024 low 0.009) cross_on 0.182 cross_out 0.098 | k1 peak 0.654 h = 0.781 fw I 0.347 L 0.017 (4s)
+L4 M8 R1 s2: h 0.634 fine/h 0.811 class/fine 1.46 | k0.5 peak 0.726 h = 0.895 fw I 0.574 L 0.039 (flip 0.030 low 0.009) cross_on 0.205 cross_out 0.101 | k1 peak 0.605 h = 0.746 fw I 0.366 L 0.016 (4s)
+L4 M32 R1 s0: h 0.547 fine/h 0.699 class/fine 2.04 | k0.5 peak 0.738 h = 1.056 fw I 0.719 L 0.021 (flip 0.018 low 0.003) cross_on 0.089 cross_out 0.058 | k1 peak 0.612 h = 0.876 fw I 0.500 L 0.013 (12s)
+L4 M32 R1 s1: h 0.547 fine/h 0.696 class/fine 1.98 | k0.5 peak 0.717 h = 1.031 fw I 0.728 L 0.021 (flip 0.018 low 0.004) cross_on 0.094 cross_out 0.062 | k1 peak 0.635 h = 0.912 fw I 0.514 L 0.011 (13s)
+L4 M32 R1 s2: h 0.552 fine/h 0.693 class/fine 1.82 | k0.5 peak 0.721 h = 1.040 fw I 0.735 L 0.033 (flip 0.023 low 0.010) cross_on 0.132 cross_out 0.083 | k1 peak 0.664 h = 0.959 fw I 0.519 L 0.019 (13s)
+DONE
+mem_watch: peak 0.147461 GB
+L8 M128 R1 s0: h 0.506 fine/h 0.615 class/fine 2.09 | k0.5 peak 0.686 h = 1.115 fw I 0.809 L 0.025 (flip 0.020 low 0.006) cross_on 0.074 cross_out 0.057 | k1 peak 0.631 h = 1.026 fw I 0.631 L 0.013 (249s)
+L10 M32 R1 s0: h 0.548 fine/h 0.691 class/fine 1.71 | k0.5 peak 0.742 h = 1.075 fw I 0.721 L 0.027 (flip 0.023 low 0.003) cross_on 0.105 cross_out 0.065 | k1 peak 0.615 h = 0.891 fw I 0.511 L 0.018 (215s)
+L4 M512 R1 s0: h 0.477 fine/h 0.565 class/fine 2.86 | k0.5 peak 0.725 h = 1.285 fw I 0.885 L 0.010 (flip 0.008 low 0.001) cross_on 0.040 cross_out 0.029 | k1 peak 0.640 h = 1.133 fw I 0.745 L 0.007 (55s)
+L8 M128 R1.5 s0: h 0.506 fine/h 0.622 class/fine 5.02 | k0.5 peak 0.722 h = 1.161 fw I 0.828 L 0.002 (flip 0.002 low 0.000) cross_on 0.008 cross_out 0.008 | k1 peak 0.636 h = 1.021 fw I 0.627 L 0.000 (233s)
+DONE
+mem_watch: peak 0.595703 GB

@@ -1,0 +1,4 @@
+Pullover,Dress,Sandal,Bag: 15 epochs, held-out accuracy 0.9940, training accuracy 0.9997, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/mnist_clfL_pullover-dress-sandal-bag.pt (213s)
+Dress,Coat,Sandal,Bag,Ankle boot: 15 epochs, held-out accuracy 0.9914, training accuracy 0.9998, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/mnist_clfL_dress-coat-sandal-bag-ankle_boot.pt (272s)
+T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot: 15 epochs, held-out accuracy 0.9885, training accuracy 0.9980, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/mnist_clfL_t-shirttop-trouser-pullover-dress-coat-sandal-shirt-sneaker-bag-ankle_boot.pt (556s)
+mem_watch: peak 0.642578 GB

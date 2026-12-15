@@ -1,13 +1,13 @@
 #!/bin/zsh
 # Copies the rerun into the team repo's rerun/ on branch davin-rerun, commits and pushes. Same selection as the
 # commits of 7 and 10 December: scripts, notes, logs, JSON and figures. Leaves out model weights, sample arrays,
-# image dumps, data, backups, empty files and the virtualenv. Usage: ./push_branch.sh "commit message"
+# image dumps, data, backups, empty files, files over 50 MB and the virtualenv. Usage: ./push_branch.sh "commit message"
 set -e
 cd "$(dirname "$0")"
 REPO=../SmoothOperator
 [ -n "$1" ] || { echo "usage: $0 \"commit message\""; exit 1; }
 [ "$(git -C $REPO rev-parse --abbrev-ref HEAD)" = davin-rerun ] || { echo "repo is not on davin-rerun"; exit 1; }
-rsync -a --min-size=1 \
+rsync -a --min-size=1 --max-size=50000000 \
   --exclude=.venv/ --exclude=node_modules/ --exclude=/data/ --exclude=__pycache__/ --exclude=/out/switch_imgs/ --exclude=/out/onset_imgs/ \
   --exclude='/out/sd/*/' --exclude='*.pt' --exclude='*.npz' --exclude='*.npy' --exclude='*.pkl' --exclude='*.gz' \
   --exclude='*.bak' --exclude='*.pyc' --exclude=.DS_Store \

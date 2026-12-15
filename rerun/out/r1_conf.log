@@ -1,0 +1,157 @@
+[s2c2_full_d17] ['Sneaker', 'Sandal', 'Shirt', 'Coat']  fine 2.101  class 4.225  h 3.536
+  k0.5 c None  peak h 0.68 0.69 0.69  L@peak 0.072 0.064 0.064  L=0.1 at fw 1.38 1.36 1.39  binds first nnn
+  k0.5 c 0.5   peak h 0.68 0.68 0.69  L@peak 0.072 0.064 0.064  L=0.1 at fw 1.34 1.36 1.36  binds first nnn
+  k0.5 c 0.7   peak h 0.67 0.75 0.66  L@peak 0.104 0.107 0.102  L=0.1 at fw 1.07 0.99 1.08  binds first YYY
+  k0.5 c 0.8   peak h 0.65 0.64 0.66  L@peak 0.123 0.113 0.109  L=0.1 at fw 1.00 1.01 1.05  binds first YYY
+  k0.5 c 0.9   peak h 0.63 0.66 0.64  L@peak 0.154 0.143 0.137  L=0.1 at fw 0.92 0.92 0.94  binds first YYY
+  k1 c None  peak h 0.72 0.70 0.71  L@peak 0.070 0.068 0.062  L=0.1 at fw 1.54 1.44 1.43  binds first nnn
+  k1 c 0.5   peak h 0.71 0.70 0.71  L@peak 0.072 0.055 0.066  L=0.1 at fw 1.51 1.43 1.42  binds first nnn
+  k1 c 0.7   peak h 0.66 0.65 0.71  L@peak 0.090 0.098 0.107  L=0.1 at fw 1.15 1.10 1.14  binds first nnY
+  k1 c 0.8   peak h 0.65 0.62 0.65  L@peak 0.104 0.094 0.088  L=0.1 at fw 1.07 1.10 1.14  binds first Ynn
+  k1 c 0.9   peak h 0.61 0.59 0.60  L@peak 0.105 0.119 0.094  L=0.1 at fw 0.99 0.99 1.04  binds first YYn
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.707 vs peak 0.729   events-forward peak 1.12 fw vs 1.09
+  real test images below c: clf0 0.5:0.005 0.7:0.134 0.8:0.219 0.9:0.358  clf1 0.5:0.005 0.7:0.111 0.8:0.186 0.9:0.310  clf2 0.5:0.003 0.7:0.111 0.8:0.182 0.9:0.308
+[tops3_d17] ['Shirt', 'Coat', 'Pullover']  fine 2.024  class 2.585  h 3.490
+  trained classifier seed 1: held-out accuracy 0.8339
+  trained classifier seed 2: held-out accuracy 0.8417
+  k0.5 c None  peak h 0.74 0.76 0.72  L@peak 0.146 0.146 0.143  L=0.1 at fw 0.92 0.91 0.92  binds first YYY
+  k0.5 c 0.5   peak h 0.71 0.69 0.68  L@peak 0.174 0.143 0.174  L=0.1 at fw 0.81 0.76 0.81  binds first YYY
+  k0.5 c 0.7   peak h 0.67 1.67 0.67  L@peak 0.170 0.189 0.219  L=0.1 at fw 0.68 0.66 0.67  binds first YYY
+  k0.5 c 0.8   peak h 0.69 0.64 0.65  L@peak 0.195 0.178 0.186  L=0.1 at fw 0.65 0.67 0.66  binds first YYY
+  k0.5 c 0.9   peak h 0.58 0.66 0.67  L@peak 0.180 0.195 0.199  L=0.1 at fw 0.67 0.65 0.67  binds first YYY
+  k1 c None  peak h 0.73 0.63 0.61  L@peak 0.121 0.098 0.100  L=0.1 at fw 1.06 1.07 1.10  binds first YYn
+  k1 c 0.5   peak h 0.62 0.73 0.62  L@peak 0.123 0.146 0.121  L=0.1 at fw 0.92 0.88 0.91  binds first YYY
+  k1 c 0.7   peak h 0.61 0.60 0.60  L@peak 0.150 0.158 0.158  L=0.1 at fw 0.77 0.74 0.77  binds first YYY
+  k1 c 0.8   peak h 0.61 0.60 0.60  L@peak 0.168 0.146 0.158  L=0.1 at fw 0.70 0.76 0.72  binds first YYY
+  k1 c 0.9   peak h 0.60 0.66 0.60  L@peak 0.152 0.156 0.156  L=0.1 at fw 0.74 0.75 0.75  binds first YYY
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.576 vs peak 0.592   events-forward peak 1.36 fw vs 1.20
+  real test images below c: clf0 0.5:0.050 0.7:0.291 0.8:0.433 0.9:0.636  clf1 0.5:0.060 0.7:0.311 0.8:0.445 0.9:0.656  clf2 0.5:0.047 0.7:0.286 0.8:0.439 0.9:0.623
+[boots_tops_d17] ['Sneaker', 'Ankle boot', 'T-shirt/top', 'Pullover']  fine 1.990  class 6.655  h 3.388
+  trained classifier seed 1: held-out accuracy 0.9663
+  trained classifier seed 2: held-out accuracy 0.9671
+  k0.5 c None  peak h 0.82 0.81 0.82  L@peak 0.025 0.041 0.039  L=0.1 at fw 2.85 2.76 2.80  binds first nnn
+  k0.5 c 0.5   peak h 0.81 0.80 0.83  L@peak 0.025 0.041 0.039  L=0.1 at fw 2.78 2.74 2.77  binds first nnn
+  k0.5 c 0.7   peak h 0.85 0.81 0.82  L@peak 0.039 0.049 0.043  L=0.1 at fw 2.51 2.64 2.61  binds first nnn
+  k0.5 c 0.8   peak h 0.82 0.79 0.80  L@peak 0.039 0.049 0.047  L=0.1 at fw 2.45 2.40 2.34  binds first nnn
+  k0.5 c 0.9   peak h 0.78 0.75 0.78  L@peak 0.043 0.061 0.057  L=0.1 at fw 2.01 1.89 1.94  binds first nnn
+  k1 c None  peak h 0.72 0.72 0.72  L@peak 0.021 0.029 0.031  L=0.1 at fw 2.92 2.90 2.86  binds first nnn
+  k1 c 0.5   peak h 0.72 0.72 0.72  L@peak 0.021 0.031 0.031  L=0.1 at fw 2.88 2.88 2.84  binds first nnn
+  k1 c 0.7   peak h 0.72 0.71 0.72  L@peak 0.031 0.039 0.039  L=0.1 at fw 2.60 2.74 2.64  binds first nnn
+  k1 c 0.8   peak h 0.72 0.72 0.72  L@peak 0.033 0.045 0.041  L=0.1 at fw 2.46 2.48 2.34  binds first nnn
+  k1 c 0.9   peak h 0.72 0.70 0.71  L@peak 0.039 0.049 0.043  L=0.1 at fw 2.06 2.10 2.04  binds first nnn
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.828 vs peak 0.830   events-forward peak 1.28 fw vs 1.39
+  real test images below c: clf0 0.5:0.001 0.7:0.042 0.8:0.069 0.9:0.124  clf1 0.5:0.002 0.7:0.041 0.8:0.072 0.9:0.123  clf2 0.5:0.002 0.7:0.042 0.8:0.072 0.9:0.126
+[knit_shoes_d17] ['Pullover', 'Coat', 'Sneaker', 'Ankle boot']  fine 2.010  class 5.632  h 3.442
+  trained classifier seed 1: held-out accuracy 0.9358
+  trained classifier seed 2: held-out accuracy 0.9362
+  k0.5 c None  peak h 0.88 0.89 0.89  L@peak 0.057 0.051 0.049  L=0.1 at fw 2.18 2.22 2.19  binds first nnn
+  k0.5 c 0.5   peak h 0.88 0.89 0.90  L@peak 0.057 0.051 0.049  L=0.1 at fw 2.18 2.19 2.18  binds first nnn
+  k0.5 c 0.7   peak h 0.88 0.92 0.90  L@peak 0.088 0.096 0.078  L=0.1 at fw 1.68 1.53 1.83  binds first nYn
+  k0.5 c 0.8   peak h 0.88 0.90 0.90  L@peak 0.102 0.102 0.096  L=0.1 at fw 1.31 1.24 1.26  binds first YYY
+  k0.5 c 0.9   peak h 0.88 0.88 0.88  L@peak 0.135 0.115 0.129  L=0.1 at fw 0.88 1.10 1.03  binds first YYY
+  k1 c None  peak h 0.71 0.70 0.70  L@peak 0.039 0.035 0.031  L=0.1 at fw 2.20 2.21 2.15  binds first nnn
+  k1 c 0.5   peak h 0.70 0.70 0.70  L@peak 0.039 0.035 0.031  L=0.1 at fw 2.18 2.20 2.15  binds first nnn
+  k1 c 0.7   peak h 0.71 0.70 0.70  L@peak 0.068 0.074 0.064  L=0.1 at fw 1.92 2.05 1.93  binds first nnn
+  k1 c 0.8   peak h 0.71 0.71 0.69  L@peak 0.072 0.082 0.076  L=0.1 at fw 1.82 1.75 1.90  binds first nnn
+  k1 c 0.9   peak h 0.71 0.70 0.70  L@peak 0.102 0.092 0.102  L=0.1 at fw 1.05 1.29 1.20  binds first YnY
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.755 vs peak 0.770   events-forward peak 1.31 fw vs 1.51
+  real test images below c: clf0 0.5:0.003 0.7:0.095 0.8:0.161 0.9:0.268  clf1 0.5:0.003 0.7:0.088 0.8:0.153 0.9:0.250  clf2 0.5:0.001 0.7:0.082 0.8:0.144 0.9:0.246
+[tops_legs_d17] ['T-shirt/top', 'Shirt', 'Trouser', 'Dress']  fine 1.888  class 3.801  h 3.134
+  trained classifier seed 1: held-out accuracy 0.8917
+  trained classifier seed 2: held-out accuracy 0.8946
+  k0.5 c None  peak h 0.73 0.75 0.79  L@peak 0.049 0.051 0.062  L=0.1 at fw 1.63 1.63 1.61  binds first nnn
+  k0.5 c 0.5   peak h 0.71 0.75 0.78  L@peak 0.057 0.059 0.078  L=0.1 at fw 1.48 1.58 1.50  binds first nnn
+  k0.5 c 0.7   peak h 0.77 0.74 0.79  L@peak 0.072 0.096 0.090  L=0.1 at fw 1.41 1.31 1.35  binds first nnn
+  k0.5 c 0.8   peak h 0.72 0.72 0.78  L@peak 0.084 0.082 0.094  L=0.1 at fw 1.26 1.26 1.30  binds first nnn
+  k0.5 c 0.9   peak h 0.71 0.72 0.75  L@peak 0.082 0.086 0.115  L=0.1 at fw 1.24 1.25 1.13  binds first nnY
+  k1 c None  peak h 0.67 0.67 0.78  L@peak 0.041 0.043 0.029  L=0.1 at fw 1.68 1.68 1.66  binds first nnn
+  k1 c 0.5   peak h 0.67 0.67 0.66  L@peak 0.037 0.037 0.041  L=0.1 at fw 1.61 1.64 1.58  binds first nnn
+  k1 c 0.7   peak h 0.67 0.65 0.68  L@peak 0.057 0.061 0.055  L=0.1 at fw 1.53 1.46 1.51  binds first nnn
+  k1 c 0.8   peak h 0.67 0.67 0.74  L@peak 0.072 0.066 0.053  L=0.1 at fw 1.43 1.39 1.43  binds first nnn
+  k1 c 0.9   peak h 0.67 0.68 0.66  L@peak 0.074 0.070 0.062  L=0.1 at fw 1.35 1.35 1.33  binds first nnn
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.744 vs peak 0.752   events-forward peak 1.23 fw vs 1.19
+  real test images below c: clf0 0.5:0.033 0.7:0.169 0.8:0.243 0.9:0.355  clf1 0.5:0.039 0.7:0.175 0.8:0.260 0.9:0.373  clf2 0.5:0.038 0.7:0.174 0.8:0.254 0.9:0.366
+[bag_dress_d17] ['Sandal', 'Bag', 'Trouser', 'Dress']  fine 2.130  class 6.092  h 3.678
+  trained classifier seed 1: held-out accuracy 0.9858
+  trained classifier seed 2: held-out accuracy 0.9854
+  k0.5 c None  peak h 0.83 0.79 0.78  L@peak 0.070 0.049 0.061  L=0.1 at fw 1.86 1.87 1.86  binds first nnn
+  k0.5 c 0.5   peak h 0.83 0.79 0.82  L@peak 0.072 0.049 0.064  L=0.1 at fw 1.75 1.86 1.86  binds first nnn
+  k0.5 c 0.7   peak h 0.83 0.84 0.82  L@peak 0.082 0.066 0.090  L=0.1 at fw 1.59 1.65 1.59  binds first nnn
+  k0.5 c 0.8   peak h 0.79 0.78 0.82  L@peak 0.092 0.070 0.096  L=0.1 at fw 1.53 1.58 1.52  binds first nnn
+  k0.5 c 0.9   peak h 0.74 0.83 0.88  L@peak 0.088 0.076 0.092  L=0.1 at fw 1.40 1.53 1.33  binds first nnY
+  k1 c None  peak h 0.75 0.80 1.19  L@peak 0.066 0.045 0.043  L=0.1 at fw 1.90 1.88 1.90  binds first nnY
+  k1 c 0.5   peak h 0.74 0.79 0.77  L@peak 0.059 0.049 0.057  L=0.1 at fw 1.90 1.88 1.88  binds first nnn
+  k1 c 0.7   peak h 0.76 1.06 0.78  L@peak 0.080 0.064 0.080  L=0.1 at fw 1.67 1.79 1.75  binds first nYn
+  k1 c 0.8   peak h 0.77 1.23 0.77  L@peak 0.084 0.068 0.084  L=0.1 at fw 1.62 1.67 1.58  binds first nYn
+  k1 c 0.9   peak h 0.76 0.76 0.77  L@peak 0.092 0.082 0.088  L=0.1 at fw 1.51 1.62 1.54  binds first nnn
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.749 vs peak 0.752   events-forward peak 1.11 fw vs 1.36
+  real test images below c: clf0 0.5:0.002 0.7:0.020 0.8:0.035 0.9:0.069  clf1 0.5:0.004 0.7:0.021 0.8:0.033 0.9:0.068  clf2 0.5:0.003 0.7:0.020 0.8:0.032 0.9:0.065
+[shoes3_d17] ['Sneaker', 'Sandal', 'Ankle boot']  fine 2.101  class 4.355  h 3.630
+  trained classifier seed 1: held-out accuracy 0.9578
+  trained classifier seed 2: held-out accuracy 0.9589
+  k0.5 c None  peak h 0.74 0.72 0.73  L@peak 0.086 0.070 0.078  L=0.1 at fw 1.48 1.41 1.41  binds first nnn
+  k0.5 c 0.5   peak h 0.73 0.71 0.73  L@peak 0.092 0.076 0.086  L=0.1 at fw 1.41 1.36 1.26  binds first nnn
+  k0.5 c 0.7   peak h 0.71 0.73 0.71  L@peak 0.111 0.111 0.113  L=0.1 at fw 1.06 1.06 1.03  binds first YYY
+  k0.5 c 0.8   peak h 0.71 0.71 0.71  L@peak 0.131 0.125 0.131  L=0.1 at fw 0.99 1.00 0.97  binds first YYY
+  k0.5 c 0.9   peak h 0.68 0.71 0.71  L@peak 0.148 0.156 0.143  L=0.1 at fw 0.95 0.93 0.96  binds first YYY
+  k1 c None  peak h 0.73 0.73 0.72  L@peak 0.076 0.078 0.084  L=0.1 at fw 1.66 1.66 1.67  binds first nnn
+  k1 c 0.5   peak h 0.73 0.73 0.70  L@peak 0.080 0.082 0.076  L=0.1 at fw 1.60 1.63 1.54  binds first nnn
+  k1 c 0.7   peak h 0.71 0.72 0.72  L@peak 0.088 0.109 0.092  L=0.1 at fw 1.25 1.21 1.23  binds first nYY
+  k1 c 0.8   peak h 0.70 0.71 0.72  L@peak 0.104 0.104 0.105  L=0.1 at fw 1.10 1.13 1.06  binds first YYY
+  k1 c 0.9   peak h 0.68 0.70 0.71  L@peak 0.113 0.129 0.113  L=0.1 at fw 1.05 0.98 1.02  binds first YYY
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.716 vs peak 0.727   events-forward peak 1.28 fw vs 1.22
+  real test images below c: clf0 0.5:0.007 0.7:0.052 0.8:0.090 0.9:0.155  clf1 0.5:0.008 0.7:0.052 0.8:0.086 0.9:0.162  clf2 0.5:0.006 0.7:0.053 0.8:0.091 0.9:0.159
+[s2c2_n100_d17] ['Sneaker', 'Sandal', 'Shirt', 'Coat']  fine 3.184  class 5.152  h 4.762
+  k0.5 c None  peak h 0.68 0.68 0.67  L@peak 0.097 0.097 0.117  L=0.1 at fw 1.02 1.05 0.90  binds first nnY
+  k0.5 c 0.5   peak h 0.69 0.67 0.68  L@peak 0.105 0.102 0.120  L=0.1 at fw 0.90 0.94 0.89  binds first YYY
+  k0.5 c 0.7   peak h 0.66 0.66 0.75  L@peak 0.145 0.155 0.188  L=0.1 at fw 0.72 0.64 0.62  binds first YYY
+  k0.5 c 0.8   peak h 0.68 0.66 0.74  L@peak 0.188 0.160 0.207  L=0.1 at fw 0.63 0.71 0.61  binds first YYY
+  k0.5 c 0.9   peak h 0.63 0.69 0.62  L@peak 0.175 0.180 0.155  L=0.1 at fw 0.65 0.64 0.62  binds first YYY
+  k1 c None  peak h 0.69 0.67 0.69  L@peak 0.065 0.068 0.075  L=0.1 at fw 1.25 1.22 1.21  binds first nnn
+  k1 c 0.5   peak h 0.70 0.66 0.68  L@peak 0.072 0.072 0.078  L=0.1 at fw 1.22 1.17 1.20  binds first nnn
+  k1 c 0.7   peak h 0.64 0.64 0.68  L@peak 0.110 0.120 0.130  L=0.1 at fw 0.83 0.81 0.77  binds first YYY
+  k1 c 0.8   peak h 0.63 0.64 0.63  L@peak 0.132 0.120 0.140  L=0.1 at fw 0.75 0.83 0.77  binds first YYY
+  k1 c 0.9   peak h 0.66 0.65 0.64  L@peak 0.130 0.127 0.123  L=0.1 at fw 0.78 0.80 0.76  binds first YYY
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.525 vs peak 0.530   events-forward peak 1.15 fw vs 1.01
+  real test images below c: clf0 0.5:0.005 0.7:0.134 0.8:0.219 0.9:0.358  clf1 0.5:0.005 0.7:0.111 0.8:0.186 0.9:0.310  clf2 0.5:0.003 0.7:0.111 0.8:0.182 0.9:0.308
+[s2c2_n300_d17] ['Sneaker', 'Sandal', 'Shirt', 'Coat']  fine 2.884  class 4.627  h 4.380
+  k0.5 c None  peak h 0.79 0.80 0.80  L@peak 0.102 0.090 0.098  L=0.1 at fw 1.15 1.38 1.09  binds first YnY
+  k0.5 c 0.5   peak h 0.79 0.79 0.80  L@peak 0.119 0.092 0.105  L=0.1 at fw 0.98 1.30 0.95  binds first YnY
+  k0.5 c 0.7   peak h 0.80 0.80 0.81  L@peak 0.168 0.145 0.170  L=0.1 at fw 0.63 0.83 0.71  binds first YYY
+  k0.5 c 0.8   peak h 0.81 0.82 0.80  L@peak 0.186 0.162 0.182  L=0.1 at fw 0.58 0.68 0.66  binds first YYY
+  k0.5 c 0.9   peak h 0.66 0.80 0.81  L@peak 0.164 0.213 0.209  L=0.1 at fw 0.67 0.54 0.58  binds first YYY
+  k1 c None  peak h 0.67 0.66 0.67  L@peak 0.072 0.070 0.070  L=0.1 at fw 1.51 1.60 1.58  binds first nnn
+  k1 c 0.5   peak h 0.65 0.66 0.66  L@peak 0.074 0.072 0.072  L=0.1 at fw 1.47 1.55 1.54  binds first nnn
+  k1 c 0.7   peak h 0.64 0.64 0.63  L@peak 0.107 0.092 0.102  L=0.1 at fw 0.89 0.99 0.93  binds first YnY
+  k1 c 0.8   peak h 0.55 0.55 0.53  L@peak 0.100 0.084 0.098  L=0.1 at fw 0.72 0.89 0.82  binds first Ynn
+  k1 c 0.9   peak h 0.54 0.54 0.54  L@peak 0.088 0.113 0.107  L=0.1 at fw 0.88 0.70 0.73  binds first nYY
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.584 vs peak 0.586   events-forward peak 1.01 fw vs 1.23
+  real test images below c: clf0 0.5:0.005 0.7:0.134 0.8:0.219 0.9:0.358  clf1 0.5:0.005 0.7:0.111 0.8:0.186 0.9:0.310  clf2 0.5:0.003 0.7:0.111 0.8:0.182 0.9:0.308
+[s2c2_n1000_d17] ['Sneaker', 'Sandal', 'Shirt', 'Coat']  fine 2.440  class 4.326  h 3.934
+  k0.5 c None  peak h 0.68 0.69 0.66  L@peak 0.064 0.066 0.061  L=0.1 at fw 1.73 1.51 1.60  binds first nnn
+  k0.5 c 0.5   peak h 0.67 0.69 0.67  L@peak 0.059 0.068 0.064  L=0.1 at fw 1.72 1.50 1.46  binds first nnn
+  k0.5 c 0.7   peak h 0.67 0.64 0.67  L@peak 0.105 0.090 0.104  L=0.1 at fw 1.00 1.10 1.00  binds first YnY
+  k0.5 c 0.8   peak h 0.64 0.66 0.60  L@peak 0.129 0.123 0.107  L=0.1 at fw 0.86 0.93 0.90  binds first YYY
+  k0.5 c 0.9   peak h 0.61 0.62 0.59  L@peak 0.119 0.145 0.127  L=0.1 at fw 0.86 0.84 0.80  binds first YYY
+  k1 c None  peak h 0.72 0.71 0.71  L@peak 0.066 0.068 0.066  L=0.1 at fw 1.81 1.78 1.79  binds first nnn
+  k1 c 0.5   peak h 0.73 0.71 0.71  L@peak 0.070 0.068 0.066  L=0.1 at fw 1.80 1.78 1.78  binds first nnn
+  k1 c 0.7   peak h 0.71 0.69 0.70  L@peak 0.098 0.082 0.094  L=0.1 at fw 1.22 1.26 1.14  binds first nnn
+  k1 c 0.8   peak h 0.72 0.69 0.69  L@peak 0.121 0.102 0.109  L=0.1 at fw 0.97 1.08 1.01  binds first YYY
+  k1 c 0.9   peak h 0.58 0.57 0.58  L@peak 0.092 0.084 0.102  L=0.1 at fw 0.97 0.94 0.93  binds first nnn
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.648 vs peak 0.668   events-forward peak 1.25 fw vs 1.02
+  real test images below c: clf0 0.5:0.005 0.7:0.134 0.8:0.219 0.9:0.358  clf1 0.5:0.005 0.7:0.111 0.8:0.186 0.9:0.310  clf2 0.5:0.003 0.7:0.111 0.8:0.182 0.9:0.308
+[s2c2_n3000_d17] ['Sneaker', 'Sandal', 'Shirt', 'Coat']  fine 2.192  class 4.144  h 3.693
+  k0.5 c None  peak h 0.76 0.77 0.77  L@peak 0.084 0.082 0.072  L=0.1 at fw 1.45 1.52 1.53  binds first nnn
+  k0.5 c 0.5   peak h 0.75 0.76 0.76  L@peak 0.090 0.084 0.080  L=0.1 at fw 1.40 1.50 1.51  binds first nnn
+  k0.5 c 0.7   peak h 0.62 0.75 0.62  L@peak 0.086 0.127 0.092  L=0.1 at fw 1.11 1.11 1.10  binds first nYn
+  k0.5 c 0.8   peak h 0.72 0.60 0.58  L@peak 0.162 0.104 0.107  L=0.1 at fw 0.94 1.00 0.98  binds first YYY
+  k0.5 c 0.9   peak h 0.74 0.59 0.74  L@peak 0.195 0.117 0.168  L=0.1 at fw 0.84 0.93 0.91  binds first YYY
+  k1 c None  peak h 0.68 0.65 0.80  L@peak 0.061 0.051 0.061  L=0.1 at fw 1.69 1.68 1.60  binds first nnn
+  k1 c 0.5   peak h 0.68 0.67 0.68  L@peak 0.061 0.055 0.059  L=0.1 at fw 1.64 1.64 1.60  binds first nnn
+  k1 c 0.7   peak h 0.67 0.66 0.66  L@peak 0.088 0.080 0.098  L=0.1 at fw 1.20 1.19 1.11  binds first nnY
+  k1 c 0.8   peak h 0.67 0.66 0.64  L@peak 0.105 0.102 0.109  L=0.1 at fw 1.05 1.08 1.03  binds first YYY
+  k1 c 0.9   peak h 0.63 0.63 0.67  L@peak 0.133 0.117 0.119  L=0.1 at fw 0.92 0.99 0.98  binds first YYY
+  stored-rule check: max |L - stored L| 0.0000   I at 0.77 h 0.698 vs peak 0.699   events-forward peak 1.20 fw vs 1.22
+  real test images below c: clf0 0.5:0.005 0.7:0.134 0.8:0.219 0.9:0.358  clf1 0.5:0.005 0.7:0.111 0.8:0.186 0.9:0.310  clf2 0.5:0.003 0.7:0.111 0.8:0.182 0.9:0.308
+DONE
+mem_watch: peak 0.273438 GB

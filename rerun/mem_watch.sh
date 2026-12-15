@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Runs a command and kills it once its memory footprint (top's MEM, as Activity Monitor shows it) passes CAP_GB.
 # Usage: mem_watch.sh CAP_GB LOGFILE command args...  Exit status: the command's, or 137 if killed.
+unsetopt BG_NICE                                   # zsh would run the job at nice +5, which macOS starves on battery
 cap=$1; logf=$2; shift 2
 "$@" >> "$logf" 2>&1 &
 pid=$!

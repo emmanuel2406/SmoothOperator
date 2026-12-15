@@ -1,0 +1,72 @@
+\subsection{Predicting the Onset on Images}
+\label{sec:onset-images}
+
+\paragraph{Setup.}
+We run the switched sampler of Section~\ref{sec:toy-exp} on class subsets of \textit{FashionMNIST}~\cite{xiao2017fashionmnistnovelimagedataset}, MNIST and KMNIST, with up to $6{,}000$ training images per class. The exact empirical denoiser runs from $\sigma = 80$ down to the onset $r_0$. Below $r_0$, S-PL~\cite{chen2026interpolationeffectscoresmoothing} smooths the gap between each sample's two nearest training images, with $\kappa = 0.5$ unless stated. Each run draws $512$ trajectories and adds $17$ dense onsets between $0.6$ and $2.0$ fine windows to a coarse onset grid. We measure onsets in half-gaps $h$, half the median distance from a training image to its nearest image of the same class.
+
+A sample \emph{flips} if a classifier assigns its output a different class from the output of the exact sampler continued from the same state at $r_0$. The classifier is a small CNN trained for $3$ epochs on $90\%$ of the class set. Interpolation $I$ is the share of outputs that do not flip and are not copies. An output $x$ is a copy if $\|x - y_1\| < 0.025\,\|y_1 - y_2\|$, where $y_1, y_2$ are its two nearest training images.
+
+\paragraph{Distances predict the windows within $11\%$.}
+Each window follows from one distance matrix and no sampling. A training image is weighted by $\exp(-d^2/4r^2)$, where $d$ is its distance to the starting image. The window is the noise level at which the starting image, its class or its group keeps a fixed share of that weight. On the four-class set of Section~\ref{sec:training} the law gives $1.99$, $3.62$ and $8.22$ for the fine, class and group windows, against $2.07$, $4.06$ and $9.00$ measured. Over $202$ classes in $11$ FashionMNIST sets and $20$ Gaussian hierarchies, the predicted fine window is within a factor $0.97$ to $1.15$ of the measured one, with correlation $0.999$ (Figure~\ref{fig:onset-windows}a).
+
+\paragraph{The interpolation peak sits at $0.77$ half-gaps.}
+A class's interpolation peak follows its own fine window. The median ratio is $1.22$ at $\kappa = 0.5$ and $1.02$ at $\kappa = 1$ (Figure~\ref{fig:onset-windows}b). Within FashionMNIST the peak follows the class's fine window with slope $0.86$, over fine windows spanning a factor $2.5$. In half-gaps the peak barely moves. Its $4$-seed mean sits at $0.71$ to $0.83\,h$ in $7$ FashionMNIST sets, and the peak sits at $0.61$ to $0.72\,h$ on $4$ MNIST digit sets. Gaussian hierarchies place it at $0.65$ to $0.82\,h$ from $8$ to $512$ points per class. Starting every seed at a fixed $0.77\,h$ loses at most $0.016$ of $I$ against the best onset, with a median of $0.005$.
+
+\paragraph{Crowded classes flip before the peak.}
+A fixed onset does not bound damage. At $0.77\,h$, flips pass $10\%$ in $16$ of $43$ image sets and reach $0.168$. These are the crowded sets: classes of tops, or $6$ to $10$ classes. Damage therefore needs its own predictor.
+
+\paragraph{Class doubt predicts flips from distances.}
+We noise a training image $y_0$ to $x = y_0 + r z$ and read the exact posterior over training images. The class doubt $q(r) = 1 - \PP(\text{class of } y_0 \mid x)$ needs distances and labels only. Counted by the label of the nearest training image instead of a classifier, flips are $0.162\,q$ at $0.6\,h$ and $0.238\,q$ at $0.77\,h$. This single slope fits $73$ of $73$ and $72$ of $73$ image sets within $0.03$, with slopes $0.154$ to $0.166$ and $0.231$ to $0.253$ across the three families.
+
+\paragraph{The classifier adds $B$.}
+A classifier also misreads blends. We measure this before any sampling. We blend each of $512$ training images with $40\%$ of its nearest image from another class. $B$ is the share of these blends that the classifier misreads, minus its misread share on the plain training images. We chose the $40\%$ share over $30\%$ and $50\%$ on the stored sets. $B$ averages $0.086$ on FashionMNIST, $0.089$ on MNIST and $0.164$ on KMNIST. Classifier flips then follow
+\begin{equation}
+\label{eq:hb}
+\text{flips}(r) = q(r)\,\bigl(s(r) + B\bigr),
+\end{equation}
+where $s(r)$ is the slope of flips over $q$ fitted on the Gaussian hierarchies alone, $0.39$ at $0.6\,h$ and $0.28$ at $0.77\,h$. The line has no per-family term. Sets marked new in Table~\ref{tab:hb} ran after the line was fixed. A single slope of $q$ with a constant misread term fits $2$ of $9$ new KMNIST sets at $0.77\,h$. Equation~\eqref{eq:hb} fits $5$ of $9$ (Table~\ref{tab:hb}).
+
+\begin{table}[t]
+\caption{Image sets within $0.03$ of measured flips. H is a single slope of $q$ plus a constant misread term.}
+\label{tab:hb}
+\centering
+\small
+\begin{tabular}{lrcccc}
+\toprule
+& & \multicolumn{2}{c}{Eq.~\eqref{eq:hb}} & \multicolumn{2}{c}{H} \\
+Sets & $n$ & $0.6\,h$ & $0.77\,h$ & $0.6\,h$ & $0.77\,h$ \\
+\midrule
+FashionMNIST & 34 & 33 & 33 & 34 & 32 \\
+MNIST & 23 & 21 & 20 & 22 & 11 \\
+KMNIST & 6 & 5 & 5 & 2 & 2 \\
+\midrule
+KMNIST, new & 9 & 7 & 5 & 5 & 2 \\
+MNIST, new & 4 & 4 & 4 & 4 & 1 \\
+Retrained classifiers & 18 & 14 & 15 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Flips follow $B$ when only $B$ changes.}
+Two new KMNIST sets separate $B$ from $q$. Characters $1, 4, 5, 8$ flip $0.273$ at $0.77\,h$ and characters $0, 2, 4, 6, 8$ flip $0.205$, though $q$ is $0.408$ against $0.480$. Their $B$ is $0.273$ against $0.137$, and Equation~\eqref{eq:hb} orders them correctly. We also rescored stored outputs with classifiers trained for $1$ and $15$ epochs, which changes $B$ and leaves the samples fixed. Over $18$ such pairs the change in flips correlates with the change in Equation~\eqref{eq:hb} at $0.93$ at $0.6\,h$ and $0.83$ at $0.77\,h$. On new sets the line sits $0.015$ to $0.019$ below measured flips at $0.77\,h$.
+
+\paragraph{A start rule from distances and one classifier.}
+We start at $0.77\,h$, or earlier where Equation~\eqref{eq:hb} reaches $8\%$, with a floor of $0.40\,h$. The trigger sits below $10\%$ to absorb the line's offset at $0.77\,h$, and we set it on the stored sets. Over $76$ image sets the rule leaves $2$ above $12\%$ flips, where a fixed $0.77\,h$ leaves $26$. Its median loss of $I$ is $0.006$. On $49$ Gaussian hierarchies, where $B = 0$, it leaves none above $12\%$, against $7$ for a fixed onset.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/rerun/gate2_windows.png}
+\centerline{(a)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/rerun/gate2_best_onset.png}
+\centerline{(b)}
+\end{minipage}
+\vskip -0.1in
+\caption{\textbf{Windows and interpolation peaks from distances.} \textbf{(a)} Measured against predicted windows for $202$ classes in $11$ FashionMNIST sets and $20$ Gaussian hierarchies. \textbf{(b)} Interpolation peak of each class against its fine window, at $\kappa = 0.5$ and $\kappa = 1$.}
+\label{fig:onset-windows}
+\end{figure*}

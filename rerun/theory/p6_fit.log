@@ -1,0 +1,227 @@
+N. nearest-image flips = s q, one s for all image sets (seed 0, saved outputs)
+  onset 0.6: s 0.162 (hierarchy slope 0.393), sd 0.008, within 0.03 in 73 of 73 | fmnist: own s 0.166, classifier flips minus nearest-image flips 0.043 | mnist: own s 0.163, classifier flips minus nearest-image flips 0.039 | kmnist: own s 0.154, classifier flips minus nearest-image flips 0.110
+  onset 0.77: s 0.238 (hierarchy slope 0.279), sd 0.015, within 0.03 in 72 of 73 | fmnist: own s 0.236, classifier flips minus nearest-image flips 0.037 | mnist: own s 0.231, classifier flips minus nearest-image flips 0.046 | kmnist: own s 0.253, classifier flips minus nearest-image flips 0.109
+HB. flips at 0.6 and 0.77 half-gaps against line HB and line H (seed 0, saved outputs)
+  onset 0.6 fmnist HB: n 34 mean +0.007 rms 0.013 within 0.03 33 | H: n 34 mean -0.010 rms 0.016 within 0.03 34 | B 0.086 (0.006 to 0.193)
+  onset 0.6 mnist  HB: n 23 mean -0.001 rms 0.014 within 0.03 21 | H: n 23 mean +0.006 rms 0.017 within 0.03 22 | B 0.089 (0.047 to 0.131)
+  onset 0.6 kmnist HB: n  6 mean +0.004 rms 0.016 within 0.03  5 | H: n  6 mean +0.042 rms 0.054 within 0.03  2 | B 0.164 (0.018 to 0.244)
+  onset 0.6 all    HB: n 63 mean +0.004 rms 0.014 within 0.03 59 | H: n 63 mean +0.001 rms 0.023 within 0.03 58
+  onset 0.77 fmnist HB: n 34 mean +0.008 rms 0.013 within 0.03 33 | H: n 34 mean +0.001 rms 0.017 within 0.03 32 | B 0.086 (0.006 to 0.193)
+  onset 0.77 mnist  HB: n 23 mean +0.007 rms 0.018 within 0.03 20 | H: n 23 mean +0.028 rms 0.035 within 0.03 11 | B 0.089 (0.047 to 0.131)
+  onset 0.77 kmnist HB: n  6 mean +0.017 rms 0.020 within 0.03  5 | H: n  6 mean +0.088 rms 0.103 within 0.03  2 | B 0.164 (0.018 to 0.244)
+  onset 0.77 all    HB: n 63 mean +0.008 rms 0.016 within 0.03 58 | H: n 63 mean +0.019 rms 0.040 within 0.03 45
+    0.6 fmnist tops3_n1000_d17              q 0.216 B 0.164 flips 0.104 HB 0.121 (-0.017) H 0.112 (-0.009) nn 0.043
+    0.6 fmnist tops3_d17                    q 0.206 B 0.123 flips 0.119 HB 0.104 (+0.015) H 0.106 (+0.013) nn 0.035
+    0.6 fmnist tops5_bag_d17                q 0.192 B 0.088 flips 0.088 HB 0.094 (-0.007) H 0.105 (-0.017) nn 0.021
+    0.6 fmnist tops4_bag_boot6_d17          q 0.191 B 0.119 flips 0.109 HB 0.095 (+0.014) H 0.099 (+0.010) nn 0.037
+    0.6 fmnist knit_dress4_d17              q 0.187 B 0.059 flips 0.092 HB 0.085 (+0.007) H 0.101 (-0.009) nn 0.029
+    0.6 fmnist no_trouser_bag8_d17          q 0.176 B 0.131 flips 0.080 HB 0.093 (-0.013) H 0.097 (-0.017) nn 0.027
+    0.6 fmnist pull_shirt_tshirt_d17        q 0.172 B 0.070 flips 0.082 HB 0.079 (+0.003) H 0.094 (-0.012) nn 0.035
+    0.6 fmnist tops_shoes7_d17              q 0.159 B 0.078 flips 0.076 HB 0.074 (+0.002) H 0.089 (-0.012) nn 0.014
+    0.6 fmnist shoes_tops6_d17              q 0.152 B 0.115 flips 0.104 HB 0.078 (+0.025) H 0.088 (+0.016) nn 0.037
+    0.6 fmnist no_trouser_sandal8_d17       q 0.142 B 0.084 flips 0.094 HB 0.067 (+0.026) H 0.083 (+0.011) nn 0.041
+    0.6 fmnist no_tshirt9_d17               q 0.142 B 0.094 flips 0.074 HB 0.067 (+0.008) H 0.080 (-0.006) nn 0.025
+    0.6 fmnist coat_shirt_dress_d17         q 0.130 B 0.084 flips 0.055 HB 0.061 (-0.006) H 0.077 (-0.022) nn 0.018
+    0.6 fmnist shoes_knits5_d17             q 0.129 B 0.109 flips 0.057 HB 0.064 (-0.008) H 0.077 (-0.021) nn 0.014
+    0.6 fmnist shoes_bag4_d17               q 0.118 B 0.109 flips 0.055 HB 0.057 (-0.003) H 0.071 (-0.017) nn 0.023
+    0.6 fmnist s2c2_n100_d17                q 0.115 B 0.183 flips 0.090 HB 0.068 (+0.022) H 0.074 (+0.016) nn 0.005
+    0.6 fmnist tshirt_shirt_dress_d17       q 0.114 B 0.039 flips 0.062 HB 0.048 (+0.015) H 0.070 (-0.008) nn 0.020
+    0.6 fmnist knit_shoes_d17               q 0.104 B 0.053 flips 0.039 HB 0.047 (-0.008) H 0.068 (-0.029) nn 0.002
+    0.6 fmnist shoes3_d17                   q 0.099 B 0.193 flips 0.066 HB 0.060 (+0.007) H 0.067 (-0.001) nn 0.020
+    0.6 fmnist s2c2_n300_d17                q 0.094 B 0.158 flips 0.086 HB 0.053 (+0.033) H 0.065 (+0.020) nn 0.027
+    0.6 fmnist s2c2_full_d17                q 0.094 B 0.121 flips 0.061 HB 0.048 (+0.013) H 0.063 (-0.003) nn 0.025
+    0.6 fmnist no_shirt_pull8_d17           q 0.087 B 0.098 flips 0.043 HB 0.042 (+0.001) H 0.060 (-0.017) nn 0.014
+    0.6 fmnist tops_legs_d17                q 0.085 B 0.035 flips 0.037 HB 0.035 (+0.002) H 0.059 (-0.022) nn 0.008
+    0.6 fmnist no_shirt9_d17                q 0.084 B 0.096 flips 0.066 HB 0.043 (+0.024) H 0.062 (+0.005) nn 0.016
+    0.6 fmnist tshirt_dress_coat_d17        q 0.059 B 0.033 flips 0.025 HB 0.025 (+0.000) H 0.050 (-0.025) nn 0.006
+    0.6 fmnist tshirt_dress_d17             q 0.053 B 0.027 flips 0.021 HB 0.022 (-0.000) H 0.047 (-0.026) nn 0.010
+    0.6 fmnist legs_tops4_d17               q 0.044 B 0.043 flips 0.037 HB 0.020 (+0.017) H 0.045 (-0.008) nn 0.014
+    0.6 fmnist boots_tops_d17               q 0.043 B 0.027 flips 0.021 HB 0.018 (+0.003) H 0.044 (-0.023) nn 0.006
+    0.6 fmnist dress_coat_d17               q 0.042 B 0.033 flips 0.025 HB 0.018 (+0.007) H 0.044 (-0.018) nn 0.002
+    0.6 fmnist sneaker_boot_d17             q 0.042 B 0.020 flips 0.027 HB 0.018 (+0.010) H 0.044 (-0.017) nn 0.006
+    0.6 fmnist bag_dress_d17                q 0.040 B 0.111 flips 0.033 HB 0.020 (+0.013) H 0.043 (-0.009) nn 0.020
+    0.6 fmnist easy6_d17                    q 0.024 B 0.102 flips 0.023 HB 0.012 (+0.012) H 0.036 (-0.013) nn 0.020
+    0.6 fmnist trouser_dress_d17            q 0.017 B 0.033 flips 0.014 HB 0.007 (+0.006) H 0.034 (-0.020) nn 0.002
+    0.6 fmnist easy5_d17                    q 0.016 B 0.074 flips 0.021 HB 0.008 (+0.014) H 0.034 (-0.012) nn 0.002
+    0.6 fmnist trouser_bag_d17              q 0.000 B 0.006 flips 0.002 HB 0.000 (+0.002) H 0.027 (-0.025) nn 0.000
+    0.6 kmnist kmnist_all10_n1000_d17       q 0.379 B 0.213 flips 0.234 HB 0.236 (-0.002) H 0.166 (+0.069) nn 0.039
+    0.6 kmnist kmnist_all10_d17             q 0.373 B 0.197 flips 0.205 HB 0.223 (-0.018) H 0.160 (+0.046) nn 0.061
+    0.6 kmnist kmnist_012345_d17            q 0.268 B 0.244 flips 0.174 HB 0.166 (+0.008) H 0.111 (+0.063) nn 0.059
+    0.6 kmnist kmnist_56789_d17             q 0.237 B 0.238 flips 0.180 HB 0.146 (+0.033) H 0.100 (+0.080) nn 0.045
+    0.6 kmnist kmnist_234_d17               q 0.138 B 0.076 flips 0.074 HB 0.066 (+0.008) H 0.066 (+0.009) nn 0.018
+    0.6 kmnist kmnist_01_d17                q 0.070 B 0.018 flips 0.025 HB 0.029 (-0.003) H 0.038 (-0.012) nn 0.012
+    0.6 mnist  mnist_all10_n300_d17         q 0.272 B 0.109 flips 0.129 HB 0.132 (-0.004) H 0.108 (+0.021) nn 0.037
+    0.6 mnist  mnist_23456789_d17           q 0.199 B 0.094 flips 0.107 HB 0.093 (+0.014) H 0.080 (+0.028) nn 0.031
+    0.6 mnist  mnist_2345789_d17            q 0.196 B 0.090 flips 0.076 HB 0.093 (-0.017) H 0.081 (-0.005) nn 0.037
+    0.6 mnist  mnist_2358_d17               q 0.191 B 0.105 flips 0.059 HB 0.094 (-0.035) H 0.079 (-0.020) nn 0.023
+    0.6 mnist  mnist_all10_n1000_d17        q 0.187 B 0.115 flips 0.131 HB 0.099 (+0.032) H 0.082 (+0.049) nn 0.037
+    0.6 mnist  mnist_35789_d17              q 0.182 B 0.066 flips 0.059 HB 0.079 (-0.021) H 0.072 (-0.014) nn 0.021
+    0.6 mnist  mnist_34589_d17              q 0.177 B 0.117 flips 0.094 HB 0.089 (+0.004) H 0.074 (+0.020) nn 0.035
+    0.6 mnist  mnist_358_d17                q 0.164 B 0.100 flips 0.080 HB 0.077 (+0.003) H 0.066 (+0.014) nn 0.027
+    0.6 mnist  mnist_238_d17                q 0.155 B 0.104 flips 0.082 HB 0.074 (+0.008) H 0.063 (+0.019) nn 0.021
+    0.6 mnist  mnist_345789_d17             q 0.141 B 0.105 flips 0.082 HB 0.073 (+0.009) H 0.063 (+0.019) nn 0.020
+    0.6 mnist  mnist_2749_d17               q 0.126 B 0.111 flips 0.057 HB 0.064 (-0.008) H 0.055 (+0.001) nn 0.012
+    0.6 mnist  mnist_012345678_d17          q 0.119 B 0.131 flips 0.072 HB 0.064 (+0.008) H 0.054 (+0.019) nn 0.018
+    0.6 mnist  mnist_4935_d17               q 0.116 B 0.094 flips 0.033 HB 0.059 (-0.026) H 0.053 (-0.020) nn 0.012
+    0.6 mnist  mnist_4569_d17               q 0.111 B 0.121 flips 0.051 HB 0.057 (-0.006) H 0.048 (+0.002) nn 0.014
+    0.6 mnist  mnist_0123456_d17            q 0.106 B 0.066 flips 0.049 HB 0.049 (-0.000) H 0.047 (+0.002) nn 0.029
+    0.6 mnist  mnist_1234567_d17            q 0.099 B 0.062 flips 0.047 HB 0.046 (+0.001) H 0.045 (+0.002) nn 0.021
+    0.6 mnist  mnist_02468_d17              q 0.096 B 0.070 flips 0.053 HB 0.044 (+0.008) H 0.043 (+0.010) nn 0.014
+    0.6 mnist  mnist_1479_d17               q 0.059 B 0.096 flips 0.027 HB 0.029 (-0.002) H 0.029 (-0.001) nn 0.014
+    0.6 mnist  mnist_01267_d17              q 0.046 B 0.059 flips 0.025 HB 0.020 (+0.006) H 0.022 (+0.003) nn 0.012
+    0.6 mnist  mnist_012367_d17             q 0.039 B 0.066 flips 0.021 HB 0.018 (+0.003) H 0.021 (+0.001) nn 0.020
+    0.6 mnist  mnist_45_d17                 q 0.032 B 0.064 flips 0.008 HB 0.015 (-0.007) H 0.018 (-0.010) nn 0.006
+    0.6 mnist  mnist_0617_d17               q 0.016 B 0.047 flips 0.006 HB 0.007 (-0.001) H 0.011 (-0.005) nn 0.004
+    0.6 mnist  mnist_016_d17                q 0.006 B 0.053 flips 0.006 HB 0.003 (+0.003) H 0.008 (-0.002) nn 0.000
+    0.77 fmnist tops3_n1000_d17              q 0.390 B 0.164 flips 0.168 HB 0.170 (-0.002) H 0.133 (+0.035) nn 0.082
+    0.77 fmnist tops3_d17                    q 0.363 B 0.123 flips 0.152 HB 0.143 (+0.010) H 0.125 (+0.027) nn 0.084
+    0.77 fmnist tops5_bag_d17                q 0.352 B 0.088 flips 0.141 HB 0.126 (+0.015) H 0.122 (+0.019) nn 0.080
+    0.77 fmnist knit_dress4_d17              q 0.319 B 0.059 flips 0.125 HB 0.110 (+0.015) H 0.118 (+0.007) nn 0.068
+    0.77 fmnist no_trouser_bag8_d17          q 0.296 B 0.131 flips 0.105 HB 0.123 (-0.018) H 0.111 (-0.006) nn 0.074
+    0.77 fmnist tops4_bag_boot6_d17          q 0.296 B 0.119 flips 0.127 HB 0.116 (+0.011) H 0.108 (+0.019) nn 0.084
+    0.77 fmnist pull_shirt_tshirt_d17        q 0.283 B 0.070 flips 0.119 HB 0.100 (+0.019) H 0.107 (+0.012) nn 0.082
+    0.77 fmnist tops_shoes7_d17              q 0.273 B 0.078 flips 0.096 HB 0.099 (-0.003) H 0.104 (-0.009) nn 0.055
+    0.77 fmnist shoes_tops6_d17              q 0.266 B 0.115 flips 0.135 HB 0.106 (+0.028) H 0.103 (+0.032) nn 0.078
+    0.77 fmnist s2c2_n100_d17                q 0.259 B 0.183 flips 0.117 HB 0.118 (-0.000) H 0.098 (+0.020) nn 0.037
+    0.77 fmnist no_tshirt9_d17               q 0.256 B 0.094 flips 0.113 HB 0.094 (+0.019) H 0.097 (+0.016) nn 0.070
+    0.77 fmnist no_trouser_sandal8_d17       q 0.245 B 0.084 flips 0.109 HB 0.091 (+0.019) H 0.097 (+0.012) nn 0.061
+    0.77 fmnist shoes_knits5_d17             q 0.236 B 0.109 flips 0.090 HB 0.091 (-0.001) H 0.092 (-0.002) nn 0.057
+    0.77 fmnist coat_shirt_dress_d17         q 0.230 B 0.084 flips 0.092 HB 0.084 (+0.008) H 0.091 (+0.000) nn 0.043
+    0.77 fmnist s2c2_n300_d17                q 0.227 B 0.158 flips 0.102 HB 0.099 (+0.003) H 0.090 (+0.012) nn 0.045
+    0.77 fmnist tshirt_shirt_dress_d17       q 0.210 B 0.039 flips 0.072 HB 0.067 (+0.005) H 0.086 (-0.013) nn 0.041
+    0.77 fmnist knit_shoes_d17               q 0.200 B 0.053 flips 0.059 HB 0.065 (-0.006) H 0.081 (-0.022) nn 0.021
+    0.77 fmnist no_shirt9_d17                q 0.195 B 0.096 flips 0.086 HB 0.074 (+0.012) H 0.082 (+0.004) nn 0.047
+    0.77 fmnist shoes_bag4_d17               q 0.187 B 0.109 flips 0.076 HB 0.073 (+0.004) H 0.079 (-0.003) nn 0.055
+    0.77 fmnist shoes3_d17                   q 0.187 B 0.193 flips 0.092 HB 0.087 (+0.005) H 0.078 (+0.014) nn 0.057
+    0.77 fmnist s2c2_full_d17                q 0.179 B 0.121 flips 0.090 HB 0.072 (+0.017) H 0.078 (+0.012) nn 0.055
+    0.77 fmnist tops_legs_d17                q 0.175 B 0.035 flips 0.064 HB 0.055 (+0.009) H 0.076 (-0.011) nn 0.031
+    0.77 fmnist no_shirt_pull8_d17           q 0.164 B 0.098 flips 0.061 HB 0.062 (-0.002) H 0.073 (-0.013) nn 0.041
+    0.77 fmnist tshirt_dress_coat_d17        q 0.144 B 0.033 flips 0.047 HB 0.045 (+0.002) H 0.067 (-0.021) nn 0.020
+    0.77 fmnist legs_tops4_d17               q 0.135 B 0.043 flips 0.049 HB 0.043 (+0.006) H 0.064 (-0.015) nn 0.051
+    0.77 fmnist tshirt_dress_d17             q 0.111 B 0.027 flips 0.041 HB 0.034 (+0.007) H 0.058 (-0.017) nn 0.025
+    0.77 fmnist bag_dress_d17                q 0.099 B 0.111 flips 0.070 HB 0.038 (+0.032) H 0.054 (+0.016) nn 0.049
+    0.77 fmnist boots_tops_d17               q 0.095 B 0.027 flips 0.025 HB 0.029 (-0.003) H 0.053 (-0.028) nn 0.016
+    0.77 fmnist sneaker_boot_d17             q 0.084 B 0.020 flips 0.037 HB 0.024 (+0.013) H 0.050 (-0.013) nn 0.016
+    0.77 fmnist dress_coat_d17               q 0.077 B 0.033 flips 0.033 HB 0.024 (+0.009) H 0.049 (-0.016) nn 0.020
+    0.77 fmnist easy6_d17                    q 0.069 B 0.102 flips 0.045 HB 0.027 (+0.018) H 0.047 (-0.002) nn 0.037
+    0.77 fmnist trouser_dress_d17            q 0.054 B 0.033 flips 0.018 HB 0.016 (+0.001) H 0.042 (-0.024) nn 0.012
+    0.77 fmnist easy5_d17                    q 0.054 B 0.074 flips 0.043 HB 0.019 (+0.024) H 0.042 (+0.001) nn 0.012
+    0.77 fmnist trouser_bag_d17              q 0.005 B 0.006 flips 0.002 HB 0.001 (+0.000) H 0.028 (-0.026) nn 0.002
+    0.77 kmnist kmnist_all10_n1000_d17       q 0.611 B 0.213 flips 0.328 HB 0.303 (+0.025) H 0.183 (+0.145) nn 0.125
+    0.77 kmnist kmnist_all10_d17             q 0.609 B 0.197 flips 0.305 HB 0.287 (+0.017) H 0.177 (+0.128) nn 0.168
+    0.77 kmnist kmnist_012345_d17            q 0.454 B 0.244 flips 0.238 HB 0.237 (+0.001) H 0.136 (+0.102) nn 0.127
+    0.77 kmnist kmnist_56789_d17             q 0.412 B 0.238 flips 0.248 HB 0.213 (+0.035) H 0.125 (+0.123) nn 0.117
+    0.77 kmnist kmnist_234_d17               q 0.326 B 0.076 flips 0.123 HB 0.113 (+0.010) H 0.098 (+0.025) nn 0.080
+    0.77 kmnist kmnist_01_d17                q 0.155 B 0.018 flips 0.061 HB 0.046 (+0.014) H 0.054 (+0.007) nn 0.033
+    0.77 mnist  mnist_all10_n300_d17         q 0.488 B 0.109 flips 0.195 HB 0.190 (+0.006) H 0.141 (+0.054) nn 0.088
+    0.77 mnist  mnist_all10_n1000_d17        q 0.482 B 0.115 flips 0.205 HB 0.188 (+0.017) H 0.137 (+0.068) nn 0.107
+    0.77 mnist  mnist_23456789_d17           q 0.398 B 0.094 flips 0.168 HB 0.148 (+0.020) H 0.116 (+0.052) nn 0.080
+    0.77 mnist  mnist_2345789_d17            q 0.391 B 0.090 flips 0.143 HB 0.145 (-0.003) H 0.115 (+0.027) nn 0.092
+    0.77 mnist  mnist_345789_d17             q 0.383 B 0.105 flips 0.164 HB 0.145 (+0.019) H 0.110 (+0.054) nn 0.088
+    0.77 mnist  mnist_2358_d17               q 0.349 B 0.105 flips 0.102 HB 0.135 (-0.034) H 0.104 (-0.002) nn 0.055
+    0.77 mnist  mnist_35789_d17              q 0.347 B 0.066 flips 0.109 HB 0.119 (-0.010) H 0.101 (+0.009) nn 0.070
+    0.77 mnist  mnist_34589_d17              q 0.347 B 0.117 flips 0.156 HB 0.139 (+0.017) H 0.103 (+0.053) nn 0.094
+    0.77 mnist  mnist_012345678_d17          q 0.324 B 0.131 flips 0.148 HB 0.132 (+0.016) H 0.095 (+0.053) nn 0.086
+    0.77 mnist  mnist_4935_d17               q 0.313 B 0.094 flips 0.086 HB 0.115 (-0.029) H 0.091 (-0.005) nn 0.047
+    0.77 mnist  mnist_358_d17                q 0.309 B 0.100 flips 0.115 HB 0.116 (-0.001) H 0.091 (+0.025) nn 0.049
+    0.77 mnist  mnist_1234567_d17            q 0.301 B 0.062 flips 0.117 HB 0.100 (+0.017) H 0.086 (+0.031) nn 0.100
+    0.77 mnist  mnist_238_d17                q 0.291 B 0.104 flips 0.123 HB 0.111 (+0.012) H 0.086 (+0.037) nn 0.061
+    0.77 mnist  mnist_0123456_d17            q 0.274 B 0.066 flips 0.115 HB 0.095 (+0.020) H 0.082 (+0.033) nn 0.090
+    0.77 mnist  mnist_02468_d17              q 0.250 B 0.070 flips 0.105 HB 0.086 (+0.019) H 0.073 (+0.032) nn 0.059
+    0.77 mnist  mnist_2749_d17               q 0.242 B 0.111 flips 0.092 HB 0.097 (-0.005) H 0.075 (+0.017) nn 0.035
+    0.77 mnist  mnist_4569_d17               q 0.241 B 0.121 flips 0.090 HB 0.098 (-0.008) H 0.074 (+0.016) nn 0.047
+    0.77 mnist  mnist_1479_d17               q 0.153 B 0.096 flips 0.057 HB 0.059 (-0.002) H 0.049 (+0.007) nn 0.043
+    0.77 mnist  mnist_012367_d17             q 0.145 B 0.066 flips 0.090 HB 0.051 (+0.038) H 0.047 (+0.043) nn 0.072
+    0.77 mnist  mnist_01267_d17              q 0.125 B 0.059 flips 0.074 HB 0.042 (+0.032) H 0.040 (+0.034) nn 0.051
+    0.77 mnist  mnist_45_d17                 q 0.102 B 0.064 flips 0.033 HB 0.036 (-0.002) H 0.034 (-0.001) nn 0.020
+    0.77 mnist  mnist_0617_d17               q 0.056 B 0.047 flips 0.023 HB 0.019 (+0.005) H 0.021 (+0.003) nn 0.029
+    0.77 mnist  mnist_016_d17                q 0.040 B 0.053 flips 0.021 HB 0.013 (+0.008) H 0.016 (+0.006) nn 0.021
+T. onset where flips reach 10% (seed means): measured against line HB and line H
+  fmnist HB: side of 0.77 right 30 of 34, onset within 0.1 half-gaps 10 of 19, mean +0.052 | H: side of 0.77 right 32 of 34, onset within 0.1 half-gaps 11 of 18, mean +0.062
+  mnist  HB: side of 0.77 right 18 of 23, onset within 0.1 half-gaps 17 of 19, mean +0.018 | H: side of 0.77 right 15 of 23, onset within 0.1 half-gaps 7 of 19, mean +0.148
+  kmnist HB: side of 0.77 right 6 of 6, onset within 0.1 half-gaps 5 of 5, mean +0.025 | H: side of 0.77 right 5 of 6, onset within 0.1 half-gaps 3 of 5, mean +0.082
+    fmnist tops3_d17                    B 0.123 measured 0.51 HB 0.60 H 0.57
+    fmnist tops3_n1000_d17              B 0.164 measured 0.57 HB 0.55 H 0.54
+    fmnist tops5_bag_d17                B 0.088 measured 0.60 HB 0.62 H 0.56
+    fmnist shoes_tops6_d17              B 0.115 measured 0.61 HB 0.71 H 0.72
+    fmnist no_trouser_bag8_d17          B 0.131 measured 0.61 HB 0.63 H 0.62
+    fmnist tops4_bag_boot6_d17          B 0.119 measured 0.62 HB 0.65 H 0.63
+    fmnist knit_dress4_d17              B 0.059 measured 0.63 HB 0.68 H 0.60
+    fmnist no_trouser_sandal8_d17       B 0.084 measured 0.65 HB 0.83 H 0.79
+    fmnist pull_shirt_tshirt_d17        B 0.070 measured 0.66 HB 0.76 H 0.66
+    fmnist tops_shoes7_d17              B 0.078 measured 0.68 HB 0.77 H 0.69
+    fmnist no_tshirt9_d17               B 0.094 measured 0.71 HB 0.82 H 0.82
+    fmnist no_shirt9_d17                B 0.096 measured 0.81 HB 0.93 H 0.95
+    fmnist shoes_knits5_d17             B 0.109 measured 0.83 HB 0.85 H 0.91
+    fmnist coat_shirt_dress_d17         B 0.084 measured 0.83 HB 0.95 H 0.93
+    fmnist s2c2_n100_d17                B 0.183 measured 0.84 HB 0.70 H 0.82
+    fmnist s2c2_full_d17                B 0.121 measured 0.84 HB 0.99 H 1.12
+    fmnist no_shirt_pull8_d17           B 0.098 measured 0.90 HB 1.05 H 1.09
+    fmnist tshirt_shirt_dress_d17       B 0.039 measured 0.91 HB 1.27 H 1.03
+    fmnist shoes_bag4_d17               B 0.109 measured 0.92 HB 1.06 H 1.16
+    fmnist s2c2_n300_d17                B 0.158 measured 0.93 HB 0.78 H 0.89
+    fmnist tops_legs_d17                B 0.035 measured 0.96 HB 1.26 H 1.07
+    fmnist shoes3_d17                   B 0.193 measured 0.96 HB 0.90 H 1.27
+    fmnist legs_tops4_d17               B 0.043 measured 1.04 HB 1.44 H 1.28
+    fmnist easy6_d17                    B 0.102 measured 1.07 HB 1.34 H 1.40
+    fmnist knit_shoes_d17               B 0.053 measured 1.11 HB 1.45 H 1.29
+    fmnist bag_dress_d17                B 0.111 measured 1.11 HB 1.43 H 1.54
+    fmnist tshirt_dress_d17             B 0.027 measured 1.14 HB 2.00 H 1.75
+    fmnist easy5_d17                    B 0.074 measured 1.27 HB 1.57 H 1.55
+    fmnist tshirt_dress_coat_d17        B 0.033 measured 1.37 HB 1.56 H 1.30
+    fmnist dress_coat_d17               B 0.033 measured 1.43 HB 2.00 H 2.00
+    fmnist boots_tops_d17               B 0.027 measured 1.43 HB 2.00 H 1.85
+    fmnist trouser_dress_d17            B 0.033 measured 1.55 HB 2.00 H 2.00
+    fmnist sneaker_boot_d17             B 0.020 measured 2.00 HB 2.00 H 2.00
+    fmnist trouser_bag_d17              B 0.006 measured 2.00 HB 2.00 H 2.00
+    kmnist kmnist_all10_n1000_d17       B 0.213 measured 0.42 HB 0.42 H 0.44
+    kmnist kmnist_all10_d17             B 0.197 measured 0.45 HB 0.43 H 0.44
+    kmnist kmnist_56789_d17             B 0.238 measured 0.46 HB 0.52 H 0.62
+    kmnist kmnist_012345_d17            B 0.244 measured 0.49 HB 0.52 H 0.58
+    kmnist kmnist_234_d17               B 0.076 measured 0.66 HB 0.72 H 0.82
+    kmnist kmnist_01_d17                B 0.018 measured 1.07 HB 2.00 H 2.00
+    mnist  mnist_all10_n1000_d17        B 0.115 measured 0.53 HB 0.58 H 0.63
+    mnist  mnist_all10_n300_d17         B 0.109 measured 0.55 HB 0.55 H 0.59
+    mnist  mnist_23456789_d17           B 0.094 measured 0.61 HB 0.64 H 0.70
+    mnist  mnist_34589_d17              B 0.117 measured 0.63 HB 0.64 H 0.74
+    mnist  mnist_345789_d17             B 0.105 measured 0.64 HB 0.65 H 0.73
+    mnist  mnist_2345789_d17            B 0.090 measured 0.64 HB 0.63 H 0.68
+    mnist  mnist_012345678_d17          B 0.131 measured 0.67 HB 0.68 H 0.80
+    mnist  mnist_2358_d17               B 0.105 measured 0.72 HB 0.62 H 0.73
+    mnist  mnist_358_d17                B 0.100 measured 0.72 HB 0.71 H 0.86
+    mnist  mnist_0123456_d17            B 0.066 measured 0.73 HB 0.79 H 0.89
+    mnist  mnist_35789_d17              B 0.066 measured 0.74 HB 0.70 H 0.78
+    mnist  mnist_238_d17                B 0.104 measured 0.74 HB 0.72 H 0.95
+    mnist  mnist_1234567_d17            B 0.062 measured 0.75 HB 0.79 H 0.88
+    mnist  mnist_012367_d17             B 0.066 measured 0.76 HB 0.97 H 1.12
+    mnist  mnist_4935_d17               B 0.094 measured 0.77 HB 0.72 H 0.86
+    mnist  mnist_02468_d17              B 0.070 measured 0.77 HB 0.85 H 0.99
+    mnist  mnist_2749_d17               B 0.111 measured 0.79 HB 0.77 H 1.03
+    mnist  mnist_4569_d17               B 0.121 measured 0.79 HB 0.76 H 0.99
+    mnist  mnist_1479_d17               B 0.096 measured 0.89 HB 0.99 H 1.28
+    mnist  mnist_01267_d17              B 0.059 measured 0.91 HB 1.14 H 1.31
+    mnist  mnist_0617_d17               B 0.047 measured 1.07 HB 1.52 H 1.75
+    mnist  mnist_016_d17                B 0.053 measured 1.16 HB 1.82 H 2.00
+    mnist  mnist_45_d17                 B 0.064 measured 1.55 HB 1.65 H 2.00
+A. saved outputs rescored with another classifier: does line HB follow the classifier?
+  0.6 all10_d17_cL                                 acc 0.915 B 0.111 flips 0.092 HB 0.072 (+0.020)
+  0.77 all10_d17_cL                                 acc 0.915 B 0.111 flips 0.152 HB 0.108 (+0.044)
+  0.6 s2c2_full_d17_cL                             acc 0.963 B 0.152 flips 0.062 HB 0.051 (+0.012) | change from the stored classifier: B +0.031, flips +0.002, HB +0.003
+  0.77 s2c2_full_d17_cL                             acc 0.963 B 0.152 flips 0.092 HB 0.078 (+0.014) | change from the stored classifier: B +0.031, flips +0.002, HB +0.006
+  0.6 tops3_d17_cL                                 acc 0.882 B 0.137 flips 0.111 HB 0.107 (+0.004) | change from the stored classifier: B +0.014, flips -0.008, HB +0.003
+  0.77 tops3_d17_cL                                 acc 0.882 B 0.137 flips 0.125 HB 0.147 (-0.022) | change from the stored classifier: B +0.014, flips -0.027, HB +0.005
+  0.6 tops4_d17_cL                                 acc 0.848 B 0.119 flips 0.094 HB 0.123 (-0.029)
+  0.77 tops4_d17_cL                                 acc 0.848 B 0.119 flips 0.182 HB 0.156 (+0.026)
+  SUM rescored onset 0.6 HB: n  4 mean +0.002 rms 0.019 within 0.03  4
+  SUM rescored onset 0.77 HB: n  4 mean +0.015 rms 0.029 within 0.03  3
+F. candidates not yet run: q, B, then flips at 0.6 and 0.77 half-gaps and the 10% onset, line HB then line H
+  kmnist kmnist_23          k  2 q(0.6) 0.053 q(0.77) 0.136 B 0.039 | HB: 0.023 0.043 10% at 2.00 | H: 0.031 0.048 10% at 2.00
+  kmnist kmnist_67          k  2 q(0.6) 0.090 q(0.77) 0.206 B 0.125 | HB: 0.046 0.083 10% at 0.89 | H: 0.045 0.067 10% at 1.52
+  kmnist kmnist_789         k  3 q(0.6) 0.141 q(0.77) 0.295 B 0.084 | HB: 0.067 0.107 10% at 0.73 | H: 0.065 0.092 10% at 0.85
+  kmnist kmnist_0369        k  4 q(0.6) 0.141 q(0.77) 0.315 B 0.166 | HB: 0.078 0.140 10% at 0.65 | H: 0.065 0.097 10% at 0.79
+  kmnist kmnist_1458        k  4 q(0.6) 0.208 q(0.77) 0.396 B 0.273 | HB: 0.138 0.218 10% at 0.54 | H: 0.091 0.120 10% at 0.64
+  kmnist kmnist_02468       k  5 q(0.6) 0.265 q(0.77) 0.471 B 0.137 | HB: 0.139 0.196 10% at 0.53 | H: 0.113 0.141 10% at 0.56
+  kmnist kmnist_13579       k  5 q(0.6) 0.204 q(0.77) 0.387 B 0.18 | HB: 0.116 0.177 10% at 0.57 | H: 0.090 0.118 10% at 0.65
+  kmnist kmnist_234567      k  6 q(0.6) 0.261 q(0.77) 0.481 B 0.133 | HB: 0.136 0.198 10% at 0.53 | H: 0.112 0.144 10% at 0.56
+  kmnist kmnist_all10       k 10 q(0.6) 0.386 q(0.77) 0.627 B 0.182 | HB: 0.221 0.288 10% at 0.42 | H: 0.161 0.185 10% at 0.44
+G. blind check: what arrived after the freeze

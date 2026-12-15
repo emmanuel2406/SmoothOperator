@@ -30,20 +30,23 @@ keep = np.mean([p["x"] for p in per], axis=0) < 200
 x = np.mean([p["x"] for p in per], axis=0)[keep]
 stat = {k: np.array([p[k][keep] for p in per]) for k in ("I", "L", "L_group", "L_super")}
 win = {k: np.mean([run["windows"][k] / run["windows"]["fine"] for run in runs]) for k in ("class", "group", "super")}
-WIN = [("fine", 1.0, "right", 0.985), ("class", win["class"], "right", 0.985), ("group", win["group"], "right", 0.80),
+WIN = [("fine", 1.0, "right", 0.985), ("class", win["class"], "right", 0.985), ("group", win["group"], "center", 0.84),
        ("super", win["super"], "left", 0.985)]
 
-fig, (axI, axL) = plt.subplots(1, 2, figsize=(9.0, 3.3), sharex=True)
+# the right panel runs on to 420 to leave room for end labels; widths keep one inch per decade in both panels
+fig, (axI, axL) = plt.subplots(1, 2, figsize=(9.0, 3.3),
+                               gridspec_kw={"width_ratios": [np.log10(125 / 0.14), np.log10(420 / 0.14)]})
 ticks = [0.25, 1, 4, 16, 64]
-for a, top in ((axI, 0.95), (axL, 0.10)):
+for a, top, right in ((axI, 0.95, 125), (axL, 0.10, 420)):
     a.set_xscale("log"); a.set_xticks(ticks); a.set_xticklabels([f"{t:g}" for t in ticks]); a.minorticks_off()
-    a.set_xlim(0.14, 125); a.set_ylim(-top * 0.02, top)
+    a.set_xlim(0.14, right); a.set_ylim(-top * 0.02, top)
     a.grid(axis="y", color=GRID, lw=0.8); a.set_axisbelow(True)
     a.set_xlabel("Onset (fine windows)")
     for name, xv, side, yf in WIN:
         a.axvline(xv, color=INK2, lw=1, ls="--", zorder=1)
-        a.text(xv * (0.95 if side == "right" else 1.06), top * yf, f"{name}\nwindow", color=INK2, fontsize=8.5,
-               ha=side, va="top", linespacing=1.1)
+        a.text(xv * {"right": 0.95, "left": 1.06, "center": 1.0}[side], top * yf, f"{name}\nwindow", color=INK2, fontsize=8.5,
+               ha=side, va="top", linespacing=1.1, zorder=4,
+               bbox=dict(facecolor=BG, edgecolor="none", pad=1.0) if side == "center" else None)
 
 def line(a, key, color, marker, label):
     v = stat[key]
@@ -52,20 +55,20 @@ def line(a, key, color, marker, label):
 
 line(axI, "I", BLUE, "o", "new images")
 mI = stat["I"].mean(0); ipk = int(np.argmax(mI))
-axI.text(x[ipk] * 1.45, mI[ipk] + 0.02, f"peak {mI[ipk]:.2f}", color=INK, fontsize=8.5, ha="left", va="bottom")
+axI.text(x[ipk] * 1.6, mI[ipk] - 0.04, f"peak {mI[ipk]:.2f}", color=INK, fontsize=8.5, ha="left", va="bottom")
 axI.set_ylabel("Share of samples"); axI.set_title("New images", fontsize=10.5, color=INK, loc="left")
 
 line(axL, "L_super", YELLOW, "D", "supergroup")
 line(axL, "L_group", AQUA, "^", "group")
 line(axL, "L", ORANGE, "s", "class")
-axL.text(5.2, 0.036, "class", color=INK, fontsize=8.5, ha="right", va="bottom")
-axL.text(11, 0.008, "group", color=INK, fontsize=8.5, ha="right", va="bottom")
-axL.text(120, 0.0068, "supergroup", color=INK, fontsize=8.5, ha="right", va="bottom")
+for key in ("L", "L_group", "L_super"):
+    axL.text(x[-1] * 1.18, stat[key].mean(0)[-1], {"L": "class", "L_group": "group", "L_super": "supergroup"}[key],
+             color=INK, fontsize=8.5, ha="left", va="center")
 axL.set_ylabel("Share of samples"); axL.set_title("Class, group and supergroup changes", fontsize=10.5, color=INK,
                                                   loc="left")
 h, l = axL.get_legend_handles_labels()
-axL.legend(h[::-1], l[::-1], loc="center left", bbox_to_anchor=(0.0, 0.42), frameon=False, fontsize=8.5,
-           labelcolor=INK2)
+axL.legend(h[::-1], l[::-1], loc="center left", bbox_to_anchor=(0.0, 0.42), frameon=True, facecolor=BG, edgecolor="none",
+           framealpha=1, fontsize=8.5, labelcolor=INK2).set_zorder(5)
 
 fig.tight_layout(w_pad=2.5)
 fig.savefig(os.path.join(HERE, "out", "fig_hier4_levels.png"), dpi=220)

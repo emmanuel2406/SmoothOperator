@@ -1,0 +1,5 @@
+Coat,Dress,Pullover: 3 epochs, held-out accuracy 0.9150, training accuracy 0.9157, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfB_coat-dress-pullover.pt (42s)
+Coat,Shirt,T-shirt/top: 3 epochs, held-out accuracy 0.8444, training accuracy 0.8437, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfB_coat-shirt-t-shirttop.pt (37s)
+Pullover,Coat,Shirt,Dress,Bag: 3 epochs, held-out accuracy 0.8710, training accuracy 0.8797, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfB_pullover-coat-shirt-dress-bag.pt (135s)
+T-shirt/top,Pullover,Coat,Shirt,Sandal: 3 epochs, held-out accuracy 0.8560, training accuracy 0.8617, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfB_t-shirttop-pullover-coat-shirt-sandal.pt (118s)
+mem_watch: peak 0.349609 GB

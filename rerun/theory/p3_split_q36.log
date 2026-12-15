@@ -1,0 +1,7 @@
+kmnist_012345_d17    acc 0.956 cw 0.73 h | flips 0.193 = cross-pair 0.148 + same-pair 0.045 (reference misread 0.016, output misread 0.031) | cross pairs 0.279 flip rate in them 0.53
+kmnist_01_d17        acc 0.997 cw 1.08 h | flips 0.023 = cross-pair 0.016 + same-pair 0.008 (reference misread 0.002, output misread 0.006) | cross pairs 0.062 flip rate in them 0.25
+kmnist_234_d17       acc 0.971 cw 0.85 h | flips 0.072 = cross-pair 0.057 + same-pair 0.016 (reference misread 0.010, output misread 0.006) | cross pairs 0.150 flip rate in them 0.38
+kmnist_56789_d17     acc 0.964 cw 0.76 h | flips 0.150 = cross-pair 0.090 + same-pair 0.061 (reference misread 0.012, output misread 0.049) | cross pairs 0.188 flip rate in them 0.48
+kmnist_all10_d17     acc 0.941 cw 0.66 h | flips 0.092 = cross-pair 0.070 + same-pair 0.021 (reference misread 0.008, output misread 0.014) | cross pairs 0.188 flip rate in them 0.38
+kmnist_all10_n1000_d17 acc 0.941 cw 0.64 h | flips 0.102 = cross-pair 0.072 + same-pair 0.029 (reference misread 0.016, output misread 0.018) | cross pairs 0.252 flip rate in them 0.29
+mem_watch: peak 0.177734 GB

@@ -25,6 +25,8 @@ p.add_argument("--n_r0", type=int, default=20)
 p.add_argument("--tag", default="s2c2")
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--save_out", action="store_true")
+p.add_argument("--dense", type=int, default=0, help="extra onsets from 0.6 to 2.0 fine windows")
+p.add_argument("--predictors", default="all", choices=["all", "events", "none"])
 args = p.parse_args()
 
 names, class_idx = fm.parse_classes(args.classes)
@@ -38,7 +40,7 @@ if args.groups and args.groups != "none":
         for nm in grp.split(","):
             gid[lut[nm.strip().lower()]] = gi
 
-clf_path = os.path.join(HERE, "out", "fmnist_clf_" + "-".join(n.lower().replace("/", "").replace(" ", "_") for n in names) + ".pt")
+clf_path = os.path.join(HERE, "out", os.environ.get("CLF_PREFIX", "fmnist_clf_") + "-".join(n.lower().replace("/", "").replace(" ", "_") for n in names) + ".pt")
 clf = SmallCNN(k).to(DEV)
 if os.path.exists(clf_path):
     ck = torch.load(clf_path, map_location=DEV); clf.load_state_dict(ck["state"]); clf_acc = ck["acc"]
@@ -69,5 +71,6 @@ def classify(x):
 
 
 run_condition(Y, labels, names, gid, classify, f"fmnist_cond_{args.tag}", kappas=args.kappa, n=args.n, n_r0=args.n_r0, seed=args.seed,
-              sigma_max=SIGMA_MAX, save_out=args.save_out, extra=dict(groups=args.groups, clf_acc=clf_acc, n_ref=args.n_ref))
+              sigma_max=SIGMA_MAX, save_out=args.save_out, dense=args.dense, predictors=args.predictors,
+              extra=dict(groups=args.groups, clf_acc=clf_acc, n_ref=args.n_ref, dense=args.dense, seed=args.seed))
 print("DONE", flush=True)

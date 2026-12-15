@@ -121,21 +121,26 @@ S += [new(header(G48, "Headline result", "The peak tracks the fine window") + [
 
 S += [page(13), page(14)]
 # 17. exact-score baseline (team slide 15): their copy of fig1_schematic is low resolution, so redraw it from the source
-S += [page(15, [
+# built as a native slide (no picture of the team page underneath), so the title and caption import as editable text
+S += [new(header(G55, "Two-scale toy experiments", "Exact-Score Baseline") + [
     card(47.6, 115.5, 637.2, 227),
     img(fig("fig1_schematic.png"), 47.6, 115.5, 637.2, 227, 6, "Trajectories under the exact score and under the switched sampler"),
-], alt="Exact-score baseline")]
+    caption(G55, "The exact score sends every trajectory to a training point. S-PL from noise 0.6a leaves 27% between them.", base=362),
+], notes="Four training points at ±4a and ±6a. Each line is one sample, from high noise on the left to clean on the right.\n"
+         "Left: exact score all the way, so every sample ends on a training point. Right: exact score down to r0 = 0.6a, then S-PL with kappa = 0.5; "
+         "the blue paths end between the two points of a pair.")]
 S += [page(16), page(17)]
 
 # 20. sensitivity to scale separation (team slide 18, relabelled figure)
-S += [page(18, retitle(G55, 365, "Sensitivity to Scale Separation") + [
+# built as a native slide (no picture of the team page underneath), so the title and caption import as editable text
+S += [new(header(G55, "Two-scale toy experiments", "Sensitivity to Scale Separation") + [
     card(48, 116.5, 624, 216),
     img(fig("fig_story_toy_I.png"), 48, 116.5, 312, 216, 8, "Share between the two points of a pair against the onset"),
     img(fig("fig_story_toy_L.png"), 360, 116.5, 312, 216, 8, "Share leaving toward the other group against the onset"),
     caption(G55, "From A/a = 3 to 50 the peak stays at 0.59a to 0.63a. Smoothing every gap passes the 0.1 limit by 0.13a to 0.17a.", base=354),
 ], notes="Who: Davin (T1 to T3), on the team's four-point toy.\nLeft: S-PL on the nearest pair only. Right: S-PL on every gap, the coarse one included. "
          "The right panel counts runs that end past their pair's inner point, toward the other group. Its label used to read 'wrong group', which overstated it.\n"
-         "So the scale ratio moves nothing. What matters is whether the coarse gap gets smoothed.", alt="Sensitivity to scale separation")]
+         "So the scale ratio moves nothing. What matters is whether the coarse gap gets smoothed.")]
 
 # 21. hierarchy (team slide 20): one three-level Gaussian hierarchy against the onset
 S += [page(20, retitle(G55, 495, "Hierarchical features: one scale per level") + [
@@ -147,10 +152,35 @@ S += [page(20, retitle(G55, 495, "Hierarchical features: one scale per level") +
          "The dashed lines are the measured windows: class at 11.3 and group at 27 fine windows.\n"
          "The peak is at 1.2 fine windows. Class changes start at 2.5 fine windows and level off near 7% (14% with 8 classes per group); group changes stay at or below 1%.\n"
          "Over 30 hierarchies, an onset between the class and group windows changes the group in at most 9.7% of samples at kappa = 0.5 (6.7% at kappa = 1), while 4% to 35% change class.\n"
-         "Emmanuel's two-level 1D toy (E2) is in the backup. Beyond three levels only theory covers it: Kitty's successive-interpolation theorem for 1D binary hierarchies.",
+         "Emmanuel's two-level 1D toy (E2) is in the backup. The next slide adds a fourth level. Kitty's successive-interpolation theorem covers any number of levels for 1D binary hierarchies.",
    alt="Hierarchical features")]
 
-# 22. A ~ a (team slide 21)
+# 22. four-level hierarchy (new): 3 seeds, seed mean with min-max band
+S += [new(header(G55, "Toy experiments", "Four levels: each coarser level changes less") + [
+    card(*BOX),
+    img(fig("fig_hier4_levels.png"), *BOX, 6, "New images, and class, group and supergroup changes against the onset, with the four windows marked"),
+    caption(G55, "Over 3 seeds the peak stays at 1.15 to 1.19 fine windows with 84% new images. At most 6.4% of samples change class, 2.0% change group and 0.5% change supergroup.", base=342),
+], notes="Who: Davin (H4).\nFour-level Gaussian hierarchies in 32 dimensions: 2 supergroups, 2 groups per supergroup, 2 classes per group, 128 points per class, gaps 1 : 3 : 9 : 27, kappa = 0.5, exact score above the onset. "
+         "Lines are the mean over 3 seeds; the bands are the range.\n"
+         "The dashed lines are the measured windows: class at 13, group at 30 and supergroup at 55 fine windows. They do not keep the 1 : 3 : 9 : 27 spacing of the gaps.\n"
+         "At the peak no sample changes class, group or supergroup. Changes stay small at large onsets because 78% to 90% of samples there are copies of a training image, and a copy keeps every level.\n"
+         "At kappa = 1 the peak is at 0.92 to 0.95 fine windows, as in the three-level runs.")]
+
+# 23. depth (new): 4, 6 and 10 levels, 3 seeds each
+S += [new(header(G55, "Toy experiments", "Ten levels: the peak stays put") + [
+    card(*BOX),
+    img(fig("fig_hierL_depth.png"), *BOX, 6, "New images against the onset for 4, 6 and 10 levels, and the most samples changed at each level"),
+    caption(G55, "Over 3 seeds per depth the peak stays at 1.14 to 1.23 fine windows, with no changes at any level. "
+                 "The most changes fall about 2.5 times per level, to none at the top two.", base=342),
+], notes="Who: Davin (H10).\nBinary Gaussian hierarchies in 32 dimensions: 2 branches per level, 128 points per class, each gap 3 times the one below, kappa = 0.5, exact score above the onset, 512 samples per seed. "
+         "Ten levels means 512 classes and 65,536 points. Distances are computed in 64-bit, since 32-bit rounds away the fine level at this depth.\n"
+         "Left: lines are the mean over 3 seeds; the bands are the range. Right: for each level, the seed-mean share of samples that change it, at the onset where that share is largest.\n"
+         "At 10 levels the most changes are 5.2% at the class level, then 2.0%, 0.9%, 0.3% and 0.1%. Level 6 changes in one sample per seed and level 7 in one sample of one seed. Levels 8 and 9 never change.\n"
+         "The windows sit at 15, 46, 134, 413, 1,233 and 3,539 fine windows for the first six levels. The window law predicts each within 1% to 16%.\n"
+         "Changes stay small at large onsets because 58% to 91% of samples there are copies of a training image, and a copy keeps every level.\n"
+         "At kappa = 1 the peak is at 0.94 to 0.98 fine windows, as with 3 and 4 levels.")]
+
+# 24. A ~ a (team slide 21)
 S += [page(21, [
     cover_box(),
     img(fig("fig_close_scales.png"), 49.4, 117.6, 621.2, 199, 6, "Class damage and interpolation against class distance over within-class distance"),

@@ -1,0 +1,272 @@
+A. flips at a fixed onset = s q(onset) + misreads. s fitted on hierarchies through 0, then blind on images
+  onset 0.50 | hier n 49 s 0.575 sd 0.006 free +0.000+0.574q | fmnist n 37 mean -0.014 rms 0.017 in0.03 35 own s 0.425 | mnist n 25 mean -0.001 rms 0.010 in0.03 24 own s 0.587
+  onset 0.60 | hier n 49 s 0.390 sd 0.006 free -0.003+0.404q | fmnist n 37 mean -0.009 rms 0.015 in0.03 37 own s 0.353 | mnist n 25 mean +0.005 rms 0.014 in0.03 24 own s 0.451
+  onset 0.65 | hier n 49 s 0.345 sd 0.007 free -0.005+0.364q | fmnist n 37 mean -0.006 rms 0.014 in0.03 36 own s 0.334 | mnist n 25 mean +0.009 rms 0.017 in0.03 22 own s 0.414
+  onset 0.70 | hier n 49 s 0.311 sd 0.008 free -0.007+0.337q | fmnist n 37 mean -0.003 rms 0.014 in0.03 36 own s 0.322 | mnist n 25 mean +0.014 rms 0.022 in0.03 22 own s 0.392
+  onset 0.77 | hier n 49 s 0.278 sd 0.010 free -0.010+0.309q | fmnist n 37 mean +0.002 rms 0.016 in0.03 35 own s 0.311 | mnist n 25 mean +0.023 rms 0.030 in0.03 17 own s 0.373
+  onset 0.85 | hier n 49 s 0.256 sd 0.012 free -0.015+0.293q | fmnist n 37 mean +0.009 rms 0.022 in0.03 31 own s 0.310 | mnist n 25 mean +0.033 rms 0.041 in0.03 12 own s 0.365
+  onset 0.92 | hier n 49 s 0.242 sd 0.015 free -0.018+0.283q | fmnist n 37 mean +0.017 rms 0.028 in0.03 26 own s 0.316 | mnist n 25 mean +0.042 rms 0.050 in0.03 10 own s 0.362
+  onset 1.00 | hier n 49 s 0.230 sd 0.018 free -0.022+0.275q | fmnist n 37 mean +0.026 rms 0.037 in0.03 24 own s 0.326 | mnist n 25 mean +0.052 rms 0.061 in0.03 6 own s 0.364
+  onset 1.20 | hier n 49 s 0.217 sd 0.025 free -0.032+0.272q | fmnist n 37 mean +0.048 rms 0.060 in0.03 11 own s 0.351 | mnist n 25 mean +0.074 rms 0.085 in0.03 4 own s 0.378
+A2. pooled over onsets 0.45 to 1.3: flips = a q + b q^2 on hierarchies
+  n 637 linear s 0.243 sd 0.020 | quadratic 0.248 q -0.009 q^2 sd 0.020
+  blind fmnist onsets 0.45-0.7: n 222 mean +0.006 rms 0.019
+  blind fmnist onsets 0.7-0.9: n 111 mean +0.010 rms 0.023
+  blind fmnist onsets 0.9-1.3: n 148 mean +0.028 rms 0.041
+  blind mnist  onsets 0.45-0.7: n 150 mean +0.017 rms 0.024
+  blind mnist  onsets 0.7-0.9: n 75 mean +0.033 rms 0.041
+  blind mnist  onsets 0.9-1.3: n 100 mean +0.053 rms 0.064
+   froze slopes in p5_frozen.json
+   frozen slope by grid onset, hierarchies: 0.30:8.842 0.33:4.599 0.35:2.611 0.38:1.632 0.42:1.092 0.45:0.796 0.49:0.604 0.53:0.492 0.58:0.415 0.63:0.362 0.68:0.322 0.74:0.289 0.81:0.266 0.88:0.250 0.95:0.237 1.03:0.227 1.12:0.221 1.22:0.216 1.32:0.216 1.44:0.218 1.56:0.218 1.70:0.214 1.84:0.210 2.00:0.197
+   frozen slope by grid onset, MNIST own:   0.30:-1.149 0.33:0.386 0.35:0.715 0.38:0.701 0.42:0.689 0.45:0.667 0.49:0.610 0.53:0.528 0.58:0.475 0.63:0.426 0.68:0.399 0.74:0.378 0.81:0.367 0.88:0.364 0.95:0.362 1.03:0.366 1.12:0.372 1.22:0.379 1.32:0.387 1.44:0.396 1.56:0.404 1.70:0.477 1.84:0.790 2.00:nan
+B. onset where flips reach 10%: measured vs predicted from q(r) alone
+  hier   slope by onset     measured 10% onset <= 0.9 h: n 16 of 49 | mean log ratio +0.003 rms 0.055 | mean diff +0.003 h, max |diff| 0.075 h, within 0.1 h 16
+         slope by onset     'reaches 10% before 0.77 h' agrees in 47 of 49; measured yes 12; misses ['hierL10_b2M32_ratio0.9_d32', 'hierL6_b2M128_ratio0.8_d32']
+  hier   quadratic          measured 10% onset <= 0.9 h: n 16 of 49 | mean log ratio +0.133 rms 0.172 | mean diff +0.087 h, max |diff| 0.225 h, within 0.1 h 10
+         quadratic          'reaches 10% before 0.77 h' agrees in 44 of 49; measured yes 12; misses ['hierL3_b2M128_ratio0.6_d32', 'hierL4_b2M128_ratio0.65_d32', 'hierL4_b2M128_ratio0.7_d32', 'hierL4_b2M8_ratio0.7_d32', 'hierL6_b2M128_ratio0.8_d32']
+  hier   linear 0.77 slope  measured 10% onset <= 0.9 h: n 16 of 49 | mean log ratio +0.075 rms 0.130 | mean diff +0.044 h, max |diff| 0.191 h, within 0.1 h 14
+         linear 0.77 slope  'reaches 10% before 0.77 h' agrees in 47 of 49; measured yes 12; misses ['hierL10_b2M32_ratio0.9_d32', 'hierL6_b2M128_ratio0.8_d32']
+  fmnist slope by onset     measured 10% onset <= 0.9 h: n 19 of 37 | mean log ratio +0.069 rms 0.142 | mean diff +0.064 h, max |diff| 0.353 h, within 0.1 h 13
+         slope by onset     'reaches 10% before 0.77 h' agrees in 37 of 37; measured yes 13; misses []
+  fmnist quadratic          measured 10% onset <= 0.9 h: n 19 of 37 | mean log ratio +0.172 rms 0.185 | mean diff +0.126 h, max |diff| 0.205 h, within 0.1 h 6
+         quadratic          'reaches 10% before 0.77 h' agrees in 34 of 37; measured yes 13; misses ['all10_d17', 'shoes_tops6_d17', 'tops_shoes7_d17']
+  fmnist linear 0.77 slope  measured 10% onset <= 0.9 h: n 19 of 37 | mean log ratio +0.101 rms 0.124 | mean diff +0.069 h, max |diff| 0.165 h, within 0.1 h 16
+         linear 0.77 slope  'reaches 10% before 0.77 h' agrees in 37 of 37; measured yes 13; misses []
+  mnist  slope by onset     measured 10% onset <= 0.9 h: n 15 of 25 | mean log ratio +0.182 rms 0.202 | mean diff +0.147 h, max |diff| 0.356 h, within 0.1 h 5
+         slope by onset     'reaches 10% before 0.77 h' agrees in 18 of 25; measured yes 12; misses ['mnist_0123456_d17', 'mnist_012367_d17', 'mnist_13579_d17', 'mnist_35789_d17', 'mnist_3589_d17', 'mnist_358_d17', 'mnist_4935_d17']
+  mnist  quadratic          measured 10% onset <= 0.9 h: n 17 of 25 | mean log ratio +0.240 rms 0.264 | mean diff +0.207 h, max |diff| 0.580 h, within 0.1 h 2
+         quadratic          'reaches 10% before 0.77 h' agrees in 16 of 25; measured yes 12; misses ['mnist_0123456_d17', 'mnist_012367_d17', 'mnist_13579_d17', 'mnist_345789_d17', 'mnist_35789_d17', 'mnist_3589_d17', 'mnist_358_d17', 'mnist_4935_d17', 'mnist_all10_d17']
+  mnist  linear 0.77 slope  measured 10% onset <= 0.9 h: n 17 of 25 | mean log ratio +0.160 rms 0.180 | mean diff +0.129 h, max |diff| 0.317 h, within 0.1 h 6
+         linear 0.77 slope  'reaches 10% before 0.77 h' agrees in 18 of 25; measured yes 12; misses ['mnist_0123456_d17', 'mnist_012367_d17', 'mnist_13579_d17', 'mnist_35789_d17', 'mnist_3589_d17', 'mnist_358_d17', 'mnist_4935_d17']
+C. flips at the measured peak vs q at that peak, and vs q at 0.75
+  hier   q(peak): through 0 s 0.301 sd 0.013 | free -0.011+0.349q sd 0.012
+  hier   q(0.75): through 0 s 0.223 sd 0.012 | free -0.003+0.231q sd 0.012
+         peak onset = 0.768 -0.278 q(0.77), corr -0.71; peak median 0.71, range 0.57 to 0.83; for q(0.77)>0.4: mean peak 0.61 (n 8); q<0.2: 0.73 (n 27)
+  fmnist q(peak): through 0 s 0.285 sd 0.015 | free -0.024+0.396q sd 0.013
+  fmnist q(0.75): through 0 s 0.261 sd 0.014 | free -0.018+0.336q sd 0.012
+         peak onset = 0.816 -0.370 q(0.77), corr -0.56; peak median 0.73, range 0.61 to 0.86; for q(0.77)>0.4: mean peak nan (n 0); q<0.2: 0.76 (n 17)
+  mnist  q(peak): through 0 s 0.373 sd 0.015 | free +0.014+0.283q sd 0.014
+  mnist  q(0.75): through 0 s 0.219 sd 0.015 | free +0.018+0.154q sd 0.013
+         peak onset = 0.814 -0.608 q(0.77), corr -0.87; peak median 0.68, range 0.47 to 0.86; for q(0.77)>0.4: mean peak 0.53 (n 2); q<0.2: 0.74 (n 9)
+D. start = min(0.77, predicted 10% onset), floor 0.45: flips there and loss of flips-only I against its maximum on the grid
+  hier   n 49 fixed 0.77               flips>0.10 in 12, >0.12 in  7, max 0.192 | I loss max 0.022 median 0.003 | starts below 0.77 in 0
+  hier   n 49 fixed 0.60               flips>0.10 in  4, >0.12 in  1, max 0.173 | I loss max 0.035 median 0.014 | starts below 0.77 in 49
+  hier   n 49 H: hierarchy slope       flips>0.10 in  6, >0.12 in  1, max 0.124 | I loss max 0.032 median 0.002 | starts below 0.77 in 12
+      hierL4_b2M128_ratio0.5_d32         start 0.45 flips 0.124 Iloss +0.032
+      hierL4_b2M8_ratio0.7_d32           start 0.77 flips 0.106 Iloss +0.015
+      hierL4_b2M128_ratio0.6_d32         start 0.55 flips 0.105 Iloss +0.009
+      hierL3_b2M128_ratio0.6_d32         start 0.76 flips 0.104 Iloss +0.001
+      hierL6_b2M128_ratio0.8_d32         start 0.77 flips 0.104 Iloss +0.011
+      hierL4_b2M8_ratio0.6_d32           start 0.62 flips 0.103 Iloss +0.001
+      hierL4_b2M128_ratio0.7_d32         start 0.75 flips 0.098 Iloss +0.001
+      hierL8_b2M32_ratio0.8_d32          start 0.58 flips 0.097 Iloss +0.000
+  hier   n 49 C: MNIST slope for all   flips>0.10 in  1, >0.12 in  1, max 0.128 | I loss max 0.028 median 0.003 | starts below 0.77 in 19
+      hierL4_b2M128_ratio0.5_d32         start 0.46 flips 0.128 Iloss +0.028
+      hierL4_b2M128_ratio0.6_d32         start 0.53 flips 0.099 Iloss +0.013
+      hierL3_b2M128_ratio0.6_d32         start 0.62 flips 0.091 Iloss +0.011
+      hierL4_b2M8_ratio0.7_d32           start 0.67 flips 0.091 Iloss +0.011
+      hierL8_b2M128_ratio0.9_d32         start 0.77 flips 0.088 Iloss +0.020
+      hierL8_b2M32_ratio0.8_d32          start 0.56 flips 0.086 Iloss +0.003
+      hierL6_b2M128_ratio0.8_d32         start 0.69 flips 0.085 Iloss +0.000
+      hierL6_b2M32_ratio0.7_d32          start 0.52 flips 0.085 Iloss +0.016
+  fmnist n 37 fixed 0.77               flips>0.10 in 13, >0.12 in 10, max 0.168 | I loss max 0.026 median 0.003 | starts below 0.77 in 0
+  fmnist n 37 fixed 0.60               flips>0.10 in  3, >0.12 in  2, max 0.129 | I loss max 0.065 median 0.021 | starts below 0.77 in 37
+  fmnist n 37 H: hierarchy slope       flips>0.10 in  9, >0.12 in  2, max 0.124 | I loss max 0.042 median 0.003 | starts below 0.77 in 13
+      shoes_tops6_d17                    start 0.72 flips 0.124 Iloss +0.003
+      tops3_d17                          start 0.57 flips 0.121 Iloss +0.015
+      all10_d17                          start 0.75 flips 0.107 Iloss +0.000
+      all10_n1000_d17                    start 0.63 flips 0.106 Iloss +0.000
+      all10_n3000_d17                    start 0.67 flips 0.104 Iloss +0.010
+      all10_n100_d17                     start 0.69 flips 0.103 Iloss +0.003
+      tops_shoes7_d17                    start 0.69 flips 0.103 Iloss +0.006
+      all10_n300_d17                     start 0.67 flips 0.102 Iloss +0.005
+  fmnist n 37 C: MNIST slope for all   flips>0.10 in  3, >0.12 in  0, max 0.109 | I loss max 0.039 median 0.005 | starts below 0.77 in 20
+      tops3_d17                          start 0.54 flips 0.109 Iloss +0.021
+      shoes_tops6_d17                    start 0.61 flips 0.102 Iloss +0.011
+      all10_n1000_d17                    start 0.58 flips 0.101 Iloss +0.001
+      all10_n300_d17                     start 0.59 flips 0.092 Iloss +0.036
+      tops_shoes7_d17                    start 0.61 flips 0.089 Iloss +0.013
+      all10_d17                          start 0.64 flips 0.087 Iloss +0.008
+      shirt_coat_d17                     start 0.71 flips 0.087 Iloss +0.008
+      s2c2_full_d17                      start 0.77 flips 0.087 Iloss +0.002
+  mnist  n 25 fixed 0.77               flips>0.10 in 12, >0.12 in  5, max 0.198 | I loss max 0.043 median 0.012 | starts below 0.77 in 0
+  mnist  n 25 fixed 0.60               flips>0.10 in  1, >0.12 in  1, max 0.137 | I loss max 0.063 median 0.008 | starts below 0.77 in 25
+  mnist  n 25 H: hierarchy slope       flips>0.10 in 12, >0.12 in  4, max 0.156 | I loss max 0.043 median 0.010 | starts below 0.77 in 5
+      mnist_all10_d17                    start 0.75 flips 0.156 Iloss +0.018
+      mnist_all10_n1000_d17              start 0.63 flips 0.146 Iloss +0.005
+      mnist_23456789_d17                 start 0.70 flips 0.141 Iloss +0.013
+      mnist_345789_d17                   start 0.73 flips 0.133 Iloss +0.012
+      mnist_3589_d17                     start 0.77 flips 0.118 Iloss +0.012
+      mnist_2345789_d17                  start 0.68 flips 0.117 Iloss +0.006
+      mnist_0123456_d17                  start 0.77 flips 0.117 Iloss +0.024
+      mnist_358_d17                      start 0.77 flips 0.110 Iloss +0.007
+  mnist  n 25 C: MNIST slope for all   flips>0.10 in  7, >0.12 in  2, max 0.135 | I loss max 0.043 median 0.006 | starts below 0.77 in 12
+      mnist_all10_n1000_d17              start 0.59 flips 0.135 Iloss +0.006
+      mnist_all10_d17                    start 0.67 flips 0.125 Iloss +0.010
+      mnist_23456789_d17                 start 0.64 flips 0.117 Iloss +0.009
+      mnist_345789_d17                   start 0.66 flips 0.107 Iloss +0.002
+      mnist_13579_d17                    start 0.77 flips 0.106 Iloss +0.022
+      mnist_0123456_d17                  start 0.74 flips 0.106 Iloss +0.014
+      mnist_012367_d17                   start 0.77 flips 0.105 Iloss +0.043
+      mnist_02468_d17                    start 0.77 flips 0.099 Iloss +0.015
+rows: fam tag k cw peak flip q(peak) q(0.77) L(0.77) m10 p10 p10lin
+  fmnist tops4_d17                          k    4 cw 0.80 peak 0.69 flip 0.138 qpk 0.312 q77 0.381 L77 0.168 m10 0.53 p10s 0.48 quad 0.67 lin 0.63
+  fmnist tops5_d17                          k    5 cw 0.85 peak 0.72 flip 0.121 qpk 0.332 q77 0.372 L77 0.138 m10 0.61 p10s 0.55 quad 0.68 lin 0.64
+  fmnist tops3_d17                          k    3 cw 0.75 peak 0.72 flip 0.154 qpk 0.307 q77 0.344 L77 0.165 m10 0.51 p10s 0.57 quad 0.71 lin 0.67
+  fmnist tops5_bag_d17                      k    6 cw 0.91 peak 0.67 flip 0.107 qpk 0.265 q77 0.335 L77 0.142 m10 0.60 p10s 0.56 quad 0.71 lin 0.67
+  fmnist knit_dress4_d17                    k    4 cw 0.81 peak 0.65 flip 0.098 qpk 0.231 q77 0.332 L77 0.131 m10 0.63 p10s 0.60 quad 0.72 lin 0.68
+  fmnist all10_n1000_d17                    k   10 cw 0.99 peak 0.61 flip 0.104 qpk 0.184 q77 0.319 L77 0.131 m10 0.58 p10s 0.63 quad 0.74 lin 0.70
+  fmnist all10_n3000_d17                    k   10 cw 1.03 peak 0.63 flip 0.078 qpk 0.185 q77 0.308 L77 0.132 m10 0.67 p10s 0.67 quad 0.76 lin 0.72
+  fmnist no_trouser_bag8_d17                k    8 cw 1.03 peak 0.68 flip 0.112 qpk 0.245 q77 0.307 L77 0.136 m10 0.61 p10s 0.62 quad 0.76 lin 0.71
+  fmnist all10_n100_d17                     k   10 cw 0.95 peak 0.63 flip 0.086 qpk 0.171 q77 0.299 L77 0.117 m10 0.68 p10s 0.69 quad 0.77 lin 0.73
+  fmnist all10_n300_d17                     k   10 cw 0.96 peak 0.70 flip 0.105 qpk 0.245 q77 0.298 L77 0.129 m10 0.65 p10s 0.67 quad 0.77 lin 0.72
+  fmnist tops_shoes7_d17                    k    7 cw 1.08 peak 0.73 flip 0.105 qpk 0.253 q77 0.280 L77 0.115 m10 0.68 p10s 0.69 quad 0.80 lin 0.74
+  fmnist shoes_tops6_d17                    k    6 cw 1.04 peak 0.70 flip 0.114 qpk 0.232 q77 0.277 L77 0.133 m10 0.61 p10s 0.72 quad 0.80 lin 0.75
+  fmnist all10_d17                          k   10 cw 1.09 peak 0.68 flip 0.090 qpk 0.207 q77 0.271 L77 0.113 m10 0.71 p10s 0.75 quad 0.81 lin 0.76
+  fmnist s2c2_n100_d17                      k    4 cw 1.04 peak 0.82 flip 0.094 qpk 0.277 q77 0.248 L77 0.092 m10 0.84 p10s 0.82 quad 0.86 lin 0.79
+  fmnist shirt_pull_d17                     k    2 cw 0.78 peak 0.77 flip 0.091 qpk 0.240 q77 0.239 L77 0.096 m10 0.79 p10s 0.90 quad 0.90 lin 0.82
+  fmnist pull_coat_d17                      k    2 cw 0.82 peak 0.76 flip 0.077 qpk 0.221 q77 0.227 L77 0.083 m10 0.93 p10s 1.07 quad 0.96 lin 0.86
+  fmnist s2c2_n300_d17                      k    4 cw 1.08 peak 0.84 flip 0.090 qpk 0.263 q77 0.222 L77 0.089 m10 0.93 p10s 0.89 quad 0.89 lin 0.83
+  fmnist shirt_coat_d17                     k    2 cw 0.83 peak 0.76 flip 0.086 qpk 0.215 q77 0.219 L77 0.095 m10 0.81 p10s 1.17 quad 1.00 lin 0.88
+  fmnist tshirt_shirt_dress_d17             k    3 cw 0.98 peak 0.83 flip 0.070 qpk 0.241 q77 0.211 L77 0.070 m10 0.91 p10s 1.03 quad 0.96 lin 0.87
+  fmnist no_shirt9_d17                      k    9 cw 1.26 peak 0.75 flip 0.081 qpk 0.190 q77 0.202 L77 0.088 m10 0.81 p10s 0.95 quad 0.93 lin 0.87
+  fmnist shirt_tshirt_d17                   k    2 cw 0.94 peak 0.81 flip 0.066 qpk 0.209 q77 0.192 L77 0.067 m10 1.07 p10s 1.34 quad 1.10 lin 0.97
+  fmnist knit_shoes_d17                     k    4 cw 1.54 peak 0.69 flip 0.057 qpk 0.156 q77 0.190 L77 0.070 m10 1.11 p10s 1.29 quad 1.11 lin 0.98
+  fmnist shoes_bag4_d17                     k    4 cw 1.27 peak 0.77 flip 0.076 qpk 0.187 q77 0.186 L77 0.077 m10 0.92 p10s 1.16 quad 1.06 lin 0.97
+  fmnist s2c2_full_d17                      k    4 cw 1.22 peak 0.68 flip 0.076 qpk 0.137 q77 0.186 L77 0.087 m10 0.84 p10s 1.12 quad 1.03 lin 0.93
+  fmnist shoes3_d17                         k    3 cw 1.17 peak 0.79 flip 0.079 qpk 0.186 q77 0.177 L77 0.084 m10 0.96 p10s 1.27 quad 1.12 lin 1.00
+  fmnist tops_legs_d17                      k    4 cw 1.22 peak 0.75 flip 0.062 qpk 0.162 q77 0.176 L77 0.070 m10 0.96 p10s 1.07 quad 1.00 lin 0.93
+  fmnist sandal_sneaker_d17                 k    2 cw 1.03 peak 0.77 flip 0.067 qpk 0.173 q77 0.171 L77 0.070 m10 0.99 p10s 1.41 quad 1.20 lin 1.05
+  fmnist no_shirt_pull8_d17                 k    8 cw 1.37 peak 0.74 flip 0.066 qpk 0.148 q77 0.167 L77 0.075 m10 0.90 p10s 1.09 quad 1.02 lin 0.95
+  fmnist legs_tops4_d17                     k    4 cw 1.42 peak 0.80 flip 0.047 qpk 0.140 q77 0.125 L77 0.048 m10 1.04 p10s 1.28 quad 1.16 lin 1.07
+  fmnist tshirt_dress_d17                   k    2 cw 1.28 peak 0.70 flip 0.029 qpk 0.088 q77 0.116 L77 0.043 m10 1.14 p10s 1.75 quad 1.43 lin 1.26
+  fmnist bag_dress_d17                      k    4 cw 1.62 peak 0.69 flip 0.025 qpk 0.065 q77 0.091 L77 0.037 m10 1.11 p10s 1.54 quad 1.40 lin 1.29
+  fmnist boots_tops_d17                     k    4 cw 1.93 peak 0.82 flip 0.033 qpk 0.104 q77 0.090 L77 0.029 m10 1.43 p10s 1.85 quad 1.62 lin 1.48
+  fmnist dress_coat_d17                     k    2 cw 1.84 peak 0.70 flip 0.025 qpk 0.064 q77 0.080 L77 0.034 m10 1.43 p10s None quad None lin 1.87
+  fmnist easy6_d17                          k    6 cw 1.53 peak 0.73 flip 0.043 qpk 0.062 q77 0.077 L77 0.051 m10 1.07 p10s 1.40 quad 1.30 lin 1.22
+  fmnist easy5_d17                          k    5 cw 1.71 peak 0.80 flip 0.037 qpk 0.067 q77 0.059 L77 0.037 m10 1.27 p10s 1.55 quad 1.43 lin 1.33
+  fmnist trouser_dress_d17                  k    2 cw 1.54 peak 0.86 flip 0.025 qpk 0.069 q77 0.048 L77 0.016 m10 1.55 p10s None quad 1.96 lin 1.72
+  fmnist trouser_bag_d17                    k    2 cw 2.82 peak 0.82 flip 0.002 qpk 0.008 q77 0.005 L77 0.002 m10 None p10s None quad None lin None
+  hier   hierL4_b2M128_ratio0.5_d32         k    8 cw 0.65 peak 0.63 flip 0.170 qpk 0.413 q77 0.570 L77 0.192 m10 0.40 p10s 0.42 quad 0.62 lin 0.59
+  hier   hierL8_b2M32_ratio0.8_d32          k  128 cw 0.73 peak 0.60 flip 0.101 qpk 0.289 q77 0.568 L77 0.164 m10 0.58 p10s 0.58 quad 0.67 lin 0.64
+  hier   hierL6_b2M32_ratio0.7_d32          k   32 cw 0.71 peak 0.61 flip 0.116 qpk 0.336 q77 0.564 L77 0.163 m10 0.56 p10s 0.54 quad 0.66 lin 0.63
+  hier   hierL8_b2M128_ratio0.8_d32         k  128 cw 0.75 peak 0.57 flip 0.081 qpk 0.208 q77 0.547 L77 0.154 m10 0.61 p10s 0.59 quad 0.68 lin 0.65
+  hier   hierL4_b2M128_ratio0.6_d32         k    8 cw 0.72 peak 0.62 flip 0.113 qpk 0.318 q77 0.482 L77 0.144 m10 0.53 p10s 0.55 quad 0.70 lin 0.66
+  hier   hierL4_b2M8_ratio0.6_d32           k    8 cw 0.78 peak 0.59 flip 0.089 qpk 0.222 q77 0.448 L77 0.126 m10 0.62 p10s 0.62 quad 0.73 lin 0.69
+  hier   hierL4_b2M512_ratio0.6_d32         k    8 cw 0.73 peak 0.59 flip 0.090 qpk 0.261 q77 0.448 L77 0.128 m10 0.62 p10s 0.57 quad 0.73 lin 0.68
+  hier   hierL4_b2M128_ratio0.65_d32        k    8 cw 0.81 peak 0.64 flip 0.085 qpk 0.271 q77 0.406 L77 0.111 m10 0.70 p10s 0.67 quad 0.77 lin 0.72
+  hier   hierL10_b2M32_ratio0.9_d32         k  512 cw 0.85 peak 0.75 flip 0.089 qpk 0.348 q77 0.380 L77 0.095 m10 0.79 p10s 0.75 quad 0.79 lin 0.76
+  hier   hierL4_b2M128_ratio0.7_d32         k    8 cw 0.85 peak 0.67 flip 0.081 qpk 0.263 q77 0.369 L77 0.100 m10 0.77 p10s 0.75 quad 0.81 lin 0.76
+  hier   hierL3_b2M128_ratio0.6_d32         k    4 cw 0.81 peak 0.76 flip 0.100 qpk 0.352 q77 0.362 L77 0.105 m10 0.71 p10s 0.76 quad 0.84 lin 0.77
+  hier   hierL4_b2M8_ratio0.7_d32           k    8 cw 0.86 peak 0.63 flip 0.068 qpk 0.205 q77 0.362 L77 0.106 m10 0.71 p10s 0.77 quad 0.82 lin 0.77
+  hier   hierL6_b2M128_ratio0.8_d32         k   32 cw 0.88 peak 0.70 flip 0.088 qpk 0.269 q77 0.353 L77 0.104 m10 0.75 p10s 0.78 quad 0.82 lin 0.77
+  hier   hierL8_b2M8_ratio0.9_d32           k  128 cw 0.91 peak 0.77 flip 0.081 qpk 0.337 q77 0.334 L77 0.082 m10 0.86 p10s 0.80 quad 0.82 lin 0.79
+  hier   hierL4_b2M512_ratio0.7_d32         k    8 cw 0.88 peak 0.59 flip 0.053 qpk 0.161 q77 0.325 L77 0.093 m10 0.84 p10s 0.86 quad 0.88 lin 0.81
+  hier   hierL4_b2M128_ratio0.75_d32        k    8 cw 0.96 peak 0.71 flip 0.065 qpk 0.239 q77 0.291 L77 0.072 m10 1.06 p10s 0.92 quad 0.92 lin 0.85
+  hier   hierL3_b2M128_ratio0.7_d32         k    4 cw 0.94 peak 0.70 flip 0.070 qpk 0.235 q77 0.286 L77 0.082 m10 1.49 p10s 1.05 quad 0.97 lin 0.88
+  hier   hierL8_b2M128_ratio0.9_d32         k  128 cw 0.98 peak 0.66 flip 0.052 qpk 0.144 q77 0.273 L77 0.090 m10 0.80 p10s 0.88 quad 0.88 lin 0.84
+  hier   hierL4_b2M8_ratio0.8_d32           k    8 cw 0.97 peak 0.69 flip 0.042 qpk 0.194 q77 0.270 L77 0.056 m10 None p10s 0.94 quad 0.92 lin 0.87
+  hier   hierL4_b2M128_ratio0.8_d32         k    8 cw 1.01 peak 0.70 flip 0.053 qpk 0.192 q77 0.256 L77 0.066 m10 1.11 p10s 1.00 quad 0.96 lin 0.90
+  hier   hierL4_b2M512_ratio0.8_d32         k    8 cw 1.06 peak 0.69 flip 0.039 qpk 0.154 q77 0.216 L77 0.051 m10 1.16 p10s 1.15 quad 1.06 lin 0.98
+  hier   hierL3_b2M128_ratio0.8_d32         k    4 cw 1.09 peak 0.70 flip 0.051 qpk 0.168 q77 0.215 L77 0.061 m10 1.30 p10s 1.28 quad 1.13 lin 1.02
+  hier   hierL4_b2M128_ratio0.85_d32        k    8 cw 1.14 peak 0.67 flip 0.031 qpk 0.121 q77 0.191 L77 0.050 m10 1.25 p10s 1.18 quad 1.09 lin 1.01
+  hier   hierL4_b2M8_ratio0.9_d32           k    8 cw 1.10 peak 0.73 flip 0.021 qpk 0.152 q77 0.184 L77 0.024 m10 None p10s 1.12 quad 1.05 lin 0.98
+  hier   hierL6_b2M128_ratio0.9_d32         k   32 cw 1.10 peak 0.72 flip 0.038 qpk 0.137 q77 0.183 L77 0.047 m10 1.15 p10s 1.06 quad 1.02 lin 0.96
+  hier   hierL12_b2M8_ratio1_d32            k 2048 cw 1.05 peak 0.83 flip 0.050 qpk 0.227 q77 0.167 L77 0.044 m10 1.06 p10s 1.00 quad 0.98 lin 0.94
+  hier   hierL6_b2M512_ratio0.9_d32         k   32 cw 1.16 peak 0.65 flip 0.025 qpk 0.082 q77 0.166 L77 0.050 m10 1.01 p10s 1.12 quad 1.07 lin 1.01
+  hier   hierL10_b2M8_ratio1_d32            k  512 cw 1.08 peak 0.77 flip 0.036 qpk 0.160 q77 0.164 L77 0.041 m10 1.14 p10s 1.02 quad 0.99 lin 0.95
+  hier   hierL4_b2M128_ratio0.9_d32         k    8 cw 1.20 peak 0.73 flip 0.033 qpk 0.134 q77 0.162 L77 0.040 m10 1.27 p10s 1.24 quad 1.14 lin 1.06
+  hier   hierL8_b2M8_ratio1_d32             k  128 cw 1.16 peak 0.81 flip 0.027 qpk 0.188 q77 0.156 L77 0.025 m10 1.28 p10s 1.08 quad 1.04 lin 0.99
+  hier   hierL3_b2M128_ratio0.9_d32         k    4 cw 1.26 peak 0.73 flip 0.026 qpk 0.127 q77 0.154 L77 0.034 m10 1.63 p10s 1.48 quad 1.31 lin 1.18
+  hier   hierL6_b2M8_ratio1_d32             k   32 cw 1.21 peak 0.75 flip 0.016 qpk 0.124 q77 0.136 L77 0.022 m10 1.63 p10s 1.17 quad 1.10 lin 1.04
+  hier   hierL4_b2M512_ratio0.9_d32         k    8 cw 1.27 peak 0.74 flip 0.029 qpk 0.116 q77 0.131 L77 0.033 m10 None p10s 1.39 quad 1.27 lin 1.17
+  hier   hierL8_b2M32_ratio1_d32            k  128 cw 1.20 peak 0.77 flip 0.030 qpk 0.130 q77 0.131 L77 0.033 m10 1.12 p10s 1.15 quad 1.09 lin 1.04
+  hier   hierL10_b2M32_ratio1_d32           k  512 cw 1.16 peak 0.75 flip 0.036 qpk 0.117 q77 0.131 L77 0.039 m10 1.19 p10s 1.11 quad 1.07 lin 1.02
+  hier   hierL6_b2M32_ratio1_d32            k   32 cw 1.30 peak 0.72 flip 0.020 qpk 0.091 q77 0.119 L77 0.028 m10 1.40 p10s 1.24 quad 1.16 lin 1.09
+  hier   hierL4_b2M8_ratio1_d32             k    8 cw 1.24 peak 0.71 flip 0.005 qpk 0.083 q77 0.118 L77 0.004 m10 None p10s 1.31 quad 1.21 lin 1.12
+  hier   hierL4_b2M128_ratio0.95_d32        k    8 cw 1.35 peak 0.72 flip 0.018 qpk 0.090 q77 0.116 L77 0.026 m10 1.45 p10s 1.39 quad 1.28 lin 1.19
+  hier   hierL8_b2M128_ratio1_d32           k  128 cw 1.29 peak 0.72 flip 0.021 qpk 0.084 q77 0.116 L77 0.028 m10 1.27 p10s 1.22 quad 1.15 lin 1.09
+  hier   hierL4_b2M32_ratio1_d32            k    8 cw 1.38 peak 0.72 flip 0.018 qpk 0.084 q77 0.110 L77 0.025 m10 1.73 p10s 1.39 quad 1.28 lin 1.19
+  hier   hierL10_b2M128_ratio1_d32          k  512 cw 1.23 peak 0.67 flip 0.018 qpk 0.052 q77 0.108 L77 0.020 m10 1.30 p10s 1.17 quad 1.11 lin 1.06
+  hier   hierL3_b2M128_ratio1_d32           k    4 cw 1.43 peak 0.70 flip 0.017 qpk 0.070 q77 0.105 L77 0.023 m10 None p10s 1.73 quad 1.50 lin 1.35
+  hier   hierL6_b2M128_ratio1_d32           k   32 cw 1.37 peak 0.73 flip 0.016 qpk 0.074 q77 0.093 L77 0.018 m10 1.44 p10s 1.34 quad 1.26 lin 1.18
+  hier   hierL4_b2M128_ratio1_d32           k    8 cw 1.46 peak 0.78 flip 0.018 qpk 0.093 q77 0.088 L77 0.019 m10 None p10s 1.51 quad 1.39 lin 1.28
+  hier   hierL4_b2M512_ratio1_d32           k    8 cw 1.50 peak 0.73 flip 0.011 qpk 0.060 q77 0.076 L77 0.015 m10 None p10s 1.64 quad 1.50 lin 1.38
+  hier   hierL8_b2M128_ratio1.25_d32        k  128 cw 2.17 peak 0.71 flip 0.004 qpk 0.022 q77 0.033 L77 0.007 m10 None p10s None quad 1.88 lin 1.74
+  hier   hierL6_b2M128_ratio1.25_d32        k   32 cw 2.20 peak 0.75 flip 0.005 qpk 0.023 q77 0.027 L77 0.008 m10 None p10s None quad 1.95 lin 1.81
+  hier   hierL4_b2M128_ratio1.25_d32        k    8 cw 2.08 peak 0.79 flip 0.005 qpk 0.025 q77 0.023 L77 0.004 m10 None p10s None quad 1.97 lin 1.82
+  hier   hierL10_b2M32_ratio1.5_d32         k  512 cw 2.87 peak 0.75 flip 0.003 qpk 0.010 q77 0.013 L77 0.004 m10 None p10s None quad None lin None
+  mnist  mnist_all10_n1000_d17              k   10 cw 0.79 peak 0.47 flip 0.066 qpk 0.049 q77 0.465 L77 0.198 m10 0.53 p10s 0.63 quad 0.71 lin 0.68
+  mnist  mnist_2345789_d17                  k    7 cw 0.79 peak 0.60 flip 0.083 qpk 0.188 q77 0.401 L77 0.148 m10 0.64 p10s 0.68 quad 0.76 lin 0.72
+  mnist  mnist_23456789_d17                 k    8 cw 0.82 peak 0.56 flip 0.073 qpk 0.133 q77 0.394 L77 0.164 m10 0.61 p10s 0.70 quad 0.77 lin 0.73
+  mnist  mnist_345789_d17                   k    6 cw 0.84 peak 0.62 flip 0.094 qpk 0.191 q77 0.366 L77 0.148 m10 0.64 p10s 0.73 quad 0.79 lin 0.75
+  mnist  mnist_all10_d17                    k   10 cw 0.85 peak 0.59 flip 0.086 qpk 0.141 q77 0.355 L77 0.163 m10 0.62 p10s 0.75 quad 0.80 lin 0.76
+  mnist  mnist_35789_d17                    k    5 cw 0.84 peak 0.62 flip 0.059 qpk 0.182 q77 0.339 L77 0.108 m10 0.74 p10s 0.78 quad 0.82 lin 0.77
+  mnist  mnist_3589_d17                     k    4 cw 0.84 peak 0.57 flip 0.055 qpk 0.115 q77 0.323 L77 0.118 m10 0.70 p10s 0.81 quad 0.84 lin 0.79
+  mnist  mnist_358_d17                      k    3 cw 0.79 peak 0.70 flip 0.092 qpk 0.238 q77 0.303 L77 0.110 m10 0.72 p10s 0.86 quad 0.88 lin 0.82
+  mnist  mnist_4935_d17                     k    4 cw 0.86 peak 0.64 flip 0.058 qpk 0.173 q77 0.301 L77 0.101 m10 0.77 p10s 0.86 quad 0.88 lin 0.82
+  mnist  mnist_479_d17                      k    3 cw 0.89 peak 0.68 flip 0.068 qpk 0.211 q77 0.282 L77 0.081 m10 0.87 p10s 0.99 quad 0.94 lin 0.86
+  mnist  mnist_0123456_d17                  k    7 cw 0.96 peak 0.61 flip 0.055 qpk 0.121 q77 0.279 L77 0.117 m10 0.73 p10s 0.89 quad 0.89 lin 0.84
+  mnist  mnist_2749_d17                     k    4 cw 0.90 peak 0.72 flip 0.078 qpk 0.222 q77 0.258 L77 0.096 m10 0.79 p10s 1.03 quad 0.97 lin 0.89
+  mnist  mnist_02468_d17                    k    5 cw 0.98 peak 0.68 flip 0.072 qpk 0.154 q77 0.235 L77 0.099 m10 0.77 p10s 0.99 quad 0.96 lin 0.90
+  mnist  mnist_49_d17                       k    2 cw 0.84 peak 0.70 flip 0.043 qpk 0.170 q77 0.216 L77 0.055 m10 1.09 p10s None quad 1.27 lin 1.07
+  mnist  mnist_13579_d17                    k    5 cw 1.03 peak 0.62 flip 0.046 qpk 0.093 q77 0.213 L77 0.106 m10 0.75 p10s 1.02 quad 0.98 lin 0.92
+  mnist  mnist_35_d17                       k    2 cw 0.84 peak 0.67 flip 0.041 qpk 0.143 q77 0.203 L77 0.055 m10 1.36 p10s None quad 1.36 lin 1.12
+  mnist  mnist_38_d17                       k    2 cw 0.87 peak 0.71 flip 0.066 qpk 0.164 q77 0.199 L77 0.085 m10 0.86 p10s None quad 1.44 lin 1.18
+  mnist  mnist_58_d17                       k    2 cw 0.86 peak 0.71 flip 0.055 qpk 0.150 q77 0.187 L77 0.075 m10 0.87 p10s None quad 1.39 lin 1.16
+  mnist  mnist_012367_d17                   k    6 cw 1.10 peak 0.69 flip 0.055 qpk 0.100 q77 0.167 L77 0.105 m10 0.76 p10s 1.12 quad 1.05 lin 0.99
+  mnist  mnist_23_d17                       k    2 cw 0.93 peak 0.71 flip 0.055 qpk 0.123 q77 0.154 L77 0.057 m10 1.36 p10s None quad 1.55 lin 1.29
+  mnist  mnist_79_d17                       k    2 cw 0.99 peak 0.77 flip 0.047 qpk 0.130 q77 0.129 L77 0.050 m10 1.11 p10s None quad 1.68 lin 1.39
+  mnist  mnist_01267_d17                    k    5 cw 1.21 peak 0.72 flip 0.047 qpk 0.092 q77 0.123 L77 0.066 m10 0.91 p10s 1.31 quad 1.20 lin 1.11
+  mnist  mnist_0617_d17                     k    4 cw 1.48 peak 0.68 flip 0.016 qpk 0.032 q77 0.061 L77 0.030 m10 1.07 p10s 1.75 quad 1.55 lin 1.42
+  mnist  mnist_016_d17                      k    3 cw 1.54 peak 0.80 flip 0.027 qpk 0.046 q77 0.037 L77 0.024 m10 1.16 p10s None quad 1.86 lin 1.66
+  mnist  mnist_17_d17                       k    2 cw 2.16 peak 0.86 flip 0.006 qpk 0.018 q77 0.008 L77 0.004 m10 1.51 p10s None quad None lin None
+E. kappa = 1: flips at a fixed onset against the same q
+  onset 0.60 | hier n 49 s(k=1) 0.320 s(k=0.5) 0.390 mean L1-L -0.007 | fmnist n 37 s(k=1) 0.268 s(k=0.5) 0.353 mean L1-L -0.010 | mnist n 25 s(k=1) 0.394 s(k=0.5) 0.451 mean L1-L -0.006
+  onset 0.77 | hier n 49 s(k=1) 0.224 s(k=0.5) 0.278 mean L1-L -0.012 | fmnist n 37 s(k=1) 0.250 s(k=0.5) 0.311 mean L1-L -0.013 | mnist n 25 s(k=1) 0.333 s(k=0.5) 0.373 mean L1-L -0.010
+F. candidates not yet run. H = hierarchy slope, O = family's own slope: flips at 0.6 and 0.77 h, 10% onset
+  fmnist coat_shirt_dress               k  3 N  18000 q(0.6) 0.124 q(0.77) 0.233 | H: 0.075 0.092 10% at 0.92 | O: 0.071 0.099 10% at 0.77
+  fmnist pull_shirt_tshirt              k  3 N  18000 q(0.6) 0.168 q(0.77) 0.290 | H: 0.092 0.108 10% at 0.66 | O: 0.086 0.117 10% at 0.67
+  fmnist coat_dress_pull                k  3 N  18000 q(0.6) 0.113 q(0.77) 0.210 | H: 0.071 0.085 10% at 1.07 | O: 0.067 0.092 10% at 0.82
+  fmnist sneaker_boot                   k  2 N  12000 q(0.6) 0.044 q(0.77) 0.080 | H: 0.044 0.049 10% at None | O: 0.042 0.052 10% at 1.51
+  fmnist sandal_boot                    k  2 N  12000 q(0.6) 0.029 q(0.77) 0.063 | H: 0.038 0.045 10% at None | O: 0.037 0.047 10% at 1.38
+  fmnist shoes_knits5                   k  5 N  30000 q(0.6) 0.123 q(0.77) 0.229 | H: 0.075 0.091 10% at 0.93 | O: 0.070 0.098 10% at 0.78
+  fmnist no_coat9                       k  9 N  54000 q(0.6) 0.117 q(0.77) 0.219 | H: 0.073 0.088 10% at 0.9 | O: 0.068 0.095 10% at 0.8
+  fmnist no_tshirt9                     k  9 N  54000 q(0.6) 0.133 q(0.77) 0.252 | H: 0.079 0.097 10% at 0.81 | O: 0.074 0.105 10% at 0.74
+  fmnist no_trouser_sandal8             k  8 N  48000 q(0.6) 0.144 q(0.77) 0.259 | H: 0.083 0.099 10% at 0.78 | O: 0.078 0.107 10% at 0.73
+  fmnist tops4_bag_boot6                k  6 N  36000 q(0.6) 0.181 q(0.77) 0.285 | H: 0.098 0.106 10% at 0.63 | O: 0.091 0.116 10% at 0.66
+  fmnist shirt_dress_bag_sneaker        k  4 N  24000 q(0.6) 0.036 q(0.77) 0.089 | H: 0.041 0.052 10% at 1.55 | O: 0.040 0.054 10% at 1.14
+  fmnist tshirt_pull_dress_bag_trouser  k  5 N  30000 q(0.6) 0.068 q(0.77) 0.151 | H: 0.053 0.069 10% at 1.19 | O: 0.051 0.074 10% at 0.93
+  fmnist tops3                          k  3 N   3000 q(0.6) 0.213 q(0.77) 0.370 | H: 0.110 0.130 10% at 0.55 | O: 0.102 0.142 10% at 0.59
+  fmnist tshirt_dress_coat              k  3 N  18000 q(0.6) 0.060 q(0.77) 0.145 | H: 0.050 0.067 10% at 1.3 | O: 0.048 0.072 10% at 0.95
+  fmnist pull_shirt_dress_bag           k  4 N  24000 q(0.6) 0.113 q(0.77) 0.215 | H: 0.071 0.087 10% at 0.96 | O: 0.067 0.094 10% at 0.81
+  mnist  mnist_45                       k  2 N  11263 q(0.6) 0.034 q(0.77) 0.105 | H: 0.018 0.034 10% at None | O: 0.020 0.044 10% at 1.16
+  mnist  mnist_39                       k  2 N  12080 q(0.6) 0.030 q(0.77) 0.096 | H: 0.017 0.032 10% at None | O: 0.019 0.041 10% at 1.19
+  mnist  mnist_27                       k  2 N  12223 q(0.6) 0.033 q(0.77) 0.093 | H: 0.018 0.031 10% at None | O: 0.020 0.040 10% at 1.25
+  mnist  mnist_08                       k  2 N  11774 q(0.6) 0.026 q(0.77) 0.075 | H: 0.015 0.026 10% at None | O: 0.017 0.033 10% at 1.33
+  mnist  mnist_238                      k  3 N  17940 q(0.6) 0.139 q(0.77) 0.288 | H: 0.059 0.085 10% at 0.94 | O: 0.068 0.112 10% at 0.72
+  mnist  mnist_568                      k  3 N  17190 q(0.6) 0.086 q(0.77) 0.213 | H: 0.038 0.064 10% at 1.19 | O: 0.044 0.085 10% at 0.84
+  mnist  mnist_026                      k  3 N  17799 q(0.6) 0.040 q(0.77) 0.129 | H: 0.020 0.041 10% at 1.45 | O: 0.023 0.053 10% at 0.99
+  mnist  mnist_1479                     k  4 N  24798 q(0.6) 0.070 q(0.77) 0.180 | H: 0.032 0.055 10% at 1.26 | O: 0.036 0.072 10% at 0.9
+  mnist  mnist_2358                     k  4 N  23361 q(0.6) 0.186 q(0.77) 0.360 | H: 0.077 0.105 10% at 0.72 | O: 0.089 0.139 10% at 0.63
+  mnist  mnist_4569                     k  4 N  23130 q(0.6) 0.110 q(0.77) 0.255 | H: 0.048 0.076 10% at 0.99 | O: 0.055 0.100 10% at 0.77
+  mnist  mnist_03568                    k  5 N  29244 q(0.6) 0.114 q(0.77) 0.270 | H: 0.049 0.080 10% at 0.92 | O: 0.057 0.106 10% at 0.75
+  mnist  mnist_34589                    k  5 N  29194 q(0.6) 0.169 q(0.77) 0.356 | H: 0.071 0.104 10% at 0.74 | O: 0.081 0.138 10% at 0.66
+  mnist  mnist_01234                    k  5 N  30596 q(0.6) 0.058 q(0.77) 0.173 | H: 0.027 0.053 10% at 1.17 | O: 0.031 0.070 10% at 0.88
+  mnist  mnist_56789                    k  5 N  29404 q(0.6) 0.117 q(0.77) 0.269 | H: 0.050 0.080 10% at 0.92 | O: 0.058 0.105 10% at 0.75
+  mnist  mnist_1234567                  k  7 N  42277 q(0.6) 0.097 q(0.77) 0.267 | H: 0.043 0.079 10% at 0.9 | O: 0.049 0.104 10% at 0.76
+  mnist  mnist_012345678                k  9 N  54051 q(0.6) 0.132 q(0.77) 0.317 | H: 0.056 0.093 10% at 0.81 | O: 0.064 0.123 10% at 0.7
+  mnist  mnist_all10                    k 10 N   3000 q(0.6) 0.260 q(0.77) 0.498 | H: 0.106 0.144 10% at 0.58 | O: 0.123 0.191 10% at 0.55
+  mnist  mnist_479                      k  3 N   3000 q(0.6) 0.120 q(0.77) 0.273 | H: 0.051 0.081 10% at 0.97 | O: 0.059 0.107 10% at 0.74
+  hier   hierL4_b2M128_ratio0.7_d8      k  8 N   1024 q(0.6) 0.251 q(0.77) 0.410 | H: 0.098 0.114 10% at 0.61 | O: 0.098 0.114 10% at 0.61
+  hier   hierL4_b2M128_ratio0.8_d8      k  8 N   1024 q(0.6) 0.182 q(0.77) 0.320 | H: 0.071 0.089 10% at 0.91 | O: 0.071 0.089 10% at 0.91
+  hier   hierL4_b2M128_ratio1_d8        k  8 N   1024 q(0.6) 0.074 q(0.77) 0.157 | H: 0.029 0.044 10% at 1.55 | O: 0.029 0.044 10% at 1.55
+  hier   hierL4_b2M128_ratio0.7_d16     k  8 N   1024 q(0.6) 0.183 q(0.77) 0.357 | H: 0.071 0.099 10% at 0.77 | O: 0.071 0.099 10% at 0.77
+  hier   hierL4_b2M128_ratio0.8_d16     k  8 N   1024 q(0.6) 0.110 q(0.77) 0.258 | H: 0.043 0.072 10% at 1.03 | O: 0.043 0.072 10% at 1.03
+  hier   hierL4_b2M128_ratio1_d16       k  8 N   1024 q(0.6) 0.027 q(0.77) 0.101 | H: 0.010 0.028 10% at 1.49 | O: 0.010 0.028 10% at 1.49
+  hier   hierL4_b2M128_ratio0.7_d64     k  8 N   1024 q(0.6) 0.185 q(0.77) 0.371 | H: 0.072 0.103 10% at 0.75 | O: 0.072 0.103 10% at 0.75
+  hier   hierL4_b2M128_ratio0.8_d64     k  8 N   1024 q(0.6) 0.105 q(0.77) 0.255 | H: 0.041 0.071 10% at 1.0 | O: 0.041 0.071 10% at 1.0
+  hier   hierL4_b2M128_ratio1_d64       k  8 N   1024 q(0.6) 0.033 q(0.77) 0.102 | H: 0.013 0.028 10% at 1.44 | O: 0.013 0.028 10% at 1.44
+  hier   hierL4_b2M128_ratio0.7_d32     k  8 N   1024 q(0.6) 0.175 q(0.77) 0.351 | H: 0.068 0.098 10% at 0.79 | O: 0.068 0.098 10% at 0.79
+  hier   hierL4_b2M128_ratio0.8_d32     k  8 N   1024 q(0.6) 0.099 q(0.77) 0.241 | H: 0.039 0.067 10% at 1.04 | O: 0.039 0.067 10% at 1.04
+G. blind check: sets run after the freeze, against the frozen lines (H = hierarchy slope, O = the family's own slope)

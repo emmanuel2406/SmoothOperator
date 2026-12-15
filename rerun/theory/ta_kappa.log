@@ -1,0 +1,5 @@
+L4 M128 R3 s0: h 0.511 fine/h 0.619 class/fine 13.84 | k0.25 peak 0.843 h = 1.363 fw I 0.888 L 0.000 (flip 0.000 low 0.000) cross_on 0.000 cross_out 0.000 | k0.75 peak 0.683 h = 1.104 fw I 0.747 L 0.000 (32s)
+L4 M128 R3 s1: h 0.508 fine/h 0.629 class/fine 12.68 | k0.25 peak 0.795 h = 1.264 fw I 0.883 L 0.000 (flip 0.000 low 0.000) cross_on 0.000 cross_out 0.000 | k0.75 peak 0.720 h = 1.145 fw I 0.734 L 0.000 (35s)
+L4 M128 R3 s2: h 0.505 fine/h 0.630 class/fine 11.81 | k0.25 peak 0.801 h = 1.271 fw I 0.890 L 0.000 (flip 0.000 low 0.000) cross_on 0.000 cross_out 0.000 | k0.75 peak 0.684 h = 1.086 fw I 0.723 L 0.000 (38s)
+DONE
+mem_watch: peak 0.162109 GB
