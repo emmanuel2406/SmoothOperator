@@ -1,10 +1,22 @@
-# FashionMNIST k-class diffusion and the gain-capped learned denoiser
+# FashionMNIST: a trained diffusion model with the data-free gain cap (paper §4.2, App. I, Figs. 6–9)
 
-This is the middle ground between the Gaussian toys (`archive/sd_patch_mixture/pl_gmm_particles.py`) and Stable Diffusion (`archive/sd_patch_mixture/sd_patch_mixture.py`). The data are k ≥ 2 FashionMNIST classes chosen by name. There is no text prompt and no CLIP: either the model is unconditional over the union of the classes (the default), or it uses a learned class-index embedding (`--cond label`). Sampling is the deterministic probability-flow ODE.
+This folder holds the paper's trained-network experiment. An EDM U-Net is trained on four FashionMNIST classes in two
+groups: shoes (Sneaker, Sandal) and tops (Shirt, Coat). This is the run `s2c2`. At sampling time, a Jacobian gain cap
+loosens the shoes-vs-tops decision below the onset $r_0$ and leaves within-group detail alone. The paper's figures
+come from `paper_figs.py`; the step-by-step commands are in [`../REPRODUCE.md`](../REPRODUCE.md#42-and-app-i-fashionmnist-with-the-data-free-gain-cap).
 
-Convention (same as `EXPERIMENTS.md` §1.1): `x_t = x_0 + sqrt(t) z`, `dx/dt = -1/2 s_t(x)`, `s_t = (D_t(x) - x)/t`, and `r(t) = sqrt(t) = σ`.
+| Paper | Output of `paper_figs.py --run sd_out/fmnist/s2c2` |
+|---|---|
+| Fig. 6 (κ-ladder) | `fig_mixing_kappa_ladder.png` |
+| Fig. 7 (seed 2056, κ × onset) | `fig_traj_grid_seed2056.png` |
+| Fig. 8 (coarse vs fine mixing index) | `fig_mixing_coarse_fine.png` |
+| Fig. 9 (commitment window, path outcomes) | `fig_traj_commitment.png` |
 
-**Sampling rule** (`exploratory_notes.md` §2): at sampling time only the trained denoiser `D_θ` may be called. Training images are used to fit θ and for offline evaluation of finished samples (classifier, nearest-neighbour memorisation metrics), never inside the sampler. The exact empirical score and S-PL read the training set at every step, so they are theory references only. The earlier onset / κ-grid / memorisation sweeps that sampled with them (`onset.py`, `memo_switch.py`, `kappa_onset_grid.py`, in git history at c9f1f0b) were removed together with their results.
+The data are k ≥ 2 FashionMNIST classes chosen by name. There is no text prompt and no CLIP: either the model is unconditional over the union of the classes (the default), or it uses a learned class-index embedding (`--cond label`). Sampling is the deterministic probability-flow ODE.
+
+Convention (as in `archive/sd_patch_mixture/EXPERIMENTS.md` §1.1): `x_t = x_0 + sqrt(t) z`, `dx/dt = -1/2 s_t(x)`, `s_t = (D_t(x) - x)/t`, and `r(t) = sqrt(t) = σ`.
+
+**Sampling rule**: at sampling time only the trained denoiser `D_θ` may be called. Training images are used to fit θ and for offline evaluation of finished samples (classifier, nearest-neighbour memorisation metrics), never inside the sampler. The exact empirical score and S-PL read the training set at every step, so they are theory references only. The earlier onset / κ-grid / memorisation sweeps that sampled with them (`onset.py`, `memo_switch.py`, `kappa_onset_grid.py`, in git history at c9f1f0b) were removed together with their results.
 
 ## What is here
 

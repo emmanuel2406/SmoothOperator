@@ -8,3 +8,4 @@ __pycache__/
 /runs/
 breadth/out/raw/
 *.swp
+depth/data/

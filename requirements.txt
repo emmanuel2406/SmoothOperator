@@ -1,13 +1,18 @@
-# particle-flow toys (archive/sd_patch_mixture/pl_gmm_particles.py)
+# toy/, depth/, breadth/: every theory check and synthetic experiment (CPU)
 numpy
-# Stable Diffusion experiments (archive/sd_patch_mixture/sd_patch_mixture.py), GPU machine
+scipy
+matplotlib
+# depth/ generators, fmnist/, FuzeViz (CPU is enough for depth/; fmnist/ training wants a GPU)
 torch
+pillow
+# depth/ composition experiments
+scikit-learn
+# Modal launcher (scripts/modal_run.py) and fmnist/store.py
+modal
+# FuzeViz --methods umap and fmnist/cap_umap.py (optional; PCA and class-mean projections need only torch)
+umap-learn
+# Stable Diffusion: archive/sd_patch_mixture/ and depth/sd_*.py (GPU). stable_diffusion/ has its own setup, see its README
 diffusers
 transformers
 accelerate
 safetensors
-pillow
-# Modal launcher (scripts/modal_run.py) and fmnist/store.py
-modal
-# FuzeViz --methods umap (optional; PCA and class-mean projections need only torch)
-umap-learn

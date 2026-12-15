@@ -1,4 +1,19 @@
-# Two-mode Stable Diffusion: empirical test
+# Stable Diffusion with two modes (paper §4.2)
+
+This folder was `sd-two-mode/`. It is self-contained, with its own environment, tests and Modal entry points. Run its
+commands from inside this folder. The paper's Stable Diffusion paragraphs still point to slides 28–32 of the team
+deck (`../slides/`). The results behind them:
+
+| Topic | Document | Figures |
+|---|---|---|
+| Smoothing level and timing on cat/dog, blind audit | [`RESULTS_SMOOTHING.md`](RESULTS_SMOOTHING.md) | `results/smoothing/` |
+| Windows, close vs far modes, k = 3 and 4 | [`RESULTS_MODESETS.md`](RESULTS_MODESETS.md) | `results/sets/` |
+| Do samples land on training points? | [`RESULTS_MEMORIZATION.md`](RESULTS_MEMORIZATION.md) | `results/memo/` |
+| Two-mode theory and its test | `Paper/Two-Mode Theory.pdf`, [`RESULTS.md`](RESULTS.md) | `results/{gmm,toy,sd}/` |
+
+---
+
+## Two-mode Stable Diffusion: empirical test
 
 An empirical test of `Paper/Two-Mode Theory.tex`. The design keeps cost low: the math is tested locally on analytic Gaussian mixtures, and only the runs that need Stable Diffusion go to Modal H100s.
 

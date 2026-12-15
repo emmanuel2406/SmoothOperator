@@ -1,4 +1,4 @@
-"""2D picture of theory/Lemma1.pdf: the four modes in a plane.
+"""2D picture of the paper's Theorem 3.1 (formerly Lemma 1): the four modes in a plane.
 
 Layout: the four means sit at mu_{c,j} = (c A, j a), so Euclidean distance encodes closeness: the two fine modes of a
 group are 2a apart (vertical), the two coarse groups 2A apart (horizontal).  Data X0 = mu_{C,J} + rho G, G ~ N(0, I_2);

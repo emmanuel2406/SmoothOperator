@@ -1,4 +1,23 @@
-# Experiment A: smoothing when one level of the data is made of many features
+# Breadth: smoothing when one level is made of many features (paper §4.1.4, App. G–H, Figs. 2–5, Tables 1–9)
+
+This folder was `experiments/multifeature/`. Step-by-step commands for every paper item are in
+[`../REPRODUCE.md`](../REPRODUCE.md#414-and-app-gh-breadth-the-feature-toy).
+
+| Paper | Script | Committed output in `out/` |
+|---|---|---|
+| Fig. 2, Table 2 | `figures_onset_window.py`, `width_analysis.py` | `slides/H10_onset_window.png`, `width_analysis.txt` |
+| Fig. 3, Tables 3, 4, 7 | `figures_graded_bars.py`, `purity_fullness_chart.py` | `slides/H12_graded_bars.png`, `purity_fullness_chart.txt` |
+| Fig. 4 | `figures_reframe.py` | `figR3_partners.png` |
+| Fig. 5, Table 9 | `figures_slides.py F3`, `rectangle_toy.py` | `slides/F3_rectangle_toy.png`, `rectangle_toy.txt` |
+| Tables 1, 5, 6 | `report_reframe.py`, `report_s1c.py` | `reframe_report.txt`, `s1c_report.txt` |
+| Table 8 | `report_s1_r2a.py` | `s1_r2a_report.txt` |
+
+**Shared code:** `simulator.py` and `r1_product.py`. Every paper item needs numpy and scipy only. The `image_*.py`
+scripts (the FashionMNIST runs of the report's §4) also need torch and `../fmnist/`.
+
+---
+
+## Experiment A: smoothing when one level of the data is made of many features
 
 Index of this folder, written 2026-12-10. **Read [`REPORT_experiment_A.md`](REPORT_experiment_A.md).** It is the
 current account and stands alone. Everything in [`history/`](history/) is older and partly out of date.

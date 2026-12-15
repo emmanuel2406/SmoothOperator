@@ -1,4 +1,4 @@
-# Lemma 1 (theory/Lemma1.pdf): numerical check
+# Lemma 1 (Theorem 3.1 of the paper): numerical check
 
 Script: `experiments/lemma1_four_mode.py` (numpy/scipy only, ~5 min on CPU). Raw numbers: `results.json`, log: `run.log`.
 

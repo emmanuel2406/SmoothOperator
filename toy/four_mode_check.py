@@ -1,4 +1,4 @@
-"""Numerical check of theory/Lemma1.pdf: score smoothing in a four-component Gaussian mixture.
+"""Numerical check of the paper's Theorem 3.1 (formerly Lemma 1): score smoothing in a four-component Gaussian mixture.
 
 Data  X0 = C A + J a + rho G  (C, J uniform signs).  Means -A-a, -A+a, A-a, A+a; component std rho.
 p_v = noised density with total component variance v.  Onset: start from p_{r^2} (with labels C, J).
@@ -32,7 +32,7 @@ import time
 import numpy as np
 from scipy.special import ndtr  # standard normal CDF
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lemma1")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 Phi = ndtr
 
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#8a8a8a"
