@@ -1,0 +1,14 @@
+L3 M128 R1: k 4 class window 1.40 h  q 0.087
+L3 M128 R0.9: k 4 class window 1.23 h  q 0.129
+L3 M128 R0.8: k 4 class window 1.07 h  q 0.186
+L3 M128 R0.7: k 4 class window 0.93 h  q 0.254
+L3 M128 R0.6: k 4 class window 0.81 h  q 0.332
+L3 M8 R0.8: k 4 class window 1.03 h  q 0.192
+L3 M512 R0.8: k 4 class window 1.17 h  q 0.163
+L4 M128 R0.8: k 8 class window 1.05 h  q 0.210
+L4 M128 R0.6: k 8 class window 0.75 h  q 0.441
+L6 M32 R0.7: k 32 class window 0.71 h  q 0.536
+L8 M32 R0.8: k 128 class window 0.74 h  q 0.512
+L8 M8 R0.9: k 128 class window 0.89 h  q 0.294
+L6 M512 R0.9: k 32 class window 1.17 h  q 0.147
+mem_watch: peak 0.145508 GB

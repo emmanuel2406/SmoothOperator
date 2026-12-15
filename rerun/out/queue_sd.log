@@ -1,0 +1,27 @@
+=== switch start Thu Dec 10 07:42:09 EST 2026
+=== switch exit 0 Thu Dec 10 08:09:02 EST 2026
+=== sd ALL DONE Thu Dec 10 08:09:02 EST 2026
+=== sd_onset3 start Thu Dec 10 08:13:20 EST 2026
+=== sd stopped by hand, onset sweep dropped for commit levels only Thu Dec 10 17:43:38 EST 2026
+=== sdc_switch2 start Thu Dec 10 17:43:40 EST 2026
+=== sdc_switch2 exit 4 Thu Dec 10 19:50:06 EST 2026
+=== sdc stopped Thu Dec 10 19:50:06 EST 2026
+=== sdc resumed after cat_dog s3 non-finite; sd_onset.py now skips such seeds Thu Dec 10 19:51:59 EST 2026
+=== sdc_switch2 start Thu Dec 10 19:51:59 EST 2026
+=== sdc_switch2 exit 0 Thu Dec 10 20:59:38 EST 2026
+=== sdc_commit2 start Thu Dec 10 20:59:38 EST 2026
+=== sdc halted by hand: the process gave non-finite latents on every seed after s4; restarting with a fresh process per failure Thu Dec 10 20:59:45 EST 2026
+=== sdc restart with a fresh process per non-finite failure Thu Dec 10 21:00:18 EST 2026
+=== sdc_switch2 start Thu Dec 10 21:00:19 EST 2026
+=== sdc_switch2 exit 0 Thu Dec 10 22:42:37 EST 2026
+=== sdc_commit2 start Thu Dec 10 22:42:37 EST 2026
+=== sdc_commit2 exit 0 Thu Dec 10 22:42:59 EST 2026
+=== sdc_switch4 start Thu Dec 10 22:42:59 EST 2026
+=== sdc_switch4 exit 5 Thu Dec 10 23:19:34 EST 2026
+=== sdc_switch4 start Thu Dec 10 23:19:34 EST 2026
+=== sdc_switch4 exit 5 Fri Dec 11 01:19:54 EST 2026
+=== sdc_switch4 start Fri Dec 11 01:19:54 EST 2026
+=== sdc_switch4 exit 0 Fri Dec 11 06:17:23 EST 2026
+=== sdc_commit4 start Fri Dec 11 06:17:23 EST 2026
+=== sdc_commit4 exit 0 Fri Dec 11 06:17:44 EST 2026
+=== sdc ALL DONE Fri Dec 11 06:17:44 EST 2026

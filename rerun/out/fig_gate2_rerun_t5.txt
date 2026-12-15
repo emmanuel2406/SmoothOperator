@@ -1,0 +1,41 @@
+Windows, measured against the law
+  FashionMNIST fine: 11 points, slope 1.00, correlation 0.996, ratio median 1.03, range 1.00 to 1.06, x range 1.84 to 3.14
+  FashionMNIST class: 11 points, slope 1.01, correlation 0.997, ratio median 1.13, range 1.10 to 1.16, x range 2.36 to 6.03
+  FashionMNIST group: 9 points, slope 1.05, correlation 0.992, ratio median 1.13, range 1.07 to 1.16, x range 4.44 to 8.33
+  Gaussian hierarchy fine: 20 points, slope 0.88, correlation 0.999, ratio median 1.03, range 0.87 to 1.07, x range 0.28 to 1.44
+  Gaussian hierarchy class: 20 points, slope 1.07, correlation 1.000, ratio median 1.16, range 1.10 to 1.33, x range 0.69 to 9.66
+  Gaussian hierarchy group: 20 points, slope 1.01, correlation 1.000, ratio median 1.15, range 1.10 to 1.19, x range 1.27 to 77.14
+  all: 91 points, slope 1.03, correlation 0.999, ratio median 1.11, range 0.87 to 1.33, x range 0.28 to 77.14
+  per-class fine window: 202 points, slope 0.99, correlation 0.999, ratio median 1.04, range 0.97 to 1.15, x range 0.27 to 3.32
+Peak onset per class against the class's own fine window, kappa 0.5
+  FashionMNIST: 42 points, slope 0.86, correlation 0.728, ratio median 1.23, range 0.86 to 1.70, x range 1.46 to 3.60
+  Gaussian hierarchy: 160 points, slope 1.01, correlation 0.923, ratio median 1.22, range 0.64 to 1.57, x range 0.28 to 2.46
+  both: 202 points, slope 1.01, correlation 0.988, ratio median 1.22, range 0.64 to 1.70, x range 0.28 to 3.60
+Per condition, kappa 0.5
+  FashionMNIST: I peak against fine window: 11 points, slope 0.66, correlation 0.712, ratio median 1.19, range 1.00 to 1.52, x range 1.89 to 3.18
+  FashionMNIST: I peak against the exact solution's I peak: 11 points, slope 0.85, correlation 0.958, ratio median 1.01, range 0.99 to 1.16, x range 1.93 to 3.52
+  FashionMNIST: best onset against the exact solution's best onset: 11 points, slope 0.87, correlation 0.989, ratio median 1.00, range 1.00 to 1.18, x range 1.10 to 2.71
+  FashionMNIST: L = 0.1 onset against the exact solution's: 11 points, slope 0.97, correlation 0.999, ratio median 1.01, range 1.00 to 1.04, x range 1.26 to 4.88
+  FashionMNIST: L = 0.1 onset against class window: 11 points, slope 1.09, correlation 0.832, ratio median 0.50, range 0.37 to 0.73, x range 2.58 to 6.66
+  Gaussian hierarchy: I peak against fine window: 20 points, slope 0.35, correlation 0.863, ratio median 1.23, range 0.43 to 1.29, x range 0.30 to 1.26
+  Gaussian hierarchy: I peak against the exact solution's I peak: 20 points, slope 1.05, correlation 0.992, ratio median 1.00, range 0.98 to 1.07, x range 0.35 to 0.59
+  Gaussian hierarchy: best onset against the exact solution's best onset: 20 points, slope 0.90, correlation 0.920, ratio median 1.00, range 1.00 to 1.24, x range 0.33 to 0.50
+  Gaussian hierarchy: L = 0.1 onset against the exact solution's: 8 points, slope 0.96, correlation 0.999, ratio median 1.00, range 0.91 to 1.04, x range 0.73 to 7.46
+  Gaussian hierarchy: L = 0.1 onset against class window: 8 points, slope 1.73, correlation 0.979, ratio median 1.33, range 0.96 to 2.60, x range 0.75 to 2.61
+Peak onset per class against the class's own fine window, kappa 1
+  FashionMNIST: 42 points, slope 0.75, correlation 0.776, ratio median 1.11, range 0.82 to 1.38, x range 1.46 to 3.60
+  Gaussian hierarchy: 160 points, slope 1.01, correlation 0.952, ratio median 1.01, range 0.78 to 1.23, x range 0.28 to 2.46
+  both: 202 points, slope 1.04, correlation 0.993, ratio median 1.02, range 0.78 to 1.38, x range 0.28 to 3.60
+Per condition, kappa 1
+  FashionMNIST: I peak against fine window: 11 points, slope 0.61, correlation 0.896, ratio median 1.12, range 0.92 to 1.23, x range 1.89 to 3.18
+  FashionMNIST: I peak against the exact solution's I peak: 11 points, slope 1.01, correlation 0.990, ratio median 1.00, range 0.98 to 1.03, x range 2.10 to 3.12
+  FashionMNIST: best onset against the exact solution's best onset: 11 points, slope 1.05, correlation 0.954, ratio median 1.00, range 1.00 to 1.22, x range 1.30 to 2.68
+  FashionMNIST: L = 0.1 onset against the exact solution's: 11 points, slope 0.99, correlation 1.000, ratio median 1.01, range 1.00 to 1.02, x range 1.37 to 4.90
+  FashionMNIST: L = 0.1 onset against class window: 11 points, slope 1.14, correlation 0.892, ratio median 0.54, range 0.46 to 0.73, x range 2.58 to 6.66
+  Gaussian hierarchy: I peak against fine window: 20 points, slope 1.17, correlation 0.892, ratio median 1.02, range 0.54 to 2.04, x range 0.30 to 1.26
+  Gaussian hierarchy: I peak against the exact solution's I peak: 20 points, slope 0.75, correlation 0.876, ratio median 1.00, range 0.30 to 1.04, x range 0.28 to 2.54
+  Gaussian hierarchy: best onset against the exact solution's best onset: 20 points, slope 0.73, correlation 0.855, ratio median 1.00, range 0.26 to 1.00, x range 0.26 to 2.73
+  Gaussian hierarchy: L = 0.1 onset against the exact solution's: 4 points, slope 1.48, correlation 0.997, ratio median 1.19, range 0.96 to 2.27, x range 0.77 to 4.70
+  Gaussian hierarchy: L = 0.1 onset against class window: 4 points, slope 3.60, correlation 0.977, ratio median 1.66, range 0.97 to 6.85, x range 0.75 to 1.56
+/Users/davinyin1/Downloads/CS 2243/project/rerun/out/gate2_windows.png
+/Users/davinyin1/Downloads/CS 2243/project/rerun/out/gate2_best_onset.png

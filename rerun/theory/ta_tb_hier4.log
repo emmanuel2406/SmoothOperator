@@ -1,0 +1,5 @@
+L6 M128 R0.9 s0: h 0.509 fine/h 0.607 class/fine 1.81 | k0.5 peak 0.708 h = 1.167 fw I 0.802 L 0.056 (flip 0.043 low 0.014) cross_on 0.154 cross_out 0.119 | k1 peak 0.648 h = 1.068 fw I 0.657 L 0.035 (81s)
+L8 M128 R0.9 s0: h 0.506 fine/h 0.603 class/fine 1.61 | k0.5 peak 0.671 h = 1.112 fw I 0.805 L 0.039 (flip 0.033 low 0.006) cross_on 0.146 cross_out 0.103 | k1 peak 0.630 h = 1.044 fw I 0.633 L 0.035 (250s)
+L8 M128 R0.8 s0: h 0.506 fine/h 0.571 class/fine 1.29 | k0.5 peak 0.733 h = 1.284 fw I 0.732 L 0.171 (flip 0.138 low 0.033) cross_on 0.444 cross_out 0.354 EDGE | k1 peak 0.631 h = 1.106 fw I 0.598 L 0.136 (236s)
+DONE
+mem_watch: peak 0.536133 GB

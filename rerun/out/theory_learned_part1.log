@@ -1,0 +1,7 @@
+equal3 mlp_axis              step   2000 (  38s) class_clean 0.45 style_clean 0.49 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.15 blurry 0.21 nn 2.73
+equal3 mlp_axis              step   8000 ( 189s) class_clean 0.88 style_clean 0.88 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.77 blurry 0.01 nn 1.45
+equal3 mlp_axis              step  30000 ( 648s) class_clean 0.95 style_clean 0.94 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.90 blurry 0.01 nn 1.01
+equal3 mlp_rot               step   2000 (  48s) class_clean 0.51 style_clean 0.53 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.26 blurry 0.22 nn 2.74
+equal3 mlp_rot               step   8000 ( 189s) class_clean 0.90 style_clean 0.90 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.82 blurry 0.01 nn 1.48
+equal3 mlp_rot               step  30000 (6669s) class_clean 0.97 style_clean 0.95 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.92 blurry 0.00 nn 1.04
+equal3 fact_true             step   2000 (  43s) class_clean 0.93 style_clean 0.95 copy 0.00 NEW COMBO 0.384 (50/50, not copy 0.384) seen&new 0.49 blurry 0.00 nn 2.79

@@ -1,0 +1,24 @@
+{
+ "K": 14,
+ "M": 10.418858528137207,
+ "train_ref": {
+  "confident": 0.894,
+  "copy": 1.0,
+  "new_pair": 0.022,
+  "seen_pair_not_copy": 0.0,
+  "unseen_share": 0.024608501118568233,
+  "distinct_new_pairs": 10,
+  "nn_over_M": 0.0005302185089237128,
+  "label_match": 0.91
+ },
+ "unet_full": {
+  "confident": 0.779,
+  "copy": 0.007,
+  "new_pair": 0.223,
+  "seen_pair_not_copy": 0.549,
+  "unseen_share": 0.2862644415917843,
+  "distinct_new_pairs": 47,
+  "nn_over_M": 0.813881783602968,
+  "label_match": null
+ }
+}

@@ -1,0 +1,12 @@
+500 training images, M = 10.64, sd = 0.307
+w= 80.000: predicted unseen share 0.456 | measured 0.458 (new pairs 0.412, 48/50, confident 0.90, copy 0.00)
+w= 27.726: predicted unseen share 0.456 | measured 0.458 (new pairs 0.412, 48/50, confident 0.90, copy 0.00)
+w=  9.609: predicted unseen share 0.455 | measured 0.453 (new pairs 0.408, 48/50, confident 0.90, copy 0.00)
+w=  3.330: predicted unseen share 0.437 | measured 0.395 (new pairs 0.357, 48/50, confident 0.90, copy 0.03)
+w=  1.154: predicted unseen share 0.019 | measured 0.024 (new pairs 0.022, 9/50, confident 0.91, copy 0.93)
+w=  0.400: predicted unseen share 0.000 | measured 0.013 (new pairs 0.012, 4/50, confident 0.91, copy 1.00)
+w=  0.139: predicted unseen share 0.000 | measured 0.013 (new pairs 0.012, 4/50, confident 0.91, copy 1.00)
+w=  0.048: predicted unseen share 0.000 | measured 0.013 (new pairs 0.012, 4/50, confident 0.91, copy 1.00)
+w=  0.017: predicted unseen share 0.000 | measured 0.013 (new pairs 0.012, 4/50, confident 0.91, copy 1.00)
+w=  0.006: predicted unseen share 0.000 | measured 0.013 (new pairs 0.012, 4/50, confident 0.91, copy 1.00)
+DONE

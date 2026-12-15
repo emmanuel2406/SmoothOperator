@@ -1,0 +1,21 @@
+L4 M8 R0.75 s0: h 0.594 fine/h 0.756 class/fine 1.26 | k0.5 peak 0.767 h = 1.014 fw I 0.589 L 0.090 (flip 0.066 low 0.023) cross_on 0.392 cross_out 0.243 | k1 peak 0.598 h = 0.792 fw I 0.384 L 0.046 (4s)
+L4 M8 R0.75 s1: h 0.607 fine/h 0.746 class/fine 1.23 | k0.5 peak 0.738 h = 0.989 fw I 0.593 L 0.109 (flip 0.080 low 0.029) cross_on 0.418 cross_out 0.278 | k1 peak 0.655 h = 0.878 fw I 0.398 L 0.070 (4s)
+L4 M8 R0.75 s2: h 0.634 fine/h 0.722 class/fine 1.20 | k0.5 peak 0.654 h = 0.905 fw I 0.589 L 0.100 (flip 0.069 low 0.032) cross_on 0.434 cross_out 0.291 | k1 peak 0.619 h = 0.857 fw I 0.409 L 0.070 (4s)
+L4 M8 R0.5 s0: h 0.594 fine/h 0.665 class/fine 1.08 | k0.5 peak 0.614 h = 0.923 fw I 0.533 L 0.202 (flip 0.135 low 0.067) cross_on 0.657 cross_out 0.567 | k1 peak 0.617 h = 0.927 fw I 0.383 L 0.146 (5s)
+L4 M8 R0.5 s1: h 0.607 fine/h 0.661 class/fine 1.07 | k0.5 peak 0.531 h = 0.803 fw I 0.521 L 0.202 (flip 0.119 low 0.083) cross_on 0.648 cross_out 0.547 | k1 peak 0.590 h = 0.892 fw I 0.377 L 0.169 (5s)
+L4 M8 R0.5 s2: h 0.634 fine/h 0.638 class/fine 1.06 | k0.5 peak 0.469 h = 0.735 fw I 0.491 L 0.191 (flip 0.105 low 0.085) cross_on 0.693 cross_out 0.661 | k1 peak 0.498 h = 0.780 fw I 0.349 L 0.162 (6s)
+L4 M128 R0.9 s0: h 0.511 fine/h 0.609 class/fine 2.07 | k0.5 peak 0.733 h = 1.203 fw I 0.820 L 0.032 (flip 0.026 low 0.006) cross_on 0.108 cross_out 0.073 | k1 peak 0.642 h = 1.055 fw I 0.641 L 0.022 (32s)
+L4 M128 R0.9 s1: h 0.508 fine/h 0.614 class/fine 1.99 | k0.5 peak 0.692 h = 1.128 fw I 0.801 L 0.034 (flip 0.029 low 0.005) cross_on 0.109 cross_out 0.080 | k1 peak 0.635 h = 1.034 fw I 0.632 L 0.026 (33s)
+L4 M128 R0.9 s2: h 0.505 fine/h 0.614 class/fine 1.88 | k0.5 peak 0.747 h = 1.215 fw I 0.803 L 0.046 (flip 0.038 low 0.008) cross_on 0.154 cross_out 0.111 | k1 peak 0.656 h = 1.067 fw I 0.625 L 0.030 (71s)
+L4 M128 R0.8 s0: h 0.511 fine/h 0.601 class/fine 1.77 | k0.5 peak 0.730 h = 1.213 fw I 0.807 L 0.054 (flip 0.040 low 0.014) cross_on 0.178 cross_out 0.122 | k1 peak 0.642 h = 1.068 fw I 0.634 L 0.042 (61s)
+L4 M128 R0.8 s1: h 0.508 fine/h 0.603 class/fine 1.71 | k0.5 peak 0.686 h = 1.137 fw I 0.783 L 0.064 (flip 0.049 low 0.015) cross_on 0.182 cross_out 0.131 | k1 peak 0.625 h = 1.036 fw I 0.631 L 0.043 (50s)
+L4 M128 R0.8 s2: h 0.505 fine/h 0.604 class/fine 1.63 | k0.5 peak 0.751 h = 1.245 fw I 0.774 L 0.090 (flip 0.070 low 0.019) cross_on 0.240 cross_out 0.185 | k1 peak 0.622 h = 1.031 fw I 0.611 L 0.058 (50s)
+L4 M128 R0.6 s0: h 0.511 fine/h 0.572 class/fine 1.33 | k0.5 peak 0.576 h = 1.007 fw I 0.728 L 0.129 (flip 0.093 low 0.036) cross_on 0.336 cross_out 0.271 | k1 peak 0.654 h = 1.144 fw I 0.604 L 0.128 (50s)
+L4 M128 R0.6 s1: h 0.508 fine/h 0.572 class/fine 1.29 | k0.5 peak 0.646 h = 1.129 fw I 0.712 L 0.163 (flip 0.123 low 0.040) cross_on 0.397 cross_out 0.325 | k1 peak 0.617 h = 1.079 fw I 0.586 L 0.139 (46s)
+L4 M128 R0.6 s2: h 0.505 fine/h 0.571 class/fine 1.26 | k0.5 peak 0.672 h = 1.176 fw I 0.678 L 0.206 (flip 0.146 low 0.060) cross_on 0.453 cross_out 0.379 | k1 peak 0.616 h = 1.078 fw I 0.568 L 0.158 (51s)
+DONE
+mem_watch: peak 0.170898 GB
+L4 M512 R0.75 s0: h 0.477 fine/h 0.555 class/fine 1.89 | k0.5 peak 0.733 h = 1.319 fw I 0.840 L 0.075 (flip 0.062 low 0.014) cross_on 0.200 cross_out 0.158 | k1 peak 0.631 h = 1.137 fw I 0.722 L 0.050 (62s)
+L4 M512 R0.6 s0: h 0.477 fine/h 0.539 class/fine 1.47 | k0.5 peak 0.647 h = 1.200 fw I 0.784 L 0.127 (flip 0.093 low 0.034) cross_on 0.320 cross_out 0.261 | k1 peak 0.625 h = 1.159 fw I 0.701 L 0.110 (61s)
+DONE
+mem_watch: peak 0.235352 GB

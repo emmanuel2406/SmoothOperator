@@ -1,0 +1,3 @@
+500 training images, M = 10.64, sd = 0.307
+unet_dense   step   4000 (5508s): new_pair 0.062 (32/50) unseen share of confident 0.08 | confident 0.821 copy 0.215 seen&new 0.569 nn/M 0.52 loss 0.088
+unet_dense   step  12000 (11722s): new_pair 0.013 (11/50) unseen share of confident 0.01 | confident 0.880 copy 0.907 seen&new 0.067 nn/M 0.10 loss 0.046

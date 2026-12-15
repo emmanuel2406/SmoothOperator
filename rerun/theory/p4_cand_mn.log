@@ -1,0 +1,13 @@
+all10            k 10 N  60000 h 4.30 class window 0.84 h  q 0.352  (8s)
+m13579           k  5 N  30508 h 3.97 class window 1.02 h  q 0.195  (4s)
+m345789          k  6 N  35459 h 4.43 class window 0.83 h  q 0.342  (5s)
+m2345789         k  7 N  41417 h 4.49 class window 0.82 h  q 0.357  (6s)
+m23456789        k  8 N  47335 h 4.45 class window 0.81 h  q 0.371  (6s)
+m01267           k  5 N  30806 h 4.00 class window 1.18 h  q 0.109  (4s)
+m02468           k  5 N  29492 h 4.54 class window 0.92 h  q 0.245  (4s)
+m016             k  3 N  18583 h 3.70 class window 1.66 h  q 0.029  (2s)
+m012367          k  6 N  36937 h 4.18 class window 1.08 h  q 0.174  (5s)
+m35879           k  5 N  29617 h 4.35 class window 0.84 h  q 0.318  (4s)
+m0123456         k  7 N  41935 h 4.32 class window 0.94 h  q 0.250  (6s)
+m                k 10 N  10000 h 4.91 class window 0.79 h  q 0.406  (2s)
+mem_watch: peak 0.478516 GB

@@ -1,0 +1,51 @@
+fmnist (34 sets)
+  RULE fixed flips over 0.10 in 11, over 0.12 in  8, over 0.15 in  2, max 0.165 | loss of I against its maximum: median 0.002, max 0.019 | against the best onset with flips <= 0.10: median 0.002, max 0.012 | starts below 0.77 in 0
+  RULE H     flips over 0.10 in  0, over 0.12 in  0, over 0.15 in  0, max 0.087 | loss of I against its maximum: median 0.009, max 0.124 | against the best onset with flips <= 0.10: median 0.009, max 0.109 | starts below 0.77 in 17
+  RULE HB    flips over 0.10 in  2, over 0.12 in  0, over 0.15 in  0, max 0.106 | loss of I against its maximum: median 0.006, max 0.034 | against the best onset with flips <= 0.10: median 0.003, max 0.023 | starts below 0.77 in 16
+mnist (27 sets)
+  RULE fixed flips over 0.10 in 18, over 0.12 in  7, over 0.15 in  5, max 0.198 | loss of I against its maximum: median 0.015, max 0.055 | against the best onset with flips <= 0.10: median 0.015, max 0.055 | starts below 0.77 in 0
+  RULE H     flips over 0.10 in 11, over 0.12 in  1, over 0.15 in  0, max 0.128 | loss of I against its maximum: median 0.007, max 0.043 | against the best onset with flips <= 0.10: median 0.007, max 0.043 | starts below 0.77 in 14
+  RULE HB    flips over 0.10 in  3, over 0.12 in  0, over 0.15 in  0, max 0.112 | loss of I against its maximum: median 0.004, max 0.043 | against the best onset with flips <= 0.10: median 0.004, max 0.043 | starts below 0.77 in 20
+kmnist (15 sets)
+  RULE fixed flips over 0.10 in 12, over 0.12 in 11, over 0.15 in  9, max 0.336 | loss of I against its maximum: median 0.040, max 0.114 | against the best onset with flips <= 0.10: median 0.036, max 0.103 | starts below 0.77 in 0
+  RULE H     flips over 0.10 in  8, over 0.12 in  2, over 0.15 in  1, max 0.164 | loss of I against its maximum: median 0.009, max 0.033 | against the best onset with flips <= 0.10: median 0.008, max 0.023 | starts below 0.77 in 12
+  RULE HB    flips over 0.10 in  4, over 0.12 in  2, over 0.15 in  0, max 0.132 | loss of I against its maximum: median 0.011, max 0.033 | against the best onset with flips <= 0.10: median 0.002, max 0.023 | starts below 0.77 in 13
+all image sets (76 sets)
+  RULE fixed flips over 0.10 in 41, over 0.12 in 26, over 0.15 in 16, max 0.336 | loss of I against its maximum: median 0.009, max 0.114 | against the best onset with flips <= 0.10: median 0.008, max 0.103 | starts below 0.77 in 0
+  RULE H     flips over 0.10 in 19, over 0.12 in  3, over 0.15 in  1, max 0.164 | loss of I against its maximum: median 0.008, max 0.124 | against the best onset with flips <= 0.10: median 0.007, max 0.109 | starts below 0.77 in 43
+  RULE HB    flips over 0.10 in  9, over 0.12 in  2, over 0.15 in  0, max 0.132 | loss of I against its maximum: median 0.006, max 0.043 | against the best onset with flips <= 0.10: median 0.003, max 0.043 | starts below 0.77 in 49
+sets after the Part 6 freeze (13 sets)
+  RULE fixed flips over 0.10 in 10, over 0.12 in  7, over 0.15 in  5, max 0.271 | loss of I against its maximum: median 0.023, max 0.072 | against the best onset with flips <= 0.10: median 0.016, max 0.053 | starts below 0.77 in 0
+  RULE H     flips over 0.10 in  9, over 0.12 in  2, over 0.15 in  1, max 0.164 | loss of I against its maximum: median 0.010, max 0.033 | against the best onset with flips <= 0.10: median 0.010, max 0.023 | starts below 0.77 in 7
+  RULE HB    flips over 0.10 in  5, over 0.12 in  2, over 0.15 in  0, max 0.132 | loss of I against its maximum: median 0.004, max 0.033 | against the best onset with flips <= 0.10: median 0.002, max 0.023 | starts below 0.77 in 11
+SUM blind rule HB: n 4, flips over 0.12 in 0, max 0.103, loss of I median 0.008 max 0.021 | fixed 0.77: flips over 0.12 in 0, max 0.106
+    mnist  mnist_568_d17                seeds 1 measured 10% at 0.73 | start 0.74 flips 0.103 loss +0.012 | at 0.77 flips 0.106
+    mnist  mnist_56789_d17              seeds 1 measured 10% at 0.76 | start 0.71 flips 0.088 loss +0.004 | at 0.77 flips 0.102
+    mnist  mnist_03568_d17              seeds 1 measured 10% at 0.77 | start 0.72 flips 0.089 loss +0.004 | at 0.77 flips 0.101
+    mnist  mnist_01234_d17              seeds 1 measured 10% at 0.78 | start 0.77 flips 0.097 loss +0.021 | at 0.77 flips 0.097
+seed means against line HB (sets with 3 seeds or more)
+  SUM seed means fmnist onset 0.6 HB: n 20, within 0.03 20, mean +0.009, 0.03 or more above the line 0
+  SUM seed means mnist onset 0.6 HB: n 10, within 0.03 10, mean -0.003, 0.03 or more above the line 0
+  SUM seed means kmnist onset 0.6 HB: n 2, within 0.03 2, mean +0.012, 0.03 or more above the line 0  kmnist_012345:+0.012 kmnist_56789:+0.013
+  SUM seed means fmnist onset 0.77 HB: n 20, within 0.03 19, mean +0.012, 0.03 or more above the line 1
+  SUM seed means mnist onset 0.77 HB: n 10, within 0.03 10, mean -0.000, 0.03 or more above the line 0
+  SUM seed means kmnist onset 0.77 HB: n 2, within 0.03 2, mean +0.011, 0.03 or more above the line 0  kmnist_012345:+0.015 kmnist_56789:+0.007
+kappa 1: flips = q (s1 + B), s1 = hierarchy slope at kappa 1 by onset
+  onset 0.6: s1 0.323 (kappa 0.5: 0.393) | fmnist n 34 mean +0.004 rms 0.011 within 0.03 34 | mnist n 27 mean +0.003 rms 0.011 within 0.03 27 | kmnist n 15 mean +0.010 rms 0.020 within 0.03 13
+  onset 0.77: s1 0.225 (kappa 0.5: 0.279) | fmnist n 34 mean +0.008 rms 0.015 within 0.03 33 | mnist n 27 mean +0.013 rms 0.020 within 0.03 25 | kmnist n 15 mean +0.017 rms 0.024 within 0.03 12
+hierarchies, B = 0: the same rule
+  RULE HB    n 49 flips over 0.12 in 0, max 0.101 | loss of I median 0.003 max 0.051 | fixed 0.77: over 0.12 in 7, max 0.192 | starts below 0.77 in 16
+candidates: start of the rule and line HB there. B from p7_blend_cand.jsonl, else the family mean (marked est)
+  kmnist kmnist_48                      k  2 q(0.6) 0.109 q(0.77) 0.215 B 0.064 | HB at 0.6 0.049, at 0.77 0.074, 10% at 1.17 | rule starts at 0.77, HB there 0.074
+  kmnist kmnist_159                     k  3 q(0.6) 0.113 q(0.77) 0.241 B 0.174 | HB at 0.6 0.064, at 0.77 0.109, 10% at 0.73 | rule starts at 0.66, HB there 0.080
+  kmnist kmnist_0257                    k  4 q(0.6) 0.186 q(0.77) 0.345 B 0.182 | HB at 0.6 0.107, at 0.77 0.158, 10% at 0.58 | rule starts at 0.54, HB there 0.080
+  kmnist kmnist_3456789                 k  7 q(0.6) 0.242 q(0.77) 0.475 B 0.168 | HB at 0.6 0.135, at 0.77 0.212, 10% at 0.54 | rule starts at 0.51, HB there 0.080
+  fmnist coat_dress_pull                k  3 q(0.6) 0.113 q(0.77) 0.210 B 0.068 | HB at 0.6 0.052, at 0.77 0.073, 10% at 1.15 | rule starts at 0.77, HB there 0.073
+  mnist  mnist_568                      k  3 q(0.6) 0.086 q(0.77) 0.213 B 0.089 est | HB at 0.6 0.041, at 0.77 0.078, 10% at 0.90 | rule starts at 0.77, HB there 0.078
+  mnist  mnist_03568                    k  5 q(0.6) 0.114 q(0.77) 0.270 B 0.089 est | HB at 0.6 0.055, at 0.77 0.099, 10% at 0.77 | rule starts at 0.69, HB there 0.080
+  mnist  mnist_01234                    k  5 q(0.6) 0.058 q(0.77) 0.173 B 0.089 est | HB at 0.6 0.027, at 0.77 0.063, 10% at 0.95 | rule starts at 0.77, HB there 0.063
+  mnist  mnist_56789                    k  5 q(0.6) 0.117 q(0.77) 0.269 B 0.089 est | HB at 0.6 0.056, at 0.77 0.099, 10% at 0.78 | rule starts at 0.69, HB there 0.080
+  fmnist coat_shirt_tshirt              k  3 q(0.6) 0.149 q(0.77) 0.271 B 0.074 | HB at 0.6 0.069, at 0.77 0.095, 10% at 0.81 | rule starts at 0.66, HB there 0.080
+  fmnist knit4_bag                      k  5 q(0.6) 0.195 q(0.77) 0.312 B 0.096 | HB at 0.6 0.095, at 0.77 0.117, 10% at 0.62 | rule starts at 0.54, HB there 0.080
+  fmnist tops4_sandal                   k  5 q(0.6) 0.189 q(0.77) 0.316 B 0.090 | HB at 0.6 0.091, at 0.77 0.116, 10% at 0.64 | rule starts at 0.55, HB there 0.080
+  fmnist all10_n600                     k 10 q(0.6) 0.142 q(0.77) 0.293 B 0.123 | HB at 0.6 0.073, at 0.77 0.117, 10% at 0.70 | rule starts at 0.63, HB there 0.080

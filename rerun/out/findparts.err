@@ -1,0 +1,4 @@
+/opt/anaconda3/lib/python3.12/site-packages/sklearn/decomposition/_fastica.py:589: UserWarning: Ignoring n_components with whiten=False.
+  warnings.warn("Ignoring n_components with whiten=False.")
+/opt/anaconda3/lib/python3.12/site-packages/sklearn/decomposition/_fastica.py:589: UserWarning: Ignoring n_components with whiten=False.
+  warnings.warn("Ignoring n_components with whiten=False.")

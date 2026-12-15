@@ -1,0 +1,29 @@
+[plain] AE trained 23s; test recon sq err 8.2, judge acc on recon 0.961; Dw 4.268 Db 5.694 Db/Dw 1.334; M 1.618
+[plain] simplex predicts image 0.908 class 1.711 ratio 1.88 | measured image 0.614 [0.5021110956996947, 0.7263499228480366] class 1.374 [0.9825126232758788, 1.9225447578513586] ratio 2.24
+[plain] w=0.00M copy 1.000 same_digit 0.959 conf 0.950 sharp 0.912 new&sharp&conf 0.000 (same digit 0.000) |z| 3.90 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[plain] w=0.10M copy 1.000 same_digit 0.959 conf 0.950 sharp 0.912 new&sharp&conf 0.000 (same digit 0.000) |z| 3.90 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[plain] w=0.20M copy 0.990 same_digit 0.959 conf 0.950 sharp 0.914 new&sharp&conf 0.010 (same digit 0.010) |z| 3.90 digits [0, 10, 0, 0, 0, 0, 0, 0, 0, 0]
+[plain] w=0.30M copy 0.902 same_digit 0.960 conf 0.953 sharp 0.918 new&sharp&conf 0.095 (same digit 0.094) |z| 3.88 digits [6, 74, 0, 1, 2, 0, 3, 5, 0, 4]
+[plain] w=0.40M copy 0.455 same_digit 0.944 conf 0.958 sharp 0.921 new&sharp&conf 0.500 (same digit 0.486) |z| 3.72 digits [61, 97, 10, 38, 50, 20, 63, 64, 26, 71]
+[plain] w=0.50M copy 0.046 same_digit 0.858 conf 0.954 sharp 0.920 new&sharp&conf 0.853 (same digit 0.754) |z| 3.32 digits [92, 120, 65, 87, 81, 66, 91, 79, 70, 102]
+[plain] w=0.60M copy 0.002 same_digit 0.772 conf 0.928 sharp 0.867 new&sharp&conf 0.820 (same digit 0.669) |z| 2.88 digits [96, 139, 60, 93, 53, 44, 90, 74, 55, 116]
+[plain] w=0.80M copy 0.000 same_digit 0.557 conf 0.715 sharp 0.544 new&sharp&conf 0.476 (same digit 0.316) |z| 1.94 digits [69, 149, 2, 5, 0, 0, 37, 52, 0, 162]
+[plain] w=1.00M copy 0.000 same_digit 0.254 conf 0.512 sharp 0.099 new&sharp&conf 0.063 (same digit 0.042) |z| 0.97 digits [0, 15, 0, 0, 0, 0, 0, 0, 0, 48]
+[plain] w=1.25M copy 0.000 same_digit 0.157 conf 0.574 sharp 0.000 new&sharp&conf 0.000 (same digit 0.000) |z| 0.55 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[plain] w=1.50M copy 0.000 same_digit 0.127 conf 0.427 sharp 0.000 new&sharp&conf 0.000 (same digit 0.000) |z| 0.36 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[plain] w=2.00M copy 0.000 same_digit 0.116 conf 0.004 sharp 0.000 new&sharp&conf 0.000 (same digit 0.000) |z| 0.19 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[sup] AE trained 19s; test recon sq err 10.7, judge acc on recon 0.965; Dw 2.932 Db 5.721 Db/Dw 1.951; M 1.016
+[sup] simplex predicts image 0.643 class 2.171 ratio 3.38 | measured image 0.413 [0.3217310572673291, 0.5308120878184311] class 1.856 [1.345155421348438, 2.560638272476938] ratio 4.49
+[sup] w=0.00M copy 1.000 same_digit 0.956 conf 0.952 sharp 0.926 new&sharp&conf 0.000 (same digit 0.000) |z| 3.76 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[sup] w=0.10M copy 1.000 same_digit 0.956 conf 0.952 sharp 0.926 new&sharp&conf 0.000 (same digit 0.000) |z| 3.76 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[sup] w=0.20M copy 0.988 same_digit 0.956 conf 0.952 sharp 0.926 new&sharp&conf 0.012 (same digit 0.012) |z| 3.76 digits [0, 12, 0, 0, 0, 0, 0, 0, 0, 0]
+[sup] w=0.30M copy 0.890 same_digit 0.956 conf 0.952 sharp 0.926 new&sharp&conf 0.107 (same digit 0.106) |z| 3.75 digits [8, 65, 0, 0, 1, 1, 4, 17, 1, 10]
+[sup] w=0.40M copy 0.522 same_digit 0.955 conf 0.959 sharp 0.925 new&sharp&conf 0.436 (same digit 0.433) |z| 3.67 digits [48, 85, 9, 20, 42, 24, 65, 64, 24, 55]
+[sup] w=0.50M copy 0.171 same_digit 0.960 conf 0.969 sharp 0.925 new&sharp&conf 0.757 (same digit 0.745) |z| 3.51 digits [79, 95, 56, 60, 84, 55, 107, 93, 52, 76]
+[sup] w=0.60M copy 0.035 same_digit 0.955 conf 0.985 sharp 0.908 new&sharp&conf 0.870 (same digit 0.843) |z| 3.38 digits [88, 98, 73, 80, 86, 68, 121, 109, 58, 89]
+[sup] w=0.80M copy 0.000 same_digit 0.918 conf 0.995 sharp 0.875 new&sharp&conf 0.875 (same digit 0.816) |z| 3.27 digits [88, 107, 52, 87, 84, 59, 134, 107, 62, 95]
+[sup] w=1.00M copy 0.000 same_digit 0.889 conf 0.988 sharp 0.796 new&sharp&conf 0.796 (same digit 0.725) |z| 3.15 digits [83, 115, 24, 83, 69, 31, 136, 106, 49, 100]
+[sup] w=1.25M copy 0.000 same_digit 0.801 conf 0.909 sharp 0.596 new&sharp&conf 0.596 (same digit 0.514) |z| 2.67 digits [78, 150, 2, 64, 17, 5, 114, 95, 0, 71]
+[sup] w=1.50M copy 0.000 same_digit 0.628 conf 0.603 sharp 0.191 new&sharp&conf 0.191 (same digit 0.186) |z| 1.54 digits [55, 84, 0, 2, 0, 0, 25, 25, 0, 0]
+[sup] w=2.00M copy 0.000 same_digit 0.187 conf 0.030 sharp 0.000 new&sharp&conf 0.000 (same digit 0.000) |z| 0.72 digits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DONE

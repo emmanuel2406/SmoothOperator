@@ -1,0 +1,15 @@
+r= 5.0: simulated 0.5183 | exact 1-D reduction 0.5204 (z* 3.606) | closed form 0.4803 (z* 3.284)
+r= 5.5: simulated 0.5202 | exact 1-D reduction 0.5203 (z* 3.952) | closed form 0.4803 (z* 3.600)
+r= 6.0: simulated 0.5210 | exact 1-D reduction 0.5205 (z* 4.301) | closed form 0.4804 (z* 3.917)
+r= 0.3: simulated 0.4213 | exact 1-D reduction 0.4232 (z* 0.942) | closed form 0.4188 (z* 0.939)
+r= 0.7: simulated 0.4896 | exact 1-D reduction 0.4897 (z* 0.986) | closed form 0.4530 (z* 0.923)
+r= 1.0: simulated 0.5109 | exact 1-D reduction 0.5109 (z* 1.075) | closed form 0.4364 (z* 0.911)
+r= 2.0: simulated 0.5207 | exact 1-D reduction 0.5200 (z* 1.596) | closed form 0.4759 (z* 1.440)
+r= 3.0: simulated 0.5227 | exact 1-D reduction 0.5202 (z* 2.240) | closed form 0.4794 (z* 2.037)
+r=10.0: simulated 0.5228 | exact 1-D reduction 0.5205 (z* 7.106) | closed form 0.4804 (z* 6.472)
+large-r limit of the closed form: 0.4803
+friends' K=3 table, level 3, r=5.0a: their simulation 0.516 | reduction 0.5204 | closed form 0.4803
+friends' K=3 table, level 3, r=6.0a: their simulation 0.516 | reduction 0.5205 | closed form 0.4804
+friends' K=3 table, level 2, r=5.0a: their simulation 0.520 | reduction 0.5208 | closed form 0.4803
+friends' K=3 table, level 2, r=6.0a: their simulation 0.524 | reduction 0.5208 | closed form 0.4804
+DONE

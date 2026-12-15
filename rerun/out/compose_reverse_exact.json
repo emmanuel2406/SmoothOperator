@@ -1,0 +1,98 @@
+[
+ {
+  "w": 2.917065894886843,
+  "unseen_share": 0.016544117647058824,
+  "forward_share": 0.0248565965583174,
+  "confident": 0.9066666666666666,
+  "copy": 1.0,
+  "new_pair": 0.015,
+  "new_pair_not_copy": 0.0,
+  "seen_pair_not_copy": 0.0,
+  "distinct_new_pairs": 3,
+  "nn_over_M": 0.005746277276929195
+ },
+ {
+  "w": 1.3176247391180977,
+  "unseen_share": 0.011049723756906077,
+  "forward_share": 0.03501945525291829,
+  "confident": 0.905,
+  "copy": 1.0,
+  "new_pair": 0.01,
+  "new_pair_not_copy": 0.0,
+  "seen_pair_not_copy": 0.0,
+  "distinct_new_pairs": 3,
+  "nn_over_M": 0.0059281019748537965
+ },
+ {
+  "w": 0.39999999999999997,
+  "unseen_share": 0.00186219739292365,
+  "forward_share": 0.11087420042643924,
+  "confident": 0.895,
+  "copy": 1.0,
+  "new_pair": 0.0016666666666666668,
+  "new_pair_not_copy": 0.0,
+  "seen_pair_not_copy": 0.0,
+  "distinct_new_pairs": 1,
+  "nn_over_M": 0.007528118143740145
+ },
+ {
+  "w": 0.10636591793889975,
+  "unseen_share": 0.00373134328358209,
+  "forward_share": null,
+  "confident": 0.8933333333333333,
+  "copy": 1.0,
+  "new_pair": 0.0033333333333333335,
+  "new_pair_not_copy": 0.0,
+  "seen_pair_not_copy": 0.0,
+  "distinct_new_pairs": 2,
+  "nn_over_M": 0.018463785391733847
+ },
+ {
+  "w": 0.02828427124746189,
+  "unseen_share": 0.005681818181818182,
+  "forward_share": 0.45922746781115886,
+  "confident": 0.88,
+  "copy": 1.0,
+  "new_pair": 0.005,
+  "new_pair_not_copy": 0.0,
+  "seen_pair_not_copy": 0.0,
+  "distinct_new_pairs": 2,
+  "nn_over_M": 0.06631351900843498
+ },
+ {
+  "w": 0.007521206186172784,
+  "unseen_share": 0.019189765458422176,
+  "forward_share": null,
+  "confident": 0.7816666666666666,
+  "copy": 0.99,
+  "new_pair": 0.015,
+  "new_pair_not_copy": 0.0,
+  "seen_pair_not_copy": 0.006666666666666667,
+  "distinct_new_pairs": 7,
+  "nn_over_M": 0.24885847572753492
+ },
+ {
+  "w": 0.0038784548949737153,
+  "unseen_share": 0.2769230769230769,
+  "forward_share": null,
+  "confident": 0.65,
+  "copy": 0.0016666666666666668,
+  "new_pair": 0.18,
+  "new_pair_not_copy": 0.18,
+  "seen_pair_not_copy": 0.4683333333333333,
+  "distinct_new_pairs": 42,
+  "nn_over_M": 0.48256758330091043
+ },
+ {
+  "w": 0.0020000000000000005,
+  "unseen_share": 0.4735729386892178,
+  "forward_share": 0.4735729386892178,
+  "confident": 0.7883333333333333,
+  "copy": 0.0,
+  "new_pair": 0.37333333333333335,
+  "new_pair_not_copy": 0.37333333333333335,
+  "seen_pair_not_copy": 0.415,
+  "distinct_new_pairs": 50,
+  "nn_over_M": 0.9343451793729107
+ }
+]

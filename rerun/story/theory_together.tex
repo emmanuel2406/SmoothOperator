@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=4pt}
+\setlist[description]{leftmargin=1.5em, labelindent=0pt, style=unboxed}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\linehead}[1]{\par\addvspace{8pt}\noindent\textbf{#1}\par\nopagebreak}
+\newcommand{\simple}{\linehead{Simple version}}
+\newcommand{\themath}{\linehead{The math}}
+\newcommand{\status}[1]{\linehead{Status}#1}
+
+\newtheoremstyle{resultline}{12pt}{12pt}{\normalfont}{0pt}{\bfseries}{}{\newline}{\thmname{#1}~\thmnumber{#2}\thmnote{\ \mdseries(#3)}}
+\theoremstyle{resultline}
+\newtheorem{result}{Result}[section]
+
+\title{Smooth Operator: all of our theory as one chain}
+\author{Davin Yin, with Emmanuel Rassou, Kitty Wang and Daniel Wang}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{The chain in one paragraph}
+
+Every result here starts from one formula. The exact sampler's guess of the clean image is a weighted average of the training images, and the weights pile onto one image as the noise falls. Two building blocks follow from it. The first says when the sampler makes each decision: a group of $K$ competitors at distance $D$ is decided near $r \approx D / (2\sqrt{\ln K})$. The second says what smoothing does once it starts: the blend $\lambda A + (1-\lambda) B$ is fixed at the moment of the switch. Put together, they say where to switch. Switch after the category is decided and before the image is decided. The best point is $0.60a$ in the four-point toy, proven. On real data the most new images come at about $1.2$ fine windows, and under a $10\%$ damage limit the best start on FashionMNIST is $0.89$ fine windows, measured. Two consequences follow. Some data leave no good switch, either because the two decisions sit too close or because the right partner images do not exist. Trained networks switch on their own at $1.05$ to $1.40$ fine windows, because their gain cannot follow the exact score's cliffs.
+
+\section*{Who did what}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.7\linewidth}@{}}
+\toprule
+Person & Theory contribution \\
+\midrule
+Kitty Wang & Theory report (7 December): window bounds, the path criterion, category-loss and bridge guarantees for the box smoother, the multilevel path theorem, the fixed-pair S-PL flow. \\
+Daniel Wang & Proof that a whole-image blend cannot move a small feature without partner images (Experiment A). \\
+Emmanuel Rassou & Chen's S-PL extended from points to Gaussian modes, the two knobs $\kappa$ and $t_0$, the effective onset, the gain cap, the Stable Diffusion window predictions. \\
+Davin Yin & The window law and its sharp-threshold theorem, the exact best onset of S-PL, the output law as one explicit map, the many-competitor results, the gain bound for trained networks, the numerical checks of the report. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Theorem and proposition numbers refer to each author's own document:
+\begin{itemize}
+\item Kitty: \texttt{theory/final\_theory\_report.pdf};
+\item Daniel: \texttt{experiments/multifeature/PROOF\_whole\_example.md};
+\item Emmanuel: \texttt{EXPERIMENTS.md} and \texttt{experiments/fmnist/writeup/smoothing-setup.tex};
+\item Davin: \texttt{rerun/THEORY\_extension.md} and \texttt{rerun/RESULTS\_plan.md}.
+\end{itemize}
+
+\section*{Notation}
+
+Take a photo and add fog (noise) until it is pure fog. A diffusion model learns to clear the fog one step at a time. To make a new picture it starts from pure fog and clears it.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$y_1, \dots, y_N$ & training images \\
+$x$ & the current noisy picture \\
+$r$ & noise level; $t = v = r^2$ is the noise variance \\
+$w_k(x)$ & weight on training image $k$, the posterior probability that $x$ came from $y_k$ \\
+$D(x)$ & the exact denoiser, the sampler's best guess of the clean image \\
+$r_0$ & onset: the noise level where smoothing switches on \\
+$\kappa$ & smoothing strength; the copy zone around each image has width $\kappa r$ \\
+$A, B$ & the two training images nearest to $x$ \\
+$h$ & half the distance between $A$ and $B$ \\
+$m, e$ & midpoint $(A+B)/2$ and half-difference $(A-B)/2$ \\
+$u$ & position along the line from $B$ to $A$: $u = \ip{x - m}{e} / h^2$, so $u = 1$ at $A$, $u = -1$ at $B$ \\
+$b$ & ramp half-width $b = 1 - \kappa r / h$ \\
+$K$ & number of competitors at the decision in question \\
+$D$ (distance) & distance between competing images or groups \\
+fine window & noise level where the sampler picks which training image it will copy \\
+class window & noise level where the sampler picks the category \\
+$I$ & share of outputs that are new: farther than $\tau h$ from every training image, $\tau = 0.05$ \\
+$L$ & share of outputs whose category differs from the exact sampler's output from the same start \\
+$a$ & in the toy, half the gap between the two closest points \\
+$\Phi, \varphi$ & standard normal CDF and density \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Noise levels on real data are quoted in \emph{fine windows}: $1.2$ fine windows means $1.2$ times the fine-window noise level.
+
+\section{The map: one formula, two blocks, one answer, two consequences}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, minimum width=4.2cm, minimum height=1.1cm, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  node distance=0.9cm and 0.6cm]
+\node[box] (f) at (0,0) {Exact sampler\\ weighted average of images};
+\node[box] (w) at (-3.3,-1.9) {Block 1: windows\\ when decisions happen};
+\node[box] (s) at (3.3,-1.9) {Block 2: frozen blend\\ what switching does};
+\node[box] (c) at (0,-3.8) {Where to switch\\ between the two decisions};
+\node[box] (l) at (-3.3,-5.7) {Limits\\ when no switch works};
+\node[box] (n) at (3.3,-5.7) {Trained networks\\ their built-in switch};
+\draw[arr] (f) -- (w); \draw[arr] (f) -- (s);
+\draw[arr] (w) -- (c); \draw[arr] (s) -- (c);
+\draw[arr] (c) -- (l); \draw[arr] (c) -- (n);
+\end{tikzpicture}
+\end{center}
+
+Block 1 hands on two landmarks on the noise axis, the class window and the fine window, computed from distances alone. Block 2 hands on one fact: the outcome depends only on the state at the switch. The answer combines them. Block 1 says which decisions are made at any noise level. Block 2 says that whatever is undecided at the switch is what gets blended.
+
+\section{Foundation: the exact sampler is a weighted average, and its weights are the odds of each ending}
+
+\simple
+The sampler's guess of the clean image mixes the training images. Images near the current picture get more weight. As the fog clears, the weight piles onto fewer images until one takes all of it. That is a copy.
+
+\themath
+\begin{equation}
+D(x) = \sum_k w_k(x)\, y_k, \qquad w_k(x) = \frac{e^{-\norm{x - y_k}^2 / 2r^2}}{\sum_j e^{-\norm{x - y_j}^2 / 2r^2}}, \qquad \frac{dx}{dr} = \frac{x - D(x)}{r}.
+\end{equation}
+
+\begin{result}[Davin, Proposition 10]
+Run the reverse stochastic sampler of the exact score from $x$ at noise $r$ down to $0$. It ends at $y_j$ with probability $w_j(x)$.
+\end{result}
+\simple The weights are not just a formula. They are the odds that the sampler ends at each image.
+\status{Proven. 20{,}000 simulated paths agree within $0.0031$.}
+
+\begin{result}[Davin, Lemma 3]
+Draw a training image, add noise of size $\sqrt{t}$, and average the posterior weight of its own label (its index, class or group). That average never rises with $t$.
+\end{result}
+\simple Adding fog only ever makes the sampler less sure of where it came from. So each window, the noise level where that certainty crosses a set level, is one well-defined crossing.
+\status{Proven by Jensen's inequality.}
+
+\begin{result}[Emmanuel]
+A training set of Gaussian blobs $\mathcal{N}(\mu_k, \sigma^2 I)$ at noise $t$ has exactly the score of the point set $\{\mu_k\}$ at noise $\tau = t + \sigma^2$.
+\end{result}
+\simple A fuzzy cluster is a sharp point seen through extra fog. Every result for points carries over to clusters, and the sampler simply stops at $\tau = \sigma^2$.
+\status{Exact identity, checked to an error of $1.8 \times 10^{-14}$.}
+
+\section{Block 1: decisions happen at \texorpdfstring{$r \approx D / (2\sqrt{\ln K})$}{r = D/(2 sqrt(ln K))}, fine windows within 7\%}
+
+\subsection{Kitty: windows are single stretches, ordered coarse to fine}
+
+\simple
+Measure how well an ideal observer could tell two groups apart after adding noise. Fog only blurs groups together, never apart. So each decision happens over one unbroken stretch of noise, and finer decisions come at lower noise.
+
+\begin{result}[Kitty, Proposition 2.1]
+Let $D_{c,c'}(v) = \TV(Q_{c,v}, Q_{c',v})$ be the distinguishability of two sibling groups at noise variance $v$. For each depth $d$, the set $W_d(\epsilon)$ of variances where every split above depth $d$ has $D \ge 1 - \epsilon$ and every split at or below it has $D \le \epsilon$ is an interval. If $W_d$ and $W_{d+1}$ are both nonempty, every variance in $W_{d+1}$ is below every variance in $W_d$. For two groups whose hulls are separated by an empty gap $\delta$,
+\begin{equation}
+1 - 2\Phi\!\left(-\frac{\delta}{2\sqrt{v}}\right) \le D_{c,c'}(v) \le \frac{W_1(M_c, M_{c'})}{\sqrt{2\pi v}},
+\end{equation}
+where $W_1$ is the average (Wasserstein) distance between the groups' means.
+\end{result}
+\status{Proven, for any finite one-dimensional Gaussian mixture.}
+
+\begin{result}[Kitty, Theorem 7.3]
+In a balanced binary tree whose level sizes shrink by a factor of at least $m$, explicit upper and lower bounds place each level's window. For $\epsilon < \sqrt{6} - 2$ adjacent nonempty windows are strictly ordered, finer below coarser. All windows are nonempty and ordered when $\epsilon \le 0.4$, $m \ge 2 + z_{\text{pair}} / (\epsilon\sqrt{2\pi})$ and the final noise is small enough, with $z_{\text{pair}}$ a normal quantile set by $\epsilon$.
+\end{result}
+\simple Each level gets its own window when each level is a fixed factor smaller than the one above. When two levels have similar scales, their windows overlap and no noise level separates them.
+\status{Proven.}
+
+\subsection{Davin: the window is a sharp threshold at \texorpdfstring{$h / \sqrt{\ln K}$}{h/sqrt(ln K)}}
+
+\simple
+The correct image competes with $K$ others. Each competitor's weight is about $e^{-D^2/4r^2}$ relative to the correct one. The decision is made when the competitors' total weight falls below the correct image's: $K e^{-D^2/4r^2} = 1$.
+
+\begin{result}[Davin, Theorem 7]
+Put $r_K = D / (2\sqrt{\ln K}) = h / \sqrt{\ln K}$, in the simplex model where all $K$ competitors sit at the same distance $D$.
+\begin{enumerate}[label=(\roman*)]
+\item As $K \to \infty$ with $r / r_K$ fixed, the expected weight on the correct image tends to $1$ below $r_K$ and to $0$ above it.
+\item The law crosses level $q$ at $h / \sqrt{\ln K + \ln(q/(1-q))}$, which is $r_K(1 + o(1))$ for every fixed $q$.
+\item At $q = \tfrac12$ the true window is never below the law's window, for every $K$.
+\end{enumerate}
+\end{result}
+\simple The window sits at the freezing point of a random energy model. Above it the competitors' total weight is self-averaging; below it one term dominates. The law is the averaged version, so it finds the threshold and sits slightly low.
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Competitors $K$ & 99 & 127 & 299 & 999 & 2{,}999 & 5{,}999 \\
+\midrule
+True window over law window, $q = \tfrac12$ & 1.064 & 1.061 & 1.052 & 1.043 & 1.037 & 1.034 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The ratio is about $1 + 0.3/\ln K$.
+\status{Proven. The constant $1.03$ to $1.06$ matches the $1.03$ measured on real data.}
+
+\begin{result}[Davin, the general law, T5 and T6]
+With competitors at different distances $D_j$, the window at crossing level $q$ solves
+\begin{equation}
+\sum_j e^{-D_j^2 / 4r^2} = \frac{1 - q}{q},
+\end{equation}
+which is $1$ at $q = \tfrac12$. When the levels are far apart, on a tree with $n_j$ sibling blocks at distance $D_j$ and crossing level $\theta_j$, each window is
+\begin{equation}
+r_j = \frac{D_j}{2\sqrt{\ln\bigl(\theta_j (n_j - 1)/(1 - \theta_j)\bigr)}}.
+\end{equation}
+\end{result}
+\status{Measured. Over 27 condition sets the law fits the fine window with median ratio $1.03$ and the class window with $1.13$. Over the 27 sets the law's ratio varies by a factor of at most $1.20$ for class windows; for a constant times a gap that factor reaches $7.28$.}
+
+\begin{result}[Davin, Corollary 7.1]
+For $N$ points drawn independently from $\mathcal{N}(0, I_d)$, as $d \to \infty$ the fine window over the nearest half-gap tends to the simplex value with $K = N - 1$. At $N = 128$ that value is $0.482$.
+\end{result}
+\status{Proven. It matches the measured fall of the fine window with dimension within $0.04$ from $4$ to $64$ dimensions.}
+
+\subsection{What the windows look like in data}
+
+\status{Measured. All 91 windows over 11 FashionMNIST sets and 20 Gaussian hierarchies land at $0.87$ to $1.33$ times the prediction, median $1.11$, with slope $1.03$ and correlation $0.999$. Fine windows on Gaussian hierarchies and FashionMNIST are predicted within 7\%.}
+
+\begin{result}[Emmanuel, predictions; Davin, measurement]
+Stable Diffusion commits coarse to fine, and a level's window grows with its separation. My 8-seed prompt-switching rerun gives commit levels $3.55$ for helicopter against cat, $1.88$ for dragon against donkey, $1.82$ for cat against dog and $1.33$ for labrador against poodle. Divided by each pair's own level, three pairs fall on one retention curve within $0.12$.
+\end{result}
+\status{Measured. The order is the predicted one.}
+
+\section{Block 2: switching freezes the outcome at \texorpdfstring{$\lambda = \tfrac12(1 + u_0/b_0)$}{lambda = (1 + u0/b0)/2}}
+
+\subsection{Kitty: in one dimension samples never overtake each other}
+
+\simple
+Two cars on a single-lane road cannot pass. Two samples cannot swap order either: to swap they would meet, and a deterministic sampler sends two samples at the same place down the same path. So the starting points that end in any interval form one interval.
+
+\begin{result}[Kitty, Lemma 3.1 and Theorem 3.2]
+Every transfer map of the one-dimensional sampler is strictly increasing. For checkpoints $v_j$ with target intervals $G_j = (g_j^-, g_j^+)$, let $\Psi_j$ map the start to the state at $v_j$, and put $L = \max_j \Psi_j^{-1}(g_j^-)$ and $R = \min_j \Psi_j^{-1}(g_j^+)$. Then
+\begin{equation}
+P\{X_{v_j} \in G_j \text{ for every } j\} = \bigl[F_V(R) - F_V(L)\bigr]_+ ,
+\end{equation}
+where $F_V$ is the distribution function of the starting point.
+\end{result}
+\status{Proven. My numerical checks of the report use this to compute every probability exactly, with no sampling noise.}
+
+\subsection{Kitty, Daniel and Davin: the blend is fixed at the switch}
+
+\simple
+Picture the sample on a rubber band between its two nearest images. If it sits $30\%$ of the way from $A$ to $B$ when smoothing starts, it stays at $30\%$ as the band stretches. The part off the line shrinks away.
+
+\begin{result}[Kitty, Theorem 11.1; also Daniel and Davin]
+Use S-PL below $r_0$:
+\begin{equation}
+\tilde D(x) = m + e \clip(u / b, -1, 1), \qquad b(r) = 1 - \kappa r / h.
+\end{equation}
+While the pair $A, B$ stays the same and $|u_0| < b_0$,
+\begin{equation}
+\frac{u(r)}{b(r)} = \frac{u_0}{b_0}, \qquad w(r) = w_0 \frac{r}{r_0}, \qquad x(0) = \lambda A + (1 - \lambda) B, \qquad \lambda = \tfrac12 \left(1 + \frac{u_0}{b_0}\right),
+\end{equation}
+where $w$ is the part of $x - m$ orthogonal to $e$. If $|u_0| \ge b_0$ the output is a copy of $A$ or $B$.
+\end{result}
+\status{Proven three times: Kitty's Theorem 11.1, the appendix of Daniel's proof, and my T3.}
+
+\begin{result}[Davin, T2]
+The output law is $F_\#\bigl(\hat p * \mathcal{N}(0, r_0^2 I)\bigr)$, where $\hat p$ is the training set and $F$ is the S-PL flow map from $r_0$ to $0$. $F$ is explicit: a straight path into $\tilde D$ while the nearest pair holds, with a partner change at a computable point along the line. Li and Chen's critical-window theorem for the exact score is its $\kappa \to \infty$ case.
+\end{result}
+\simple The exact sampler keeps the noisy training set intact down to the switch. After the switch everything is one deterministic map. So the whole output is the noisy training set pushed through that map.
+\status{Proven. On FashionMNIST the explicit map puts $97.3\%$ of trajectories in the right category, and it predicts $I$ within $0.03$ and $L$ within $0.012$.}
+
+\begin{result}[Kitty, Proposition 11.2]
+Choosing the nearest two images at every step can change the pair. With images at $(-1,0)$, $(1,0)$ and $(0, 0.1)$, start $(0,-10)$ and $\kappa = \tfrac14$, the third image becomes nearer when the sample passes distance $4.95$.
+\end{result}
+\status{Proven. On FashionMNIST the nearest image is fixed at the onset in $100\%$ of trajectories, and the partner changes in $31\%$ to $58\%$. The full nearest-pair sampler is not covered by the fixed-pair formula. That case is open.}
+
+\begin{result}[Emmanuel, the flow for modes]
+For two modes at $\pm 1$ and a switch at $\tau_0$, mass outside the ramp maps to $x \mapsto \sqrt{\sigma^2/\tau_0}\, x \pm (1 - \sqrt{\sigma^2/\tau_0})$ and recovers each mode as $\mathcal{N}(\pm 1, \sigma^2)$. Mass inside the ramp is stretched by $(1 - \kappa\sigma)/(1 - \kappa\sqrt{\tau_0})$. The share that leaves a mode toward each neighbour is $\Phi(2h/\sqrt{\tau_0} - \kappa) - \Phi(\kappa)$, which tends to $1 - \Phi(\kappa)$.
+\end{result}
+\status{Derived, with numerical checks. At $\kappa = 1.2$ the share is $11.5\%$.}
+
+\section{The answer: switch between the class and image decisions, best at \texorpdfstring{$0.60a$}{0.60a} in the toy and near the fine window on real data}
+
+Block 2 says only the state at the switch matters. Block 1 says what that state is.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Switch & State at the switch & Frozen outcome \\
+\midrule
+Above the class window & category still open & blend can cross categories \\
+Between the windows & category made, image open & new image in the same category \\
+Below the fine window & image already chosen & copy \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Kitty: a band of switch times gives both guarantees at once}
+
+\begin{result}[Kitty, Theorem 4.1]
+Let class centres sit at least $2A$ apart, put $M = A/H$ with $H$ the class radius, $c = r/H$ and $t = \Phi^{-1}(1 - \epsilon/2)$. Let $\Gamma$ be the ratio of the largest class weight to the smallest, $\rho$ the final noise level and $C$ an explicit constant of $M$ and $c$. For any smoothing schedule with window at most $\kappa H$, $M > \kappa + 2 + tc$ and $4\Gamma C e^{-E/c^2} < tc$,
+\begin{gather}
+P\{\text{output ends more than } \rho(t + J^*) \text{ outside its class}\} \le \epsilon, \\
+J^* = \frac{2\Gamma C c}{E} e^{-E/c^2}, \qquad E = 2M(M - \kappa - 2 - tc).
+\end{gather}
+\end{result}
+\simple Smoothing only looks nearby. A far class contributes a pull of order $e^{-2M^2/c^2}$, so samples almost never leak across, however many classes there are.
+\status{Proven. No factor depends on the number of classes.}
+
+\begin{result}[Kitty, Theorem 5.1 and Corollary 5.2]
+Use the schedule $h(v) = H - \lambda\sqrt{v}$ with $\lambda c_+ < 1$. Let the bridge be $B = [m - \beta H, m + \beta H]$ inside a central gap of half-width $g > \beta H$, and let $0 < \theta < 1$ be a margin. Under separation conditions of the same form as Theorem 4.1, for every onset $r \in [c_- H, c_+ H]$,
+\begin{equation}
+P\{\text{stays in the bridge for the whole run}\} \ge p^* = \frac{2s}{c_+\sqrt{2\pi}} \exp\!\left(-\frac{(1+s)^2}{2c_-^2}\right), \qquad s = \theta\beta(1 - \lambda c_+),
+\end{equation}
+and in the same band the category loss is at most $\epsilon_d$. The exact sampler ends in any bridge with probability at most $2\Phi(-(g - \beta H)/\rho)$, which tends to $0$.
+\end{result}
+\simple There is a range of switch times that guarantees a positive share of new samples and few crossed categories at once. The exact sampler makes essentially no new samples.
+\status{Proven in one dimension. My checks find the bounds correct in all 168 cells and 84 rows, but loose: $1.2$ to $20$ times too small from onset $0.7a$ up, and $500$ to $18{,}000$ times at $0.25a$.}
+
+\begin{result}[Kitty, Theorem 8.1 and Corollary 10.1]
+In a balanced binary tree whose levels shrink by a factor $m$ beyond a certified threshold, one schedule makes a single trajectory pass through a gap at every finer level and end between the finest atoms, with
+\begin{equation}
+P \ge p_0 \Lambda^{-(n-1)}, \qquad p_0 = 0.0756, \quad \Lambda = 6.86,
+\end{equation}
+over $n$ levels, while the category loss stays below $\epsilon$.
+\end{result}
+\status{Proven under a certificate. The constants $p_0 = 0.0756$ and $\Lambda = 6.86$ are for $c = 100$, where the certificate needs $m \ge 271$; the smallest certified ratio is $m \ge 94$ at $c = 35.5$. The conclusion already holds at $m = 10$ in my runs.}
+
+\begin{result}[Davin, Theorem 4]
+As the level ratio grows, the staged sampler acts on start quantiles through one map $S_c$. Replacing every box stage with the exact flow turns it into the binary shift $w \mapsto 2(1-w)$, which halves the probability per level. The box sampler pays $\Lambda^* = |S_c'(w^*)| = 1.979$ per level, against the bound's $6.86$.
+\end{result}
+\status{Proven. The limit is within $0.2\%$ of the runs from $m = 10$.}
+
+\subsection{Davin: the box smoother has no best onset, S-PL does}
+
+\begin{result}[Davin, Theorem 1]
+On one split, if one smoothing kernel is wider than another at every noise level, its trajectory never sits farther from the split's midpoint. So the box smoother's final bridge mass never falls as the onset rises.
+\end{result}
+\status{Proven. $16{,}000$ random pairs, $0$ violations.}
+
+\begin{result}[Davin, Theorem 2]
+With $h \equiv H$, the probability of staying in the bridge $B_{\beta H}$ for the whole run is
+\begin{equation}
+\Phi\!\left(-\frac{(1-\beta)H}{r}\right) - \Phi\!\left(-\frac{(1+\beta)H}{r}\right),
+\end{equation}
+with a unique maximum at $r^* = H\sqrt{\beta / \artanh\beta}$, which is $0.72H$ at $\beta = 0.95$.
+\end{result}
+\status{Proven. Equal to the computed value within $3 \times 10^{-13}$ at 28 onsets.}
+
+\begin{result}[Davin, Theorem 3]
+On one split $\{m - a, m + a\}$ with the exact score above $r_0$ and S-PL below, the share of new outputs is
+\begin{equation}
+I(r_0) = \Phi\!\left(-\kappa(1-\tau) - \frac{\tau a}{r_0}\right) - \Phi\!\left(\kappa(1-\tau) - \frac{(2-\tau)a}{r_0}\right)
+\end{equation}
+for $\kappa r_0 < a$, and $I = 0$ for $\kappa r_0 \ge a$. It has a unique maximum at
+\begin{equation}
+r_0^* = \frac{2a}{\kappa + \sqrt{\kappa^2 + 2q_\tau}}, \qquad q_\tau = \frac{\ln((2-\tau)/\tau)}{1 - \tau}.
+\end{equation}
+\end{result}
+\simple Switch too late and the image is already chosen. Switch too early and the ramp half-width $a - \kappa r_0$ has closed, so the sample is copied again. In between there is one peak.
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\kappa$ & 0.25 & 0.5 & 1 & 2 \\
+\midrule
+Best onset, Theorem 3 ($a$) & 0.66 & 0.60 & 0.51 & 0.37 \\
+Simulated, $A/a$ 3 to 50 ($a$) & 0.59 to 0.72 & 0.57 to 0.63 & 0.47 to 0.55 & 0.32 to 0.39 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\status{Proven.}
+
+\begin{result}[Davin, Conjecture 6]
+For the box sampler with parents at $A \ge 2H$, the category loss never falls as the onset rises.
+\end{result}
+\status{Open. Monotone in all 24 tested groups. It fails at $A = 1.5H$.}
+
+\subsection{Emmanuel: the two knobs and the effective onset}
+
+\begin{result}[Emmanuel]
+$\kappa$ sets how much leaks out of each image, about $1 - \Phi(\kappa)$ toward each neighbour, whatever the timing. The onset sets how far the leak travels, a depth of about $\sqrt{t_0}/h$ per gap. A gap of half-width $h$ is smoothed only below
+\begin{equation}
+r_{\text{eff}} = \min(r_0, h/\kappa),
+\end{equation}
+so smoothing from the start still copies. The predicted order is $r^{\text{fine}}_{1/2} \lesssim r_0^* \ll r^{\text{class}}_{1/2}$, and the onset is chosen as $t_0^* \in \arg\max_{t_0} I(t_0)$ subject to $L(t_0) \le 0.1$.
+\end{result}
+\status{Derived. The measured interpolation peak sits just above the fine window, as predicted. The best onset under the damage limit can fall below it.}
+
+\subsection{Davin: with many competitors the plateau starts at \texorpdfstring{$\tau$}{tau} fine windows}
+
+\begin{result}[Davin, Theorem 8]
+At small onsets the noise picks the partner image. The share of onset states inside the ramp tends to
+\begin{equation}
+R_K(\kappa) = 1 - \mathbb{E}\bigl[\Phi(\sqrt{2}\kappa - G_0)^K\bigr],
+\end{equation}
+with $G_0$ standard normal. $R_1(\kappa) = \Phi(-\kappa)$, and $R_K$ rises strictly to $1$.
+\end{result}
+\begin{center}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$K$ & 1 & 2 & 4 & 8 & 16 & 32 & 64 & 128 & 256 \\
+\midrule
+$R_K(0.5)$ & 0.31 & 0.45 & 0.60 & 0.73 & 0.82 & 0.89 & 0.93 & 0.96 & 0.98 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\status{Proven. A $\kappa = 0.5$ fit gives the measured $\kappa = 1$ share within $0.08$.}
+
+\begin{result}[Davin, Theorem 9]
+Fix $\kappa$ and $\tau$ and put $\theta = r_0 / r_K$. As $K \to \infty$ the share of new outputs at $\theta r_K$ tends to $0$ for $\theta < \tau$ and to $1$ for $\theta > \tau$.
+\end{result}
+\simple With many competitors there is no cap: any switch from $\tau$ fine windows up blends. At realistic $K$ the limit sets in slowly, and the model puts the peak at $0.39$ to $1.13$ fine windows as $K$ grows from $2$ to $127$.
+\status{The limit is proven. The finite-$K$ peak is a computation in the model, not a theorem.}
+
+\subsection{What the measurements say}
+
+\status{Measured. The interpolation peak, the onset with the most new images, sits at $1.22$ fine windows in both Gaussian hierarchies and FashionMNIST at $\kappa = 0.5$. Within FashionMNIST it follows each class's fine window with slope $0.86$. The best onset under the damage limit $L \le 0.1$ is $1.24$ fine windows in the hierarchies, $0.54$ in the toy and $0.89$ ($0.49$ to $1.35$) on FashionMNIST, where the damage limit comes before the peak in 8 of 11 sets. The exact S-PL solution gives the measured best onset in 51 of 54 runs, and the fine window alone lands within one grid step in 48. At $\kappa = 0.5$ the ramp holds $46\%$ of trajectories at onset $r = 0.35$ and $95\%$ at the fine window. The part of the category loss from early commitment reaches $0.1$ at $0.99$ of the class window. No optimal multiple of the fine window is proven on real data.}
+
+\section{Limits: no switch works when the decisions sit too close or partner images are missing}
+
+\begin{result}[Davin, T5]
+One onset can keep the category and still blend images only when the class window sits at $1.6$ fine windows or more, that is, at least $1.6$ times the fine window's noise level. In the hierarchies that needs a separation ratio of about $0.7$ to $1.0$.
+\end{result}
+\status{Measured over 30 hierarchies. Measured over predicted by the tree law of Section 3 has median $0.96$ for fine windows, $1.08$ for class windows and $1.27$ for group windows.}
+
+\begin{result}[Daniel, Lemma 2, Theorem and Corollary 1]
+Let each training example carry big features of size $A$ and small features of size $a$, and let the smoother output any weighted average of whole examples. Then a big feature of the weighted average moves by $2A\epsilon_i$ and a small one by $2a\theta_i$, where $\epsilon_i$ and $\theta_i$ are the weights on examples that differ from the start in that feature. Suppose no weight sits on \emph{siblings}, examples that match the start on every big feature, and the weight is not spread thinly: the heaviest non-sibling carries a share $\mu > a/A$ of it, or the non-siblings differ from the start in a mean share $\bar d^A/k > a/A$ of the big features. Then whenever a small feature moves by $\delta$, some big feature moves by more than $\delta$.
+\end{result}
+\simple Blending is mixing paint. To change a colour without changing the shape you need training images with the same shape and another colour. Without them, every step toward the new colour is a larger step toward a new shape.
+\status{Proven and independently reviewed; not yet checked by Kitty. With 16 independent features a random list of 4{,}000 leaves $38\%$ of samples between patterns, and 62 examples per pattern leave none.}
+
+\status{Measured on FashionMNIST: the latest onset with category loss at most $0.1$ sits at $0.65$ fine windows when $21\%$ of nearest pairs cross classes and at $2.46$ when $3\%$ do. S-PL blends are cross-fades: at the interpolation peak $17\%$ pass a blend detector against $90\%$ of unseen real images.}
+
+\section{Trained networks leave the exact score at 1.05 to 1.40 fine windows, where the exact gain outgrows theirs}
+
+\simple
+Near the fine window the exact score turns into a cliff: a small step toward one image sends the output all the way to it. A trained network cannot make cliffs that steep. So it stops following the exact score at about the noise level where the cliff appears, which is where the theory places the best switch.
+
+\begin{result}[Davin, Proposition 12]
+At the midpoint of a training image and its nearest neighbour, with noise orthogonal to their gap and $u = h/r$, the exact gain along the gap satisfies
+\begin{equation}
+g \ge u^2 (w_0 + w_1),
+\end{equation}
+with equality when every other image is equally far from both. In the simplex model
+\begin{equation}
+g = u^2 \cdot \frac{2}{2 + \sum_{k=2}^{K} \exp(-u^2 + \sqrt{2}\,u Z_k - u G_0)}.
+\end{equation}
+A network whose gain agrees with $g$ within a factor $2$ above $r$ and falls below $g/2$ at $r$ has its onset at or above $r$.
+\end{result}
+\status{The bound is proven. The networks' gains are measured: they stay between $0.01$ and $3$, and at $0.8$ to $0.9$ fine windows every one of 21 networks sits at least $2.8$ times below the exact gain, so part (iii) puts every onset above that level. The simplex model gives onsets of $0.90$ to $1.13$ fine windows; the networks leave at $1.05$ to $1.40$.}
+
+\begin{result}[Davin, Propositions 13 to 15 and Corollary 15.1]
+A Gaussian mixture's gain is a part inside each component, below $1$, plus the variance between components. Two modes stretch along their gap exactly below $r^* = \sqrt{\delta^2 - s^2}$. Under a Gaussian denoiser centred at a training image, a tail started at that noisy image ends $r_0\sqrt{\tr J(r_0)}$ from it in root mean square, where $J$ is the denoiser's Jacobian at the onset.
+\end{result}
+\status{Proven. One Gaussian per class gives five U-Nets' onsets from the data alone within $0.08$ fine windows. The Jacobian gives the median copy ratio of 13 U-Nets within $0.09$ in 42 of 52 cells, and the copy onsets of 7 U-Nets within $35\%$.}
+
+\begin{result}[Emmanuel, the gain cap]
+S-PL replaces the exact gain $h^2/t$ along a gap with $h / (h - \kappa\sqrt{t})$. For a trained denoiser $D_\theta$ with Jacobian $J_\theta$, find the steepest direction $\hat v$ by power iteration, read the gain $\hat g = \hat v^\top J_\theta \hat v$ and the learned half-gap $\hat\Delta = \sigma_t\sqrt{\hat g}$, set the target $\tilde g_t = \hat\Delta / (\hat\Delta - \kappa\sigma_t)$, and scale only that direction:
+\begin{equation}
+\tilde D_\theta(x) = D_\theta(x) - (1 - \rho_t)\, \hat v \hat v^\top (D_\theta(x) - x), \qquad \rho_t = \clip\!\left(\frac{\tilde g_t - 1}{\hat g - 1}, 0, 1\right) \text{ if } \hat g > \tilde g_t > 1, \text{ else } 1.
+\end{equation}
+\end{result}
+\simple Feel which way the network pulls hardest and how hard. Limit that one pull to what S-PL would allow, and leave every other direction alone.
+\status{A method, not a theorem. Its best onset has not been tested.}
+
+\section{What is proven, what is measured, what is open}
+
+\begin{center}
+\begin{tabular}{@{}p{0.52\linewidth}p{0.4\linewidth}@{}}
+\toprule
+Claim & Status \\
+\midrule
+Windows are single, ordered stretches & Proven (Kitty, 1D) \\
+Window at $h/\sqrt{\ln K}$; at $q = \tfrac12$ the law never exceeds the true window & Proven in the simplex model (Davin) \\
+Law predicts fine windows within 7\%, all 91 within $0.87$ to $1.33$ & Measured \\
+Blend fixed at the switch, $\lambda = \tfrac12(1 + u_0/b_0)$ & Proven (Kitty, Daniel, Davin) \\
+Output law is one explicit map; Li and Chen as $\kappa \to \infty$ & Proven (Davin) \\
+A band of onsets gives new samples and low category loss & Proven (Kitty, 1D) \\
+Multilevel paths, $1.979$ per level in the limit & Proven (Kitty, Davin) \\
+S-PL best onset $0.60a$ at $\kappa = 0.5$ & Proven (Davin, toy) \\
+Many competitors: plateau from $\tau$ fine windows, no cap & Proven in the limit (Davin) \\
+Most new images at about $1.2$ fine windows; best start under the damage limit $0.49$ to $1.35$ on FashionMNIST & Measured; no optimum proven \\
+Whole-image blends need partner images & Proven (Daniel), not yet checked by Kitty \\
+Networks leave above $0.8$ to $0.9$ fine windows & Proven with measured gains (Davin) \\
+Networks leave at $1.05$ to $1.40$ fine windows & Measured \\
+Category loss rises with the onset & Open (Conjecture 6) \\
+Nearest pair changing during the flow & Open \\
+Kitty's guarantees in more than one dimension & Open \\
+Gain cap finds the best onset & Untested \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\appendix
+\section{My checks of the theory report: no bound fails in 140 exact runs}
+
+I tested each statement of the report in its own setting with exact interval computations (Lemma 3.1), so there is no Monte Carlo noise. Halving the ODE step changes the probabilities by less than $10^{-9}$. My code reproduces the report's constants $p_0 = 0.0756$ and $\Lambda = 6.86$.
+
+\begin{itemize}
+\item Theorem 5.1: the measured mass is above the bound in all 168 cells.
+\item Corollary 5.2: the category loss is below the bound in all 84 rows.
+\item Theorem 8.1: the path probability is above the bound in all 6 certified runs, $0.078$ to $0.079$ against $0.010$ to $0.011$ at depth 3, which visits two levels.
+\item The certificate needs a level ratio of $94$; the conclusion holds at $10$ with category loss under $0.004$.
+\end{itemize}
+
+\section{Glossary}
+
+\begin{description}
+\item[Bridge.] The region between two fine atoms of one class, away from every atom. Ending there counts as a new sample.
+\item[Box smoother.] Kitty's smoother: the score averaged over $[x - h, x + h]$.
+\item[Category loss ($L$).] The share of outputs that end in a different category than the exact sampler gives from the same start.
+\item[Class window.] The noise level where the sampler decides the category.
+\item[Copy zone.] The region of width $\kappa r$ around each image where S-PL pulls straight to the image.
+\item[Effective onset.] $\min(r_0, h/\kappa)$: S-PL cannot act on a gap until the noise drops below $h/\kappa$.
+\item[Fine window.] The noise level where the sampler decides which training image it will copy.
+\item[Gain.] How far the denoiser's output moves per unit move of its input along a gap. At a gap's midpoint the exact gain is at least $(h/r)^2$ times the pair's weight.
+\item[Onset.] The noise level where smoothing switches on.
+\item[Partner.] The second image of the nearest pair; Daniel's \emph{siblings} are training images that share every big feature of the start.
+\item[Ramp.] The middle region of S-PL between two copy zones, where the output is a blend.
+\item[S-PL.] Chen's smoothed piecewise-linear score: copy zones around each image and a straight blend between them.
+\item[Total variation ($\TV$).] How well an ideal observer could tell two distributions apart: $1$ is perfectly, $0$ is not at all.
+\item[Window.] The noise level, or short stretch of noise, where a decision is made.
+\end{description}
+
+\end{document}

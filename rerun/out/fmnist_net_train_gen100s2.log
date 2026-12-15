@@ -1,0 +1,8 @@
+[train gen100s2] 400 images, 4.45M parameters, 6000 steps, wd 0.0, dropout 0.1 (2s)
+[train gen100s2] step 500/6000 loss 0.6732 (573s)
+[train gen100s2] step 1000/6000 loss 0.2171 (1075s)
+[train gen100s2] step 1500/6000 loss 0.1899 (1539s)
+[train gen100s2] step 2000/6000 loss 0.1696 (2002s)
+[train gen100s2] step 2500/6000 loss 0.1500 (2473s)
+[train gen100s2] step 3000/6000 loss 0.1333 (3002s)
+[train gen100s2] step 3500/6000 loss 0.1205 (3853s)

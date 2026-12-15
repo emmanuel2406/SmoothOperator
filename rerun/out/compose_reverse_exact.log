@@ -1,0 +1,16 @@
+500 training images, M = 10.64, sd = 0.307
+w=  2.917: halves above, EXACT below: unseen share 0.017 new 0.015 (3/50) conf 0.91 copy 1.00 seen&new 0.00 | trained dense below 0.025
+w=  1.318: halves above, EXACT below: unseen share 0.011 new 0.010 (3/50) conf 0.91 copy 1.00 seen&new 0.00 | trained dense below 0.035
+w=  0.400: halves above, EXACT below: unseen share 0.002 new 0.002 (1/50) conf 0.90 copy 1.00 seen&new 0.00 | trained dense below 0.111
+w=  0.106: halves above, EXACT below: unseen share 0.004 new 0.003 (2/50) conf 0.89 copy 1.00 seen&new 0.00 | trained dense below None
+w=  0.028: halves above, EXACT below: unseen share 0.006 new 0.005 (2/50) conf 0.88 copy 1.00 seen&new 0.00 | trained dense below 0.459
+w=  0.008: halves above, EXACT below: unseen share 0.019 new 0.015 (7/50) conf 0.78 copy 0.99 seen&new 0.01 | trained dense below None
+w=  0.004: halves above, EXACT below: unseen share 0.277 new 0.180 (42/50) conf 0.65 copy 0.00 seen&new 0.47 | trained dense below None
+w=  0.002: halves above, EXACT below: unseen share 0.474 new 0.373 (50/50) conf 0.79 copy 0.00 seen&new 0.41 | trained dense below 0.474
+s= 2.00: trained dense moves 0.992 of the way the exact denoiser moves toward the nearest training image
+s= 1.00: trained dense moves 0.964 of the way the exact denoiser moves toward the nearest training image
+s= 0.40: trained dense moves 0.817 of the way the exact denoiser moves toward the nearest training image
+s= 0.20: trained dense moves 0.563 of the way the exact denoiser moves toward the nearest training image
+s= 0.10: trained dense moves 0.319 of the way the exact denoiser moves toward the nearest training image
+s= 0.03: trained dense moves 0.091 of the way the exact denoiser moves toward the nearest training image
+DONE

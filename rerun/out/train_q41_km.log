@@ -1,0 +1,5 @@
+Coat,Bag: 3 epochs, held-out accuracy 0.9767, training accuracy 0.9875, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/kmnist_clf_coat-bag.pt (27s)
+Trouser,Sandal,Ankle boot: 3 epochs, held-out accuracy 0.9789, training accuracy 0.9807, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/kmnist_clf_trouser-sandal-ankle_boot.pt (33s)
+T-shirt/top,Pullover,Sandal,Sneaker: 3 epochs, held-out accuracy 0.9812, training accuracy 0.9803, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/kmnist_clf_t-shirttop-pullover-sandal-sneaker.pt (120s)
+Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot: 3 epochs, held-out accuracy 0.9607, training accuracy 0.9638, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/kmnist_clf_dress-coat-sandal-shirt-sneaker-bag-ankle_boot.pt (240s)
+mem_watch: peak 0.511719 GB

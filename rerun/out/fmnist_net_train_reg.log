@@ -1,0 +1,5 @@
+[train reg] 400 images, 4.45M parameters, 1500 steps, wd 0.05, dropout 0.2 (1s)
+[train reg] step 500/1500 loss 0.6810 (759s)
+[train reg] step 1000/1500 loss 0.2299 (1846s)
+[train reg] step 1500/1500 loss 0.1995 (2963s)
+DONE

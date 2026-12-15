@@ -1,0 +1,276 @@
+{
+ "kappa": 0.5,
+ "a": 1.0,
+ "sigma_end": 0.001,
+ "results": {
+  "3": [
+   {
+    "r0": 0.1,
+    "fine_central_sim": 0.0,
+    "fine_central_pred": 7.70367511019266e-08,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 1.5170783020119997e-25,
+    "any_interpolant_fine": 0.293505,
+    "any_interpolant_coarse": 0.146935
+   },
+   {
+    "r0": 0.2,
+    "fine_central_sim": 0.003005,
+    "fine_central_pred": 0.0029900144653072155,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 3.8270757883242154e-08,
+    "any_interpolant_fine": 0.30128,
+    "any_interpolant_coarse": 0.15029
+   },
+   {
+    "r0": 0.3,
+    "fine_central_sim": 0.028005000000000002,
+    "fine_central_pred": 0.02768420876934396,
+    "coarse_central_sim": 6e-05,
+    "coarse_central_pred": 8.506010698838944e-05,
+    "any_interpolant_fine": 0.303855,
+    "any_interpolant_coarse": 0.1534
+   },
+   {
+    "r0": 0.5,
+    "fine_central_sim": 0.101775,
+    "fine_central_pred": 0.10274196420504245,
+    "coarse_central_sim": 0.006145,
+    "coarse_central_pred": 0.006119182410031746,
+    "any_interpolant_fine": 0.30603,
+    "any_interpolant_coarse": 0.151565
+   },
+   {
+    "r0": 0.7,
+    "fine_central_sim": 0.13809,
+    "fine_central_pred": 0.13833657256069964,
+    "coarse_central_sim": 0.022955,
+    "coarse_central_pred": 0.023311118220981274,
+    "any_interpolant_fine": 0.2982,
+    "any_interpolant_coarse": 0.15226
+   },
+   {
+    "r0": 1.0,
+    "fine_central_sim": 0.12027,
+    "fine_central_pred": 0.12103855311807127,
+    "coarse_central_sim": 0.05152,
+    "coarse_central_pred": 0.051641182151887004,
+    "any_interpolant_fine": 0.23863499999999999,
+    "any_interpolant_coarse": 0.15572
+   },
+   {
+    "r0": 1.3,
+    "fine_central_sim": 0.08024500000000001,
+    "fine_central_pred": 0.07987535120884394,
+    "coarse_central_sim": 0.07037,
+    "coarse_central_pred": 0.06969147764486595,
+    "any_interpolant_fine": 0.15845,
+    "any_interpolant_coarse": 0.162195
+   },
+   {
+    "r0": 1.6,
+    "fine_central_sim": 0.040999999999999995,
+    "fine_central_pred": 0.04121617461996291,
+    "coarse_central_sim": 0.07743,
+    "coarse_central_pred": 0.076759428639333,
+    "any_interpolant_fine": 0.082095,
+    "any_interpolant_coarse": 0.16382
+   },
+   {
+    "r0": 1.9,
+    "fine_central_sim": 0.009615,
+    "fine_central_pred": 0.009315578976231916,
+    "coarse_central_sim": 0.075225,
+    "coarse_central_pred": 0.07598582190109493,
+    "any_interpolant_fine": 0.01872,
+    "any_interpolant_coarse": 0.15363
+   }
+  ],
+  "5": [
+   {
+    "r0": 0.1,
+    "fine_central_sim": 0.0,
+    "fine_central_pred": 7.70367511019266e-08,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 4.668713931950532e-92,
+    "any_interpolant_fine": 0.29317499999999996,
+    "any_interpolant_coarse": 0.14605
+   },
+   {
+    "r0": 0.2,
+    "fine_central_sim": 0.003025,
+    "fine_central_pred": 0.002990014465307226,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 1.4980658873312909e-25,
+    "any_interpolant_fine": 0.30039,
+    "any_interpolant_coarse": 0.149855
+   },
+   {
+    "r0": 0.3,
+    "fine_central_sim": 0.027995,
+    "fine_central_pred": 0.027684208769344062,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 1.1625584917417866e-12,
+    "any_interpolant_fine": 0.30323500000000003,
+    "any_interpolant_coarse": 0.151745
+   },
+   {
+    "r0": 0.5,
+    "fine_central_sim": 0.10317499999999999,
+    "fine_central_pred": 0.10274196420504245,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 5.355459491296962e-06,
+    "any_interpolant_fine": 0.30458,
+    "any_interpolant_coarse": 0.153565
+   },
+   {
+    "r0": 0.7,
+    "fine_central_sim": 0.138135,
+    "fine_central_pred": 0.13833657255466503,
+    "coarse_central_sim": 0.000495,
+    "coarse_central_pred": 0.00047278430787943074,
+    "any_interpolant_fine": 0.29823500000000003,
+    "any_interpolant_coarse": 0.15321
+   },
+   {
+    "r0": 1.0,
+    "fine_central_sim": 0.12109,
+    "fine_central_pred": 0.12103808225725485,
+    "coarse_central_sim": 0.00616,
+    "coarse_central_pred": 0.006121056397573259,
+    "any_interpolant_fine": 0.240935,
+    "any_interpolant_coarse": 0.15665
+   },
+   {
+    "r0": 1.3,
+    "fine_central_sim": 0.07933000000000001,
+    "fine_central_pred": 0.07984097542462028,
+    "coarse_central_sim": 0.01908,
+    "coarse_central_pred": 0.018648368819017158,
+    "any_interpolant_fine": 0.157645,
+    "any_interpolant_coarse": 0.16379
+   },
+   {
+    "r0": 1.6,
+    "fine_central_sim": 0.04147,
+    "fine_central_pred": 0.0410243507609464,
+    "coarse_central_sim": 0.034575,
+    "coarse_central_pred": 0.03478537915990969,
+    "any_interpolant_fine": 0.082215,
+    "any_interpolant_coarse": 0.174545
+   },
+   {
+    "r0": 1.9,
+    "fine_central_sim": 0.009365,
+    "fine_central_pred": 0.009145056085230738,
+    "coarse_central_sim": 0.05154,
+    "coarse_central_pred": 0.051884286040084555,
+    "any_interpolant_fine": 0.01847,
+    "any_interpolant_coarse": 0.1835
+   }
+  ],
+  "50": [
+   {
+    "r0": 0.1,
+    "fine_central_sim": 0.0,
+    "fine_central_pred": 7.703675110192109e-08,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 0.0,
+    "any_interpolant_fine": 0.29378000000000004,
+    "any_interpolant_coarse": 0.1458
+   },
+   {
+    "r0": 0.2,
+    "fine_central_sim": 0.003235,
+    "fine_central_pred": 0.00299001446530709,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 0.0,
+    "any_interpolant_fine": 0.302805,
+    "any_interpolant_coarse": 0.14925
+   },
+   {
+    "r0": 0.3,
+    "fine_central_sim": 0.027855,
+    "fine_central_pred": 0.027684208769343292,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 0.0,
+    "any_interpolant_fine": 0.30501500000000004,
+    "any_interpolant_coarse": 0.150955
+   },
+   {
+    "r0": 0.5,
+    "fine_central_sim": 0.10151,
+    "fine_central_pred": 0.10274196420504386,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 0.0,
+    "any_interpolant_fine": 0.30582,
+    "any_interpolant_coarse": 0.152245
+   },
+   {
+    "r0": 0.7,
+    "fine_central_sim": 0.13763999999999998,
+    "fine_central_pred": 0.13833657255466614,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 4.342665188702714e-273,
+    "any_interpolant_fine": 0.29633,
+    "any_interpolant_coarse": 0.15466
+   },
+   {
+    "r0": 1.0,
+    "fine_central_sim": 0.120465,
+    "fine_central_pred": 0.12103808225725621,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 3.899205235867244e-136,
+    "any_interpolant_fine": 0.24126,
+    "any_interpolant_coarse": 0.15662
+   },
+   {
+    "r0": 1.3,
+    "fine_central_sim": 0.079575,
+    "fine_central_pred": 0.07984097542220936,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 3.4096912539572734e-82,
+    "any_interpolant_fine": 0.15911,
+    "any_interpolant_coarse": 0.16338
+   },
+   {
+    "r0": 1.6,
+    "fine_central_sim": 0.041195,
+    "fine_central_pred": 0.041024347332153765,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 1.6399971168879303e-55,
+    "any_interpolant_fine": 0.08130499999999999,
+    "any_interpolant_coarse": 0.175715
+   },
+   {
+    "r0": 1.9,
+    "fine_central_sim": 0.009245,
+    "fine_central_pred": 0.009144985289686214,
+    "coarse_central_sim": 0.0,
+    "coarse_central_pred": 2.284383559207607e-40,
+    "any_interpolant_fine": 0.018175,
+    "any_interpolant_coarse": 0.182305
+   }
+  ]
+ },
+ "depth_check": {
+  "0.2": {
+   "mean_sim": 0.1451,
+   "mean_pred": 0.1462,
+   "q90_sim": 0.3054,
+   "q90_pred": 0.3069
+  },
+  "0.5": {
+   "mean_sim": 0.3939,
+   "mean_pred": 0.3939,
+   "q90_sim": 0.818,
+   "q90_pred": 0.8182
+  },
+  "1.0": {
+   "mean_sim": 0.5031,
+   "mean_pred": 0.5029,
+   "q90_sim": 0.9028,
+   "q90_pred": 0.9006
+  }
+ }
+}

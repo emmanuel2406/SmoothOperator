@@ -1,0 +1,8 @@
+500 training images, M = 10.64, sd = 0.307
+unet_halves  step   4000 (1178s): new_pair 0.290 (48/50) unseen share of confident 0.44 | confident 0.656 copy 0.000 seen&new 0.366 nn/M 1.03 loss 0.153
+unet_halves  step  12000 (6369s): new_pair 0.364 (50/50) unseen share of confident 0.46 | confident 0.791 copy 0.000 seen&new 0.427 nn/M 0.93 loss 0.114
+unet_full    step   4000 ( 832s): new_pair 0.263 (45/50) unseen share of confident 0.40 | confident 0.662 copy 0.000 seen&new 0.399 nn/M 1.01 loss 0.153
+unet_full    step  12000 (2050s): new_pair 0.336 (48/50) unseen share of confident 0.43 | confident 0.780 copy 0.000 seen&new 0.444 nn/M 0.88 loss 0.109
+unet_rows    step   4000 ( 682s): new_pair 0.173 (31/50) unseen share of confident 0.36 | confident 0.480 copy 0.000 seen&new 0.307 nn/M 1.19 loss 0.176
+unet_rows    step  12000 (9792s): new_pair 0.150 (27/50) unseen share of confident 0.34 | confident 0.438 copy 0.000 seen&new 0.288 nn/M 1.11 loss 0.135
+DONE

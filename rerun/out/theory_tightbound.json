@@ -1,0 +1,115 @@
+[
+ {
+  "r": 5.0,
+  "sim": 0.518335,
+  "reduction": 0.5204132637791317,
+  "closed_form": 0.4803050007537645,
+  "friends_bound": 0.089,
+  "zstar_reduction": 3.606,
+  "zstar_closed": 3.2839222746514447
+ },
+ {
+  "r": 5.5,
+  "sim": 0.520245,
+  "reduction": 0.5203086098492389,
+  "closed_form": 0.48034853635887337,
+  "friends_bound": 0.089,
+  "zstar_reduction": 3.952,
+  "zstar_closed": 3.6002379572050374
+ },
+ {
+  "r": 6.0,
+  "sim": 0.52097,
+  "reduction": 0.5204654536315139,
+  "closed_form": 0.4803763258034544,
+  "friends_bound": 0.089,
+  "zstar_reduction": 4.3015,
+  "zstar_closed": 3.9174824319483403
+ },
+ {
+  "r": 0.3,
+  "sim": 0.4213,
+  "reduction": 0.4231531928213747,
+  "closed_form": 0.41880696004389495,
+  "friends_bound": null,
+  "zstar_reduction": 0.94185,
+  "zstar_closed": 0.9385160483534806
+ },
+ {
+  "r": 0.7,
+  "sim": 0.489565,
+  "reduction": 0.4897457242731483,
+  "closed_form": 0.4530111272622308,
+  "friends_bound": null,
+  "zstar_reduction": 0.986,
+  "zstar_closed": 0.9226761150479366
+ },
+ {
+  "r": 1.0,
+  "sim": 0.51087,
+  "reduction": 0.5108993766671562,
+  "closed_form": 0.43644456847883717,
+  "friends_bound": null,
+  "zstar_reduction": 1.075,
+  "zstar_closed": 0.9107961650687786
+ },
+ {
+  "r": 2.0,
+  "sim": 0.520705,
+  "reduction": 0.5200047507028049,
+  "closed_form": 0.47585953775952483,
+  "friends_bound": null,
+  "zstar_reduction": 1.596,
+  "zstar_closed": 1.4400951828820152
+ },
+ {
+  "r": 3.0,
+  "sim": 0.522735,
+  "reduction": 0.5202477043519476,
+  "closed_form": 0.47943249261329485,
+  "friends_bound": null,
+  "zstar_reduction": 2.24,
+  "zstar_closed": 2.0366021387399083
+ },
+ {
+  "r": 10.0,
+  "sim": 0.52275,
+  "reduction": 0.520470080214908,
+  "closed_form": 0.4804351934440891,
+  "friends_bound": null,
+  "zstar_reduction": 7.106,
+  "zstar_closed": 6.472422849470798
+ },
+ {
+  "K3_level": 3,
+  "r": 5.0,
+  "R": 0.0,
+  "sim": 0.516,
+  "reduction": 0.5204132637791317,
+  "closed_form": 0.4803050007537645
+ },
+ {
+  "K3_level": 3,
+  "r": 6.0,
+  "R": 0.0,
+  "sim": 0.516,
+  "reduction": 0.5204654536315139,
+  "closed_form": 0.4803763258034544
+ },
+ {
+  "K3_level": 2,
+  "r": 5.0,
+  "R": 0.03333333333333333,
+  "sim": 0.52,
+  "reduction": 0.5207693708931513,
+  "closed_form": 0.48029609026985853
+ },
+ {
+  "K3_level": 2,
+  "r": 6.0,
+  "R": 0.03333333333333333,
+  "sim": 0.524,
+  "reduction": 0.5208163134386952,
+  "closed_form": 0.48037005969793095
+ }
+]

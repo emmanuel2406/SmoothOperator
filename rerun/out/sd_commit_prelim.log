@@ -1,0 +1,9 @@
+W1210 18:16:17.200000 24228 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 23468.43it/s]
+cat_dog        seeds 1 refs read right 1.00 | r_commit 2.6545450687408447 (A to B 3.1044703564743554, B to A 1.3322068267471372) 90% [2.6545450687408447, 2.6545450687408447]
+   r     0.67  0.90  1.17  1.52  1.99  2.65  3.63  5.13  7.56
+   ret   1.00  1.00  1.00  0.50  0.50  0.50  0.00  0.00  0.00
+dragon_donkey  seeds 1 refs read right 1.00 | r_commit 1.9910918474197388 (A to B 2.299009144170194, B to A 1.7392244819006786) 90% [1.9910918474197388, 1.9910918474197388]
+   r     0.67  0.90  1.17  1.52  1.99  2.65  3.63  5.13  7.56
+   ret   1.00  1.00  1.00  1.00  0.50  0.00  0.00  0.00  0.00
+mem_watch: peak 0.320312 GB

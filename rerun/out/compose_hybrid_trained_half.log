@@ -1,0 +1,10 @@
+500 training images, M = 10.64, sd = 0.307
+w= 9.609: predicted 0.455 | exact-half below 0.459 (conf 0.90, copy 0.00) | trained U-Net below 0.431
+w= 5.657: predicted 0.452 | exact-half below 0.451 (conf 0.90, copy 0.00) | trained U-Net below 0.431
+w= 3.802: predicted 0.445 | exact-half below 0.453 (conf 0.89, copy 0.00) | trained U-Net below 0.420
+w= 2.917: predicted 0.437 | exact-half below 0.427 (conf 0.89, copy 0.01) | trained U-Net below 0.395
+w= 2.238: predicted 0.423 | exact-half below 0.436 (conf 0.89, copy 0.01) | trained U-Net below 0.344
+w= 1.717: predicted 0.395 | exact-half below 0.377 (conf 0.91, copy 0.02) | trained U-Net below 0.316
+w= 1.318: predicted 0.334 | exact-half below 0.338 (conf 0.91, copy 0.06) | trained U-Net below 0.264
+w= 1.011: predicted 0.248 | exact-half below 0.253 (conf 0.92, copy 0.16) | trained U-Net below 0.220
+DONE

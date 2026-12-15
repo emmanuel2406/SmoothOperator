@@ -1,0 +1,187 @@
+=== compose_global start Sat Dec  5 06:56:11 EST 2026
+=== compose_global2 start Sat Dec  5 10:32:23 EST 2026
+=== compose_global2 exit 0 Sat Dec  5 12:18:36 EST 2026
+=== compose_hybrid_trained start Sat Dec  5 12:18:51 EST 2026
+=== compose_hybrid_trained exit 1 Sat Dec  5 12:18:52 EST 2026
+=== compose_hybrid_trained restart Sat Dec  5 12:19:18 EST 2026
+=== overlap 14 start Sun Dec  6 11:58:40 EST 2026
+=== overlap queue stopped (judge fix) Sun Dec  6 12:00:28 EST 2026
+=== overlap 0 start Sun Dec  6 12:00:41 EST 2026
+=== overlap 0 exit 0 Sun Dec  6 13:00:42 EST 2026
+=== overlap 14 start Sun Dec  6 13:00:42 EST 2026
+=== overlap 14 exit 0 Sun Dec  6 13:57:56 EST 2026
+=== overlap 8 start Sun Dec  6 13:57:56 EST 2026
+=== overlap 8 exit 0 Sun Dec  6 17:29:52 EST 2026
+=== overlap 20 start Sun Dec  6 17:29:52 EST 2026
+=== overlap 20 exit 0 Sun Dec  6 17:47:12 EST 2026
+=== overlap ALL DONE Sun Dec  6 17:47:12 EST 2026
+=== overlap 28 start Sun Dec  6 17:47:53 EST 2026
+=== overlap 28 exit 0 Sun Dec  6 18:00:48 EST 2026
+=== overlap 0_seed1 start Sun Dec  6 18:00:48 EST 2026
+=== overlap 0_seed1 exit 0 Sun Dec  6 18:25:13 EST 2026
+=== overlap 14_seed1 start Sun Dec  6 18:25:13 EST 2026
+=== overlap 14_seed1 exit 0 Mon Dec  7 01:54:07 EST 2026
+=== queue8 ALL DONE Mon Dec  7 01:54:07 EST 2026
+=== overlap 28_dim0.5 start Mon Dec  7 02:09:45 EST 2026
+=== overlap 28_dim0.5 exit 0 Mon Dec  7 13:26:07 EST 2026
+=== overlap 0_dim0.5 start Mon Dec  7 13:26:07 EST 2026
+=== overlap 0_dim0.5 exit 0 Mon Dec  7 14:54:11 EST 2026
+=== overlap 14_dim0.5 start Mon Dec  7 14:54:11 EST 2026
+=== overlap 14_dim0.5 exit 143 Mon Dec  7 15:28:33 EST 2026
+=== queue9 ALL DONE Mon Dec  7 15:28:33 EST 2026
+(overlap 14_dim0.5 stopped by hand: parked direction)
+=== fmnist_window_law start Mon Dec  7 15:28:49 EST 2026
+=== fmnist_window_law exit 1 Mon Dec  7 15:28:54 EST 2026
+=== fmnist_window_law restart Mon Dec  7 15:30:01 EST 2026
+=== fmnist_onset s2c2 start Mon Dec  7 15:35:16 EST 2026
+=== plan_toy start Mon Dec  7 15:49:01 EST 2026
+=== fmnist_onset s2c2 exit 0 Mon Dec  7 15:56:25 EST 2026
+=== fmnist_fate start Mon Dec  7 15:56:26 EST 2026
+=== plan_d1 start Mon Dec  7 16:06:41 EST 2026
+=== fmnist_fate exit 0 Mon Dec  7 16:18:59 EST 2026
+=== hier_G2C2_ratio1.5_d32 start Mon Dec  7 16:19:04 EST 2026
+=== hier_G2C2_ratio1.5_d32 exit 0 Mon Dec  7 16:25:43 EST 2026
+=== hier_G2C2_ratio2_d32 start Mon Dec  7 16:25:44 EST 2026
+=== hier_G2C2_ratio2_d32 exit 0 Mon Dec  7 16:31:17 EST 2026
+=== hier_G2C2_ratio3_d32 start Mon Dec  7 16:31:17 EST 2026
+=== fmnist_cond_gate1 start Mon Dec  7 16:31:55 EST 2026
+=== hier_G2C2_ratio3_d32 exit 0 Mon Dec  7 16:38:50 EST 2026
+=== hier_G2C2_ratio5_d32 start Mon Dec  7 16:38:50 EST 2026
+=== fmnist_cond_gate1 exit 0 Mon Dec  7 16:42:55 EST 2026
+=== hier_G2C2_ratio5_d32 exit 0 Mon Dec  7 16:46:56 EST 2026
+=== hier_G2C4_ratio1.5_d32 start Mon Dec  7 16:46:56 EST 2026
+=== lowk_hier_G2C2_ratio2_d32 start Mon Dec  7 16:51:39 EST 2026
+=== hier_G2C4_ratio1.5_d32 exit 0 Mon Dec  7 16:52:26 EST 2026
+=== hier_G2C4_ratio2_d32 start Mon Dec  7 16:52:26 EST 2026
+=== lowk_hier_G2C2_ratio2_d32 exit 0 Mon Dec  7 16:53:11 EST 2026
+=== lowk_hier_G2C2_ratio3_d32 start Mon Dec  7 16:53:11 EST 2026
+=== lowk_hier_G2C2_ratio3_d32 exit 0 Mon Dec  7 16:54:07 EST 2026
+=== lowk ALL DONE Mon Dec  7 16:54:07 EST 2026
+=== commit_check_fmnist start Mon Dec  7 16:55:05 EST 2026
+=== hier_G2C4_ratio2_d32 exit 0 Mon Dec  7 16:57:52 EST 2026
+=== hier_G2C4_ratio3_d32 start Mon Dec  7 16:57:52 EST 2026
+=== plan_toy exit 0 Mon Dec  7 17:00:33 EST 2026
+=== hier_G2C4_ratio3_d32 exit 0 Mon Dec  7 17:02:11 EST 2026
+=== hier_G2C4_ratio5_d32 start Mon Dec  7 17:02:11 EST 2026
+=== commit_check_fmnist start Mon Dec  7 17:04:22 EST 2026
+=== hier_G2C4_ratio5_d32 exit 0 Mon Dec  7 17:19:30 EST 2026
+=== hier_G2C8_ratio1.5_d32 start Mon Dec  7 17:19:30 EST 2026
+=== hier_G2C8_ratio1.5_d32 exit 0 Mon Dec  7 17:21:45 EST 2026
+=== hier_G2C8_ratio2_d32 start Mon Dec  7 17:21:45 EST 2026
+=== hier_G2C8_ratio2_d32 exit 0 Mon Dec  7 17:42:56 EST 2026
+=== hier_G2C8_ratio3_d32 start Mon Dec  7 17:42:56 EST 2026
+=== plan_toy_sde start Mon Dec  7 17:58:15 EST 2026
+=== hier_G2C8_ratio3_d32 exit 0 Mon Dec  7 18:06:34 EST 2026
+=== hier_G2C8_ratio5_d32 start Mon Dec  7 18:06:34 EST 2026
+=== commit_check_fmnist exit 0 Mon Dec  7 18:11:29 EST 2026
+=== fmnist_cond_s2c2_n100 start Mon Dec  7 18:15:49 EST 2026
+=== hier_G2C8_ratio5_d32 exit (queue handed over) Mon Dec  7 18:15:49 EST 2026
+=== hier_G2C4_ratio1.5_d16 start Mon Dec  7 18:15:49 EST 2026
+=== hier_G2C4_ratio1.5_d16 exit 0 Mon Dec  7 18:17:14 EST 2026
+=== hier_G2C4_ratio2_d16 start Mon Dec  7 18:17:14 EST 2026
+=== hier_G2C4_ratio2_d16 exit 0 Mon Dec  7 18:18:16 EST 2026
+=== hier_G2C4_ratio3_d16 start Mon Dec  7 18:18:16 EST 2026
+=== hier_G2C4_ratio3_d16 exit 0 Mon Dec  7 18:18:37 EST 2026
+=== hier_G2C4_ratio5_d16 start Mon Dec  7 18:18:37 EST 2026
+=== hier_G2C4_ratio5_d16 exit 0 Mon Dec  7 18:18:55 EST 2026
+=== hier_spread1 start Mon Dec  7 18:18:55 EST 2026
+=== hier_spread1 exit 0 Mon Dec  7 18:19:08 EST 2026
+=== hier_spread2 start Mon Dec  7 18:19:08 EST 2026
+=== hier_spread2 exit 0 Mon Dec  7 18:19:25 EST 2026
+=== hier_spread4 start Mon Dec  7 18:19:25 EST 2026
+=== fmnist_cond_s2c2_n100 exit 0 Mon Dec  7 18:19:31 EST 2026
+=== fmnist_cond_s2c2_n300 start Mon Dec  7 18:19:31 EST 2026
+=== hier_spread4 exit 0 Mon Dec  7 18:19:38 EST 2026
+=== hier_spread8 start Mon Dec  7 18:19:38 EST 2026
+=== hier_spread8 exit 0 Mon Dec  7 18:19:49 EST 2026
+=== phase2 hier DONE Mon Dec  7 18:19:49 EST 2026
+=== fmnist_cond_s2c2_n300 exit 0 Mon Dec  7 18:21:23 EST 2026
+=== fmnist_cond_s2c2_n1000 start Mon Dec  7 18:21:23 EST 2026
+=== plan_toy_sde exit 0 Mon Dec  7 18:22:48 EST 2026
+=== fmnist_cond_s2c2_n1000 exit 0 Mon Dec  7 18:23:22 EST 2026
+=== fmnist_cond_s2c2_n3000 start Mon Dec  7 18:23:22 EST 2026
+=== fmnist_cond_s2c2_n3000 exit 0 Mon Dec  7 18:26:24 EST 2026
+=== fmnist_cond_s2c2_full start Mon Dec  7 18:26:24 EST 2026
+=== plan_d1 exit 0 Mon Dec  7 18:27:40 EST 2026
+=== fmnist_cond_steps96_n1000 start Mon Dec  7 18:29:23 EST 2026
+=== fmnist_cond_s2c2_full exit 0 Mon Dec  7 18:29:44 EST 2026
+=== fmnist_cond_boots_tops start Mon Dec  7 18:29:44 EST 2026
+=== fmnist_cond_boots_tops exit 0 Mon Dec  7 18:33:52 EST 2026
+=== fmnist_cond_bag_dress start Mon Dec  7 18:33:52 EST 2026
+=== fmnist_cond_steps96_n1000 exit 0 Mon Dec  7 18:34:43 EST 2026
+=== fmnist_cond_bag_dress exit 0 Mon Dec  7 18:37:07 EST 2026
+=== fmnist_cond_knit_shoes start Mon Dec  7 18:37:07 EST 2026
+=== fmnist_cond_knit_shoes exit 0 Mon Dec  7 18:40:16 EST 2026
+=== fmnist_cond_tops_legs start Mon Dec  7 18:40:16 EST 2026
+=== fmnist_cond_tops_legs exit 0 Mon Dec  7 18:43:28 EST 2026
+=== fmnist_cond_shoes3 start Mon Dec  7 18:43:28 EST 2026
+=== fmnist_cond_shoes3 exit 0 Mon Dec  7 18:46:23 EST 2026
+=== fmnist_cond_tops3 start Mon Dec  7 18:46:23 EST 2026
+=== fmnist_cond_tops3 exit 0 Mon Dec  7 18:48:35 EST 2026
+=== phase2 ALL DONE Mon Dec  7 18:48:35 EST 2026
+=== fmnist_cond_s2c2_n3000v start Mon Dec  7 18:48:38 EST 2026
+=== fmnist_cond_s2c2_n3000v exit 0 Mon Dec  7 18:50:21 EST 2026
+=== fmnist_validity_s2c2_n3000v start Mon Dec  7 18:50:21 EST 2026
+=== fmnist_validity_s2c2_n3000v exit 0 Mon Dec  7 18:50:50 EST 2026
+=== fmnist_net_train_gen start Mon Dec  7 18:50:50 EST 2026
+=== c11_sde start Mon Dec  7 19:41:41 EST 2026
+=== c11_sde exit 0 Mon Dec  7 20:04:41 EST 2026
+=== c12_latent start Mon Dec  7 20:04:55 EST 2026
+=== c12_latent exit 0 Mon Dec  7 20:40:01 EST 2026
+=== stopped fmnist_net_train_gen after step 6000 Mon Dec  7 21:37:58 EST 2026
+=== fmnist_net_train_gen exit 143 Mon Dec  7 21:37:58 EST 2026
+=== fmnist_net_switch_d3 start Mon Dec  7 21:37:58 EST 2026
+=== fmnist_net_switch_d3 exit 0 Mon Dec  7 22:59:13 EST 2026
+=== fmnist_net_train_mem start Mon Dec  7 22:59:13 EST 2026
+=== fmnist_net_train_mem exit 0 Tue Dec  8 11:02:59 EST 2026
+=== fmnist_net_train_reg start Tue Dec  8 11:02:59 EST 2026
+=== fmnist_net_train_reg exit 0 Tue Dec  8 11:52:24 EST 2026
+=== fmnist_net_switch_d2 start Tue Dec  8 11:52:24 EST 2026
+=== fmnist_net_switch_d2 exit 0 Tue Dec  8 12:55:11 EST 2026
+=== fmnist_net_switch_d2x start Tue Dec  8 12:55:11 EST 2026
+=== fmnist_net_switch_d2x exit 0 Tue Dec  8 13:20:02 EST 2026
+=== fmnist_net_gain_full start Tue Dec  8 13:20:02 EST 2026
+=== fmnist_net_gain_full exit 0 Tue Dec  8 13:21:21 EST 2026
+=== fmnist_net_gain_n100 start Tue Dec  8 13:21:21 EST 2026
+=== fmnist_net_gain_n100 exit 0 Tue Dec  8 13:23:30 EST 2026
+=== phase3 ALL DONE Tue Dec  8 13:23:30 EST 2026
+=== fmnist_validity_d2 start Tue Dec  8 13:23:34 EST 2026
+=== fmnist_validity_d2 exit 0 Tue Dec  8 13:27:14 EST 2026
+=== fmnist_validity_d2x start Tue Dec  8 13:27:14 EST 2026
+=== fmnist_validity_d2x exit 0 Tue Dec  8 13:30:51 EST 2026
+=== fmnist_net_train_gen3k start Tue Dec  8 13:30:51 EST 2026
+=== stopped fmnist_net_train_gen3k after step 6000 Tue Dec  8 16:52:59 EST 2026
+=== fmnist_net_train_gen3k exit 143 Tue Dec  8 16:52:59 EST 2026
+=== fmnist_net_switch_d3v start Tue Dec  8 16:52:59 EST 2026
+=== fmnist_net_switch_d3v exit 0 Tue Dec  8 18:34:12 EST 2026
+=== fmnist_validity_d3v start Tue Dec  8 18:34:12 EST 2026
+=== fmnist_validity_d3v exit 0 Tue Dec  8 18:36:57 EST 2026
+=== phase3b ALL DONE Tue Dec  8 18:36:57 EST 2026
+=== fmnist_net_switch_d3lo start Tue Dec  8 18:37:06 EST 2026
+=== fmnist_net_switch_d3lo exit 0 Tue Dec  8 18:52:04 EST 2026
+=== after3b ALL DONE Tue Dec  8 18:52:04 EST 2026
+=== fmnist_net_train_gen100 start Tue Dec  8 18:52:13 EST 2026
+=== fmnist_net_train_gen100 exit 0 Tue Dec  8 21:51:42 EST 2026
+=== fmnist_net_train_gen300 start Tue Dec  8 21:51:42 EST 2026
+=== fmnist_net_train_gen300 exit 0 Wed Dec  9 00:32:00 EST 2026
+=== fmnist_net_train_gen1000 start Wed Dec  9 00:32:00 EST 2026
+=== fmnist_net_train_gen1000 exit 0 Wed Dec  9 05:06:40 EST 2026
+=== fmnist_net_gain_size100 start Wed Dec  9 05:06:40 EST 2026
+=== fmnist_net_gain_size100 exit 0 Wed Dec  9 05:10:34 EST 2026
+=== fmnist_net_gain_size300 start Wed Dec  9 05:10:34 EST 2026
+=== fmnist_net_gain_size300 exit 0 Wed Dec  9 05:12:01 EST 2026
+=== fmnist_net_gain_size1000 start Wed Dec  9 05:12:01 EST 2026
+=== fmnist_net_gain_size1000 exit 0 Wed Dec  9 05:13:32 EST 2026
+=== fmnist_net_gain_size3000 start Wed Dec  9 05:13:32 EST 2026
+=== fmnist_net_gain_size3000 exit 0 Wed Dec  9 05:15:02 EST 2026
+=== mem_check_gen100 start Wed Dec  9 05:15:02 EST 2026
+=== mem_check_gen100 exit 0 Wed Dec  9 05:28:17 EST 2026
+=== mem_check_gen300 start Wed Dec  9 05:28:17 EST 2026
+=== mem_check_gen300 exit 0 Wed Dec  9 05:40:52 EST 2026
+=== mem_check_gen1000 start Wed Dec  9 05:40:52 EST 2026
+=== mem_check_gen1000 exit 0 Wed Dec  9 05:53:26 EST 2026
+=== mem_check_gen3k start Wed Dec  9 05:53:26 EST 2026
+=== mem_check_gen3k exit 0 Wed Dec  9 06:06:09 EST 2026
+=== mem_check_gen start Wed Dec  9 06:06:09 EST 2026
+=== mem_check_gen exit 0 Wed Dec  9 06:14:49 EST 2026
+=== d5size ALL DONE Wed Dec  9 06:14:49 EST 2026

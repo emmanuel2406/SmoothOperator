@@ -1,0 +1,25 @@
+{"name": "all10", "classes": "T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 10, "N": 60000, "h": 3.4714245796203613, "cw": 1.1193015066355714, "q": 0.25167679405229226}
+{"name": "no_shirt9", "classes": "T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 9, "N": 54000, "h": 3.4759840965270996, "cw": 1.2019935269056896, "q": 0.20666143679674864}
+{"name": "no_shirt_pull8", "classes": "T-shirt/top,Trouser,Dress,Coat,Sandal,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 8, "N": 48000, "h": 3.469329595565796, "cw": 1.3969185142843286, "q": 0.1535916977923517}
+{"name": "easy6", "classes": "T-shirt/top,Trouser,Coat,Sandal,Bag,Ankle boot", "n_ref": null, "k": 6, "N": 36000, "h": 3.6359691619873047, "cw": 1.5247129529441938, "q": 0.09142022374315328}
+{"name": "easy5", "classes": "Trouser,Pullover,Sandal,Bag,Ankle boot", "n_ref": null, "k": 5, "N": 30000, "h": 3.5899033546447754, "cw": 1.712410545488991, "q": 0.06191490541504796}
+{"name": "tshirt_shirt_dress", "classes": "T-shirt/top,Shirt,Dress", "n_ref": null, "k": 3, "N": 18000, "h": 3.427168369293213, "cw": 1.0085735130646736, "q": 0.21888189126359459}
+{"name": "knit_dress4", "classes": "Pullover,Coat,Shirt,Dress", "n_ref": null, "k": 4, "N": 24000, "h": 3.469862699508667, "cw": 0.79262337812181, "q": 0.3461127715090616}
+{"name": "trouser_bag", "classes": "Trouser,Bag", "n_ref": null, "k": 2, "N": 12000, "h": 3.546576976776123, "cw": 2.910838981128145, "q": 0.0048525927432129246}
+{"name": "tops3", "classes": "Shirt,Coat,Pullover", "n_ref": 1000, "k": 3, "N": 3000, "h": 3.9653878211975098, "cw": 0.7304495917220298, "q": 0.34957148063849985}
+{"name": "tops3", "classes": "Shirt,Coat,Pullover", "n_ref": 300, "k": 3, "N": 900, "h": 4.364282608032227, "cw": 0.7352648521167343, "q": 0.34553321718865826}
+{"name": "tops3", "classes": "Shirt,Coat,Pullover", "n_ref": null, "k": 3, "N": 18000, "h": 3.4930999279022217, "cw": 0.7338036137019709, "q": 0.346287808566742}
+{"name": "shoes_bag4", "classes": "Sandal,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 4, "N": 24000, "h": 3.8220226764678955, "cw": 1.2808977189827313, "q": 0.17422163828218673}
+{"name": "dress_coat_tshirt_trouser", "classes": "Dress,Coat,T-shirt/top,Trouser", "n_ref": null, "k": 4, "N": 24000, "h": 3.210336208343506, "cw": 1.4095823423189922, "q": 0.11126420113055158}
+{"name": "all10", "classes": "T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 10, "N": 60000, "h": 4.3037824630737305, "cw": 0.8433542265607453, "q": 0.35191046346283295}
+{"name": "m13579", "classes": "Trouser,Dress,Sandal,Sneaker,Ankle boot", "n_ref": null, "k": 5, "N": 30508, "h": 3.970780372619629, "cw": 1.0213999240497953, "q": 0.19505404400823168}
+{"name": "m345789", "classes": "Dress,Coat,Sandal,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 6, "N": 35459, "h": 4.428361892700195, "cw": 0.8263715100537811, "q": 0.34171620658806234}
+{"name": "m2345789", "classes": "Pullover,Dress,Coat,Sandal,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 7, "N": 41417, "h": 4.4887285232543945, "cw": 0.8200512341285503, "q": 0.3566804131081296}
+{"name": "m23456789", "classes": "Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot", "n_ref": null, "k": 8, "N": 47335, "h": 4.4497270584106445, "cw": 0.813700254499286, "q": 0.37102762364397934}
+{"name": "m01267", "classes": "T-shirt/top,Trouser,Pullover,Shirt,Sneaker", "n_ref": null, "k": 5, "N": 30806, "h": 3.995776891708374, "cw": 1.1815770316565213, "q": 0.1093479617190477}
+{"name": "m02468", "classes": "T-shirt/top,Pullover,Coat,Shirt,Bag", "n_ref": null, "k": 5, "N": 29492, "h": 4.5417304039001465, "cw": 0.9192148848909681, "q": 0.24526558632110285}
+{"name": "m016", "classes": "T-shirt/top,Trouser,Shirt", "n_ref": null, "k": 3, "N": 18583, "h": 3.7022533416748047, "cw": 1.6598834519857482, "q": 0.029310083397037223}
+{"name": "m012367", "classes": "T-shirt/top,Trouser,Pullover,Dress,Shirt,Sneaker", "n_ref": null, "k": 6, "N": 36937, "h": 4.176769733428955, "cw": 1.0840273328704826, "q": 0.17389226011719017}
+{"name": "m35879", "classes": "Dress,Sandal,Bag,Sneaker,Ankle boot", "n_ref": null, "k": 5, "N": 29617, "h": 4.350157260894775, "cw": 0.8407789886604989, "q": 0.31788587092930864}
+{"name": "m0123456", "classes": "T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt", "n_ref": null, "k": 7, "N": 41935, "h": 4.315996170043945, "cw": 0.9428797426088169, "q": 0.24991716639996264}
+{"name": "m", "classes": "T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot", "n_ref": 1000, "k": 10, "N": 10000, "h": 4.9091572761535645, "cw": 0.785316394575633, "q": 0.40571325121332935}

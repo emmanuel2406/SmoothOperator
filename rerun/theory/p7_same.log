@@ -1,0 +1,14 @@
+onset 0.6: c fitted on the 63 sets seen before Q37: 0.053 | corr(HB residual, S) +0.11
+  fmnist      HB: n 34 mean +0.007 rms 0.013 in0.03 33 | HB2: n 34 mean +0.007 rms 0.014 in0.03 33 | S mean -0.006 (-0.025 to +0.014)
+  mnist       HB: n 23 mean -0.001 rms 0.014 in0.03 21 | HB2: n 23 mean -0.001 rms 0.014 in0.03 21 | S mean -0.003 (-0.016 to +0.004)
+  kmnist      HB: n  6 mean +0.004 rms 0.016 in0.03  5 | HB2: n  6 mean +0.003 rms 0.015 in0.03  5 | S mean +0.018 (-0.006 to +0.051)
+  new kmnist  HB: n  9 mean +0.012 rms 0.021 in0.03  7 | HB2: n  9 mean +0.011 rms 0.020 in0.03  8 | S mean +0.014 (-0.004 to +0.064)
+  rescored    HB: n 18 mean +0.004 rms 0.026 in0.03 14 | HB2: n 18 mean +0.003 rms 0.025 in0.03 13 | S mean +0.020 (-0.023 to +0.105)
+  rescored changes n 18: flips against HB within 0.03 16, rms 0.025 | against HB2 within 0.03 16, rms 0.024
+onset 0.77: c fitted on the 63 sets seen before Q37: 0.028 | corr(HB residual, S) +0.16
+  fmnist      HB: n 34 mean +0.008 rms 0.013 in0.03 33 | HB2: n 34 mean +0.008 rms 0.013 in0.03 33 | S mean -0.006 (-0.025 to +0.014)
+  mnist       HB: n 23 mean +0.007 rms 0.018 in0.03 20 | HB2: n 23 mean +0.007 rms 0.018 in0.03 20 | S mean -0.003 (-0.016 to +0.004)
+  kmnist      HB: n  6 mean +0.017 rms 0.020 in0.03  5 | HB2: n  6 mean +0.017 rms 0.020 in0.03  5 | S mean +0.018 (-0.006 to +0.051)
+  new kmnist  HB: n  9 mean +0.019 rms 0.031 in0.03  5 | HB2: n  9 mean +0.019 rms 0.030 in0.03  5 | S mean +0.014 (-0.004 to +0.064)
+  rescored    HB: n 18 mean +0.015 rms 0.023 in0.03 15 | HB2: n 18 mean +0.014 rms 0.023 in0.03 15 | S mean +0.020 (-0.023 to +0.105)
+  rescored changes n 18: flips against HB within 0.03 14, rms 0.021 | against HB2 within 0.03 14, rms 0.021

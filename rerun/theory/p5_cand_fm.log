@@ -1,0 +1,16 @@
+fmnist coat_shirt_dress     k  3 N  18000 h 3.42 | q(0.5,0.6,0.77,1.0) 0.057 0.124 0.232 0.332
+fmnist pull_shirt_tshirt    k  3 N  18000 h 3.46 | q(0.5,0.6,0.77,1.0) 0.090 0.167 0.289 0.395
+fmnist coat_dress_pull      k  3 N  18000 h 3.36 | q(0.5,0.6,0.77,1.0) 0.056 0.113 0.210 0.304
+fmnist sneaker_boot         k  2 N  12000 h 3.40 | q(0.5,0.6,0.77,1.0) 0.024 0.044 0.079 0.118
+fmnist sandal_boot          k  2 N  12000 h 3.93 | q(0.5,0.6,0.77,1.0) 0.013 0.029 0.063 0.116
+fmnist shoes_knits5         k  5 N  30000 h 3.49 | q(0.5,0.6,0.77,1.0) 0.063 0.123 0.228 0.330
+fmnist no_coat9             k  9 N  54000 h 3.45 | q(0.5,0.6,0.77,1.0) 0.058 0.117 0.218 0.349
+fmnist no_tshirt9           k  9 N  54000 h 3.54 | q(0.5,0.6,0.77,1.0) 0.067 0.132 0.251 0.381
+fmnist no_trouser_sandal8   k  8 N  48000 h 3.56 | q(0.5,0.6,0.77,1.0) 0.074 0.144 0.259 0.378
+fmnist tops4_bag_boot6      k  6 N  36000 h 3.68 | q(0.5,0.6,0.77,1.0) 0.105 0.181 0.285 0.392
+fmnist shirt_dress_bag_sneaker k  4 N  24000 h 3.57 | q(0.5,0.6,0.77,1.0) 0.018 0.036 0.088 0.166
+fmnist tshirt_pull_dress_bag_trouser k  5 N  30000 h 3.39 | q(0.5,0.6,0.77,1.0) 0.026 0.067 0.150 0.260
+fmnist tops3                k  3 N   3000 h 3.97 | q(0.5,0.6,0.77,1.0) 0.110 0.213 0.369 0.492
+fmnist tshirt_dress_coat    k  3 N  18000 h 3.41 | q(0.5,0.6,0.77,1.0) 0.024 0.060 0.145 0.247
+fmnist pull_shirt_dress_bag k  4 N  24000 h 3.66 | q(0.5,0.6,0.77,1.0) 0.059 0.113 0.215 0.328
+mem_watch: peak 0.791016 GB

@@ -1,0 +1,10 @@
+d     2: fine window / NN half-gap 1.332; / typical half-distance 0.137; NN / typical 0.103
+d     4: fine window / NN half-gap 1.022; / typical half-distance 0.280; NN / typical 0.274
+d     8: fine window / NN half-gap 0.813; / typical half-distance 0.371; NN / typical 0.456
+d    16: fine window / NN half-gap 0.705; / typical half-distance 0.427; NN / typical 0.607
+d    32: fine window / NN half-gap 0.625; / typical half-distance 0.454; NN / typical 0.727
+d    64: fine window / NN half-gap 0.585; / typical half-distance 0.469; NN / typical 0.802
+d   256: fine window / NN half-gap 0.534; / typical half-distance 0.479; NN / typical 0.898
+d  1024: fine window / NN half-gap 0.503; / typical half-distance 0.478; NN / typical 0.951
+d  4096: fine window / NN half-gap 0.493; / typical half-distance 0.481; NN / typical 0.976
+DONE

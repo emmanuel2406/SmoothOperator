@@ -1,0 +1,42 @@
+condition | level: measured window, gain window, ratio, median half-gap of the probe pairs
+fmnist_cond_bag_dress            | fine: 2.13 1.92 1.11 (3.77) | class: 6.09 1.74 3.5 (5.82) | group: 8.41 1.62 5.18 (6.82)
+fmnist_cond_boots_tops           | fine: 1.99 1.68 1.18 (3.28) | class: 6.66 1.52 4.37 (4.90) | group: 8.91 0.94 9.47 (8.16)
+fmnist_cond_knit_shoes           | fine: 2.01 1.83 1.1 (3.50) | class: 5.63 1.68 3.35 (4.40) | group: 9.20 1.17 7.85 (8.73)
+fmnist_cond_s2c2_full            | fine: 2.10 1.76 1.2 (3.60) | class: 4.22 1.69 2.5 (4.36) | group: 9.20 1.16 7.95 (8.12)
+fmnist_cond_s2c2_n100            | fine: 3.18 2.88 1.11 (4.78) | class: 5.15 2.76 1.87 (5.58) | group: 9.22 2.71 3.4 (8.92)
+fmnist_cond_s2c2_n1000           | fine: 2.44 2.13 1.14 (3.81) | class: 4.33 2.02 2.14 (4.99) | group: 8.55 1.4 6.12 (8.33)
+fmnist_cond_s2c2_n300            | fine: 2.88 2.4 1.2 (4.45) | class: 4.63 2.37 1.95 (5.23) | group: 9.28 2.01 4.62 (8.71)
+fmnist_cond_s2c2_n3000           | fine: 2.19 1.88 1.17 (3.56) | class: 4.14 1.78 2.33 (4.60) | group: 8.63 1.09 7.95 (7.76)
+fmnist_cond_shoes3               | fine: 2.10 1.77 1.18 (3.63) | class: 4.35 1.64 2.65 (4.56)
+fmnist_cond_tops3                | fine: 2.02 1.79 1.13 (3.55) | class: 2.58 1.67 1.55 (4.00)
+fmnist_cond_tops_legs            | fine: 1.89 1.56 1.21 (3.06) | class: 3.80 1.59 2.4 (4.87) | group: 4.81 1.6 3.01 (5.20)
+hier_G2C2_ratio1.5_d32           | fine: 0.31 0.27 1.14 (0.50) | class: 1.36 0.6 2.27 (1.02) | group: 2.22 1.55 1.44 (1.84)
+hier_G2C2_ratio2_d32             | fine: 0.31 0.27 1.14 (0.50) | class: 2.04 1.02 1.99 (1.30) | group: 3.84 3.02 1.27 (3.18)
+hier_G2C2_ratio3_d32             | fine: 0.31 0.27 1.14 (0.50) | class: 3.52 1.76 2.0 (1.92) | group: 8.43 7.11 1.19 (7.07)
+hier_G2C2_ratio5_d32             | fine: 0.31 0.27 1.14 (0.50) | class: 6.33 3.09 2.05 (3.17) | group: 23.10 19.99 1.16 (19.77)
+hier_G2C4_ratio1.5_d16           | fine: 0.30 0.27 1.09 (0.42) | class: 0.90 0.4 2.22 (0.82) | group: 1.44 0.82 1.75 (1.24)
+hier_G2C4_ratio1.5_d32           | fine: 0.31 0.27 1.13 (0.50) | class: 1.01 0.49 2.05 (0.97) | group: 2.00 1.42 1.41 (1.78)
+hier_G2C4_ratio2_d16             | fine: 0.30 0.27 1.09 (0.42) | class: 1.29 0.78 1.64 (1.06) | group: 2.40 1.73 1.38 (2.10)
+hier_G2C4_ratio2_d32             | fine: 0.31 0.27 1.13 (0.50) | class: 1.41 0.84 1.69 (1.27) | group: 3.50 2.81 1.24 (3.09)
+hier_G2C4_ratio3_d16             | fine: 0.30 0.27 1.09 (0.42) | class: 2.07 1.47 1.41 (1.61) | group: 5.14 4.33 1.19 (4.57)
+hier_G2C4_ratio3_d32             | fine: 0.31 0.27 1.13 (0.50) | class: 2.17 1.47 1.47 (1.88) | group: 7.84 6.77 1.16 (6.92)
+hier_G2C4_ratio5_d16             | fine: 0.30 0.27 1.09 (0.42) | class: 3.53 2.63 1.35 (2.75) | group: 13.83 12.56 1.1 (12.59)
+hier_G2C4_ratio5_d32             | fine: 0.31 0.27 1.13 (0.50) | class: 3.63 2.66 1.37 (3.18) | group: 21.75 19.41 1.12 (19.39)
+hier_G2C8_ratio1.5_d32           | fine: 0.32 0.28 1.14 (0.51) | class: 0.75 0.41 1.84 (0.85) | group: 2.03 1.36 1.49 (1.82)
+hier_G2C8_ratio2_d32             | fine: 0.32 0.28 1.14 (0.51) | class: 1.02 0.71 1.45 (1.09) | group: 3.56 2.82 1.26 (3.14)
+hier_G2C8_ratio3_d32             | fine: 0.32 0.28 1.14 (0.51) | class: 1.56 1.23 1.26 (1.60) | group: 7.92 6.84 1.16 (7.02)
+hier_G2C8_ratio5_d32             | fine: 0.32 0.28 1.14 (0.51) | class: 2.61 2.24 1.16 (2.70) | group: 21.84 19.64 1.11 (19.59)
+hier_spread1                     | fine: 0.31 0.27 1.14 (0.50) | class: 12.75 6.28 2.03 (6.29) | group: 91.59 79.93 1.15 (79.37)
+hier_spread2                     | fine: 0.46 0.37 1.24 (0.61) | class: 12.82 6.28 2.04 (6.29) | group: 91.45 79.92 1.14 (79.26)
+hier_spread4                     | fine: 0.71 0.41 1.73 (0.61) | class: 12.82 6.25 2.05 (6.27) | group: 91.45 79.9 1.14 (79.05)
+hier_spread8                     | fine: 1.26 0.41 3.06 (0.61) | class: 12.81 6.09 2.1 (6.27) | group: 91.44 79.77 1.15 (78.18)
+Gaussian hierarchy fine: 20 conditions, measured against gain window slope 2.49, correlation 0.934, ratio median 1.14, range 1.09 to 3.06
+Gaussian hierarchy class: 20 conditions, measured against gain window slope 1.00, correlation 0.976, ratio median 1.92, range 1.16 to 2.27
+Gaussian hierarchy group: 20 conditions, measured against gain window slope 0.94, correlation 0.999, ratio median 1.17, range 1.10 to 1.75
+FashionMNIST fine: 11 conditions, measured against gain window slope 0.92, correlation 0.979, ratio median 1.17, range 1.10 to 1.21
+FashionMNIST class: 11 conditions, measured against gain window slope 0.12, correlation 0.086, ratio median 2.40, range 1.55 to 4.37
+FashionMNIST group: 9 conditions, measured against gain window slope -0.04, correlation -0.066, ratio median 6.12, range 3.01 to 9.47
+Gaussian hierarchy per-class fine: 160 classes, slope 0.95, correlation 0.967, ratio median 1.13, range 0.96 to 1.42
+FashionMNIST per-class fine: 42 classes, slope 0.94, correlation 0.964, ratio median 1.14, range 1.04 to 1.26
+all: 91 windows, slope 0.98, correlation 0.931, ratio median 1.27, range 1.09 to 9.47
+DONE

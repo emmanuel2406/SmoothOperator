@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newtheoremstyle{resultline}{12pt}{12pt}{\normalfont}{0pt}{\bfseries}{}{\newline}{\thmname{#1}~\thmnumber{#2}\thmnote{\ \mdseries(#3)}}
+\theoremstyle{resultline}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\linehead}[1]{\par\addvspace{8pt}\noindent\textbf{#1}\par\nopagebreak}
+
+\title{The window law $r_K = h/\sqrt{\ln K}$: statement and proof}
+\author{Davin Yin}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Setting}
+
+\linehead{The simplex model}
+Take $K + 1$ training images $y_0, y_1, \dots, y_K \in \R^n$ with $n \ge K$ and
+\begin{equation}
+\norm{y_i - y_j} = D \quad \text{for every } i \ne j .
+\end{equation}
+Every image is the same distance $D$ from every other, so the images are the corners of a regular simplex. Write $h = D/2$ for the half-gap. Each image has prior weight $1/(K+1)$.
+
+\linehead{Noise and weights}
+Noise the correct image $y_0$ to level $r$:
+\begin{equation}
+x = y_0 + r z, \qquad z \sim \mathcal{N}(0, I_n).
+\end{equation}
+The exact denoiser puts weight
+\begin{equation}
+w_j(x) = \frac{e^{-\norm{x - y_j}^2 / 2r^2}}{\sum_{i=0}^K e^{-\norm{x - y_i}^2 / 2r^2}}
+\end{equation}
+on image $y_j$. This weight is the posterior probability that $x$ came from $y_j$. It is also the probability that the reverse stochastic sampler, started from $x$, ends at $y_j$.
+
+\linehead{The window}
+Let $m(r) = \E\, w_0(x)$, the expected weight on the correct image at noise level $r$. The true window at level $\tfrac12$ is the largest $r$ with $m(r) \ge \tfrac12$.
+
+\section{Statement}
+
+\begin{theorem}[Window law in the simplex model]
+Let $K \ge 2$ and put
+\begin{equation}
+r_K = \frac{D}{2\sqrt{\ln K}} = \frac{h}{\sqrt{\ln K}} .
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Sharp threshold.} Fix $\theta = r / r_K$ with $\theta \ne 1$. As $K \to \infty$, $m(r) \to 1$ if $\theta < 1$ and $m(r) \to 0$ if $\theta > 1$.
+\item \textbf{Any crossing level.} The law $K e^{-h^2/r^2} = (1-q)/q$ crosses level $q \in (0,1)$ at
+\begin{equation}
+r_q = \frac{h}{\sqrt{\ln K + \ln\bigl(q/(1-q)\bigr)}} = r_K\bigl(1 + o(1)\bigr).
+\end{equation}
+\item \textbf{The law never overshoots at one half.} For every $K \ge 2$, $m(r_K) \ge \tfrac12$. So the true window at level $\tfrac12$ is at least $r_K$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof}
+
+\linehead{Step 1: the exact weight}
+Divide the numerator and denominator of $w_0$ by $e^{-\norm{x - y_0}^2/2r^2}$:
+\begin{equation}
+w_0 = \frac{1}{1 + S}, \qquad S = \sum_{k=1}^K \exp\!\Bigl(-\frac{\norm{x - y_k}^2 - \norm{x - y_0}^2}{2r^2}\Bigr).
+\end{equation}
+With $x = y_0 + rz$,
+\begin{equation}
+\norm{x - y_k}^2 - \norm{x - y_0}^2 = \norm{y_0 - y_k + rz}^2 - \norm{rz}^2 = D^2 - 2r\, z \cdot (y_k - y_0).
+\end{equation}
+So
+\begin{equation}
+S = \sum_{k=1}^K \exp\!\Bigl(-\frac{D^2}{2r^2} + \frac{D}{r}\, g_k\Bigr), \qquad g_k = \frac{z \cdot (y_k - y_0)}{D} \sim \mathcal{N}(0,1).
+\end{equation}
+
+\linehead{Step 2: split the noise into a shared part and an own part}
+In a regular simplex,
+\begin{equation}
+(y_j - y_0)\cdot(y_k - y_0) = \tfrac12\bigl(\norm{y_j - y_0}^2 + \norm{y_k - y_0}^2 - \norm{y_j - y_k}^2\bigr) = \tfrac{D^2}{2} \quad (j \ne k).
+\end{equation}
+So $(g_1, \dots, g_K)$ is Gaussian with unit variances and pairwise correlation $\tfrac12$. It has the same law as $\bigl((G_0 + G_k)/\sqrt2\bigr)_{k=1}^K$ with $G_0, G_1, \dots, G_K$ independent standard normals. Since $w_0$ depends on $z$ only through the $g_k$, I may use this representation. Put
+\begin{equation}
+s = \frac{D}{\sqrt2\, r} = \frac{\sqrt2\, h}{r}.
+\end{equation}
+Then $D^2/2r^2 = s^2$ and $(D/r) g_k = s(G_0 + G_k)$, so
+\begin{equation}
+S = e^{-s^2 + s G_0}\, Z, \qquad Z = \sum_{k=1}^K e^{s G_k}.
+\end{equation}
+$G_0$ is noise shared by all competitors. $G_k$ is competitor $k$'s own noise.
+
+\linehead{Step 3: averaging the own noise gives the law}
+Since $\E\, e^{sG} = e^{s^2/2}$,
+\begin{equation}
+\E[Z] = K e^{s^2/2}, \qquad e^{-s^2 + sG_0}\,\E[Z] = K e^{-s^2/2} e^{sG_0} = K e^{-D^2/4r^2} e^{sG_0}.
+\end{equation}
+Averaging over the own noise halves the exponent, from $D^2/2r^2$ to $D^2/4r^2$. With the shared noise at its median $G_0 = 0$, the competitors' total weight equals the correct image's weight when
+\begin{equation}
+K e^{-D^2/4r^2} = 1 \iff r = \frac{D}{2\sqrt{\ln K}} = r_K .
+\end{equation}
+Steps 4 to 6 show that this averaged equation gives the right answer.
+
+\linehead{Step 4: the sharp threshold, part (i)}
+Put $L = \ln K$ and $\beta = 1/\theta = r_K / r$. Then $h^2/r^2 = \beta^2 L$ and
+\begin{equation}
+s^2 = 2\beta^2 L, \qquad s = \beta\sqrt{2L}.
+\end{equation}
+The shared term $sG_0$ is of order $\sqrt{L}$ in probability, so on the scale of $L$ it does not matter.
+
+\emph{Above the window, $\beta < 1$.} Let $N = \#\{k : G_k \ge s\}$. By the Mills-ratio bound $\Pb(G \ge s) \ge \frac{s}{1 + s^2}\,\frac{e^{-s^2/2}}{\sqrt{2\pi}}$,
+\begin{equation}
+\E N = K\, \Pb(G \ge s) \ge \frac{s}{(1+s^2)\sqrt{2\pi}}\, K^{1 - \beta^2} \to \infty .
+\end{equation}
+$N$ is binomial, so $\operatorname{Var} N \le \E N$, and Chebyshev gives $\Pb(N < \E N / 2) \le 4/\E N \to 0$. Each term with $G_k \ge s$ is at least $e^{s^2}$, so $Z \ge N e^{s^2}$ and
+\begin{equation}
+\ln S \ge -s^2 + sG_0 + \ln N + s^2 = sG_0 + \ln N \ge (1 - \beta^2) L - O(\ln L) - O_p(\sqrt{L}) \to \infty .
+\end{equation}
+So $w_0 \to 0$ in probability.
+
+\emph{Below the window, $\beta > 1$.} Fix $0 < \varepsilon < \beta - 1$ and put $u = (1+\varepsilon)\sqrt{2L}$, so $u < s$. The event $A = \{\max_k G_k \le u\}$ has
+\begin{equation}
+\Pb(A^c) \le K\, \Pb(G > u) \le K e^{-u^2/2} = K^{1 - (1+\varepsilon)^2} \to 0 .
+\end{equation}
+On $A$, $Z = Z_u$ with $Z_u = \sum_k e^{sG_k}\mathbf{1}\{G_k \le u\}$. Completing the square,
+\begin{equation}
+\E Z_u = K e^{s^2/2}\, \Pb(G \le u - s) \le K e^{s^2/2} e^{-(s-u)^2/2} = K e^{su - u^2/2} = K^{2\beta(1+\varepsilon) - 2\varepsilon - \varepsilon^2}.
+\end{equation}
+Markov's inequality gives $\Pb(Z_u > K^{\varepsilon}\E Z_u) \le K^{-\varepsilon} \to 0$. So with probability tending to one, $\ln Z \le \bigl(2\beta(1+\varepsilon) - \varepsilon - \varepsilon^2\bigr) L$, and
+\begin{equation}
+\ln S \le -2\beta^2 L + O_p(\sqrt{L}) + 2\beta(1+\varepsilon) L = 2\beta(1 - \beta + \varepsilon) L + O_p(\sqrt{L}) \to -\infty,
+\end{equation}
+because $\varepsilon < \beta - 1$. So $w_0 \to 1$ in probability.
+
+Since $0 \le w_0 \le 1$, bounded convergence turns both limits into limits of $m(r) = \E w_0$. On the scale of $L$, $\ln S$ grows like $(1-\beta^2)L$ above the window and like $2\beta(1-\beta)L$ below it. Both exponents vanish at $\beta = 1$, which is $r = r_K$. This is the freezing transition of a random energy model: above $r_K$ many competitors share the weight, below it the correct image takes it all.
+
+\linehead{Step 5: any crossing level, part (ii)}
+Solving $K e^{-h^2/r^2} = (1-q)/q$ for $r$ gives $h^2/r^2 = \ln K + \ln\bigl(q/(1-q)\bigr)$. For fixed $q$ the second term is constant while $\ln K$ grows, so
+\begin{equation}
+\frac{r_q}{r_K} = \Bigl(1 + \frac{\ln(q/(1-q))}{\ln K}\Bigr)^{-1/2} \to 1 .
+\end{equation}
+
+\linehead{Step 6: the law never overshoots at one half, part (iii)}
+\emph{Jensen.} Condition on $G_0$ and put $c = e^{-s^2 + sG_0} > 0$. The map $f(t) = 1/(1 + ct)$ is convex on $t \ge 0$, and $Z$ is independent of $G_0$. So
+\begin{equation}
+\E[w_0 \mid G_0] = \E[f(Z) \mid G_0] \ge f(\E Z) = \frac{1}{1 + K e^{-h^2/r^2} e^{sG_0}} .
+\end{equation}
+\emph{Symmetry.} At $r = r_K$ the law gives $K e^{-h^2/r_K^2} = 1$, so $\E[w_0 \mid G_0] \ge 1/(1 + e^{sG_0})$. Since $G_0$ and $-G_0$ have the same law and $\frac{1}{1+e^{t}} + \frac{1}{1+e^{-t}} = 1$,
+\begin{equation}
+m(r_K) \ge \E\Bigl[\frac{1}{1 + e^{sG_0}}\Bigr] = \frac12 .
+\end{equation}
+
+\begin{lemma}[More noise never helps]
+$m(r)$ is nonincreasing in $r$.
+\end{lemma}
+\begin{proof}
+Draw $J$ uniformly from $\{0, \dots, K\}$ and set $x_r = y_J + r z$. The symmetry group of the regular simplex permutes its corners transitively and the noise is isotropic, so $m(r) = \E[w_J(x_r)]$. Since $w_j(x_r) = \Pb(J = j \mid x_r)$,
+\begin{equation}
+\E[w_J(x_r)] = \E\Bigl[\sum_j w_j(x_r)\,\Pb(J = j \mid x_r)\Bigr] = \E\Bigl[\sum_j w_j(x_r)^2\Bigr].
+\end{equation}
+For $r' > r$, $x_{r'}$ has the law of $x_r + \sqrt{r'^2 - r^2}\, z'$ with $z'$ independent, so $J \to x_r \to x_{r'}$ is a Markov chain and $w_j(x_{r'}) = \E[w_j(x_r) \mid x_{r'}]$. The map $p \mapsto \sum_j p_j^2$ is convex, so conditional Jensen gives $\sum_j w_j(x_{r'})^2 \le \E\bigl[\sum_j w_j(x_r)^2 \bigm| x_{r'}\bigr]$. Taking expectations, $m(r') \le m(r)$.
+\end{proof}
+
+With $m(r_K) \ge \tfrac12$ and $m$ nonincreasing, $m(r) \ge \tfrac12$ for every $r \le r_K$. So the true window at level $\tfrac12$ is at least $r_K$. \hfill$\qedsymbol$
+
+\section{How close the law is}
+
+The law sits slightly low because it uses the average own-noise weight $\E Z$, while the typical $Z$ is smaller. The exact ratio of the true window to the law's window, computed in the simplex model, is:
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Competitors $K$ & 99 & 127 & 299 & 999 & 2{,}999 & 5{,}999 \\
+\midrule
+True window over law window & 1.064 & 1.061 & 1.052 & 1.043 & 1.037 & 1.034 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The ratio is about $1 + 0.3/\ln K$. On real data the measured fine windows sit $1.03$ times above the law.
+
+\section{Scope}
+
+The proof uses equal distances in Step 2, where every pair of competitors has correlation $\tfrac12$. With competitors at different distances $D_j$, the same averaging gives the general law $\sum_j e^{-D_j^2/4r^2} = (1-q)/q$. I have not proved it in general. It is measured: over 27 condition sets it fits the fine window with median ratio $1.03$ and the class window with $1.13$.
+
+\end{document}

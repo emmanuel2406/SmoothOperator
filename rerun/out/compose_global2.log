@@ -1,0 +1,5 @@
+500 training images, M = 10.64, sd = 0.307
+mlp_big      step  12000 ( 977s): new_pair 0.042 (19/50) unseen share of confident 0.09 | confident 0.482 copy 0.000 seen&new 0.440 nn/M 0.69 loss 0.407
+unet_long    step  12000 (3112s): new_pair 0.336 (48/50) unseen share of confident 0.43 | confident 0.780 copy 0.000 seen&new 0.444 nn/M 0.88 loss 0.109
+unet_long    step  24000 (5391s): new_pair 0.334 (49/50) unseen share of confident 0.42 | confident 0.798 copy 0.002 seen&new 0.462 nn/M 0.83 loss 0.108
+DONE

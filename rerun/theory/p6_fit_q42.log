@@ -1,0 +1,84 @@
+N. nearest-image flips = s q, one s for all image sets (seed 0, saved outputs)
+  onset 0.6: s 0.167 (hierarchy slope 0.393), sd 0.008, within 0.03 in 90 of 90 | fmnist: own s 0.166, classifier flips minus nearest-image flips 0.043 | mnist: own s 0.162, classifier flips minus nearest-image flips 0.040 | kmnist: own s 0.170, classifier flips minus nearest-image flips 0.098
+  onset 0.77: s 0.241 (hierarchy slope 0.279), sd 0.016, within 0.03 in 86 of 90 | fmnist: own s 0.236, classifier flips minus nearest-image flips 0.037 | mnist: own s 0.233, classifier flips minus nearest-image flips 0.045 | kmnist: own s 0.250, classifier flips minus nearest-image flips 0.102
+HB. flips at 0.6 and 0.77 half-gaps against line HB and line H (seed 0, saved outputs)
+  onset 0.6 fmnist HB: n 34 mean +0.007 rms 0.013 within 0.03 33 | H: n 34 mean -0.010 rms 0.016 within 0.03 34 | B 0.086 (0.006 to 0.193)
+  onset 0.6 mnist  HB: n 27 mean +0.001 rms 0.014 within 0.03 25 | H: n 27 mean +0.008 rms 0.017 within 0.03 26 | B 0.089 (0.047 to 0.131)
+  onset 0.6 kmnist HB: n 19 mean +0.008 rms 0.018 within 0.03 16 | H: n 19 mean +0.041 rms 0.051 within 0.03  7 | B 0.172 (0.018 to 0.273)
+  onset 0.6 all    HB: n 80 mean +0.005 rms 0.015 within 0.03 74 | H: n 80 mean +0.008 rms 0.029 within 0.03 67
+  onset 0.77 fmnist HB: n 34 mean +0.008 rms 0.013 within 0.03 33 | H: n 34 mean +0.001 rms 0.017 within 0.03 32 | B 0.086 (0.006 to 0.193)
+  onset 0.77 mnist  HB: n 27 mean +0.008 rms 0.018 within 0.03 24 | H: n 27 mean +0.029 rms 0.035 within 0.03 12 | B 0.089 (0.047 to 0.131)
+  onset 0.77 kmnist HB: n 19 mean +0.017 rms 0.026 within 0.03 14 | H: n 19 mean +0.083 rms 0.094 within 0.03  4 | B 0.172 (0.018 to 0.273)
+  onset 0.77 all    HB: n 80 mean +0.010 rms 0.019 within 0.03 71 | H: n 80 mean +0.030 rms 0.051 within 0.03 48
+T. onset where flips reach 10% (seed means): measured against line HB and line H
+  fmnist HB: side of 0.77 right 30 of 34, onset within 0.1 half-gaps 10 of 19, mean +0.052 | H: side of 0.77 right 32 of 34, onset within 0.1 half-gaps 11 of 18, mean +0.062
+  mnist  HB: side of 0.77 right 19 of 27, onset within 0.1 half-gaps 19 of 23, mean +0.030 | H: side of 0.77 right 16 of 27, onset within 0.1 half-gaps 7 of 23, mean +0.173
+  kmnist HB: side of 0.77 right 15 of 15, onset within 0.1 half-gaps 12 of 13, mean +0.036 | H: side of 0.77 right 12 of 15, onset within 0.1 half-gaps 6 of 13, mean +0.145
+A. saved outputs rescored with another classifier: does line HB follow the classifier?
+  0.6 all10_d17_cL                                 acc 0.915 B 0.111 flips 0.092 HB 0.072 (+0.020)
+  0.77 all10_d17_cL                                 acc 0.915 B 0.111 flips 0.152 HB 0.108 (+0.044)
+  0.6 kmnist_012345_d17@kmnist_clf1_               acc 0.904 B 0.359 flips 0.246 HB 0.197 (+0.049) | change from the stored classifier: B +0.115, flips +0.072, HB +0.031
+  0.77 kmnist_012345_d17@kmnist_clf1_               acc 0.904 B 0.359 flips 0.297 HB 0.289 (+0.008) | change from the stored classifier: B +0.115, flips +0.059, HB +0.052
+  0.6 kmnist_012345_d17@kmnist_clfL_               acc 0.978 B 0.143 flips 0.146 HB 0.139 (+0.008) | change from the stored classifier: B -0.102, flips -0.027, HB -0.027
+  0.77 kmnist_012345_d17@kmnist_clfL_               acc 0.978 B 0.143 flips 0.229 HB 0.191 (+0.038) | change from the stored classifier: B -0.102, flips -0.010, HB -0.046
+  0.6 kmnist_01_d17@kmnist_clf1_                   acc 0.976 B 0.111 flips 0.037 HB 0.035 (+0.002) | change from the stored classifier: B +0.094, flips +0.012, HB +0.007
+  0.77 kmnist_01_d17@kmnist_clf1_                   acc 0.976 B 0.111 flips 0.059 HB 0.061 (-0.002) | change from the stored classifier: B +0.094, flips -0.002, HB +0.014
+  0.6 kmnist_01_d17@kmnist_clfL_                   acc 0.998 B 0.008 flips 0.023 HB 0.028 (-0.005) | change from the stored classifier: B -0.010, flips -0.002, HB -0.001
+  0.77 kmnist_01_d17@kmnist_clfL_                   acc 0.998 B 0.008 flips 0.055 HB 0.045 (+0.010) | change from the stored classifier: B -0.010, flips -0.006, HB -0.002
+  0.6 kmnist_234_d17@kmnist_clf1_                  acc 0.912 B 0.055 flips 0.090 HB 0.063 (+0.027) | change from the stored classifier: B -0.021, flips +0.016, HB -0.003
+  0.77 kmnist_234_d17@kmnist_clf1_                  acc 0.912 B 0.055 flips 0.150 HB 0.106 (+0.045) | change from the stored classifier: B -0.021, flips +0.027, HB -0.007
+  0.6 kmnist_234_d17@kmnist_clfL_                  acc 0.987 B 0.053 flips 0.062 HB 0.063 (-0.000) | change from the stored classifier: B -0.023, flips -0.012, HB -0.003
+  0.77 kmnist_234_d17@kmnist_clfL_                  acc 0.987 B 0.053 flips 0.129 HB 0.105 (+0.024) | change from the stored classifier: B -0.023, flips +0.006, HB -0.008
+  0.6 kmnist_56789_d17@kmnist_clf1_                acc 0.931 B 0.346 flips 0.225 HB 0.172 (+0.053) | change from the stored classifier: B +0.107, flips +0.045, HB +0.025
+  0.77 kmnist_56789_d17@kmnist_clf1_                acc 0.931 B 0.346 flips 0.287 HB 0.258 (+0.029) | change from the stored classifier: B +0.107, flips +0.039, HB +0.044
+  0.6 kmnist_56789_d17@kmnist_clfL_                acc 0.985 B 0.092 flips 0.080 HB 0.112 (-0.032) | change from the stored classifier: B -0.146, flips -0.100, HB -0.035
+  0.77 kmnist_56789_d17@kmnist_clfL_                acc 0.985 B 0.092 flips 0.168 HB 0.153 (+0.015) | change from the stored classifier: B -0.146, flips -0.080, HB -0.060
+  0.6 kmnist_all10_d17@kmnist_clf1_                acc 0.888 B 0.299 flips 0.268 HB 0.261 (+0.007) | change from the stored classifier: B +0.102, flips +0.062, HB +0.038
+  0.77 kmnist_all10_d17@kmnist_clf1_                acc 0.888 B 0.299 flips 0.332 HB 0.349 (-0.017) | change from the stored classifier: B +0.102, flips +0.027, HB +0.062
+  0.6 kmnist_all10_d17@kmnist_clfL_                acc 0.973 B 0.162 flips 0.199 HB 0.210 (-0.011) | change from the stored classifier: B -0.035, flips -0.006, HB -0.013
+  0.77 kmnist_all10_d17@kmnist_clfL_                acc 0.973 B 0.162 flips 0.303 HB 0.266 (+0.037) | change from the stored classifier: B -0.035, flips -0.002, HB -0.021
+  0.6 kmnist_all10_n1000_d17@kmnist_clf1_          acc 0.888 B 0.291 flips 0.289 HB 0.266 (+0.023) | change from the stored classifier: B +0.078, flips +0.055, HB +0.030
+  0.77 kmnist_all10_n1000_d17@kmnist_clf1_          acc 0.888 B 0.291 flips 0.361 HB 0.351 (+0.010) | change from the stored classifier: B +0.078, flips +0.033, HB +0.048
+  0.6 kmnist_all10_n1000_d17@kmnist_clfL_          acc 0.973 B 0.168 flips 0.189 HB 0.219 (-0.030) | change from the stored classifier: B -0.045, flips -0.045, HB -0.017
+  0.77 kmnist_all10_n1000_d17@kmnist_clfL_          acc 0.973 B 0.168 flips 0.289 HB 0.276 (+0.013) | change from the stored classifier: B -0.045, flips -0.039, HB -0.027
+  0.6 kmnist_all10_n300_d17@kmnist_clf1_           acc 0.888 B 0.258 flips 0.258 HB 0.258 (+0.000) | change from the stored classifier: B +0.076, flips +0.047, HB +0.031
+  0.77 kmnist_all10_n300_d17@kmnist_clf1_           acc 0.888 B 0.258 flips 0.348 HB 0.334 (+0.014) | change from the stored classifier: B +0.076, flips +0.084, HB +0.047
+  0.6 kmnist_all10_n300_d17@kmnist_clfL_           acc 0.973 B 0.152 flips 0.170 HB 0.215 (-0.045) | change from the stored classifier: B -0.029, flips -0.041, HB -0.012
+  0.77 kmnist_all10_n300_d17@kmnist_clfL_           acc 0.973 B 0.152 flips 0.254 HB 0.269 (-0.015) | change from the stored classifier: B -0.029, flips -0.010, HB -0.018
+  0.6 mnist_2358_d17@mnist_clfL_                   acc 0.994 B 0.082 flips 0.068 HB 0.090 (-0.021) | change from the stored classifier: B -0.023, flips +0.010, HB -0.004
+  0.77 mnist_2358_d17@mnist_clfL_                   acc 0.994 B 0.082 flips 0.113 HB 0.127 (-0.014) | change from the stored classifier: B -0.023, flips +0.012, HB -0.008
+  0.6 mnist_34589_d17@mnist_clfL_                  acc 0.991 B 0.104 flips 0.080 HB 0.087 (-0.007) | change from the stored classifier: B -0.014, flips -0.014, HB -0.002
+  0.77 mnist_34589_d17@mnist_clfL_                  acc 0.991 B 0.104 flips 0.164 HB 0.134 (+0.030) | change from the stored classifier: B -0.014, flips +0.008, HB -0.005
+  0.6 mnist_all10_n1000_d17@mnist_clfL_            acc 0.988 B 0.148 flips 0.133 HB 0.105 (+0.028) | change from the stored classifier: B +0.033, flips +0.002, HB +0.006
+  0.77 mnist_all10_n1000_d17@mnist_clfL_            acc 0.988 B 0.148 flips 0.219 HB 0.204 (+0.015) | change from the stored classifier: B +0.033, flips +0.014, HB +0.016
+  0.6 mnist_all10_n300_d17@mnist_clfL_             acc 0.988 B 0.137 flips 0.162 HB 0.140 (+0.022) | change from the stored classifier: B +0.027, flips +0.033, HB +0.007
+  0.77 mnist_all10_n300_d17@mnist_clfL_             acc 0.988 B 0.137 flips 0.232 HB 0.203 (+0.030) | change from the stored classifier: B +0.027, flips +0.037, HB +0.013
+  0.6 s2c2_full_d17_cL                             acc 0.963 B 0.152 flips 0.062 HB 0.051 (+0.012) | change from the stored classifier: B +0.031, flips +0.002, HB +0.003
+  0.77 s2c2_full_d17_cL                             acc 0.963 B 0.152 flips 0.092 HB 0.078 (+0.014) | change from the stored classifier: B +0.031, flips +0.002, HB +0.006
+  0.6 tops3_d17_cL                                 acc 0.882 B 0.137 flips 0.111 HB 0.107 (+0.004) | change from the stored classifier: B +0.014, flips -0.008, HB +0.003
+  0.77 tops3_d17_cL                                 acc 0.882 B 0.137 flips 0.125 HB 0.147 (-0.022) | change from the stored classifier: B +0.014, flips -0.027, HB +0.005
+  0.6 tops4_d17_cL                                 acc 0.848 B 0.119 flips 0.094 HB 0.123 (-0.029)
+  0.77 tops4_d17_cL                                 acc 0.848 B 0.119 flips 0.182 HB 0.156 (+0.026)
+  SUM rescored onset 0.6 HB: n 22 mean +0.003 rms 0.025 within 0.03 18
+  SUM rescored onset 0.77 HB: n 22 mean +0.015 rms 0.024 within 0.03 18
+F. candidates not yet run: q, B, then flips at 0.6 and 0.77 half-gaps and the 10% onset, line HB then line H
+  kmnist kmnist_23          k  2 q(0.6) 0.053 q(0.77) 0.136 B 0.039 | HB: 0.023 0.043 10% at 2.00 | H: 0.031 0.048 10% at 2.00
+  kmnist kmnist_67          k  2 q(0.6) 0.090 q(0.77) 0.206 B 0.125 | HB: 0.046 0.083 10% at 0.89 | H: 0.045 0.067 10% at 1.52
+  kmnist kmnist_789         k  3 q(0.6) 0.141 q(0.77) 0.295 B 0.084 | HB: 0.067 0.107 10% at 0.73 | H: 0.065 0.092 10% at 0.85
+  kmnist kmnist_0369        k  4 q(0.6) 0.141 q(0.77) 0.315 B 0.166 | HB: 0.078 0.140 10% at 0.65 | H: 0.065 0.097 10% at 0.79
+  kmnist kmnist_1458        k  4 q(0.6) 0.208 q(0.77) 0.396 B 0.273 | HB: 0.138 0.218 10% at 0.54 | H: 0.091 0.120 10% at 0.64
+  kmnist kmnist_02468       k  5 q(0.6) 0.265 q(0.77) 0.471 B 0.137 | HB: 0.139 0.196 10% at 0.53 | H: 0.113 0.141 10% at 0.56
+  kmnist kmnist_13579       k  5 q(0.6) 0.204 q(0.77) 0.387 B 0.18 | HB: 0.116 0.177 10% at 0.57 | H: 0.090 0.118 10% at 0.65
+  kmnist kmnist_234567      k  6 q(0.6) 0.261 q(0.77) 0.481 B 0.133 | HB: 0.136 0.198 10% at 0.53 | H: 0.112 0.144 10% at 0.56
+  kmnist kmnist_all10       k 10 q(0.6) 0.386 q(0.77) 0.627 B 0.182 | HB: 0.221 0.288 10% at 0.42 | H: 0.161 0.185 10% at 0.44
+G. blind check: what arrived after the freeze
+  SUM new sets mnist  onset 0.6 HB: n  4 mean +0.015 rms 0.016 within 0.03  4 | H: n  4 mean +0.018 rms 0.019 within 0.03  4 | family slope 0.476 from the stored sets: n  4 mean +0.017 rms 0.018 within 0.03  4
+  SUM new sets kmnist onset 0.6 HB: n  9 mean +0.012 rms 0.021 within 0.03  7 | H: n  9 mean +0.034 rms 0.046 within 0.03  5 | family slope 0.613 from the stored sets: n  9 mean -0.001 rms 0.027 within 0.03  6
+  SUM new classifiers onset 0.6 HB: n 18 mean +0.004 rms 0.026 within 0.03 14
+  SUM new classifiers onset 0.6 change in flips against change in HB: n 18, within 0.03 16, correlation +0.93
+  SUM new sets mnist  onset 0.77 HB: n  4 mean +0.017 rms 0.019 within 0.03  4 | H: n  4 mean +0.032 rms 0.034 within 0.03  1 | family slope 0.395 from the stored sets: n  4 mean +0.009 rms 0.017 within 0.03  4
+  SUM new sets kmnist onset 0.77 HB: n  9 mean +0.019 rms 0.031 within 0.03  5 | H: n  9 mean +0.069 rms 0.080 within 0.03  2 | family slope 0.516 from the stored sets: n  9 mean -0.011 rms 0.035 within 0.03  6
+  SUM new classifiers onset 0.77 HB: n 18 mean +0.015 rms 0.023 within 0.03 15
+  SUM new classifiers onset 0.77 change in flips against change in HB: n 18, within 0.03 14, correlation +0.83
+  SUM new sets mnist  10% onset HB: side of 0.77 right 1 of 4, onset within 0.1 half-gaps 2 of 4, mean +0.088 | H: side of 0.77 right 1 of 4, onset within 0.1 half-gaps 0 of 4, mean +0.290
+  SUM new sets kmnist 10% onset HB: side of 0.77 right 9 of 9, onset within 0.1 half-gaps 7 of 8, mean +0.049 | H: side of 0.77 right 7 of 9, onset within 0.1 half-gaps 3 of 8, mean +0.191

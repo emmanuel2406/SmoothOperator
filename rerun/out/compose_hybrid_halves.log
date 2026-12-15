@@ -1,0 +1,19 @@
+500 training images, M = 10.64, sd = 0.307
+step 2000 loss 0.151 (350s)
+step 4000 loss 0.153 (755s)
+step 6000 loss 0.156 (1104s)
+step 8000 loss 0.129 (1499s)
+step 10000 loss 0.142 (2950s)
+step 12000 loss 0.114 (4808s)
+w= 80.000: predicted 0.456 | halves U-Net below 0.474 (conf 0.79, copy 0.00) | plain U-Net below 0.432 | exact half below None
+w=  9.609: predicted 0.455 | halves U-Net below 0.463 (conf 0.78, copy 0.00) | plain U-Net below 0.431 | exact half below 0.459
+w=  5.657: predicted 0.452 | halves U-Net below 0.461 (conf 0.78, copy 0.00) | plain U-Net below 0.431 | exact half below 0.451
+w=  3.802: predicted 0.445 | halves U-Net below 0.443 (conf 0.79, copy 0.00) | plain U-Net below 0.420 | exact half below 0.453
+w=  2.917: predicted 0.437 | halves U-Net below 0.424 (conf 0.79, copy 0.00) | plain U-Net below 0.395 | exact half below 0.427
+w=  2.238: predicted 0.423 | halves U-Net below 0.406 (conf 0.80, copy 0.00) | plain U-Net below 0.344 | exact half below 0.436
+w=  1.717: predicted 0.395 | halves U-Net below 0.374 (conf 0.79, copy 0.00) | plain U-Net below 0.316 | exact half below 0.377
+w=  1.318: predicted 0.334 | halves U-Net below 0.314 (conf 0.80, copy 0.00) | plain U-Net below 0.264 | exact half below 0.338
+w=  1.011: predicted 0.248 | halves U-Net below 0.252 (conf 0.83, copy 0.00) | plain U-Net below 0.220 | exact half below 0.253
+w=  0.400: predicted 0.063 | halves U-Net below 0.071 (conf 0.87, copy 0.34) | plain U-Net below 0.068 | exact half below None
+w=  0.028: predicted 0.015 | halves U-Net below 0.017 (conf 0.87, copy 0.86) | plain U-Net below 0.017 | exact half below None
+DONE

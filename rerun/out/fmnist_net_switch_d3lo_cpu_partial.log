@@ -1,0 +1,2 @@
+[switch d3lo] prefix with 'exact' done; reference set 24000 images, h_fine 3.54; network 'gen' trained 6000 steps (4s)
+[switch d3lo] onset   0.01: I 0.773 L 0.008 memorised 0.219 copy ratio median 0.031 | no switch: I 0.000 memorised 1.000 | same nearest image 1.00 (3024s)

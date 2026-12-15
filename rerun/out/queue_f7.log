@@ -1,0 +1,12 @@
+=== f7 waiting for run_ext.sh Wed Dec  9 19:01:19 EST 2026
+=== fmnist_net_train_gen100c32 start Thu Dec 10 01:27:13 EST 2026
+=== fmnist_net_train_gen100c32 exit 0 Thu Dec 10 02:11:09 EST 2026
+=== fmnist_net_train_gen100c48 start Thu Dec 10 02:11:11 EST 2026
+=== fmnist_net_train_gen100c48 exit 0 Thu Dec 10 03:34:40 EST 2026
+=== fmnist_net_gain_ch100 start Thu Dec 10 03:34:40 EST 2026
+=== fmnist_net_gain_ch100 exit 0 Thu Dec 10 03:35:42 EST 2026
+=== mem_check_gen100c32 start Thu Dec 10 03:35:42 EST 2026
+=== mem_check_gen100c32 exit 0 Thu Dec 10 03:39:07 EST 2026
+=== mem_check_gen100c48 start Thu Dec 10 03:39:07 EST 2026
+=== mem_check_gen100c48 exit 0 Thu Dec 10 03:44:11 EST 2026
+=== f7 ALL DONE Thu Dec 10 03:44:11 EST 2026

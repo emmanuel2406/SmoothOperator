@@ -1,0 +1,33 @@
+symmetric    A=5 r=0.7 {'pR': 0.5}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.000, Bayes thr +0.000) | mass R 0.4990 vs data 0.500 | bridge L 0.490 R 0.488 | notT L 0.0013 R 0.0014
+group_wt     A=5 r=0.7 {'pR': 0.7}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b -0.041, Bayes thr -0.052) | mass R 0.6996 vs data 0.700 | bridge L 0.490 R 0.488 | notT L 0.0013 R 0.0015
+group_wt     A=5 r=0.7 {'pR': 0.9}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b -0.108, Bayes thr -0.135) | mass R 0.9007 vs data 0.900 | bridge L 0.489 R 0.488 | notT L 0.0014 R 0.0013
+within_wt    A=5 r=0.7 {'pR': 0.5, 'qR': 0.8}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.046, Bayes thr +0.056) | mass R 0.5009 vs data 0.500 | bridge L 0.490 R 0.451 | notT L 0.0014 R 0.0014
+within_wt    A=5 r=0.7 {'pR': 0.5, 'qR': 0.95}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.114, Bayes thr +0.141) | mass R 0.4984 vs data 0.500 | bridge L 0.491 R 0.378 | notT L 0.0012 R 0.0014
+gap_mismatch A=5 r=0.7 {'pR': 0.5, 'aR': 0.5}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.250, Bayes thr +0.250) | mass R 0.5006 vs data 0.500 | bridge L 0.492 R 1.000 | notT L 0.0014 R 0.0000
+gap_mismatch A=5 r=0.7 {'pR': 0.5, 'aR': 1.5}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b -0.249, Bayes thr -0.250) | mass R 0.5016 vs data 0.500 | bridge L 0.489 R 0.037 | notT L 0.0011 R 0.0013
+gap_mismatch A=5 r=0.7 {'pR': 0.5, 'aR': 2.0}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b -0.499, Bayes thr -0.500) | mass R 0.5012 vs data 0.500 | bridge L 0.496 R 0.003 | notT L 0.0011 R 0.0012
+symmetric    A=5 r=1.0 {'pR': 0.5}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.001, Bayes thr +0.000) | mass R 0.5022 vs data 0.500 | bridge L 0.511 R 0.509 | notT L 0.0012 R 0.0012
+group_wt     A=5 r=1.0 {'pR': 0.7}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b -0.085, Bayes thr -0.106) | mass R 0.6965 vs data 0.700 | bridge L 0.512 R 0.512 | notT L 0.0012 R 0.0015
+group_wt     A=5 r=1.0 {'pR': 0.9}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b -0.221, Bayes thr -0.275) | mass R 0.9017 vs data 0.900 | bridge L 0.513 R 0.508 | notT L 0.0011 R 0.0011
+within_wt    A=5 r=1.0 {'pR': 0.5, 'qR': 0.8}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.093, Bayes thr +0.115) | mass R 0.5009 vs data 0.500 | bridge L 0.508 R 0.468 | notT L 0.0013 R 0.0010
+within_wt    A=5 r=1.0 {'pR': 0.5, 'qR': 0.95}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.232, Bayes thr +0.288) | mass R 0.5009 vs data 0.500 | bridge L 0.511 R 0.382 | notT L 0.0015 R 0.0014
+gap_mismatch A=5 r=1.0 {'pR': 0.5, 'aR': 0.5}: wrong 0.0000 | e_zero 0.0000 e_bayes 0.0000 e_at_b 0.0000 (b +0.250, Bayes thr +0.249) | mass R 0.4996 vs data 0.500 | bridge L 0.507 R 1.000 | notT L 0.0013 R 0.0000
+gap_mismatch A=5 r=1.0 {'pR': 0.5, 'aR': 1.5}: wrong 0.0000 | e_zero 0.0001 e_bayes 0.0000 e_at_b 0.0000 (b -0.249, Bayes thr -0.250) | mass R 0.4988 vs data 0.500 | bridge L 0.510 R 0.065 | notT L 0.0014 R 0.0012
+gap_mismatch A=5 r=1.0 {'pR': 0.5, 'aR': 2.0}: wrong 0.0001 | e_zero 0.0003 e_bayes 0.0001 e_at_b 0.0001 (b -0.499, Bayes thr -0.500) | mass R 0.4979 vs data 0.500 | bridge L 0.510 R 0.010 | notT L 0.0019 R 0.0019
+symmetric    A=5 r=2.0 {'pR': 0.5}: wrong 0.0124 | e_zero 0.0121 e_bayes 0.0121 e_at_b 0.0121 (b +0.001, Bayes thr +0.000) | mass R 0.4998 vs data 0.500 | bridge L 0.521 R 0.516 | notT L 0.0144 R 0.0158
+group_wt     A=5 r=2.0 {'pR': 0.7}: wrong 0.0110 | e_zero 0.0121 e_bayes 0.0109 e_at_b 0.0109 (b -0.325, Bayes thr -0.408) | mass R 0.7002 vs data 0.700 | bridge L 0.525 R 0.521 | notT L 0.0222 R 0.0098
+group_wt     A=5 r=2.0 {'pR': 0.9}: wrong 0.0074 | e_zero 0.0121 e_bayes 0.0065 e_at_b 0.0067 (b -0.843, Bayes thr -1.057) | mass R 0.8984 vs data 0.900 | bridge L 0.516 R 0.520 | notT L 0.0392 R 0.0063
+within_wt    A=5 r=2.0 {'pR': 0.5, 'qR': 0.8}: wrong 0.0085 | e_zero 0.0088 e_bayes 0.0082 e_at_b 0.0082 (b +0.282, Bayes thr +0.328) | mass R 0.4980 vs data 0.500 | bridge L 0.523 R 0.468 | notT L 0.0109 R 0.0108
+within_wt    A=5 r=2.0 {'pR': 0.5, 'qR': 0.95}: wrong 0.0052 | e_zero 0.0072 e_bayes 0.0056 e_at_b 0.0056 (b +0.564, Bayes thr +0.612) | mass R 0.4969 vs data 0.500 | bridge L 0.520 R 0.382 | notT L 0.0075 R 0.0065
+gap_mismatch A=5 r=2.0 {'pR': 0.5, 'aR': 0.5}: wrong 0.0092 | e_zero 0.0098 e_bayes 0.0096 e_at_b 0.0097 (b +0.186, Bayes thr +0.161) | mass R 0.4994 vs data 0.500 | bridge L 0.516 R 0.991 | notT L 0.0120 R 0.0092
+gap_mismatch A=5 r=2.0 {'pR': 0.5, 'aR': 1.5}: wrong 0.0157 | e_zero 0.0162 e_bayes 0.0158 e_at_b 0.0158 (b -0.227, Bayes thr -0.214) | mass R 0.5014 vs data 0.500 | bridge L 0.517 R 0.076 | notT L 0.0188 R 0.0185
+gap_mismatch A=5 r=2.0 {'pR': 0.5, 'aR': 2.0}: wrong 0.0211 | e_zero 0.0228 e_bayes 0.0208 e_at_b 0.0208 (b -0.467, Bayes thr -0.447) | mass R 0.5020 vs data 0.500 | bridge L 0.519 R 0.016 | notT L 0.0258 R 0.0242
+symmetric    A=5 r=3.0 {'pR': 0.5}: wrong 0.0578 | e_zero 0.0570 e_bayes 0.0570 e_at_b 0.0570 (b +0.001, Bayes thr +0.000) | mass R 0.5001 vs data 0.500 | bridge L 0.513 R 0.511 | notT L 0.0608 R 0.0615
+group_wt     A=5 r=3.0 {'pR': 0.7}: wrong 0.0509 | e_zero 0.0570 e_bayes 0.0509 e_at_b 0.0513 (b -0.640, Bayes thr -0.848) | mass R 0.6989 vs data 0.700 | bridge L 0.505 R 0.519 | notT L 0.0877 R 0.0394
+group_wt     A=5 r=3.0 {'pR': 0.9}: wrong 0.0314 | e_zero 0.0570 e_bayes 0.0290 e_at_b 0.0303 (b -1.657, Bayes thr -2.196) | mass R 0.8978 vs data 0.900 | bridge L 0.469 R 0.521 | notT L 0.1519 R 0.0204
+within_wt    A=5 r=3.0 {'pR': 0.5, 'qR': 0.8}: wrong 0.0451 | e_zero 0.0467 e_bayes 0.0458 e_at_b 0.0458 (b +0.321, Bayes thr +0.337) | mass R 0.4986 vs data 0.500 | bridge L 0.521 R 0.453 | notT L 0.0477 R 0.0476
+within_wt    A=5 r=3.0 {'pR': 0.5, 'qR': 0.95}: wrong 0.0390 | e_zero 0.0416 e_bayes 0.0394 e_at_b 0.0394 (b +0.544, Bayes thr +0.534) | mass R 0.4975 vs data 0.500 | bridge L 0.517 R 0.350 | notT L 0.0413 R 0.0410
+gap_mismatch A=5 r=3.0 {'pR': 0.5, 'aR': 0.5}: wrong 0.0533 | e_zero 0.0535 e_bayes 0.0535 e_at_b 0.0535 (b +0.107, Bayes thr +0.065) | mass R 0.5004 vs data 0.500 | bridge L 0.518 R 0.947 | notT L 0.0565 R 0.0528
+gap_mismatch A=5 r=3.0 {'pR': 0.5, 'aR': 1.5}: wrong 0.0632 | e_zero 0.0627 e_bayes 0.0626 e_at_b 0.0626 (b -0.152, Bayes thr -0.103) | mass R 0.4971 vs data 0.500 | bridge L 0.512 R 0.076 | notT L 0.0666 R 0.0667
+gap_mismatch A=5 r=3.0 {'pR': 0.5, 'aR': 2.0}: wrong 0.0708 | e_zero 0.0706 e_bayes 0.0701 e_at_b 0.0702 (b -0.337, Bayes thr -0.237) | mass R 0.5003 vs data 0.500 | bridge L 0.507 R 0.014 | notT L 0.0739 R 0.0751
+DONE

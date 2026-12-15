@@ -1,0 +1,9 @@
+500 training images, M = 10.64, sd = 0.307
+K=0: 500 training images 28x56, M = 10.64, sd = 0.307
+training images under the judge: confident 0.90, both labels right 0.93, unseen share 0.027 (misreads)
+step 3000 loss 0.161 (344s)
+step 6000 loss 0.137 (684s)
+step 9000 loss 0.089 (1023s)
+step 12000 loss 0.088 (1351s)
+K=0 seed 1 plain U-Net 12k: unseen share 0.444 new 0.352 (49/50) conf 0.79 copy 0.000 seen&new 0.44 nn/M 0.87
+DONE

@@ -1,0 +1,70 @@
+W1210 22:43:05.594000 48229 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+/Users/davinyin1/Downloads/CS 2243/project/rerun/.venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'stable-diffusion-v1-5/stable-diffusion-v1-5'.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 25.06it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 6816.39it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 15.60it/s]
+loaded, 2.6 GB
+lab_poodle switch s0: 20 images, 731s, peak 3.7 GB
+heli_cat switch s0: 20 images, 734s, peak 3.7 GB
+lab_poodle switch s1: 20 images, 706s, peak 3.6 GB
+heli_cat s1: non-finite latents at step 1, restarting the process
+mem_watch: peak 5.05957 GB
+W1210 23:19:41.141000 51444 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+/Users/davinyin1/Downloads/CS 2243/project/rerun/.venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'stable-diffusion-v1-5/stable-diffusion-v1-5'.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  5.95it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 6001.22it/s]
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 10.98it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 15.09it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.38it/s]
+loaded, 2.5 GB
+lab_poodle switch s0 kept
+heli_cat switch s0 kept
+lab_poodle switch s1 kept
+heli_cat switch s1: 20 images, 582s, peak 3.9 GB
+lab_poodle switch s2: 20 images, 2738s, peak 3.8 GB
+heli_cat switch s2: 20 images, 1399s, peak 3.8 GB
+lab_poodle switch s3: 20 images, 590s, peak 3.7 GB
+heli_cat switch s3: 20 images, 588s, peak 3.7 GB
+lab_poodle switch s4: 20 images, 1297s, peak 3.7 GB
+heli_cat s4: non-finite latents at step 1, restarting the process
+mem_watch: peak 5.12891 GB
+W1211 01:20:00.389000 57434 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+/Users/davinyin1/Downloads/CS 2243/project/rerun/.venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'stable-diffusion-v1-5/stable-diffusion-v1-5'.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 29.40it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 7056.21it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 18.85it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 19.92it/s]
+loaded, 2.5 GB
+lab_poodle switch s0 kept
+heli_cat switch s0 kept
+lab_poodle switch s1 kept
+heli_cat switch s1 kept
+lab_poodle switch s2 kept
+heli_cat switch s2 kept
+lab_poodle switch s3 kept
+heli_cat switch s3 kept
+lab_poodle switch s4 kept
+heli_cat switch s4: 20 images, 878s, peak 3.8 GB
+lab_poodle switch s5: 20 images, 3927s, peak 3.7 GB
+heli_cat switch s5: 20 images, 886s, peak 3.6 GB
+lab_poodle switch s6: 20 images, 910s, peak 3.7 GB
+heli_cat switch s6: 20 images, 916s, peak 3.6 GB
+lab_poodle switch s7: 20 images, 2145s, peak 3.6 GB
+heli_cat switch s7: 20 images, 8169s, peak 3.6 GB
+sd_onset ALL DONE
+mem_watch: peak 5.1377 GB

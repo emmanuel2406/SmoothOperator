@@ -1,0 +1,5 @@
+Sneaker,Sandal,Shirt,Coat: 15 epochs, held-out accuracy 0.9633, training accuracy 0.9763, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfL_sneaker-sandal-shirt-coat.pt (1456s)
+Shirt,Coat,Pullover: 15 epochs, held-out accuracy 0.8822, training accuracy 0.9232, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfL_shirt-coat-pullover.pt (593s)
+T-shirt/top,Pullover,Coat,Shirt: 15 epochs, held-out accuracy 0.8479, training accuracy 0.8925, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfL_t-shirttop-pullover-coat-shirt.pt (1229s)
+T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot: 15 epochs, held-out accuracy 0.9152, training accuracy 0.9370, saved /Users/davinyin1/Downloads/CS 2243/project/rerun/out/fmnist_clfL_t-shirttop-trouser-pullover-dress-coat-sandal-shirt-sneaker-bag-ankle_boot.pt (15915s)
+mem_watch: peak 0.803711 GB

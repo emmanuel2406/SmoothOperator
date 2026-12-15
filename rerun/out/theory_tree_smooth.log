@@ -1,0 +1,69 @@
+M=1.5 w= 0.250 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.94 e1.0 distinct 707 nn 0.00 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=1.5 w= 0.289 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.87 e1.0 distinct 783 nn 0.00 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=1.5 w= 0.333 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.71 e1.1 distinct 891 nn 0.03 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=1.5 w= 0.385 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.97 e1.0 d3 k1.00 c0.50 e1.5 distinct 959 nn 0.12 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.96 e1.3 distinct 1000 nn 0.33
+M=1.5 w= 0.444 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.92 e1.0 d3 k0.99 c0.33 e2.2 distinct 990 nn 0.30 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.54 e1.7 distinct 1000 nn 0.35
+M=1.5 w= 0.513 | early: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.80 e1.1 d3 k0.99 c0.15 e3.0 distinct 1000 nn 0.51 | floor: d1 k1.00 c1.00 e1.1 d2 k0.99 c1.00 e1.2 d3 k0.99 c0.00 e7.5 distinct 1000 nn 0.75
+M=1.5 w= 0.592 | early: d1 k1.00 c0.96 e1.0 d2 k0.99 c0.56 e1.3 d3 k0.98 c0.04 e3.8 distinct 1000 nn 0.67 | floor: d1 k1.00 c1.00 e1.1 d2 k0.97 c0.98 e1.2 d3 k0.98 c0.00 e9.4 distinct 1000 nn 0.93
+M=1.5 w= 0.683 | early: d1 k1.00 c0.89 e1.0 d2 k0.97 c0.36 e1.9 d3 k0.96 c0.01 e4.8 distinct 1000 nn 0.82 | floor: d1 k1.00 c1.00 e1.1 d2 k0.96 c0.60 e1.6 d3 k0.96 c0.00 e9.7 distinct 1000 nn 0.98
+M=1.5 w= 0.789 | early: d1 k0.99 c0.76 e1.1 d2 k0.96 c0.16 e2.8 d3 k0.94 c0.00 e5.6 distinct 1000 nn 1.06 | floor: d1 k0.99 c1.00 e1.1 d2 k0.92 c0.00 e7.7 d3 k0.85 c0.00 e9.3 distinct 1000 nn 1.44
+M=1.5 w= 0.911 | early: d1 k0.98 c0.54 e1.4 d2 k0.94 c0.05 e3.6 d3 k0.91 c0.00 e6.3 distinct 1000 nn 1.30 | floor: d1 k0.97 c0.97 e1.2 d2 k0.89 c0.00 e9.6 d3 k0.52 c0.00 e7.9 distinct 1000 nn 1.68
+M=1.5 w= 1.052 | early: d1 k0.96 c0.38 e2.1 d2 k0.92 c0.01 e4.6 d3 k0.88 c0.00 e7.0 distinct 1000 nn 1.50 | floor: d1 k0.94 c0.33 e1.9 d2 k0.84 c0.00 e9.8 d3 k0.25 c0.00 e6.9 distinct 1000 nn 1.75
+M=1.5 w= 1.214 | early: d1 k0.94 c0.19 e2.9 d2 k0.89 c0.00 e5.5 d3 k0.85 c0.00 e7.6 distinct 1000 nn 1.75 | floor: d1 k0.91 c0.00 e9.0 d2 k0.78 c0.00 e9.4 d3 k0.08 c0.00 e5.2 distinct 1000 nn 2.50
+M=1.5 w= 1.402 | early: d1 k0.93 c0.07 e3.8 d2 k0.88 c0.00 e6.2 d3 k0.83 c0.00 e8.0 distinct 1000 nn 1.97 | floor: d1 k0.88 c0.00 e9.8 d2 k0.54 c0.00 e8.8 d3 k0.04 c0.00 e4.7 distinct 1000 nn 2.71
+M=1.5 w= 1.618 | early: d1 k0.92 c0.01 e4.9 d2 k0.85 c0.00 e7.0 d3 k0.83 c0.00 e8.5 distinct 1000 nn 2.16 | floor: d1 k0.86 c0.00 e9.9 d2 k0.35 c0.00 e8.4 d3 k0.03 c0.00 e4.6 distinct 1000 nn 2.75
+M=1.5 w= 1.868 | early: d1 k0.91 c0.01 e5.7 d2 k0.83 c0.00 e7.6 d3 k0.82 c0.00 e8.8 distinct 1000 nn 2.28 | floor: d1 k0.84 c0.00 e10.0 d2 k0.27 c0.00 e8.3 d3 k0.03 c0.00 e4.5 distinct 1000 nn 2.76
+M=1.5 w= 2.157 | early: d1 k0.90 c0.00 e6.5 d2 k0.82 c0.00 e8.0 d3 k0.81 c0.00 e9.1 distinct 1000 nn 2.36 | floor: d1 k0.83 c0.00 e10.0 d2 k0.24 c0.00 e8.3 d3 k0.03 c0.00 e4.5 distinct 1000 nn 2.77
+M=1.5 exact: {1: {'keep': 1.0, 'commit': 1.0, 'eff': 1.1028575897216797}, 2: {'keep': 1.0, 'commit': 1.0, 'eff': 1.145914077758789}, 3: {'keep': 1.0, 'commit': 1.0, 'eff': 1.2044546604156494}} | windows [((1, 2), 0.929, 1.038), ((2, 3), 0.606, 0.687)]
+M=2.0 w= 0.250 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.95 e1.0 distinct 684 nn 0.00 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=2.0 w= 0.301 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.86 e1.0 distinct 772 nn 0.00 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=2.0 w= 0.362 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.64 e1.2 distinct 923 nn 0.05 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.99 e1.2 distinct 1000 nn 0.33
+M=2.0 w= 0.436 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.99 e1.0 d3 k1.00 c0.38 e1.9 distinct 986 nn 0.20 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.70 e1.6 distinct 1000 nn 0.34
+M=2.0 w= 0.525 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.93 e1.0 d3 k1.00 c0.15 e3.0 distinct 999 nn 0.43 | floor: d1 k1.00 c1.00 e1.1 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.00 e7.9 distinct 1000 nn 0.77
+M=2.0 w= 0.633 | early: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.80 e1.0 d3 k0.99 c0.05 e4.3 distinct 1000 nn 0.62 | floor: d1 k1.00 c1.00 e1.1 d2 k0.99 c1.00 e1.1 d3 k0.99 c0.00 e9.5 distinct 1000 nn 0.94
+M=2.0 w= 0.762 | early: d1 k1.00 c1.00 e1.0 d2 k0.98 c0.56 e1.4 d3 k0.97 c0.01 e5.4 distinct 1000 nn 0.77 | floor: d1 k1.00 c1.00 e1.1 d2 k0.98 c0.98 e1.2 d3 k0.98 c0.00 e9.8 distinct 1000 nn 0.97
+M=2.0 w= 0.917 | early: d1 k1.00 c0.98 e1.0 d2 k0.97 c0.31 e2.3 d3 k0.95 c0.00 e6.5 distinct 1000 nn 0.98 | floor: d1 k1.00 c1.00 e1.1 d2 k0.96 c0.36 e1.9 d3 k0.94 c0.00 e9.8 distinct 1000 nn 1.01
+M=2.0 w= 1.104 | early: d1 k1.00 c0.93 e1.0 d2 k0.95 c0.12 e3.5 d3 k0.92 c0.00 e7.3 distinct 1000 nn 1.33 | floor: d1 k1.00 c1.00 e1.1 d2 k0.94 c0.00 e9.5 d3 k0.65 c0.00 e8.6 distinct 1000 nn 1.99
+M=2.0 w= 1.330 | early: d1 k0.99 c0.77 e1.1 d2 k0.93 c0.01 e4.7 d3 k0.90 c0.00 e8.0 distinct 1000 nn 1.63 | floor: d1 k0.99 c1.00 e1.1 d2 k0.91 c0.00 e9.9 d3 k0.28 c0.00 e7.7 distinct 1000 nn 2.10
+M=2.0 w= 1.601 | early: d1 k0.99 c0.50 e1.5 d2 k0.91 c0.00 e5.8 d3 k0.86 c0.00 e8.5 distinct 1000 nn 1.86 | floor: d1 k0.98 c0.97 e1.1 d2 k0.88 c0.00 e9.9 d3 k0.17 c0.00 e7.3 distinct 1000 nn 2.13
+M=2.0 w= 1.928 | early: d1 k0.99 c0.27 e2.5 d2 k0.89 c0.00 e6.8 d3 k0.84 c0.00 e9.0 distinct 1000 nn 2.27 | floor: d1 k0.96 c0.00 e3.2 d2 k0.83 c0.00 e9.9 d3 k0.08 c0.00 e6.2 distinct 1000 nn 2.43
+M=2.0 w= 2.321 | early: d1 k0.97 c0.10 e3.7 d2 k0.85 c0.00 e7.6 d3 k0.81 c0.00 e9.2 distinct 1000 nn 2.84 | floor: d1 k0.94 c0.00 e9.9 d2 k0.55 c0.00 e9.4 d3 k0.03 c0.00 e4.7 distinct 1000 nn 4.25
+M=2.0 w= 2.795 | early: d1 k0.96 c0.02 e5.0 d2 k0.83 c0.00 e8.3 d3 k0.79 c0.00 e9.5 distinct 1000 nn 3.25 | floor: d1 k0.92 c0.00 e10.0 d2 k0.26 c0.00 e9.1 d3 k0.02 c0.00 e4.6 distinct 1000 nn 4.34
+M=2.0 w= 3.365 | early: d1 k0.95 c0.00 e6.0 d2 k0.82 c0.00 e8.7 d3 k0.78 c0.00 e9.6 distinct 1000 nn 3.52 | floor: d1 k0.91 c0.00 e10.0 d2 k0.18 c0.00 e9.0 d3 k0.02 c0.00 e4.6 distinct 1000 nn 4.36
+M=2.0 w= 4.052 | early: d1 k0.94 c0.00 e7.0 d2 k0.81 c0.00 e9.1 d3 k0.77 c0.00 e9.7 distinct 1000 nn 3.72 | floor: d1 k0.89 c0.00 e10.0 d2 k0.15 c0.00 e8.9 d3 k0.02 c0.00 e4.5 distinct 1000 nn 4.37
+M=2.0 exact: {1: {'keep': 1.0, 'commit': 1.0, 'eff': 1.0618184804916382}, 2: {'keep': 1.0, 'commit': 1.0, 'eff': 1.1117933988571167}, 3: {'keep': 1.0, 'commit': 1.0, 'eff': 1.2045388221740723}} | windows [((1, 2), 1.359, 1.867), ((2, 3), 0.657, 0.91)]
+M=3.0 w= 0.250 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.97 e1.0 distinct 697 nn 0.00 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=3.0 w= 0.317 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.78 e1.0 distinct 841 nn 0.01 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=3.0 w= 0.402 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.50 e1.6 distinct 952 nn 0.12 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.92 e1.3 distinct 1000 nn 0.34
+M=3.0 w= 0.510 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.21 e2.8 distinct 997 nn 0.38 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.00 e6.6 distinct 1000 nn 0.68
+M=3.0 w= 0.647 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.99 e1.0 d3 k1.00 c0.04 e4.4 distinct 1000 nn 0.58 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.00 e9.6 distinct 1000 nn 0.94
+M=3.0 w= 0.821 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.93 e1.0 d3 k1.00 c0.00 e5.9 distinct 1000 nn 0.71 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.00 e9.8 distinct 1000 nn 0.97
+M=3.0 w= 1.041 | early: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.69 e1.2 d3 k0.98 c0.00 e7.0 distinct 1000 nn 0.81 | floor: d1 k1.00 c1.00 e1.0 d2 k0.99 c1.00 e1.1 d3 k0.99 c0.00 e9.9 distinct 1000 nn 0.98
+M=3.0 w= 1.320 | early: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.36 e2.0 d3 k0.96 c0.00 e8.0 distinct 1000 nn 1.09 | floor: d1 k1.00 c1.00 e1.0 d2 k0.98 c0.74 e1.5 d3 k0.97 c0.00 e9.9 distinct 1000 nn 1.01
+M=3.0 w= 1.675 | early: d1 k1.00 c1.00 e1.0 d2 k0.98 c0.13 e3.5 d3 k0.94 c0.00 e8.7 distinct 1000 nn 1.72 | floor: d1 k1.00 c1.00 e1.0 d2 k0.97 c0.00 e9.7 d3 k0.50 c0.00 e8.4 distinct 1000 nn 2.83
+M=3.0 w= 2.124 | early: d1 k1.00 c0.98 e1.0 d2 k0.97 c0.02 e5.1 d3 k0.92 c0.00 e9.1 distinct 1000 nn 2.14 | floor: d1 k1.00 c1.00 e1.0 d2 k0.97 c0.00 e10.0 d3 k0.16 c0.00 e7.4 distinct 1000 nn 2.97
+M=3.0 w= 2.694 | early: d1 k1.00 c0.86 e1.0 d2 k0.96 c0.00 e6.5 d3 k0.91 c0.00 e9.5 distinct 1000 nn 2.46 | floor: d1 k1.00 c1.00 e1.0 d2 k0.95 c0.00 e10.0 d3 k0.13 c0.00 e7.2 distinct 1000 nn 2.99
+M=3.0 w= 3.417 | early: d1 k0.99 c0.58 e1.3 d2 k0.95 c0.00 e7.7 d3 k0.88 c0.00 e9.7 distinct 1000 nn 2.76 | floor: d1 k0.99 c1.00 e1.1 d2 k0.94 c0.00 e10.0 d3 k0.12 c0.00 e7.1 distinct 1000 nn 3.01
+M=3.0 w= 4.334 | early: d1 k0.99 c0.25 e2.5 d2 k0.92 c0.00 e8.4 d3 k0.86 c0.00 e9.8 distinct 1000 nn 4.09 | floor: d1 k0.98 c0.00 e3.9 d2 k0.86 c0.00 e10.0 d3 k0.06 c0.00 e5.8 distinct 1000 nn 4.38
+M=3.0 w= 5.497 | early: d1 k0.98 c0.07 e4.1 d2 k0.89 c0.00 e9.0 d3 k0.84 c0.00 e9.9 distinct 1000 nn 5.77 | floor: d1 k0.97 c0.00 e10.0 d2 k0.38 c0.00 e9.6 d3 k0.02 c0.00 e4.4 distinct 1000 nn 8.95
+M=3.0 w= 6.972 | early: d1 k0.98 c0.01 e5.6 d2 k0.87 c0.00 e9.3 d3 k0.83 c0.00 e9.9 distinct 1000 nn 6.76 | floor: d1 k0.96 c0.00 e10.0 d2 k0.17 c0.00 e9.6 d3 k0.02 c0.00 e4.4 distinct 1000 nn 9.04
+M=3.0 w= 8.843 | early: d1 k0.98 c0.00 e6.9 d2 k0.86 c0.00 e9.6 d3 k0.82 c0.00 e9.9 distinct 1000 nn 7.39 | floor: d1 k0.95 c0.00 e10.0 d2 k0.14 c0.00 e9.6 d3 k0.02 c0.00 e4.4 distinct 1000 nn 9.07
+M=3.0 exact: {1: {'keep': 1.0, 'commit': 1.0, 'eff': 1.0305404663085938}, 2: {'keep': 1.0, 'commit': 1.0, 'eff': 1.0780482292175293}, 3: {'keep': 1.0, 'commit': 1.0, 'eff': 1.2027448415756226}} | windows [((1, 2), 2.205, 4.08), ((2, 3), 0.739, 1.35)]
+M=5.0 w= 0.250 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.95 e1.0 distinct 700 nn 0.00 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=5.0 w= 0.339 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.74 e1.1 distinct 867 nn 0.01 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c1.00 e1.2 distinct 1000 nn 0.33
+M=5.0 w= 0.460 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.35 e2.0 distinct 989 nn 0.23 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.35 e1.9 distinct 1000 nn 0.36
+M=5.0 w= 0.623 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.05 e4.0 distinct 1000 nn 0.52 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.00 e9.5 distinct 1000 nn 0.93
+M=5.0 w= 0.845 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.00 e6.0 distinct 1000 nn 0.68 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.00 e9.8 distinct 1000 nn 0.97
+M=5.0 w= 1.145 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.98 e1.0 d3 k1.00 c0.00 e7.4 distinct 1000 nn 0.77 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.0 d3 k1.00 c0.00 e9.9 distinct 1000 nn 0.98
+M=5.0 w= 1.553 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.82 e1.0 d3 k0.99 c0.00 e8.5 distinct 1000 nn 0.85 | floor: d1 k1.00 c1.00 e1.0 d2 k1.00 c1.00 e1.1 d3 k1.00 c0.00 e9.9 distinct 1000 nn 0.99
+M=5.0 w= 2.105 | early: d1 k1.00 c1.00 e1.0 d2 k1.00 c0.42 e1.8 d3 k0.97 c0.00 e9.2 distinct 1000 nn 1.22 | floor: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.92 e1.3 d3 k0.99 c0.00 e9.9 distinct 1000 nn 1.01
+M=5.0 w= 2.854 | early: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.13 e3.6 d3 k0.95 c0.00 e9.5 distinct 1000 nn 2.66 | floor: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.00 e9.9 d3 k0.34 c0.00 e8.1 distinct 1000 nn 4.66
+M=5.0 w= 3.869 | early: d1 k1.00 c1.00 e1.0 d2 k0.99 c0.01 e5.6 d3 k0.94 c0.00 e9.7 distinct 1000 nn 3.50 | floor: d1 k1.00 c1.00 e1.0 d2 k0.98 c0.00 e10.0 d3 k0.12 c0.00 e7.3 distinct 1000 nn 4.80
+M=5.0 w= 5.246 | early: d1 k1.00 c0.99 e1.0 d2 k0.99 c0.00 e7.2 d3 k0.93 c0.00 e9.9 distinct 1000 nn 3.96 | floor: d1 k1.00 c1.00 e1.0 d2 k0.97 c0.00 e10.0 d3 k0.10 c0.00 e7.2 distinct 1000 nn 4.83
+M=5.0 w= 7.113 | early: d1 k1.00 c0.90 e1.0 d2 k0.98 c0.00 e8.4 d3 k0.92 c0.00 e9.9 distinct 1000 nn 4.31 | floor: d1 k1.00 c1.00 e1.0 d2 k0.96 c0.00 e10.0 d3 k0.10 c0.00 e7.1 distinct 1000 nn 4.83
+M=5.0 w= 9.643 | early: d1 k1.00 c0.54 e1.4 d2 k0.97 c0.00 e9.0 d3 k0.91 c0.00 e10.0 distinct 1000 nn 5.06 | floor: d1 k1.00 c0.99 e1.1 d2 k0.96 c0.00 e10.0 d3 k0.09 c0.00 e7.1 distinct 1000 nn 4.85
+M=5.0 w=13.074 | early: d1 k1.00 c0.16 e3.0 d2 k0.94 c0.00 e9.4 d3 k0.90 c0.00 e10.0 distinct 1000 nn 11.66 | floor: d1 k1.00 c0.00 e9.9 d2 k0.72 c0.00 e9.9 d3 k0.01 c0.00 e4.6 distinct 1000 nn 23.18
+M=5.0 w=17.725 | early: d1 k1.00 c0.02 e5.2 d2 k0.94 c0.00 e9.7 d3 k0.88 c0.00 e10.0 distinct 1000 nn 16.63 | floor: d1 k0.99 c0.00 e10.0 d2 k0.17 c0.00 e9.8 d3 k0.01 c0.00 e4.4 distinct 1000 nn 24.16
+M=5.0 w=24.031 | early: d1 k1.00 c0.00 e6.8 d2 k0.93 c0.00 e9.8 d3 k0.87 c0.00 e10.0 distinct 1000 nn 19.14 | floor: d1 k0.97 c0.00 e10.0 d2 k0.13 c0.00 e9.8 d3 k0.01 c0.00 e4.4 distinct 1000 nn 24.21
+M=5.0 exact: {1: {'keep': 1.0, 'commit': 1.0, 'eff': 1.012418270111084}, 2: {'keep': 1.0, 'commit': 1.0, 'eff': 1.0492784976959229}, 3: {'keep': 1.0, 'commit': 1.0, 'eff': 1.2041606903076172}} | windows [((1, 2), 3.725, 11.202), ((2, 3), 0.739, 2.234)]
+DONE

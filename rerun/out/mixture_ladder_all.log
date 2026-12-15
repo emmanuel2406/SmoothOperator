@@ -1,0 +1,68 @@
+n 100: r/w       0.15   0.21   0.29   0.41   0.57   0.80   1.12   1.56   2.19   3.06   4.28   5.98
+   exact     93.13  49.45  25.81  13.27   5.81   1.72   0.40   0.15   0.07   0.04   0.02   0.01
+   gen100     2.20   1.91   1.48   0.97   0.56   0.30   0.16   0.09   0.06   0.04   0.02   0.02
+   reg        0.85   0.74   0.59   0.44   0.31   0.21   0.15   0.09   0.06   0.04   0.03   0.02
+   mem        2.93   2.63   2.10   1.49   0.80   0.36   0.18   0.10   0.06   0.03   0.02   0.02
+   M     1  kept from an earlier run | nearest pairs split 0.00
+   M     2  kept from an earlier run | nearest pairs split 0.09
+   M     5  kept from an earlier run | nearest pairs split 0.15
+   M    10  kept from an earlier run | nearest pairs split 0.31
+   M    20  kept from an earlier run | nearest pairs split 0.32
+   M    30    0.97   0.95   0.92   0.87   0.79   0.55   0.26   0.13   0.06   0.04   0.02   0.01 | Gamma -0.72 gain=1 at None onset 0.99 | split 0.39 | net/mixture below 1.3 w_f gen100 1.11 reg 0.57 mem 1.71
+   M    40    0.98   0.97   0.95   0.93   0.87   0.61   0.28   0.13   0.06   0.04   0.02   0.01 | Gamma -0.55 gain=1 at None onset 0.95 | split 0.47 | net/mixture below 1.3 w_f gen100 1.04 reg 0.52 mem 1.60
+   M    50  kept from an earlier run | nearest pairs split 0.51
+   M    60    0.99   0.99   1.26   1.99   1.10   0.76   0.34   0.14   0.07   0.04   0.02   0.01 | Gamma +0.65 gain=1 at 0.63 onset 0.85 | split 0.58 | net/mixture below 1.3 w_f gen100 0.51 reg 0.43 mem 0.75
+   M    70    4.87  11.19   8.49   5.42   2.34   0.83   0.34   0.14   0.07   0.04   0.02   0.01 | Gamma +16.82 gain=1 at 0.77 onset 0.82 | split 0.66 | net/mixture below 1.3 w_f gen100 0.24 reg 0.13 mem 0.34
+   M    80   37.85  25.32  14.88   8.54   3.57   0.98   0.37   0.15   0.07   0.04   0.02   0.01 | Gamma +44.65 gain=1 at 0.8 onset 0.2 | split 0.78 | net/mixture below 1.3 w_f gen100 0.11 reg 0.05 mem 0.17
+   M    90   75.85  40.37  21.22  10.91   4.66   1.37   0.38   0.15   0.07   0.04   0.02   0.01 | Gamma +74.30 gain=1 at 0.91 onset 0.15 | split 0.89 | net/mixture below 1.3 w_f gen100 0.09 reg 0.04 mem 0.14
+   M   100  kept from an earlier run | nearest pairs split 1.00
+n 300: r/w       0.15   0.21   0.30   0.42   0.58   0.81   1.14   1.59   2.22   3.11   4.34   6.07
+   exact     95.15  50.61  26.38  13.27   5.63   1.16   0.27   0.13   0.07   0.03   0.02   0.01
+   gen300     1.00   0.86   0.67   0.50   0.36   0.24   0.16   0.10   0.06   0.04   0.02   0.02
+   M     1    0.69   0.59   0.49   0.38   0.28   0.19   0.13   0.09   0.05   0.03   0.02   0.01 | Gamma -2.23 gain=1 at None onset 1.14 | split 0.00 | net/mixture below 1.3 w_f gen300 1.31
+   M     4    0.78   0.68   0.56   0.46   0.34   0.24   0.15   0.10   0.06   0.03   0.02   0.01 | Gamma -1.97 gain=1 at None onset 1.08 | split 0.10 | net/mixture below 1.3 w_f gen300 1.09
+   M    16    0.88   0.81   0.72   0.61   0.47   0.32   0.19   0.11   0.06   0.03   0.02   0.01 | Gamma -1.50 gain=1 at None onset 1.0 | split 0.26 | net/mixture below 1.3 w_f gen300 0.82
+   M    32    0.93   0.89   0.82   0.73   0.60   0.39   0.21   0.11   0.06   0.03   0.02   0.01 | Gamma -1.15 gain=1 at None onset 0.95 | split 0.36 | net/mixture below 1.3 w_f gen300 0.75
+   M    48    0.95   0.91   0.87   0.79   0.67   0.44   0.21   0.11   0.06   0.03   0.02   0.01 | Gamma -0.98 gain=1 at None onset 0.93 | split 0.46 | net/mixture below 1.3 w_f gen300 0.74
+   M    64    0.96   0.93   0.90   0.85   0.75   0.45   0.21   0.12   0.06   0.03   0.02   0.01 | Gamma -0.84 gain=1 at None onset 0.92 | split 0.48 | net/mixture below 1.3 w_f gen300 0.75
+   M    96    0.97   0.96   0.94   0.89   0.81   0.50   0.22   0.11   0.06   0.03   0.02   0.01 | Gamma -0.69 gain=1 at None onset 0.88 | split 0.50 | net/mixture below 1.3 w_f gen300 0.72
+   M   150    0.99   1.07   2.42   2.20   0.97   0.64   0.23   0.12   0.07   0.03   0.02   0.01 | Gamma +1.45 gain=1 at 0.58 onset 0.79 | split 0.64 | net/mixture below 1.3 w_f gen300 0.37
+   M   300   95.20  50.59  26.39  13.26   5.63   1.16   0.27   0.13   0.07   0.03   0.02   0.01 | Gamma +93.22 gain=1 at 0.86 onset 0.15 | split 1.00 | net/mixture below 1.3 w_f gen300 0.04
+n 1000: r/w       0.16   0.23   0.32   0.44   0.62   0.86   1.21   1.69   2.36   3.30   4.61   6.45
+   exact     86.70  46.02  23.78  11.77   4.76   1.03   0.23   0.11   0.06   0.03   0.02   0.01
+   gen1000    0.83   0.71   0.57   0.45   0.33   0.22   0.15   0.09   0.05   0.04   0.02   0.02
+   M     1    0.67   0.57   0.46   0.36   0.27   0.19   0.13   0.09   0.05   0.03   0.02   0.01 | Gamma -2.20 gain=1 at None onset 1.16 | split 0.00 | net/mixture below 1.3 w_f gen1000 1.24
+   M     4    0.71   0.61   0.50   0.39   0.30   0.21   0.14   0.09   0.06   0.03   0.02   0.01 | Gamma -2.07 gain=1 at None onset 1.14 | split 0.10 | net/mixture below 1.3 w_f gen1000 1.14
+   M    16    0.77   0.68   0.57   0.46   0.35   0.24   0.15   0.09   0.06   0.03   0.02   0.01 | Gamma -1.86 gain=1 at None onset 1.1 | split 0.23 | net/mixture below 1.3 w_f gen1000 0.97
+   M    32    0.81   0.72   0.62   0.50   0.39   0.26   0.16   0.10   0.06   0.03   0.02   0.01 | Gamma -1.72 gain=1 at None onset 1.08 | split 0.28 | net/mixture below 1.3 w_f gen1000 0.90
+   M    48    0.84   0.75   0.65   0.54   0.40   0.27   0.17   0.10   0.06   0.03   0.02   0.01 | Gamma -1.64 gain=1 at None onset 1.07 | split 0.30 | net/mixture below 1.3 w_f gen1000 0.86
+   M    64    0.87   0.80   0.71   0.60   0.47   0.32   0.18   0.10   0.06   0.03   0.02   0.01 | Gamma -1.43 gain=1 at None onset 1.03 | split 0.33 | net/mixture below 1.3 w_f gen1000 0.80
+   M    96    0.89   0.84   0.76   0.66   0.52   0.34   0.18   0.10   0.06   0.03   0.02   0.01 | Gamma -1.29 gain=1 at None onset 1.01 | split 0.41 | net/mixture below 1.3 w_f gen1000 0.75
+   M   128    0.92   0.87   0.81   0.73   0.58   0.34   0.17   0.11   0.06   0.03   0.02   0.01 | Gamma -1.14 gain=1 at None onset 1.03 | split 0.45 | net/mixture below 1.3 w_f gen1000 0.70
+   M   256    0.96   0.93   0.90   0.85   0.72   0.42   0.19   0.11   0.06   0.03   0.02   0.01 | Gamma -0.79 gain=1 at None onset 0.95 | split 0.49 | net/mixture below 1.3 w_f gen1000 0.63
+n 3000: r/w       0.17   0.24   0.33   0.46   0.64   0.90   1.26   1.76   2.46   3.45   4.82   6.74
+   exact     86.45  45.64  23.79  11.82   4.75   0.69   0.20   0.11   0.06   0.03   0.02   0.01
+   gen3k      0.80   0.69   0.57   0.44   0.32   0.23   0.15   0.09   0.06   0.04   0.03   0.02
+   M     1    0.66   0.56   0.45   0.35   0.26   0.18   0.13   0.09   0.05   0.03   0.02   0.01 | Gamma -2.15 gain=1 at None onset 1.14 | split 0.00 | net/mixture below 1.3 w_f gen3k 1.23
+   M     4    0.68   0.58   0.48   0.37   0.28   0.20   0.13   0.09   0.05   0.03   0.02   0.01 | Gamma -2.08 gain=1 at None onset 1.12 | split 0.10 | net/mixture below 1.3 w_f gen3k 1.17
+   M    16    0.71   0.62   0.51   0.41   0.31   0.21   0.15   0.09   0.06   0.03   0.02   0.01 | Gamma -1.97 gain=1 at None onset 1.08 | split 0.22 | net/mixture below 1.3 w_f gen3k 1.08
+   M    32    0.74   0.65   0.54   0.43   0.32   0.22   0.15   0.10   0.06   0.03   0.02   0.01 | Gamma -1.89 gain=1 at None onset 1.07 | split 0.26 | net/mixture below 1.3 w_f gen3k 1.03
+   M    48    0.77   0.67   0.57   0.47   0.34   0.23   0.15   0.10   0.06   0.03   0.02   0.01 | Gamma -1.80 gain=1 at None onset 1.06 | split 0.30 | net/mixture below 1.3 w_f gen3k 0.99
+   M    64    0.80   0.71   0.60   0.49   0.36   0.24   0.15   0.10   0.06   0.03   0.02   0.01 | Gamma -1.72 gain=1 at None onset 1.05 | split 0.30 | net/mixture below 1.3 w_f gen3k 0.95
+   M    96    0.81   0.73   0.63   0.53   0.39   0.25   0.15   0.10   0.06   0.03   0.02   0.01 | Gamma -1.63 gain=1 at None onset 1.04 | split 0.36 | net/mixture below 1.3 w_f gen3k 0.90
+   M   128    0.85   0.77   0.68   0.57   0.41   0.26   0.16   0.10   0.06   0.03   0.02   0.01 | Gamma -1.51 gain=1 at None onset 1.03 | split 0.39 | net/mixture below 1.3 w_f gen3k 0.88
+   M   256    0.89   0.85   0.77   0.68   0.52   0.29   0.17   0.10   0.06   0.03   0.02   0.01 | Gamma -1.22 gain=1 at None onset 0.98 | split 0.47 | net/mixture below 1.3 w_f gen3k 0.79
+n 6000: r/w       0.17   0.24   0.33   0.46   0.64   0.90   1.26   1.76   2.46   3.44   4.81   6.73
+   exact     95.41  50.70  26.44  13.00   4.66   0.64   0.20   0.10   0.06   0.03   0.02   0.01
+   gen        0.80   0.67   0.55   0.43   0.32   0.23   0.15   0.09   0.06   0.04   0.03   0.02
+   M     1  kept from an earlier run | nearest pairs split 0.00
+   M     4  kept from an earlier run | nearest pairs split 0.14
+   M    16  kept from an earlier run | nearest pairs split 0.21
+   M    32    0.72   0.62   0.51   0.40   0.30   0.22   0.15   0.09   0.06   0.03   0.02   0.01 | Gamma -1.97 gain=1 at None onset 1.06 | split 0.30 | net/mixture below 1.3 w_f gen 1.06
+   M    48    0.73   0.64   0.53   0.42   0.32   0.23   0.15   0.09   0.06   0.03   0.02   0.01 | Gamma -1.91 gain=1 at None onset 1.05 | split 0.27 | net/mixture below 1.3 w_f gen 1.02
+   M    64  kept from an earlier run | nearest pairs split 0.24
+   M    96    0.76   0.68   0.57   0.46   0.35   0.24   0.16   0.09   0.06   0.03   0.02   0.01 | Gamma -1.81 gain=1 at None onset 1.03 | split 0.32 | net/mixture below 1.3 w_f gen 0.95
+   M   128    0.78   0.70   0.61   0.50   0.37   0.25   0.15   0.10   0.06   0.04   0.02   0.01 | Gamma -1.71 gain=1 at None onset 1.01 | split 0.38 | net/mixture below 1.3 w_f gen 0.90
+   M   256  kept from an earlier run | nearest pairs split 0.45
+   M  1024  kept from an earlier run | nearest pairs split 0.52
+ladder ALL DONE Wed Dec  9 16:09:18 EST 2026

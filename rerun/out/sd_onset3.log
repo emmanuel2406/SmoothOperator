@@ -1,0 +1,26 @@
+W1210 08:13:24.537000 6556 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+/Users/davinyin1/Downloads/CS 2243/project/rerun/.venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'stable-diffusion-v1-5/stable-diffusion-v1-5'.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 8224.37it/s]
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 28.73it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 15.75it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 16.88it/s]
+loaded, 2.4 GB
+cat_dog onset s0: 10 images, 720s, peak 3.7 GB
+lab_poodle onset s0: 10 images, 734s, peak 3.7 GB
+heli_cat onset s0: 10 images, 10515s, peak 3.6 GB
+cat_dog onset s1: 10 images, 3649s, peak 4.5 GB
+lab_poodle onset s1: 10 images, 683s, peak 3.6 GB
+heli_cat onset s1: 10 images, 908s, peak 3.6 GB
+cat_dog onset s2: 10 images, 870s, peak 3.6 GB
+lab_poodle onset s2: 10 images, 706s, peak 3.6 GB
+heli_cat onset s2: 10 images, 862s, peak 3.6 GB
+cat_dog onset s3: 10 images, 2932s, peak 3.6 GB
+lab_poodle onset s3: 10 images, 7777s, peak 3.6 GB
+heli_cat onset s3: 10 images, 3323s, peak 3.7 GB
+/opt/anaconda3/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,21 @@
+equal3 mlp_axis: done before the pause, skipped
+equal3 mlp_rot: done before the pause, skipped
+equal3 fact_true             step   2000 (  74s) class_clean 0.93 style_clean 0.95 copy 0.00 NEW COMBO 0.384 (50/50, not copy 0.384) seen&new 0.49 blurry 0.00 nn 2.79
+equal3 fact_true             step   8000 ( 315s) class_clean 1.00 style_clean 1.00 copy 0.00 NEW COMBO 0.468 (50/50, not copy 0.468) seen&new 0.53 blurry 0.00 nn 2.16
+equal3 fact_true             step  30000 (1172s) class_clean 1.00 style_clean 1.00 copy 0.00 NEW COMBO 0.462 (50/50, not copy 0.462) seen&new 0.54 blurry 0.00 nn 1.53
+equal3 fact_rand             step   2000 (  90s) class_clean 0.32 style_clean 0.36 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.08 blurry 0.40 nn 3.99
+equal3 fact_rand             step   8000 ( 346s) class_clean 0.68 style_clean 0.66 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.48 blurry 0.15 nn 2.79
+equal3 fact_rand             step  30000 (5750s) class_clean 0.88 style_clean 0.88 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.80 blurry 0.04 nn 2.35
+class4_style2 mlp_axis       step   2000 ( 288s) class_clean 0.77 style_clean 0.21 copy 0.00 NEW COMBO 0.001 (1/50, not copy 0.001) seen&new 0.14 blurry 0.16 nn 2.83
+class4_style2 mlp_axis       step   8000 ( 443s) class_clean 0.96 style_clean 0.50 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.48 blurry 0.02 nn 1.52
+class4_style2 mlp_axis       step  30000 ( 869s) class_clean 0.96 style_clean 0.87 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.83 blurry 0.01 nn 1.06
+class4_style2 mlp_rot        step   2000 (  46s) class_clean 0.71 style_clean 0.22 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.14 blurry 0.21 nn 2.94
+class4_style2 mlp_rot        step   8000 ( 154s) class_clean 0.97 style_clean 0.56 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.54 blurry 0.02 nn 1.56
+class4_style2 mlp_rot        step  30000 ( 634s) class_clean 0.98 style_clean 0.88 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.86 blurry 0.00 nn 1.12
+class4_style2 fact_true      step   2000 (  58s) class_clean 0.93 style_clean 0.96 copy 0.00 NEW COMBO 0.397 (50/50, not copy 0.397) seen&new 0.49 blurry 0.01 nn 2.92
+class4_style2 fact_true      step   8000 ( 198s) class_clean 1.00 style_clean 1.00 copy 0.00 NEW COMBO 0.467 (50/50, not copy 0.467) seen&new 0.53 blurry 0.00 nn 2.25
+class4_style2 fact_true      step  30000 ( 707s) class_clean 1.00 style_clean 1.00 copy 0.00 NEW COMBO 0.464 (50/50, not copy 0.464) seen&new 0.54 blurry 0.00 nn 1.61
+class4_style2 fact_rand      step   2000 (  54s) class_clean 0.51 style_clean 0.17 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.05 blurry 0.37 nn 4.20
+class4_style2 fact_rand      step   8000 ( 198s) class_clean 0.83 style_clean 0.32 copy 0.00 NEW COMBO 0.000 (0/50, not copy 0.000) seen&new 0.28 blurry 0.14 nn 2.94
+class4_style2 fact_rand      step  30000 ( 783s) class_clean 0.95 style_clean 0.69 copy 0.00 NEW COMBO 0.001 (1/50, not copy 0.001) seen&new 0.67 blurry 0.03 nn 2.43
+DONE
