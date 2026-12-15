@@ -9,8 +9,8 @@ Reads <run>/gaincap/shard_*.pt (local files, else streamed from the Modal Volume
   cap_gain.png        (a) top Jacobian gain g(sigma) of D_theta along unchanged trajectories (> 1: something to cap),
                       (b) cap activity, (c) distance moved, (d) class changes, vs onset, one line per kappa
   cap_grid_seed<j>.png  rows = uncapped D_theta + one per kappa, columns = onsets, for the seeds the cap moves most;
-                      red: pixel match % to the nearest training image, 100 (1 - rho), clipped at 0; cyan: class;
-                      yellow: cap strength (mean 1 - rho_t over the capped steps; 0 = cap never acted)
+                      cyan: class; yellow: cap strength (mean 1 - rho_t over the capped steps; 0 = cap never acted),
+                      both explained in a key under the grid
   cap_seeds_<cell>.png  per kappa: rows = seeds, columns = uncapped D_theta, then each onset
 """
 
@@ -122,8 +122,6 @@ for j in order.tolist():
             axx = axes[i, o]
             axx.imshow(img[i, o, j], cmap="gray", vmin=0, vmax=255)
             axx.set_xticks([]), axx.set_yticks([])
-            m = max(0.0, 1 - rho[i, o, s].item()) * 100
-            axx.text(0.5, 1.5, f"{m:.0f}%", color="red", fontsize=6, va="top", fontweight="bold", bbox=TAG)
             axx.text(0.5, 27, classes[int(pred[i, o, s])][:7], color="#17becf", fontsize=5.5, va="bottom", bbox=TAG)
             if c in cap:
                 axx.text(27, 27, f"{cap[c]['shrink'][o, s]:.2f}", color="#f0c000", fontsize=5.5, va="bottom", ha="right", bbox=TAG)
@@ -134,10 +132,15 @@ for j in order.tolist():
             if o == len(onsets) - 1:
                 axx.yaxis.set_label_position("right")
                 axx.set_ylabel("D_θ" if c == "ref" else c.replace("cap_k", "κ="), fontsize=8)
-    fig.suptitle(f"seed {int(all_seeds[s])}: endpoint per onset r₀ (columns) and κ (rows; top = uncapped D_θ)\n"
-                 f"red: pixel match to nearest training image; cyan: classifier label; "
-                 f"yellow: cap strength, mean 1 − ρₜ over capped steps", fontsize=8)
-    fig.tight_layout()
+    fig.suptitle(f"seed {int(all_seeds[s])}: endpoint per onset r₀ = √t₀ (columns) and κ (rows; top = uncapped D_θ)",
+                 fontsize=8)
+    key = dict(boxstyle="square,pad=0.3", facecolor="black", alpha=0.85, lw=0)
+    fig.text(0.01, 0.045, "Coat  bottom-left, cyan: classifier label of the final image", color="#17becf",
+             fontsize=7, va="bottom", bbox=key)
+    fig.text(0.01, 0.008, "0.91  bottom-right, yellow: cap strength = mean of (1 − ρₜ) over the steps where the cap was on. "
+             "0 = the cap never changed D_θ; 1 = it removed all of D_θ's excess gain along the top direction "
+             "(gain ĝ pushed down to 1)", color="#f0c000", fontsize=7, va="bottom", bbox=key)
+    fig.tight_layout(rect=(0, 0.085, 1, 1))
     fig.savefig(os.path.join(d, f"cap_grid_seed{int(all_seeds[s])}.png"), dpi=130)
     plt.close(fig)
 

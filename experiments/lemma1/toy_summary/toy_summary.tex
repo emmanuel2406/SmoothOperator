@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\emergencystretch=3em
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{Synthetic experiments on smoothing onset and strength:\\ four-point toy, Gaussian hierarchies, and the $\kappa \times$ onset sweep}
+\hypersetup{pdftitle={Toy summary: smoothing onset and kappa on synthetic data}}
+\author{Smooth Operator\\[2pt] \small Compiled from the \texttt{davin-rerun} branch (Davin Yin; commits \texttt{21c6d7d}, \texttt{1b56084}, \texttt{c37f249})\\ \small and the two-scale $\kappa \times$ onset sweep (\texttt{experiments/lemma1\_twoscale\_gif.py})}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{In one paragraph.} The exact denoiser only copies. Smoothing after an onset makes in-between samples, and how many depends on which smoother is used. Chen's S-PL has an interior best onset, $r_0^* = 2a/(\kappa+\sqrt{\kappa^2+2\Lambda})$ (0.60$a$ at $\kappa = 0.5$), just below the fine window, and gives nothing above $r_0 = a/\kappa$. The box smoother of Lemma~1 needs no onset tuning: its yield rises to a plateau at the fine window and stays there. For both, $\kappa$ is the strong knob: interpolation falls from about 0.44 to 0.19 (box) or 0.37 to 0.15 (S-PL) as $\kappa$ goes from 0.25 to 1. Under the probability-flow ODE the smoothing is one-way: a particle pulled toward the gap midpoint does not come back (no ``boomerang''). In Gaussian hierarchies with up to four levels the interpolation peak stays at 1.15 to 1.36 fine windows with no coarse damage, provided the class window sits at least about 1.6 fine windows above the fine one. The data-free gain cap does nothing on the exact four-point model.
+
+\tableofcontents
+
+%-------------------------------------------------------------------------------
+\section{Setting and vocabulary}
+
+\paragraph{Data.} The four-point toy is $\mathcal D = \{-A-a,\,-A+a,\,A-a,\,A+a\}$: two coarse groups $2A$ apart, each a fine pair $2a$ apart (point masses, $a = 1$). The Gaussian hierarchies (Section~\ref{sec:hier}) put 128 points per class in 16 to 64 dimensions, with class centres at ratio $R$ from the group centre and group centres at $R^2$.
+
+\paragraph{Sampler.} The EDM / VE probability-flow ODE, $x_T \sim \mathcal N(0, \sigma_{\max}^2)$. Above the onset $r_0$ the exact denoiser $D_t(x) = \mathbb E[x_0 \mid x_t = x]$ is used; below it, a smoother. Because the ODE preserves the noised marginal, the state at the onset is a training point plus $\mathcal N(0, r_0^2)$ noise (Davin's T2).
+
+\paragraph{Two smoothers with the same knobs.} They are easy to confuse, and they behave differently in the onset:
+\begin{itemize}
+  \item \textbf{S-PL} (Chen, arXiv:2502.19499): a core of width $\kappa\sigma$ around each point and a linear ramp in between. For the pair around $A$ it maps the onset state $z = x - A$ to $a \cdot \clip\big(z/(a-\kappa r_0), -1, 1\big)$ when $\kappa r_0 < a$, and to the nearer point otherwise.
+  \item \textbf{Box smoother} (Lemma~1, team theory report): the score averaged over $[x-w, x+w]$ with $w = a - \kappa\sigma$, i.e.\ $\tilde D(x) = x + \sigma^2\,[\log p_\sigma(x+w) - \log p_\sigma(x-w)]/(2w)$. Lemma~1 uses $\kappa = 1/24$.
+\end{itemize}
+The \textbf{gain cap} (\texttt{experiments/fmnist/gaincap.py}) is the data-free stand-in for S-PL: it caps the denoiser's gain along the top Jacobian direction at $\Delta/(\Delta - \kappa\sigma)$, calling only $D$.
+
+\paragraph{Metrics.} \emph{Interpolation} $I$: the share of samples ending inside their own fine pair, farther than $\tau a = 0.05a$ from both points (the ``bridge'', $|x - CA| < 0.95a$). \emph{Damage} $L$: the share leaving their class or group. The \emph{fine window} is the noise level at which the exact sampler commits to one point of a pair: $1.02a$ to $1.08a$ in the toy. Onsets are quoted in units of $a$ (toy) or of the fine window (hierarchies).
+
+%-------------------------------------------------------------------------------
+\section{Four-point toy: Davin's results}\label{sec:davin-toy}
+
+\paragraph{T1. S-PL has a closed-form best onset.} With the onset state Gaussian, interpolation is one Gaussian probability,
+\[
+I(r_0, \kappa) = \Phi\!\big(-\kappa - \tau(a/r_0 - \kappa)\big) - \Phi\!\big(-(2-\tau)a/r_0 + \kappa(1-\tau)\big) \quad (\kappa r_0 < a),
+\]
+and $0$ above. Its maximum is at $r_0^* = 2a/(\kappa + \sqrt{\kappa^2 + 2\Lambda})$, $\Lambda = \ln\frac{2-\tau}{\tau}/(1-\tau)$. Simulations with 8{,}000 trajectories at $A/a = 3, 5, 10, 25, 50$ agree with the formula within 0.012 everywhere, and the best onset does not move with $A/a$.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+$\kappa$ & 0.25 & 0.5 & 1 & 2 \\
+\midrule
+Best onset, formula ($a$) & 0.66 & 0.60 & 0.51 & 0.37 \\
+Best onset, simulated ($a$) & 0.59--0.72 & 0.57--0.63 & 0.47--0.55 & 0.32--0.39 \\
+$I$ at the best onset & 0.374 & 0.286 & 0.145 & 0.021 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A3. S-PL needs an onset; the box smoother does not.} S-PL switched on from the start interpolates at most 0.005: its core $\kappa\sigma$ covers the whole gap until $\sigma < a/\kappa$, and by then every particle is in a core. The box smoother has the gap size $a$ built into its width. It gives 0.432 / 0.343 / 0.179 from the start at $\kappa = 0.25 / 0.5 / 1$, and gains at most 0.02 from tuning the onset.
+
+\paragraph{A5. Smoothing every gap leaks across groups.} If S-PL also smooths the central gap, each inner point sends ramp mass toward the other group: $L = \frac12\Phi(-\kappa - \tau(a/r_0 - \kappa a/(A-a)))$, 14\% at $\kappa = 0.5$, $r_0 = 0.5a$, at \emph{any} separation (Figure~\ref{fig:davin-toy}, right). Smoothing only inside pairs gives $L = 0$; the team's nearest-two rule leaks at most 0.111 ($A/a = 3$) and 0.008 ($A/a = 50$) at $\kappa = 0.25$.
+
+\paragraph{A2. Depth.} Blend depth grows as $r_0/(a - \kappa r_0)$. The onset with the most deep blends (depth $\ge 0.25$) is $0.81a$ to $0.89a$, a quarter above the onset with the most blends of any depth.
+
+\paragraph{A4 / T8. Noise below the onset.} Running the reverse SDE instead of the ODE below the onset raises the best $I$ from 0.28 to 0.42 at $\kappa = 0.5$ and removes the upper edge of the onset range: a particle in a core keeps receiving noise and can escape into the ramp later. The escape rate (Proposition 11) predicts the measured fall of $I$ with the copy tolerance within 0.004. The extra interpolants are shallow.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\linewidth]{figs/fig_story_toy_I.png}\hfill
+\includegraphics[width=0.48\linewidth]{figs/fig_story_toy_L.png}
+\caption{Four-point toy, S-PL, $\kappa = 0.5$ (Davin, \texttt{rerun/fig\_story\_toy.py}). Left: interpolation inside a pair against the onset; the peak at $0.60a$ is the same for $A/a = 3, 10, 50$. Right: damage when every gap is smoothed; it crosses 0.1 near $r_0 = 0.12a$ regardless of the separation.}
+\label{fig:davin-toy}
+\end{figure}
+
+%-------------------------------------------------------------------------------
+\section{Four-point toy: the $\kappa \times$ onset sweep}\label{sec:sweep}
+
+\paragraph{Setup.} \texttt{experiments/lemma1\_twoscale\_gif.py}, box smoother, $A/a = 10$ (also 30), $x_T \sim \mathcal N(0, (3A)^2)$, 240 Heun steps down to $\sigma = 10^{-3}a$, the same seeds for every configuration. The grid is $\kappa \in \{1/24, 1/4, 1/2, 1\}$ $\times$ onset $\in \{0.25a, 0.5a, 5a\}$ plus the unsmoothed baseline. Shares are over 4{,}000 particles; the GIF (\texttt{experiments/lemma1/twoscale\_box\_A10/twoscale.gif}) draws 40 per lane with colour $= \kappa$ on a heat scale, marker shape $=$ onset, and markers hollow until $\sigma$ reaches the onset. It is rendered by the new \texttt{FuzeViz.compare} module.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Share in the bridge & $\kappa = 1/24$ & $\kappa = 1/4$ & $\kappa = 1/2$ & $\kappa = 1$ \\
+\midrule
+onset $5a$ & 0.54 & 0.46 & 0.36 & 0.19 \\
+onset $0.5a$ & 0.48 & 0.40 & 0.32 & 0.17 \\
+onset $0.25a$ & 0.42 & 0.35 & 0.27 & 0.14 \\
+unsmoothed & \multicolumn{4}{c}{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Findings.}
+\begin{itemize}
+  \item \textbf{$\kappa$ is the strong knob}: from $\kappa = 1/24$ to $1$ the bridge share falls from 0.54 to 0.19. Larger $\kappa$ shrinks the box at a given $\sigma$, so smoothing effectively starts at $\min(r_0, a/\kappa)$.
+  \item \textbf{Onset matters only below about $1a$.} Every onset from $2a$ up gives the same result; Lemma~1's $\kappa = 1/24$ from $r_0 \ge 2a$ reproduces its 0.52.
+  \item \textbf{Smoothing interpolates sometimes, not always.} Even at the best setting about half the particles still land on one of the four points.
+  \item \textbf{$A/a$ does not change the statistics from pure-noise starts} (2.5, 4, 6, 10 and 30 agree within 0.01). In one dimension the flow is monotone and odd, so a particle's group is fixed by the sign of its start, and the box ($w \le a$) never spans the coarse gap. $A/a$ only changes the picture.
+  \item \textbf{$\sigma_{\max} = 3A$} reproduces the 0.52; a tighter start ($1.5A$) inflates it to 0.55 because the start law no longer matches $p_{\sigma_{\max}}$.
+\end{itemize}
+
+\paragraph{Cross-check with Davin's numbers.} Davin's box smoother from its best onset gives 0.442 / 0.349 / 0.196 at $\kappa = 0.25 / 0.5 / 1$, and his exact check of the team report gives 0.344 at $\lambda = \kappa = 0.5$ for onsets $\ge 1a$. The sweep gives 0.44--0.46 / 0.35--0.36 / 0.18--0.19 over two seeds of 4{,}000 particles. Figure~\ref{fig:spl-box} puts both smoothers on one onset axis: they coincide below about $0.25a$, then S-PL peaks at $r_0^*$ and falls to zero at $a/\kappa$, while the box smoother levels off from the fine window up.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/spl_vs_box.png}
+\caption{Share between the fine pair against the onset. Solid: S-PL, Davin's closed form T1 ($\tau = 0.05$), triangles at $r_0^*$. Dashed with dots: box smoother, simulated from pure noise ($A/a = 10$, 4{,}000 particles; \texttt{toy\_summary/make\_figs.py}). Colour $= \kappa$.}
+\label{fig:spl-box}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figs/twoscale_box_A10_final.png}
+\caption{Last frame of the two-scale GIF ($A/a = 10$). Grey: the exact denoiser lands only on the four points (dashed). Each lane is one ($\kappa$, onset) configuration on the same 40 starting points; the right panel zooms on the right group. The note at the end of each lane is the bridge share over 4{,}000 particles.}
+\label{fig:gif}
+\end{figure}
+
+\paragraph{No boomerang under the ODE.} A ``boomerang'' would be a particle pulled toward the gap midpoint partway through the flow that still commits to a point. Comparing each smoothed particle with its unsmoothed twin (same start, 4{,}000 particles):
+\begin{center}\small
+\begin{tabular}{llcc}
+\toprule
+Onset & $\kappa$ & committed, first pulled $\ge 0.02a$ / $\ge 0.05a$ & largest pull-back \\
+\midrule
+$5a$ & 1/24 & 25\% / 7\% & $0.055a$ \\
+$5a$ & 1/4 & 23\% / 6\% & $0.051a$ \\
+$5a$ & 1/2 & 18\% / 4\% & $0.047a$ \\
+$5a$ & 1 & 9\% / 1\% & $0.038a$ \\
+$0.5a$ & any & 3--5\% / 0\% & $\le 0.022a$ \\
+$0.25a$ & any & 2--5\% / 0\% & $\le 0.005a$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+No committed particle was ever pulled $0.1a$ or more first, and the excess bridge occupancy peaks at $\sigma \approx 0.013a$, at the very end of the flow. An early onset with small $\kappa$ gives the largest (still tiny) effect. The smoothing is one-way because $w = a - \kappa\sigma$ grows toward $a$ as $\sigma \to 0$: the smoother is strongest at the end. A real boomerang would need a box that shrinks back toward zero, or noise below the onset (A4 / T8 above).
+
+\paragraph{The gain cap does nothing on the exact model.} With the gain cap in place of the box smoother ($A/a = 30$, $\sigma_{\max} = 90$, 400 particles, $\kappa \in \{0.25, 0.5, 1, 2, 4\}$, onset $\in \{0.5, 1, 2, 4, 10, 30\}a$) the bridge share is 0 in all 30 cells. The cap compares the local gain with its target, and for the exact pair $g = (a^2/\sigma^2)\,\mathrm{sech}^2(az/\sigma^2)$ collapses as soon as a particle leaves the linear region $|z| \lesssim \sigma^2/a$. The cap then switches off and the full tanh pull commits the particle. Only a particle exactly at the midpoint stays. The gain cap needs a smooth, learned $D_\theta$; this is consistent with Davin's D1 to D5, where trained U-Nets follow the exact score down to 1.05 to 1.40 fine windows and then stop committing on their own.
+
+%-------------------------------------------------------------------------------
+\section{Gaussian hierarchies: Davin's results}\label{sec:hier}
+
+\paragraph{B3. The peak follows the fine window, not the class window.} Over 16 hierarchies (2 groups, $C = 2, 4, 8$ classes, $R = 1.5$ to 5, 16 and 32 dimensions) the interpolation peak sits at 1.03 to 1.36 fine windows at $\kappa = 0.5$ ($I = 0.73$ to 0.81) and 0.89 to 1.12 at $\kappa = 1$, with $L \le 0.010$, while the class window moves by a factor of 8. The exact solution from the onset state matches $I$ within 0.02.
+
+\paragraph{H4. Four levels} (new in the latest commit). Gaps 1, 3, 9, 27; 3 seeds. At $\kappa = 0.5$ the peak is at 1.15 to 1.19 fine windows with $I = 0.81$ to 0.86 and no class, group or supergroup changes. Coarser levels change less at any onset: at most 0.064, 0.020 and 0.005 (seed means), because past the class window 78 to 90\% of samples are copies, which keep every level of their source. The windows sit at 1, 13, 30 and 55 fine windows: they separate much less than the gaps (factor 3 per level).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fig_hier4_levels.png}
+\caption{Four-level hierarchy, $\kappa = 0.5$, 3 seeds (Davin, \texttt{rerun/fig\_hier4\_levels.py}). Left: interpolation peaks at 0.84 just above the fine window. Right: class, group and supergroup changes stay below 0.07, 0.03 and 0.01.}
+\label{fig:h4}
+\end{figure}
+
+\paragraph{T5. When can one onset pick one level?} Selection fails when damage reaches 0.1 before the interpolation peak. That happens once the class window is within about 1.6 fine windows of the fine one, which needs a separation ratio of only $R \approx 0.7$ ($C = 2$) to 1.0 ($C = 8$), far below the 5 the plan expected: the fine level competes with 127 sibling images, the class level with only 1 to 7 sibling classes. Damage at the peak is 0.44 times the share of outputs whose two nearest images are in different classes; selection holds below about 23\% cross-class pairs. Failure is mild: the best $I$ under $L \le 0.1$ is at most 0.09 below the peak (Figure~\ref{fig:close}).
+
+\paragraph{B4, B1, B2.} With unequal class spreads, each class peaks at 1.1 to 1.6 of its \emph{own} fine window over a factor of 8, and one shared onset loses up to a third of the interpolants; one onset per class recovers them (the window law gives each class's fine window within 5\%). Anisotropic or unequal-size classes keep each class's peak at 1.05 to 1.35 of its own fine window. In 2 dimensions the peak drops to 0.53 fine windows, but in half-gap units it stays at 0.7 to 0.9 in every dimension; for low-dimensional data the half-gap is the safer predictor.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/fig_close_scales.png}
+\caption{Gaussian hierarchies in 32 dimensions, $\kappa = 0.5$ (Davin, \texttt{rerun/fig\_close\_scales.py}). As classes get closer, damage at the interpolation peak passes the 0.1 limit (left), and the best $I$ under the limit falls below the unconstrained peak (right).}
+\label{fig:close}
+\end{figure}
+
+\paragraph{Team theory report, checked exactly.} For the box smoother on 1D mixtures, no bound fails in 140 exact runs (168 cells for Theorem 5.1, 84 rows for Corollary 5.2, 6 certified multilevel runs for Theorem 8.1). The bounds are within a factor 1.2 to 20 of the measured mass from onset $0.7a$ up, but 500 to 18{,}000 times too small at $0.25a$. The multilevel result already holds at level ratio 10 with coarse loss under 0.004, where its certificate needs 94; each extra level costs a factor 2.0 in probability against the bound's 6.86.
+
+%-------------------------------------------------------------------------------
+\section{Synthesis}
+
+\begin{enumerate}
+  \item \textbf{Which smoother decides how the onset matters.} S-PL has a sharp optimum just below the fine window ($0.5a$ to $0.66a$ for $\kappa = 1$ to $0.25$) and gives nothing above $a/\kappa$. The box smoother only needs the onset to be at or above the fine window and then plateaus, at a higher yield than S-PL's peak (0.35 vs 0.29 at $\kappa = 0.5$).
+  \item \textbf{$\kappa$ trades interpolation for copies monotonically} in both smoothers and in the hierarchies (Davin's C10 on FashionMNIST: the best $I$ under $L \le 0.1$ halves from 0.74 at $\kappa = 0.25$ to 0.37 at $\kappa = 1.5$).
+  \item \textbf{Under the ODE the outcome is decided at or after the onset and never reversed}: no boomerang. Noise below the onset (SDE) is the one change that lets particles leave a mode late, and it raises $I$ by half.
+  \item \textbf{Hierarchy is protected by timing, not by the smoother}, as long as smoothing stays inside the nearest pair. Class-blind smoothing leaks a fixed share $\Phi(-\kappa)$ per boundary at any separation (A5, T5).
+  \item \textbf{The practical rule}: start smoothing at about 1.2 fine windows ($\kappa = 0.5$), or at the half-gap scale in low dimension, and check that the class window sits at least 1.6 fine windows higher.
+\end{enumerate}
+
+\paragraph{Open items.} The gain cap's behaviour in this toy needs a smooth stand-in for $D_\theta$ (e.g.\ a Gaussian-mixture denoiser with nonzero component width) before it can be compared with S-PL. Nobody has yet proved what happens when the nearest pair changes during the flow. The \texttt{davin-rerun} branch forked from \texttt{main} at \texttt{c9f1f0b}, so it does not yet include FuzeViz, the gain cap or the multifeature experiments, and its exact-score FashionMNIST slides need the team's agreement under the sampling rule.
+
+\paragraph{Sources.} Davin's results: \url{rerun/RESULTS_plan.md} (sections T1, A2 to A5, T8, B1 to B4, H4, T5, team theory report) and \url{rerun/STORY.md} on \texttt{davin-rerun}. Sweep: \url{experiments/lemma1_twoscale_gif.py}, outputs in \url{experiments/lemma1/twoscale_box_A10/} and \url{twoscale_box_A30/}. Figure~\ref{fig:spl-box}: \url{experiments/lemma1/toy_summary/make_figs.py}.
+
+\end{document}

@@ -1,0 +1,55 @@
+A=  30 rho=0.01   r=5    | TVfine=0.079260 e(r)=1.80e-09 | smoothed: P(B)=0.5202 P(~T)=1.35e-03 P(CX<0)=1.80e-09 ratio=0.3072<= 1.2626 | exact: P(B)=2.87e-07 | PASS  [10s]
+A=  30 rho=0.01   r=5.5  | TVfine=0.072137 e(r)=3.79e-08 | smoothed: P(B)=0.5202 P(~T)=1.35e-03 P(CX<0)=3.79e-08 ratio=0.2802<= 1.2968 | exact: P(B)=2.87e-07 | PASS  [20s]
+A=  30 rho=0.01   r=6    | TVfine=0.066184 e(r)=3.95e-07 | smoothed: P(B)=0.5202 P(~T)=1.35e-03 P(CX<0)=3.95e-07 ratio=0.2576<= 1.3328 | exact: P(B)=2.87e-07 | PASS  [30s]
+A=  30 rho=0.002  r=5    | TVfine=0.079260 e(r)=1.80e-09 | smoothed: P(B)=0.5200 P(~T)=1.35e-03 P(CX<0)=1.80e-09 ratio=0.3073<= 1.2631 | exact: P(B)=0.00e+00 | PASS  [43s]
+A=  30 rho=0.002  r=5.5  | TVfine=0.072137 e(r)=3.79e-08 | smoothed: P(B)=0.5200 P(~T)=1.35e-03 P(CX<0)=3.79e-08 ratio=0.2803<= 1.2972 | exact: P(B)=0.00e+00 | PASS  [55s]
+A=  30 rho=0.002  r=6    | TVfine=0.066184 e(r)=3.95e-07 | smoothed: P(B)=0.5200 P(~T)=1.35e-03 P(CX<0)=3.95e-07 ratio=0.2576<= 1.3332 | exact: P(B)=0.00e+00 | PASS  [68s]
+A=  60 rho=0.01   r=5    | TVfine=0.079260 e(r)=9.84e-33 | smoothed: P(B)=0.5202 P(~T)=1.35e-03 P(CX<0)=9.84e-33 ratio=0.3072<= 1.2626 | exact: P(B)=2.87e-07 | PASS  [79s]
+A=  60 rho=0.01   r=5.5  | TVfine=0.072137 e(r)=1.93e-27 | smoothed: P(B)=0.5202 P(~T)=1.35e-03 P(CX<0)=1.93e-27 ratio=0.2802<= 1.2968 | exact: P(B)=2.87e-07 | PASS  [89s]
+A=  60 rho=0.01   r=6    | TVfine=0.066184 e(r)=2.09e-23 | smoothed: P(B)=0.5202 P(~T)=1.35e-03 P(CX<0)=2.09e-23 ratio=0.2576<= 1.3328 | exact: P(B)=2.87e-07 | PASS  [100s]
+A=  60 rho=0.002  r=5    | TVfine=0.079260 e(r)=9.84e-33 | smoothed: P(B)=0.5200 P(~T)=1.35e-03 P(CX<0)=9.84e-33 ratio=0.3073<= 1.2631 | exact: P(B)=0.00e+00 | PASS  [113s]
+A=  60 rho=0.002  r=5.5  | TVfine=0.072137 e(r)=1.93e-27 | smoothed: P(B)=0.5200 P(~T)=1.35e-03 P(CX<0)=1.93e-27 ratio=0.2803<= 1.2972 | exact: P(B)=0.00e+00 | PASS  [126s]
+A=  60 rho=0.002  r=6    | TVfine=0.066184 e(r)=2.09e-23 | smoothed: P(B)=0.5200 P(~T)=1.35e-03 P(CX<0)=2.09e-23 ratio=0.2576<= 1.3332 | exact: P(B)=0.00e+00 | PASS  [139s]
+Monte Carlo: {
+ "A": 30.0,
+ "rho": 0.01,
+ "r": 5.0,
+ "N": 40000,
+ "n_steps": 1900,
+ "smoothed": {
+  "p_bridge": 0.5221,
+  "p_outside_T": 0.0014,
+  "p_wrong_sign": 0.0
+ },
+ "exact": {
+  "p_bridge": 0.0,
+  "p_outside_T": 0.0014,
+  "p_wrong_sign": 0.0
+ },
+ "exact_rk4_vs_quantile_map": {
+  "median_abs_diff": 4.263256414560601e-14,
+  "q999_abs_diff": 2.0077177254049282e-11,
+  "frac_same_coarse_side": 1.0,
+  "frac_same_fine_mode": 1.0
+ },
+ "frac_start_wrong_sign": 0.0,
+ "smoothed_step_halving_max_diff": 5.9447579303650855e-08
+}
+sweep r= 0.50: P(B)=0.4624 P(~T)=1.35e-03 e=0.00e+00
+sweep r= 1.00: P(B)=0.5108 P(~T)=1.35e-03 e=1.64e-185
+sweep r= 1.50: P(B)=0.5189 P(~T)=1.35e-03 e=7.04e-84
+sweep r= 2.00: P(B)=0.5200 P(~T)=1.35e-03 e=3.03e-48
+sweep r= 3.00: P(B)=0.5202 P(~T)=1.35e-03 e=1.05e-22
+sweep r= 4.00: P(B)=0.5202 P(~T)=1.35e-03 e=1.06e-13
+sweep r= 5.00: P(B)=0.5202 P(~T)=1.35e-03 e=1.80e-09
+sweep r= 5.50: P(B)=0.5202 P(~T)=1.35e-03 e=3.79e-08
+sweep r= 6.00: P(B)=0.5202 P(~T)=1.35e-03 e=3.95e-07
+sweep r= 7.00: P(B)=0.5202 P(~T)=1.35e-03 e=1.09e-05
+sweep r= 8.00: P(B)=0.5202 P(~T)=1.36e-03 e=9.89e-05
+sweep r=10.00: P(B)=0.5202 P(~T)=2.47e-03 e=1.42e-03
+sweep r=12.00: P(B)=0.5202 P(~T)=7.39e-03 e=6.36e-03
+sweep r=14.00: P(B)=0.5200 P(~T)=1.73e-02 e=1.63e-02
+sweep r=16.00: P(B)=0.5190 P(~T)=3.17e-02 e=3.06e-02
+sweep r=18.00: P(B)=0.5160 P(~T)=4.91e-02 e=4.80e-02
+sweep r=20.00: P(B)=0.5102 P(~T)=6.81e-02 e=6.71e-02
+done in 316s -> /n/netscratch/kdbrantley_lab/Lab/erassou/scrap/SmoothOperator/experiments/lemma1

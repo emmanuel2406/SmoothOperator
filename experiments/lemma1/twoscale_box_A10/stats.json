@@ -1,0 +1,71 @@
+{
+ "A_over_a": 10.0,
+ "a": 1.0,
+ "sigma_max": 30.0,
+ "steps": 240,
+ "smoother": "box",
+ "n_stats": 4000,
+ "configs": [
+  {
+   "kappa": 0.041666666666666664,
+   "onset_over_a": 0.25,
+   "bridge": 0.42375
+  },
+  {
+   "kappa": 0.25,
+   "onset_over_a": 0.25,
+   "bridge": 0.35375
+  },
+  {
+   "kappa": 0.5,
+   "onset_over_a": 0.25,
+   "bridge": 0.26575
+  },
+  {
+   "kappa": 1.0,
+   "onset_over_a": 0.25,
+   "bridge": 0.13525
+  },
+  {
+   "kappa": 0.041666666666666664,
+   "onset_over_a": 0.5,
+   "bridge": 0.4815
+  },
+  {
+   "kappa": 0.25,
+   "onset_over_a": 0.5,
+   "bridge": 0.404
+  },
+  {
+   "kappa": 0.5,
+   "onset_over_a": 0.5,
+   "bridge": 0.32225
+  },
+  {
+   "kappa": 1.0,
+   "onset_over_a": 0.5,
+   "bridge": 0.171
+  },
+  {
+   "kappa": 0.041666666666666664,
+   "onset_over_a": 5.0,
+   "bridge": 0.54125
+  },
+  {
+   "kappa": 0.25,
+   "onset_over_a": 5.0,
+   "bridge": 0.45825
+  },
+  {
+   "kappa": 0.5,
+   "onset_over_a": 5.0,
+   "bridge": 0.364
+  },
+  {
+   "kappa": 1.0,
+   "onset_over_a": 5.0,
+   "bridge": 0.19
+  }
+ ],
+ "baseline_bridge": 0.0
+}

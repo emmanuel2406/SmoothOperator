@@ -1,0 +1,32 @@
+{
+ "config": {
+  "A": 30,
+  "r": 5,
+  "rho": 0.01,
+  "n": 8000,
+  "n_nodes": 4,
+  "per_unit": 320,
+  "n_frames": 100,
+  "n_show": 500,
+  "gif_dpi": 72,
+  "quick": false
+ },
+ "smoothed_2d": {
+  "p_bridge": 0.525,
+  "p_outside_T": 0.001125,
+  "p_wrong_group": 0.0
+ },
+ "exact_2d": {
+  "p_bridge": 0.0,
+  "p_outside_T": 0.001125,
+  "p_wrong_group": 0.0
+ },
+ "smoothed_1d_theory_p_bridge": 0.525,
+ "exact_1d_theory_p_bridge": 0.0,
+ "projection_max_abs_diff_smoothed": 1.637578961322106e-13,
+ "projection_max_abs_diff_exact_q999": 4.185574109527586e-14,
+ "projection_same_fine_mode_exact": 1.0,
+ "coarse_x_spread_end_smoothed": 0.009959248190966934,
+ "wrong_group_2d_theory": 9.865876450376946e-10,
+ "wrong_group_start": 0.0
+}

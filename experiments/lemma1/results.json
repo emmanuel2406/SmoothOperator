@@ -1,0 +1,728 @@
+{
+ "config": {
+  "A_list": [
+   30,
+   60
+  ],
+  "rho_list": [
+   0.01,
+   0.002
+  ],
+  "r_list": [
+   5,
+   5.5,
+   6
+  ],
+  "A_default": 30,
+  "rho_default": 0.01,
+  "r_default": 5,
+  "sweep_r": [
+   0.5,
+   1,
+   1.5,
+   2,
+   3,
+   4,
+   5,
+   5.5,
+   6,
+   7,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "n_grid": 10001,
+  "n_grid_sweep": 4001,
+  "n_mc": 40000,
+  "per_unit": 320,
+  "n_frames": 100,
+  "n_show": 400,
+  "gif_dpi": 80,
+  "quick": false
+ },
+ "cases": [
+  {
+   "A": 30,
+   "rho": 0.01,
+   "r": 5,
+   "forward": {
+    "tv_fine": 0.07925970943910299,
+    "tv_fine_numeric": 0.07925970949391024,
+    "bayes_error_J": 0.420740290560897,
+    "bayes_error_J_numeric": 0.4207402905020769,
+    "e_r": 1.799030891015244e-09,
+    "tv_coarse": 0.9999999964019383,
+    "one_minus_tv_coarse_numeric": 3.5980619619146732e-09
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5202178317688176,
+    "p_outside_T": 0.0013451695891724125,
+    "p_wrong_sign": 1.799030891015244e-09,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.0018000000000029104,
+    "ratio_max": 0.30717836749296357,
+    "ratio_bound": 1.2626315789473685,
+    "max_abs_zend_from_0711": 0.215206503848556,
+    "p_start_within_0711": 0.11085377647699157
+   },
+   "exact": {
+    "p_bridge_labelled": 2.866515717014906e-07,
+    "p_bridge_marginal": 2.866515718125129e-07,
+    "bound": 2.866515718791933e-07
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 30,
+   "rho": 0.01,
+   "r": 5.5,
+   "forward": {
+    "tv_fine": 0.07213729233996424,
+    "tv_fine_numeric": 0.07213729233410729,
+    "bayes_error_J": 0.42786270766003576,
+    "bayes_error_J_numeric": 0.4278627076734203,
+    "e_r": 3.7944768438209966e-08,
+    "tv_coarse": 0.9999999241104631,
+    "one_minus_tv_coarse_numeric": 7.58895399111631e-08
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5202178631621538,
+    "p_outside_T": 0.00134516085386438,
+    "p_wrong_sign": 3.7944768438209966e-08,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.004799999999999471,
+    "ratio_max": 0.2802237872059726,
+    "ratio_bound": 1.2967567567567568,
+    "max_abs_zend_from_0711": 0.19697238691962937,
+    "p_start_within_0711": 0.10118128292017015
+   },
+   "exact": {
+    "p_bridge_labelled": 2.866515718125129e-07,
+    "p_bridge_marginal": 2.866515718125129e-07,
+    "bound": 2.866515718791933e-07
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 30,
+   "rho": 0.01,
+   "r": 6,
+   "forward": {
+    "tv_fine": 0.06618383261090366,
+    "tv_fine_numeric": 0.06618383257065749,
+    "bayes_error_J": 0.43381616738909634,
+    "bayes_error_J_numeric": 0.43381616742805956,
+    "e_r": 3.952406545646163e-07,
+    "tv_coarse": 0.9999992095186909,
+    "one_minus_tv_coarse_numeric": 7.904813349875931e-07
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5202184651519708,
+    "p_outside_T": 0.001345156170613926,
+    "p_wrong_sign": 3.952406545646163e-07,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.0002000000000030866,
+    "ratio_max": 0.257550729425175,
+    "ratio_bound": 1.3327777777777778,
+    "max_abs_zend_from_0711": 0.1816532197333629,
+    "p_start_within_0711": 0.09303347940233775
+   },
+   "exact": {
+    "p_bridge_labelled": 2.866515714239348e-07,
+    "p_bridge_marginal": 2.866515718125129e-07,
+    "bound": 2.866515718791933e-07
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 30,
+   "rho": 0.002,
+   "r": 5,
+   "forward": {
+    "tv_fine": 0.07925970943910299,
+    "tv_fine_numeric": 0.07925970949391024,
+    "bayes_error_J": 0.420740290560897,
+    "bayes_error_J_numeric": 0.4207402905020769,
+    "e_r": 1.799030891015244e-09,
+    "tv_coarse": 0.9999999964019383,
+    "one_minus_tv_coarse_numeric": 3.5980619619146732e-09
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5199652666770005,
+    "p_outside_T": 0.001345169589189954,
+    "p_wrong_sign": 1.799030891015244e-09,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.0018000000000029104,
+    "ratio_max": 0.3072808029590462,
+    "ratio_bound": 1.2630526315789474,
+    "max_abs_zend_from_0711": 0.21527826925194304,
+    "p_start_within_0711": 0.11085377647699157
+   },
+   "exact": {
+    "p_bridge_labelled": 0.0,
+    "p_bridge_marginal": 0.0,
+    "bound": 3.056696706382561e-138
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 30,
+   "rho": 0.002,
+   "r": 5.5,
+   "forward": {
+    "tv_fine": 0.07213729233996424,
+    "tv_fine_numeric": 0.07213729233410729,
+    "bayes_error_J": 0.42786270766003576,
+    "bayes_error_J_numeric": 0.4278627076734203,
+    "e_r": 3.7944768438209966e-08,
+    "tv_coarse": 0.9999999241104631,
+    "one_minus_tv_coarse_numeric": 7.58895399111631e-08
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.519966266206007,
+    "p_outside_T": 0.001345160853864269,
+    "p_wrong_sign": 3.7944768438209966e-08,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.004799999999999471,
+    "ratio_max": 0.28031723407526277,
+    "ratio_bound": 1.2971891891891891,
+    "max_abs_zend_from_0711": 0.19703807175076093,
+    "p_start_within_0711": 0.10118128292017015
+   },
+   "exact": {
+    "p_bridge_labelled": 0.0,
+    "p_bridge_marginal": 0.0,
+    "bound": 3.056696706382561e-138
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 30,
+   "rho": 0.002,
+   "r": 6,
+   "forward": {
+    "tv_fine": 0.06618383261090366,
+    "tv_fine_numeric": 0.06618383257065749,
+    "bayes_error_J": 0.43381616738909634,
+    "bayes_error_J_numeric": 0.43381616742805956,
+    "e_r": 3.952406545646163e-07,
+    "tv_coarse": 0.9999992095186909,
+    "one_minus_tv_coarse_numeric": 7.904813349875931e-07
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5199659264977347,
+    "p_outside_T": 0.0013451561706238069,
+    "p_wrong_sign": 3.952406545646163e-07,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.0002000000000030866,
+    "ratio_max": 0.25763661545366456,
+    "ratio_bound": 1.3332222222222223,
+    "max_abs_zend_from_0711": 0.18171379604678606,
+    "p_start_within_0711": 0.09303347940233775
+   },
+   "exact": {
+    "p_bridge_labelled": 0.0,
+    "p_bridge_marginal": 0.0,
+    "bound": 3.056696706382561e-138
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 60,
+   "rho": 0.01,
+   "r": 5,
+   "forward": {
+    "tv_fine": 0.07925970943910299,
+    "tv_fine_numeric": 0.07925970940879391,
+    "bayes_error_J": 0.420740290560897,
+    "bayes_error_J_numeric": 0.42074029059986034,
+    "e_r": 9.835492455167149e-33,
+    "tv_coarse": 1.0,
+    "one_minus_tv_coarse_numeric": 1.9670990872241498e-32
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5202178317689015,
+    "p_outside_T": 0.0013451695891659732,
+    "p_wrong_sign": 9.835492455167149e-33,
+    "sign_preserved": true,
+    "closest_start_to_0": 9.0,
+    "ratio_max": 0.30717836749575,
+    "ratio_bound": 1.2626315789473685,
+    "max_abs_zend_from_0711": 0.21520650384844942,
+    "p_start_within_0711": 0.11085377647699157
+   },
+   "exact": {
+    "p_bridge_labelled": 2.8665157114637907e-07,
+    "p_bridge_marginal": 2.866515718125129e-07,
+    "bound": 2.866515718791933e-07
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 60,
+   "rho": 0.01,
+   "r": 5.5,
+   "forward": {
+    "tv_fine": 0.07213729233996424,
+    "tv_fine_numeric": 0.07213729240867019,
+    "bayes_error_J": 0.42786270766003576,
+    "bayes_error_J_numeric": 0.4278627075921383,
+    "e_r": 1.9297261378973395e-27,
+    "tv_coarse": 1.0,
+    "one_minus_tv_coarse_numeric": 3.859453178949371e-27
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5202178631621162,
+    "p_outside_T": 0.0013451608538401771,
+    "p_wrong_sign": 1.9297261378973395e-27,
+    "sign_preserved": true,
+    "closest_start_to_0": 4.0,
+    "ratio_max": 0.28022378719042945,
+    "ratio_bound": 1.2967567567567568,
+    "max_abs_zend_from_0711": 0.19697238691989583,
+    "p_start_within_0711": 0.10118128292017015
+   },
+   "exact": {
+    "p_bridge_labelled": 2.866515717014906e-07,
+    "p_bridge_marginal": 2.866515718125129e-07,
+    "bound": 2.866515718791933e-07
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 60,
+   "rho": 0.01,
+   "r": 6,
+   "forward": {
+    "tv_fine": 0.06618383261090366,
+    "tv_fine_numeric": 0.06618383265375309,
+    "bayes_error_J": 0.43381616738909634,
+    "bayes_error_J_numeric": 0.4338161673400765,
+    "e_r": 2.0922241403792244e-23,
+    "tv_coarse": 1.0,
+    "one_minus_tv_coarse_numeric": 4.1844490573513595e-23
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5202184651519555,
+    "p_outside_T": 0.0013451561544096657,
+    "p_wrong_sign": 2.0922241403792244e-23,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.00039999999999995595,
+    "ratio_max": 0.2575507294289519,
+    "ratio_bound": 1.3327777777777778,
+    "max_abs_zend_from_0711": 0.18165321973329185,
+    "p_start_within_0711": 0.09303347940233775
+   },
+   "exact": {
+    "p_bridge_labelled": 2.8665157231211325e-07,
+    "p_bridge_marginal": 2.866515718125129e-07,
+    "bound": 2.866515718791933e-07
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 60,
+   "rho": 0.002,
+   "r": 5,
+   "forward": {
+    "tv_fine": 0.07925970943910299,
+    "tv_fine_numeric": 0.07925970940879391,
+    "bayes_error_J": 0.420740290560897,
+    "bayes_error_J_numeric": 0.42074029059986034,
+    "e_r": 9.835492455167149e-33,
+    "tv_coarse": 1.0,
+    "one_minus_tv_coarse_numeric": 1.9670990872241498e-32
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5199652666770036,
+    "p_outside_T": 0.0013451695892467974,
+    "p_wrong_sign": 9.835492455167149e-33,
+    "sign_preserved": true,
+    "closest_start_to_0": 9.0,
+    "ratio_max": 0.3072808029693611,
+    "ratio_bound": 1.2630526315789474,
+    "max_abs_zend_from_0711": 0.21527826925186133,
+    "p_start_within_0711": 0.11085377647699157
+   },
+   "exact": {
+    "p_bridge_labelled": 0.0,
+    "p_bridge_marginal": 0.0,
+    "bound": 3.056696706382561e-138
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 60,
+   "rho": 0.002,
+   "r": 5.5,
+   "forward": {
+    "tv_fine": 0.07213729233996424,
+    "tv_fine_numeric": 0.07213729240867019,
+    "bayes_error_J": 0.42786270766003576,
+    "bayes_error_J_numeric": 0.4278627075921383,
+    "e_r": 1.9297261378973395e-27,
+    "tv_coarse": 1.0,
+    "one_minus_tv_coarse_numeric": 3.859453178949371e-27
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5199662662059574,
+    "p_outside_T": 0.0013451608539463145,
+    "p_wrong_sign": 1.9297261378973395e-27,
+    "sign_preserved": true,
+    "closest_start_to_0": 4.0,
+    "ratio_max": 0.2803172340825585,
+    "ratio_bound": 1.2971891891891891,
+    "max_abs_zend_from_0711": 0.19703807175068988,
+    "p_start_within_0711": 0.10118128292017015
+   },
+   "exact": {
+    "p_bridge_labelled": 0.0,
+    "p_bridge_marginal": 0.0,
+    "bound": 3.056696706382561e-138
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  },
+  {
+   "A": 60,
+   "rho": 0.002,
+   "r": 6,
+   "forward": {
+    "tv_fine": 0.06618383261090366,
+    "tv_fine_numeric": 0.06618383265375309,
+    "bayes_error_J": 0.43381616738909634,
+    "bayes_error_J_numeric": 0.4338161673400765,
+    "e_r": 2.0922241403792244e-23,
+    "tv_coarse": 1.0,
+    "one_minus_tv_coarse_numeric": 4.1844490573513595e-23
+   },
+   "smoothed": {
+    "monotone": true,
+    "p_bridge": 0.5199659264978157,
+    "p_outside_T": 0.0013451561544379764,
+    "p_wrong_sign": 2.0922241403792244e-23,
+    "sign_preserved": true,
+    "closest_start_to_0": 0.00039999999999995595,
+    "ratio_max": 0.2576366154746314,
+    "ratio_bound": 1.3332222222222223,
+    "max_abs_zend_from_0711": 0.18171379604680027,
+    "p_start_within_0711": 0.09303347940233775
+   },
+   "exact": {
+    "p_bridge_labelled": 0.0,
+    "p_bridge_marginal": 0.0,
+    "bound": 3.056696706382561e-138
+   },
+   "checks": {
+    "1  TV(P^{c,j},Q^c) <= 0.079260": true,
+    "1  Bayes error for J >= 0.4207": true,
+    "2  TV(Q+,Q-) > 0.99999920": true,
+    "2  e(r) < 4e-7": true,
+    "3  Pr{X in B_C} >= 0.089 (smoothed)": true,
+    "3  Pr{X notin T_C} < 0.00271 (smoothed)": true,
+    "3  Pr{C X < 0} = e(r) (smoothed)": true,
+    "4  Pr{X in B_C} < 2.87e-7 (exact)": true,
+    "proof  |z_end| <= (a-rho/24)/(a-r/24)|z_start|": true,
+    "proof  |z_start|<=0.711a  =>  |z_end|<=0.95a": true
+   },
+   "all_pass": true
+  }
+ ],
+ "monte_carlo": {
+  "A": 30.0,
+  "rho": 0.01,
+  "r": 5.0,
+  "N": 40000,
+  "n_steps": 1900,
+  "smoothed": {
+   "p_bridge": 0.5221,
+   "p_outside_T": 0.0014,
+   "p_wrong_sign": 0.0
+  },
+  "exact": {
+   "p_bridge": 0.0,
+   "p_outside_T": 0.0014,
+   "p_wrong_sign": 0.0
+  },
+  "exact_rk4_vs_quantile_map": {
+   "median_abs_diff": 4.263256414560601e-14,
+   "q999_abs_diff": 2.0077177254049282e-11,
+   "frac_same_coarse_side": 1.0,
+   "frac_same_fine_mode": 1.0
+  },
+  "frac_start_wrong_sign": 0.0,
+  "smoothed_step_halving_max_diff": 5.9447579303650855e-08
+ },
+ "onset_sweep": {
+  "A": 30.0,
+  "rho": 0.01,
+  "rows": [
+   {
+    "r": 0.5,
+    "tv_fine": 0.4772498680518208,
+    "e_r": 0.0,
+    "p_bridge": 0.46238788528407504,
+    "p_outside_T": 0.0013498976143275776
+   },
+   {
+    "r": 1,
+    "tv_fine": 0.3413447460685429,
+    "e_r": 1.6448926333520033e-185,
+    "p_bridge": 0.5107975727044123,
+    "p_outside_T": 0.0013495254200150963
+   },
+   {
+    "r": 1.5,
+    "tv_fine": 0.2475074624530771,
+    "e_r": 7.0405392341152115e-84,
+    "p_bridge": 0.5188829757705076,
+    "p_outside_T": 0.001347932688502751
+   },
+   {
+    "r": 2,
+    "tv_fine": 0.19146246127401312,
+    "e_r": 3.02874824943792e-48,
+    "p_bridge": 0.5199535780645423,
+    "p_outside_T": 0.001346528820511339
+   },
+   {
+    "r": 3,
+    "tv_fine": 0.13055865981823633,
+    "e_r": 1.045654082676114e-22,
+    "p_bridge": 0.5202032602624553,
+    "p_outside_T": 0.001345443441391092
+   },
+   {
+    "r": 4,
+    "tv_fine": 0.0987063256829237,
+    "e_r": 1.0649022165149203e-13,
+    "p_bridge": 0.5202201576918835,
+    "p_outside_T": 0.0013452197297707524
+   },
+   {
+    "r": 5,
+    "tv_fine": 0.07925970943910299,
+    "e_r": 1.799030891015244e-09,
+    "p_bridge": 0.5202247560966506,
+    "p_outside_T": 0.0013451692136943194
+   },
+   {
+    "r": 5.5,
+    "tv_fine": 0.07213729233996424,
+    "e_r": 3.7944768438209966e-08,
+    "p_bridge": 0.5202206019745163,
+    "p_outside_T": 0.0013451605464189775
+   },
+   {
+    "r": 6,
+    "tv_fine": 0.06618383261090366,
+    "e_r": 3.952406545646163e-07,
+    "p_bridge": 0.5202186803836067,
+    "p_outside_T": 0.0013451559809248836
+   },
+   {
+    "r": 7,
+    "tv_fine": 0.0567984968164682,
+    "e_r": 1.0946623156570426e-05,
+    "p_bridge": 0.5202237064533771,
+    "p_outside_T": 0.0013452236473815438
+   },
+   {
+    "r": 8,
+    "tv_fine": 0.04973822483011292,
+    "e_r": 9.889653781616588e-05,
+    "p_bridge": 0.5202252079263294,
+    "p_outside_T": 0.0013570114179789483
+   },
+   {
+    "r": 10,
+    "tv_fine": 0.03982783727702899,
+    "e_r": 0.0014167082568011969,
+    "p_bridge": 0.520225717456673,
+    "p_outside_T": 0.0024712474228115733
+   },
+   {
+    "r": 12,
+    "tv_fine": 0.03320675185262234,
+    "e_r": 0.006362106711841887,
+    "p_bridge": 0.5202160561568431,
+    "p_outside_T": 0.0073902031992104655
+   },
+   {
+    "r": 14,
+    "tv_fine": 0.028471664516478534,
+    "e_r": 0.01628197346625235,
+    "p_bridge": 0.5200459916248215,
+    "p_outside_T": 0.017312935428011045
+   },
+   {
+    "r": 16,
+    "tv_fine": 0.02491766902924719,
+    "e_r": 0.030648306828688087,
+    "p_bridge": 0.5190401409505578,
+    "p_outside_T": 0.03170520267335997
+   },
+   {
+    "r": 18,
+    "tv_fine": 0.022152064341782185,
+    "e_r": 0.0480461944532881,
+    "p_bridge": 0.5160388099149613,
+    "p_outside_T": 0.04911726049627141
+   },
+   {
+    "r": 20,
+    "tv_fine": 0.019938805838372486,
+    "e_r": 0.06705000880585368,
+    "p_bridge": 0.510204226845218,
+    "p_outside_T": 0.06808295700979816
+   }
+  ]
+ },
+ "all_cases_pass": true
+}

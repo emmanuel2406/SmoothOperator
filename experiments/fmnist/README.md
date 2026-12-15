@@ -80,7 +80,18 @@ Every setting uses the same seeds, so each one is compared with uncapped D_θ on
 .venv/bin/python experiments/fmnist/cap_mixing.py --run experiments/sd_out/fmnist/s2c2 --shards experiments/sd_out/fmnist/s2c2/gaincap_prob
 ```
 
-It writes `<shards>/mixing/mixing_index.png`, `mixing.csv` and `per_sample.pt`. On s2c2 (8,192 seeds per cell), uncapped D_θ scores C ≈ 0.021. The cap raises C at every κ, and a smaller κ (stronger cap) raises it more: about +0.022 for κ = 0.25 and +0.003 for κ = 2. The gain grows with the onset between r₀ ≈ 1.5 and 6 and levels off above that. There is no memorisation in any cell. A within-group version (Sneaker/Sandal, Shirt/Coat) is in the CSV, but it mostly reflects the classifier's Shirt/Coat confusion, so read it with care.
+It writes `<shards>/mixing/mixing_index.png`, `mixing_coarse_fine.png`, `mixing.csv`, `test_reference.json` and `per_sample.pt`. On s2c2 (8,192 seeds per cell), uncapped D_θ scores C ≈ 0.021. The cap raises C at every κ, and a smaller κ (stronger cap) raises it more: about +0.022 for κ = 0.25 and +0.003 for κ = 2. The gain grows with the onset between r₀ ≈ 1.5 and 6 and levels off above that. There is no memorisation in any cell. `mixing_coarse_fine.png` puts the same index for each within-group pair (Sneaker/Sandal, Shirt/Coat) on the same C axis as the between-group index; every index is a mean of 4q(1−q), so all lie in [0, 1]. The y-axis is logarithmic. Dotted lines give the within-group index on the 4,000 held-out test images (`test_reference.json` also has the between-group value, 0.021): C ≈ 0.054 for Sneaker/Sandal and 0.194 for Shirt/Coat, i.e. how mixed the classifier already calls real images. Fine-grained mixing is much higher in level (uncapped samples: 0.064 Sneaker/Sandal, 0.216 Shirt/Coat, both above the test images), but the cap barely changes it: at κ = 0.25, r₀ = 9, shoes vs tops goes 0.022 → 0.044, Sneaker/Sandal 0.064 → 0.069, Shirt/Coat 0.216 → 0.215.
+
+## Path outcomes and paper figures
+
+`cap_outcomes.py` re-runs the capped sampler (data-free, same starts as `cap_record.py`) and records the classifier's
+P(shoe | D(x_t)) at every step, then classifies each path: did D(x_t) reach the other coarse group (at sigma <= min(r0, 3),
+where the reading is reliable), and did the final sample keep that commit (cross), half-keep it (hybrid) or undo it?
+On s2c2 with 512 seeds, uncapped D_theta reaches the other group on 12 paths and undoes all of them; kappa = 0.25 with
+r0 >= 6.3 gives 33-35 such paths, of which 15-16 cross, 7-8 end as hybrids and 11 are undone. It also shows that uncapped
+paths settle their coarse group between sigma ~ 16 (chance) and sigma ~ 3 (96%).
+
+`paper_figs.py` writes the paper PNGs (no titles; captions live in LaTeX) to `<run>/paper_figs/`.
 
 ## Run names
 

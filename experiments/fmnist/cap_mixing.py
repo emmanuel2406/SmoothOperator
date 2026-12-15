@@ -18,12 +18,14 @@ Why m: for two modes mu_A, mu_B = m -/+ Delta v of width s, the Bayes posterior 
 Shards that carry per-seed class probabilities and d2 (cap_sweep.py from this version on) give every seed; older shards
 fall back to the stored endpoint images (first n_keep seeds per shard: 4 x 64 = 256 per cell). Either way the same seeds
 are in every cell, so cells are paired with uncapped D_theta. 95% intervals: bootstrap over seeds.
-Writes <shards>/mixing/: mixing.csv, mixing_index.png, per_sample.pt
+Writes <shards>/mixing/: mixing.csv, mixing_index.png, mixing_coarse_fine.png (between- and within-group indices on
+one C axis, with the same index on held-out test images as a reference), test_reference.json, per_sample.pt
 """
 
 import argparse
 import csv
 import glob
+import json
 import os
 import sys
 
@@ -33,6 +35,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import classifier as C  # noqa: E402
+import data  # noqa: E402
 from esf import load_reference  # noqa: E402
 
 from FuzeViz.viz import nearest  # noqa: E402
@@ -71,10 +74,12 @@ print(f"[mix] {len(shards)} shards, {N} seeds per cell ({'all seeds' if full els
 pA = prob[..., grp[0]].sum(-1)
 m_between = 4 * pA * (1 - pA)
 m_within = torch.zeros_like(pA)  # within the group the sample is in: 4 q (1 - q), q = share of the first class
+m_pair = {}  # the same per group (e.g. Sneaker/Sandal, Shirt/Coat), weighted by the sample's share in that group
 for g in grp:
     s = prob[..., g].sum(-1).clamp_min(1e-12)
     q = prob[..., g[0]] / s
-    m_within += (s / prob[..., sum(grp, [])].sum(-1)) * 4 * q * (1 - q)
+    m_pair["/".join(classes[i] for i in g)] = (s / prob[..., sum(grp, [])].sum(-1)) * 4 * q * (1 - q)
+    m_within += m_pair[list(m_pair)[-1]]
 
 if not full:
     X, _ = load_reference(R["class_idx"])
@@ -83,6 +88,7 @@ if not full:
     ratio = (d[:, 0] / d[:, 1].clamp_min(1e-8)).reshape(nC, nO, N)
 novel = (ratio >= a.memo_ratio).float()
 c_between, c_within = m_between * novel, m_within * novel
+c_pair = {k: v * novel for k, v in m_pair.items()}
 torch.save({"pA": pA, "m_between": m_between, "m_within": m_within, "ratio": ratio, "cells": cells, "onsets": onsets},
            os.path.join(out, "per_sample.pt"))
 
@@ -107,6 +113,9 @@ for ci_, cell in enumerate(cells):
                      "C_within": cw[0], "C_within_lo": cw[1], "C_within_hi": cw[2],
                      "frac_between_0.2_0.8": float(((pA[ci_, o] > 0.2) & (pA[ci_, o] < 0.8)).float().mean()),
                      "memorised": float(1 - novel[ci_, o].mean())})
+        for name, cv in c_pair.items():  # within-group index per group, same seeds
+            name = name.replace("/", "-")
+            rows[-1].update(zip([f"C_{name}", f"C_{name}_lo", f"C_{name}_hi"], ci(cv[ci_, o])))
 with open(os.path.join(out, "mixing.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
@@ -121,16 +130,20 @@ import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 ramp = {0.25: "#0e3d7e", 0.5: "#1b64be", 1.0: "#338ced", 2.0: "#84b9f3"}  # stronger cap (small kappa) = darker
 xs = np.array(onsets)
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
-panels = [("C_between", "Mixing index C between shoes and tops", "C × 100"),
+panels = [("C_between", "Mixing index C: shoes vs tops (Shirt, Coat)", "C × 100 (95% bootstrap over seeds)"),
           ("dC_between", "Change from uncapped D_θ on the same seeds", "ΔC × 100 (95% paired bootstrap)")]
 for ax, (key, title, ylab) in zip(axes, panels):
     if key == "C_between":
-        ref = 100 * np.array([r[key] for r in rows if r["cell"] == "ref"])
+        rr0 = [r for r in rows if r["cell"] == "ref"]
+        ref = 100 * np.array([r[key] for r in rr0])
+        ax.fill_between(xs, 100 * np.array([r[key + "_lo"] for r in rr0]), 100 * np.array([r[key + "_hi"] for r in rr0]),
+                        color=INK2, alpha=0.18, lw=0, zorder=1)
         ax.plot(xs, ref, color=INK2, lw=2, ls="--", zorder=2)
         ax.annotate("uncapped D_θ", (xs[-1], ref[-1]), xytext=(6, -9), textcoords="offset points", fontsize=8.5,
                     color=INK2, va="center")
@@ -142,9 +155,8 @@ for ax, (key, title, ylab) in zip(axes, panels):
         rr = [r for r in rows if r["cell"] == f"cap_k{kp:g}"]
         y = 100 * np.array([r[key] for r in rr])
         col = ramp.get(kp, "#338ced")
-        if key == "dC_between":
-            lo, hi = 100 * np.array([r[key + "_lo"] for r in rr]), 100 * np.array([r[key + "_hi"] for r in rr])
-            ax.fill_between(xs, lo, hi, color=col, alpha=0.13, lw=0, zorder=1)
+        lo, hi = 100 * np.array([r[key + "_lo"] for r in rr]), 100 * np.array([r[key + "_hi"] for r in rr])
+        ax.fill_between(xs, lo, hi, color=col, alpha=0.2, lw=0, zorder=1)
         ax.plot(xs, y, color=col, lw=2, marker="o", ms=4.5, mec="white", mew=1, zorder=3, label=f"κ = {kp:g}")
         ends.append([y[-1], kp])
     ends.sort()
@@ -158,8 +170,6 @@ for ax, (key, title, ylab) in zip(axes, panels):
     ax.set_xticklabels([f"{v:.2g}" for v in xs[::2]] + ["80\n(throughout)"], fontsize=8.5, color=INK2)
     ax.minorticks_off()
     ax.set_xlim(xs[0] * 0.85, 80 * 2.3)
-    if key == "C_between":
-        ax.set_ylim(bottom=0)
     ax.set_xlabel("onset r₀ = √t₀ (cap on for σ ≤ r₀)", fontsize=9.5, color=INK)
     ax.set_ylabel(ylab, fontsize=9.5, color=INK)
     ax.set_title(title, fontsize=10.5, color=INK, loc="left")
@@ -174,9 +184,81 @@ fig.suptitle("Between-group mixing index C = E[4p(1−p) · 1(not memorised)] by
              fontsize=11.5, color=INK, x=0.01, ha="left")
 fig.text(0.01, 0.015, f"{N} pure-noise seeds per point, the same seeds in every cell. p from the run's classifier "
          f"(test accuracy {acc:.2f}), applied offline.\nMemorised = d(x, NN1) / d(x, NN2) < 1/3: "
-         f"{int((1 - novel).sum())} of {novel.numel()} endpoints. Within-group index (Sneaker/Sandal, Shirt/Coat) "
-         f"is in mixing.csv.", fontsize=8, color=INK2, va="bottom")
-fig.tight_layout(rect=(0, 0.07, 1, 0.94))
+         f"{int((1 - novel).sum())} of {novel.numel()} endpoints. Shaded: 95% bootstrap intervals over seeds (right: paired "
+         f"with uncapped on the same seeds).\nWithin-group index (Sneaker/Sandal, Shirt/Coat) "
+         f"on the same C scale: mixing_coarse_fine.png.", fontsize=8, color=INK2, va="bottom")
+fig.tight_layout(rect=(0, 0.1, 1, 0.94))
 path = os.path.join(out, "mixing_index.png")
 fig.savefig(path, dpi=150)
 print(f"[mix] wrote {path} and mixing.csv", flush=True)
+
+# ------------------------------------------------------------------ figure 2: coarse vs fine mixing on one C axis
+# Every index is a mean of 4q(1-q) in [0, 1], so all share one scale. Reference: the same index on held-out test images
+# (real data, offline), i.e. how mixed the classifier already calls real members of each pair.
+xte, _ = data.load_subset(R["class_idx"], "test")
+with torch.no_grad():
+    pte = torch.cat([clf(xte[i:i + 1000].float()).softmax(1) for i in range(0, len(xte), 1000)])
+ref_test = {"between": float((4 * pte[:, grp[0]].sum(1) * (1 - pte[:, grp[0]].sum(1))).mean())}
+for g in grp:
+    s_ = pte[:, g].sum(1).clamp_min(1e-12)
+    q_ = pte[:, g[0]] / s_
+    ref_test["-".join(classes[i] for i in g)] = float((s_ / pte[:, sum(grp, [])].sum(1) * 4 * q_ * (1 - q_)).mean())
+with open(os.path.join(out, "test_reference.json"), "w") as f:
+    json.dump({"n_test": len(xte), "C": ref_test}, f, indent=1)
+print("[mix] same index on held-out test images (C x 100): "
+      + ", ".join(f"{k} {100 * v:.2f}" for k, v in ref_test.items()), flush=True)
+fams = [("between", "shoes vs tops", ramp, "o")]
+fam_ramps = [{0.25: "#7a5300", 0.5: "#b07c00", 1.0: "#dba600", 2.0: "#f0cf5a"},   # yellow, stronger cap = darker
+             {0.25: "#0b5a2c", 0.5: "#18853f", 1.0: "#3aae5e", 2.0: "#8dd3a0"}]   # green
+fams += [(n.replace("/", "-"), n.replace("/", " vs "), fam_ramps[i % 2], "s^"[i % 2]) for i, n in enumerate(c_pair)]
+fig, ax = plt.subplots(figsize=(9.5, 5.6))
+handles = []
+for key, lab, rmp, mk in fams:
+    col_key = "C_between" if key == "between" else f"C_{key}"
+    rr0 = [r for r in rows if r["cell"] == "ref"]
+    mid = rmp.get(1.0, INK2)
+    if key != "between":  # reference for the within-group pairs: the index on real (held-out) images
+        ax.axhline(100 * ref_test[key], color=mid, lw=1.1, ls=":", zorder=2)
+    for kp in kappas:
+        rr = [r for r in rows if r["cell"] == f"cap_k{kp:g}"]
+        y = 100 * np.array([r[col_key] for r in rr])
+        lo, hi = (100 * np.array([r[col_key + s_] for r in rr]) for s_ in ("_lo", "_hi"))
+        col = rmp.get(kp, INK2)
+        ax.fill_between(xs, lo, hi, color=col, alpha=0.16, lw=0, zorder=1)
+        h, = ax.plot(xs, y, color=col, lw=1.8, marker=mk, ms=4.5, mec="white", mew=0.8, zorder=3,
+                     label=f"{lab}, κ = {kp:g}")
+        handles.append(h)
+from matplotlib.lines import Line2D  # noqa: E402
+refs = [Line2D([], [], color=INK2, lw=1.1, ls=":", label="same pair on held-out test images")]
+ax.set_xscale("log")
+ax.set_xticks(xs[::2].tolist() + [80])
+ax.set_xticklabels([f"{v:.2g}" for v in xs[::2]] + ["80\n(throughout)"], fontsize=8.5, color=INK2)
+ax.minorticks_off()
+ax.set_xlim(xs[0] * 0.85, 80 * 1.3)
+ax.set_yscale("log")
+ax.set_ylim(1.5, 70)  # headroom above for the legend
+ax.set_yticks([2, 3, 5, 10, 20])
+ax.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+ax.set_xlabel("onset r₀ = √t₀ (cap on for σ ≤ r₀)", fontsize=9.5, color=INK)
+ax.set_ylabel("mixing index C × 100 (log scale; 95% bootstrap over seeds)", fontsize=9.5, color=INK)
+ax.grid(axis="y", color=GRID, lw=0.8)
+for sp in ("top", "right"):
+    ax.spines[sp].set_visible(False)
+for sp in ("left", "bottom"):
+    ax.spines[sp].set_color("#bdbdbd")
+ax.tick_params(colors=INK2, labelsize=8.5)
+leg = ax.legend(handles=handles, ncol=len(fams), frameon=False, fontsize=7.6, loc="upper left", columnspacing=1.4)
+ax.add_artist(leg)
+ax.legend(handles=refs, frameon=False, fontsize=7.6, loc="upper right")
+ax.set_title("Coarse vs fine mixing on one scale: C = E[4q(1−q)], every index in [0, 1]", fontsize=11, color=INK,
+             loc="left")
+fig.text(0.01, 0.012, "Within a group, q = classifier share of the first class, weighted by the sample's share in that "
+         "group; between groups, q = P(shoe). Memorised endpoints score 0.\nDotted: the same within-group index on "
+         f"{len(xte)} held-out test images, i.e. how mixed the classifier already calls real images:\n"
+         "(" + ", ".join(f"{lab} {100 * ref_test[key]:.1f}" for key, lab, _, _ in fams if key != "between") + ").",
+         fontsize=8, color=INK2, va="bottom")
+fig.tight_layout(rect=(0, 0.09, 1, 1))
+path = os.path.join(out, "mixing_coarse_fine.png")
+fig.savefig(path, dpi=150)
+print(f"[mix] wrote {path}", flush=True)

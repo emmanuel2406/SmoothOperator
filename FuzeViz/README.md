@@ -129,6 +129,30 @@ summary["category_counts"]    # {"memorised": 12, "interpolated": 30, "novel": 2
 
 `visualize` accepts the same knobs as the CLI (`fit_per_class`, `memo_ratio`, `knn`, `mix_share`, `n_show`, `anim`, `interp`, `fps`, …). The lower-level `F.analyse`, `F.categorise` and `F.Projector` are exported if you want the numbers without the figures.
 
+### Compare sampler configurations: `FuzeViz.compare`
+
+Run several configurations (e.g. smoothing knobs) from the same seeds, put the knob values in each trajectory's `meta`, and draw them in one GIF: colour = one knob on a sequential heat scale, marker shape = another, grey = an unmodified baseline. 1-D frames get one lane per configuration (with an optional `--zoom lo,hi` panel); higher-dimensional frames are overlaid on a PCA / class-mean projection of `--ref`.
+
+```python
+F.compare(trajs, "figs/sweep", baseline=base, color_by="kappa", marker_by="onset", active_by="onset", ref_x=atoms)
+```
+
+```bash
+python -m FuzeViz.compare --traj "out/traj_k*.pt" --baseline out/traj_base.pt --ref out/ref.pt \
+    --color_by kappa --marker_by onset --active_by onset --marker_unit a --zoom 8.4,11.6 --out out
+```
+
+| Flag | Meaning |
+|---|---|
+| `--color_by`, `--cmap`, `--color_scale` | meta key on a heat scale (default `kappa`, `YlOrRd`; log scale when values span ≥ 10×) |
+| `--marker_by`, `--marker_unit` | meta key shown as marker shape (default `onset`), legend suffix |
+| `--active_by` | meta key with the σ at which a configuration switches on: hollow markers before, filled after |
+| `--baseline` | unmodified sampler on the same seeds, drawn in grey |
+| `--note_key` | per-configuration text shown at the end of its lane on the last frame (default `note`) |
+| `--frames`, `--n_frames`, `--sigma_stop` | `log_sigma` (default) resamples evenly in log σ down to `--sigma_stop`, then shows the samples |
+
+Example: `experiments/lemma1_twoscale_gif.py` (four points ±A ± a, box smoother, κ × onset lanes).
+
 ### 3. Optional: a run adapter for the CLI
 
 `python -m FuzeViz.record` and `python -m FuzeViz.viz --run` load models and training sets through `FuzeViz/smoothop.py`. To point them at another codebase, copy that module and implement three functions:
@@ -303,6 +327,7 @@ A full FashionMNIST viz with three methods takes about 1.5 min on 8 CPU cores. R
 | `recorder.py` | `TrajectoryRecorder`, `sample_ode_cb`, `edm_sigmas` |
 | `record.py` | `record()` + `python -m FuzeViz.record` |
 | `viz.py` | `visualize()`, `analyse()`, `categorise()`, plots + `python -m FuzeViz.viz` |
+| `compare.py` | `compare()`: several configurations on the same seeds in one GIF + `python -m FuzeViz.compare` |
 | `project.py` | `Projector` (pca / means / umap) |
 | `storage.py` | Modal Volume save / load |
 | `defaults.py` | category thresholds, markers, sampler and storage defaults |
