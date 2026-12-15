@@ -1,0 +1,93 @@
+{
+ "n_random": 72,
+ "form_auc": 0.8940746753246753,
+ "agree_realistic": 0.8194444444444444,
+ "judge_yes_rate_by_me": {
+  "trunk": {
+   "me_well_formed": 0.875,
+   "judge": 0.875
+  },
+  "999|inf|600": {
+   "me_well_formed": 0.625,
+   "judge": 0.7083333333333334
+  },
+  "999|inf|0": {
+   "me_well_formed": 0.3333333333333333,
+   "judge": 0.2916666666666667
+  }
+ },
+ "combination_by_me_random": {
+  "trunk": 0,
+  "999|inf|600": 0,
+  "999|inf|0": 1
+ },
+ "flagged": {
+  "cat-dog|trunk": {
+   "n": 6,
+   "truly_combined": 1,
+   "truly_combined_and_well_formed": 1,
+   "hybrid": 0,
+   "flag_rate": 0.0234375
+  },
+  "cat-dog|999|inf|600": {
+   "n": 12,
+   "truly_combined": 0,
+   "truly_combined_and_well_formed": 0,
+   "hybrid": 0,
+   "flag_rate": 0.05078125
+  },
+  "cat-dog|999|inf|0": {
+   "n": 12,
+   "truly_combined": 3,
+   "truly_combined_and_well_formed": 3,
+   "hybrid": 3,
+   "flag_rate": 0.10546875
+  },
+  "cat-lamp|trunk": {
+   "n": 2,
+   "truly_combined": 0,
+   "truly_combined_and_well_formed": 0,
+   "hybrid": 0,
+   "flag_rate": 0.015625
+  },
+  "cat-lamp|999|inf|600": {
+   "n": 5,
+   "truly_combined": 2,
+   "truly_combined_and_well_formed": 2,
+   "hybrid": 1,
+   "flag_rate": 0.0390625
+  },
+  "cat-lamp|999|inf|0": {
+   "n": 3,
+   "truly_combined": 1,
+   "truly_combined_and_well_formed": 1,
+   "hybrid": 0,
+   "flag_rate": 0.0234375
+  },
+  "cat-dog-lamp-car|trunk": {
+   "n": 8,
+   "truly_combined": 0,
+   "truly_combined_and_well_formed": 0,
+   "hybrid": 0,
+   "flag_rate": 0.0625
+  },
+  "cat-dog-lamp-car|999|inf|600": {
+   "n": 12,
+   "truly_combined": 2,
+   "truly_combined_and_well_formed": 2,
+   "hybrid": 0,
+   "flag_rate": 0.109375
+  },
+  "cat-dog-lamp-car|999|inf|0": {
+   "n": 4,
+   "truly_combined": 1,
+   "truly_combined_and_well_formed": 1,
+   "hybrid": 1,
+   "flag_rate": 0.03125
+  }
+ },
+ "decoys": {
+  "n": 12,
+  "combined": 0
+ }
+}

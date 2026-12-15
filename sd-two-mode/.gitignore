@@ -1,0 +1,15 @@
+# Raw run outputs (~3 GB) stay out of git. README.md and RESULTS_*.md list the
+# `modal volume get` commands that download them again.
+*.pt
+*.log
+results/toy/mnist/
+results/**/img/
+.pytest_cache/
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
