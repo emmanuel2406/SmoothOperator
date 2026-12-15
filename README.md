@@ -26,7 +26,7 @@ The folders follow the paper's sections.
 | [`scripts/`](scripts/) | — | Launchers: Modal (`modal_run.py`, `modal_detached.py`), FASRC (`env.sh`, `fmnist.sbatch`), FashionMNIST pipeline |
 | [`slides/`](slides/) | — | Final team deck and the scripts that build it |
 | [`misc/`](misc/) | §3, App. A–E | Theory report and Lemma 1 note (`misc/theory/`), exploratory notes, the mixture-tree figure |
-| [`archive/`](archive/) | — | Earlier work that is not in the paper: SD per-patch mixtures and critical windows, proposal |
+| [`archive/`](archive/) | — | Earlier work that is not in the paper: SD per-patch mixtures and critical windows, early notes |
 | `google-score-smoothing/` | — | Submodule: Chen's score-smoothing code (ICLR 2026) |
 
 Each section folder has its own README with its files, commands and costs.
