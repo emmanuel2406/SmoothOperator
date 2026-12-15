@@ -218,7 +218,7 @@ Images and λ maps go to `sd_out/`. Candidate machines: FASRC (Cannon) GPU parti
 
 ## 4. Critical windows on a class tree
 
-Goal: measure *when* Stable Diffusion commits to each level of a class hierarchy, as in the critical-window theory of Li & Chen and the mixture-tree figure (`mixture_tree_cutoff.png`). Then place the smoothing onset of Section 3 relative to those windows.
+Goal: measure *when* Stable Diffusion commits to each level of a class hierarchy, as in the critical-window theory of Li & Chen and the mixture-tree figure (`misc/mixture_tree_cutoff.png`). Then place the smoothing onset of Section 3 relative to those windows.
 
 ```
 root

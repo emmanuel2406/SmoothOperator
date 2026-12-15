@@ -6,7 +6,7 @@ every configuration.
 
   baseline  the exact denoiser D_t(x) = E[x0 | x_t = x] (softmax-weighted mean of the four points): every particle
             lands on one of the four points.
-  box       (default) the box smoother of the paper's Theorem 3.1 (formerly Lemma 1) and the team theory report (not Chen's S-PL, which keeps a
+  box       (default) the box smoother of the paper's Theorem 3.1 (misc/theory/Lemma1.pdf) and the team theory report (not Chen's S-PL, which keeps a
             core of width kappa around each point): for sigma <= onset, D is replaced by its
             average over the box [x - w, x + w] with half-width w = Delta - kappa sigma (Delta = a, the fine half-gap;
             if w <= 0 D is left unchanged). The average of D over the box has the closed form

@@ -1,6 +1,6 @@
-# Lemma 1 (Theorem 3.1 of the paper): numerical check
+# Theorem 3.1 on the four-mode mixture: numerical check (`misc/theory/Lemma1.pdf`)
 
-Script: `experiments/lemma1_four_mode.py` (numpy/scipy only, ~5 min on CPU). Raw numbers: `results.json`, log: `run.log`.
+Script: `toy/four_mode_check.py` (numpy/scipy only, ~5 min on CPU). Raw numbers: `results.json`, log: `run.log`.
 
 **Method.** Both flows are integrated with RK4 in `log σ` (σ = √v), from σ = r down to σ = ρ. The smoothed score uses the
 exact identity `S_v(x) = (log p_v(x+h) − log p_v(x−h)) / 2h`. Each flow is a monotone 1D map, so every probability in the theorem
@@ -48,7 +48,7 @@ A ∈ {30a, 60a}, ρ ∈ {a/100, a/500}, r ∈ {5a, 5.5a, 6a}. Worst case shown 
 - `endpoints.png`: endpoint histograms within the starting group.
 - `onset_sweep.png`: fine and coarse quantities against the onset r. The grey band is the theorem's interval.
 
-## 2D picture (`experiments/lemma1_2d.py`)
+## 2D picture (`toy/four_mode_2d.py`)
 
 **Layout.** The four means sit at (cA, ja) in the plane, so distance between modes matches how close they are. The fine
 pairs are 2a apart vertically, and the coarse groups are 2A apart horizontally. The noise is isotropic. The smoothed score
@@ -74,7 +74,7 @@ the segment joining the two fine modes.
   right group, and the live histogram of the projection onto y, which is the 1D theorem's z.
 - `2d_paths_and_projection.png`: 2D paths in the zoom for the exact and smoothed flows, plus the y-vs-z histogram overlay.
 
-## Scale-ratio sweep (`experiments/lemma1_ratio_sweep.py`)
+## Scale-ratio sweep (`toy/ratio_sweep.py`)
 
 The theorem assumes A ≥ 30a. The sweep covers A/a ∈ {1.25, …, 30} (17 values) × onset r/a ∈ {0.5, …, 15} with ρ = a/100, in the 1D
 model, computed by quadrature (156/156 cases monotone and sign-preserving). Each endpoint of a C-labelled sample counts as

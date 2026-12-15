@@ -1,6 +1,6 @@
 # Stable Diffusion with two modes (paper §4.2)
 
-This folder was `sd-two-mode/`. It is self-contained, with its own environment, tests and Modal entry points. Run its
+This folder is self-contained, with its own environment, tests and Modal entry points. Run its
 commands from inside this folder. The paper's Stable Diffusion paragraphs still point to slides 28–32 of the team
 deck (`../slides/`). The results behind them:
 
@@ -22,7 +22,7 @@ An empirical test of `Paper/Two-Mode Theory.tex`. The design keeps cost low: the
 The virtualenv lives on the Linux filesystem, because `/mnt/c` is very slow under WSL:
 
 ```bash
-python3 -m venv ~/.venvs/sd-two-mode
+python3 -m venv ~/.venvs/stable_diffusion
 ~/.venvs/stable_diffusion/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ~/.venvs/stable_diffusion/bin/pip install numpy scipy matplotlib pytest "modal<1.7"
 source ~/.venvs/stable_diffusion/bin/activate

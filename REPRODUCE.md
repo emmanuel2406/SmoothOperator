@@ -26,9 +26,9 @@ noted. Plotting on a headless machine needs `MPLBACKEND=Agg`. Never run the mult
 
 ## §3 and App. A–E: theory
 
-The proofs are in the paper. The team's longer theory write-up is `theory/final_theory_report.pdf`. The numerical
+The proofs are in the paper. The team's longer theory write-up is `misc/theory/final_theory_report.pdf`. The numerical
 checks of the theorems are in `depth/audit_1210/verify_theory_{a,b,c}/` and `depth/theory/`; see
-[`theory/README.md`](theory/README.md). App. C's numerical witness ($p_0 \approx 0.0756$, $\Lambda \approx 6.86$) is
+[`misc/theory/README.md`](misc/theory/README.md). App. C's numerical witness ($p_0 \approx 0.0756$, $\Lambda \approx 6.86$) is
 checked by `depth/audit_1210/verify_theory_a/cert.py`.
 
 ## §4.1.1–4.1.2: the four-point toy

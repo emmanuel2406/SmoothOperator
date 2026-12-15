@@ -16,7 +16,7 @@ The data are k ≥ 2 FashionMNIST classes chosen by name. There is no text promp
 
 Convention (as in `archive/sd_patch_mixture/EXPERIMENTS.md` §1.1): `x_t = x_0 + sqrt(t) z`, `dx/dt = -1/2 s_t(x)`, `s_t = (D_t(x) - x)/t`, and `r(t) = sqrt(t) = σ`.
 
-**Sampling rule**: at sampling time only the trained denoiser `D_θ` may be called. Training images are used to fit θ and for offline evaluation of finished samples (classifier, nearest-neighbour memorisation metrics), never inside the sampler. The exact empirical score and S-PL read the training set at every step, so they are theory references only. The earlier onset / κ-grid / memorisation sweeps that sampled with them (`onset.py`, `memo_switch.py`, `kappa_onset_grid.py`, in git history at c9f1f0b) were removed together with their results.
+**Sampling rule** (`misc/exploratory_notes.md` §2): at sampling time only the trained denoiser `D_θ` may be called. Training images are used to fit θ and for offline evaluation of finished samples (classifier, nearest-neighbour memorisation metrics), never inside the sampler. The exact empirical score and S-PL read the training set at every step, so they are theory references only. The earlier onset / κ-grid / memorisation sweeps that sampled with them (`onset.py`, `memo_switch.py`, `kappa_onset_grid.py`, in git history at c9f1f0b) were removed together with their results.
 
 ## What is here
 

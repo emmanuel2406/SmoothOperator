@@ -12,6 +12,7 @@ The paper proves three things:
 | File | What it is |
 |---|---|
 | `final_theory_report.pdf` | The team's full theory report: the long-form version of §3 and the appendices |
+| `Lemma1.pdf` | The original two-scale note that became Theorem 3.1; `toy/` checks it numerically |
 
 ## Numerical checks
 
@@ -19,7 +20,7 @@ The checks of these statements live next to the experiments that use them, in `d
 
 | Where | What it checks |
 |---|---|
-| `toy/four_mode_check.py`, `toy/four_mode_2d.py`, `toy/ratio_sweep.py` | Theorem 3.1 on the four-component mixture: every bound computed by quadrature through the monotone flow map, and how the picture changes with $A/a$ ([`toy/out/RESULTS.md`](../toy/out/RESULTS.md)) |
+| `toy/four_mode_check.py`, `toy/four_mode_2d.py`, `toy/ratio_sweep.py` | Theorem 3.1 on the four-component mixture: every bound computed by quadrature through the monotone flow map, and how the picture changes with $A/a$ ([`toy/out/RESULTS.md`](../../toy/out/RESULTS.md)) |
 | `depth/audit_1210/verify_theory_a/` | Theorem 3.1, Theorem A.2, Theorem 3.2 and Lemma 3.3. `cert.py` checks App. C's numerical witness: $(\alpha,\beta,\beta_g) = (0.30, 0.95, 0.97)$, $(T,B,N) = (1.20, 1.00, 0.15)$, $c = 100$, $m = 1000$, giving $p_0 \approx 0.0756$ and $\Lambda \approx 6.86$ |
 | `depth/audit_1210/verify_theory_b/`, `verify_theory_c/` | Referee checks of the theory report's later theorems and propositions (by number in that report), by Monte Carlo and direct evaluation |
 | `depth/theory/` | Critical-window and onset-rule checks on hierarchies, FashionMNIST, MNIST and KMNIST (`cw_*.py`, `p3_*` to `p6_*`), with their logs |

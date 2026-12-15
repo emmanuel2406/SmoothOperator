@@ -1,6 +1,6 @@
 # Breadth: smoothing when one level is made of many features (paper §4.1.4, App. G–H, Figs. 2–5, Tables 1–9)
 
-This folder was `experiments/multifeature/`. Step-by-step commands for every paper item are in
+Step-by-step commands for every paper item are in
 [`../REPRODUCE.md`](../REPRODUCE.md#414-and-app-gh-breadth-the-feature-toy).
 
 | Paper | Script | Committed output in `out/` |

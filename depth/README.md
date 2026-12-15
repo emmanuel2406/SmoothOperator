@@ -1,6 +1,6 @@
 # Depth: when to switch smoothing on in a hierarchy (paper §4.1.3, Figs. 10–13)
 
-This folder was Davin's `rerun/`. The question: on a hierarchical training set, which onset makes the most new samples
+The question: on a hierarchical training set, which onset makes the most new samples
 without changing class or group? Each level of the hierarchy has its own critical window, where the exact sampler
 commits to that level. The answer is that the interpolation peak follows the **fine window**: about 1.15–1.23 fine
 windows on Gaussian hierarchies of 3 to 14 levels, and on FashionMNIST class subsets.

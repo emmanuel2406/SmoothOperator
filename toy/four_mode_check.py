@@ -1,4 +1,4 @@
-"""Numerical check of the paper's Theorem 3.1 (formerly Lemma 1): score smoothing in a four-component Gaussian mixture.
+"""Numerical check of the paper's Theorem 3.1 (misc/theory/Lemma1.pdf): score smoothing in a four-component Gaussian mixture.
 
 Data  X0 = C A + J a + rho G  (C, J uniform signs).  Means -A-a, -A+a, A-a, A+a; component std rho.
 p_v = noised density with total component variance v.  Onset: start from p_{r^2} (with labels C, J).

@@ -1,4 +1,4 @@
-"""Gain-capped learned denoiser D~_theta (exploratory_notes.md, Section 2). Data-free at sampling time.
+"""Gain-capped learned denoiser D~_theta (misc/exploratory_notes.md, Section 2). Data-free at sampling time.
 
 The sampler only ever calls the trained denoiser D_theta(x, sigma) and its Jacobian-vector products; training images
 are never touched here (they are used to fit theta and, outside the sampler, for evaluation).

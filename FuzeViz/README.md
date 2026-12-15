@@ -331,7 +331,7 @@ A full FashionMNIST viz with three methods takes about 1.5 min on 8 CPU cores. R
 | `project.py` | `Projector` (pca / means / umap) |
 | `storage.py` | Modal Volume save / load |
 | `defaults.py` | category thresholds, markers, sampler and storage defaults |
-| `smoothop.py` | SmoothOperator run adapter (the only module that imports `experiments/`) |
+| `smoothop.py` | SmoothOperator run adapter (the only module that imports `fmnist/`) |
 | `modal_app.py` | Modal entry point (GPU record, CPU viz, pull plots) |
 | `pyproject.toml` | `pip install -e FuzeViz` |
 | `assets/` | logo and README figure |

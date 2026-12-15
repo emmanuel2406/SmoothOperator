@@ -29,4 +29,4 @@ Everything here runs on a CPU in minutes. `out/` holds the committed trajectorie
 `box_vs_spl_final.py` and `boomerang_fig.py` redraw at once. `out/toy_summary/` is a short write-up of the toy, built
 by `make_figs.py`.
 
-Older notes call this toy "Lemma 1": the lemma became Theorem 3.1 of the paper.
+`misc/theory/Lemma1.pdf` is the original note behind the paper's Theorem 3.1, which these checks follow.

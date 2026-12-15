@@ -17,16 +17,16 @@ The folders follow the paper's sections.
 
 | Folder | Paper | What it holds |
 |---|---|---|
-| [`theory/`](theory/) | §3, App. A–E | Theory report; pointers to the numerical checks of the proofs |
 | [`toy/`](toy/) | §4.1.1–4.1.2, Fig. 1 | Four-point two-scale toy: box smoother vs S-PL, the boomerang effect |
-| [`depth/`](depth/) | §4.1.3, Figs. 10–13 | Gaussian hierarchies (3 to 14 levels), FashionMNIST class subsets under the exact score, theory checks (Davin's former `rerun/`) |
+| [`depth/`](depth/) | §4.1.3, Figs. 10–13 | Gaussian hierarchies (3 to 14 levels), FashionMNIST class subsets under the exact score, numerical checks of the theory |
 | [`breadth/`](breadth/) | §4.1.4, App. G–H, Figs. 2–5, Tables 1–9 | Feature toy: clusters, the $2^k$ bottleneck, per-feature smoothing |
 | [`fmnist/`](fmnist/) | §4.2.1–4.2.3, App. I, Figs. 6–9 | EDM U-Net on four FashionMNIST classes, data-free Jacobian gain cap |
 | [`stable_diffusion/`](stable_diffusion/) | §4.2 (Stable Diffusion) | Two-mode (cat/dog) Stable Diffusion: smoothing levels and windows, mode distance, k = 3 and 4, memorization |
 | [`FuzeViz/`](FuzeViz/) | — | Library: record sampling trajectories and animate where particles land |
 | [`scripts/`](scripts/) | — | Launchers: Modal (`modal_run.py`, `modal_detached.py`), FASRC (`env.sh`, `fmnist.sbatch`), FashionMNIST pipeline |
 | [`slides/`](slides/) | — | Final team deck and the scripts that build it |
-| [`archive/`](archive/) | — | Earlier work that is not in the paper: SD per-patch mixtures and critical windows, proposal, notes |
+| [`misc/`](misc/) | §3, App. A–E | Theory report and Lemma 1 note (`misc/theory/`), exploratory notes, the mixture-tree figure |
+| [`archive/`](archive/) | — | Earlier work that is not in the paper: SD per-patch mixtures and critical windows, proposal |
 | `google-score-smoothing/` | — | Submodule: Chen's score-smoothing code (ICLR 2026) |
 
 Each section folder has its own README with its files, commands and costs.

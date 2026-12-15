@@ -1,6 +1,6 @@
 """Empirical score function (ESF) on a FashionMNIST class subset and its S-PL smoothing: THEORY REFERENCES ONLY.
 
-Sampling rule (exploratory_notes.md Section 2): at sampling time only the trained denoiser D_theta may be called; the
+Sampling rule (misc/exploratory_notes.md Section 2): at sampling time only the trained denoiser D_theta may be called; the
 training images are used to fit theta and for offline evaluation. EmpiricalScore.denoise / spl_denoise read the
 training set at every call, so they must never be passed to a sampler (model.sample_ode). In this directory the
 training set is used only by EmpiricalScore.nearest / sqdist / scales for evaluating finished samples (memorisation,
