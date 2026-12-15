@@ -36,5 +36,5 @@ N_SHOW = 64                  # trajectories drawn in paths / anim
 VOLUME = "smoothop-outputs"           # Modal Volume holding trajectory files
 MODAL_PROFILE = "sitan-chen-cs"       # Modal workspace profile that owns VOLUME
 MODAL_ENVIRONMENT = "Diffusion-Creativity"
-LOCAL_ROOT = "experiments"            # local dir (relative to the repo root) mirrored by the Volume's root
+LOCAL_ROOT = "."                      # local dir (relative to the repo root) mirrored by the Volume's root
 MOUNT = "/outputs"                    # where VOLUME is mounted inside a Modal container

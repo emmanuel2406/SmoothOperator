@@ -17,11 +17,11 @@ export MODAL_PROFILE=sitan-chen-cs MODAL_ENVIRONMENT=Diffusion-Creativity
 ```
 
 ```bash
-modal run FuzeViz/modal_app.py --run experiments/sd_out/fmnist/s2c2 --record-args "--n 128" --pull
+modal run FuzeViz/modal_app.py --run sd_out/fmnist/s2c2 --record-args "--n 128" --pull
 ```
 
 ```bash
-open experiments/sd_out/fmnist/s2c2/fuzeviz/heun18_s0_n128/paths_means.png
+open sd_out/fmnist/s2c2/fuzeviz/heun18_s0_n128/paths_means.png
 ```
 
 The second command records 128 trajectories on a Modal GPU (about 2 s of sampling) and saves them to the Volume. It then plots them on a Modal CPU container and pulls back only the plots.
@@ -46,7 +46,7 @@ All four come from the same 128 recorded `s2c2` trajectories; only the `viz` fla
 
 | Demo | Command | GIF |
 |---|---|---|
-| default | `python -m FuzeViz.viz --run experiments/sd_out/fmnist/s2c2 --tag heun18_s0_n128 --methods means` | 73 frames, 972×503, ~6 s, 1.8 MB |
+| default | `python -m FuzeViz.viz --run sd_out/fmnist/s2c2 --tag heun18_s0_n128 --methods means` | 73 frames, 972×503, ~6 s, 1.8 MB |
 | low-fi (above) | `... --methods pca --n_show 24 --interp 1 --fps 6 --gif_dpi 50` | 19 frames, 540×280, 3 s, 200 KB |
 | UMAP, long tails | `... --methods umap --n_show 48 --interp 6 --tail 18 --fps 15` | 109 frames, ~6.5 s, 4.5 MB |
 | few particles, slow | `... --methods means --n_show 8 --interp 8 --tail 2 --fps 10` | 145 frames, ~14.5 s, 1.2 MB |
@@ -98,7 +98,7 @@ import FuzeViz as F
 
 traj = F.record(denoise_fn, shape=(3, 64, 64), n=256, steps=18, seed=0, device="cuda")
 # denoise_fn(x, t, label=None, cfg=1.0) -> x0-prediction; label / cfg only matter for class-conditional models
-F.storage.save(traj, "experiments/sd_out/myrun/fuzeviz/traj_heun18_s0_n256.pt")   # -> Modal Volume
+F.storage.save(traj, "sd_out/myrun/fuzeviz/traj_heun18_s0_n256.pt")   # -> Modal Volume
 ```
 
 From a diffusers pipeline:
@@ -151,7 +151,7 @@ python -m FuzeViz.compare --traj "out/traj_k*.pt" --baseline out/traj_base.pt --
 | `--note_key` | per-configuration text shown at the end of its lane on the last frame (default `note`) |
 | `--frames`, `--n_frames`, `--sigma_stop` | `log_sigma` (default) resamples evenly in log σ down to `--sigma_stop`, then shows the samples |
 
-Example: `experiments/lemma1_twoscale_gif.py` (four points ±A ± a, box smoother, κ × onset lanes).
+Example: `toy/twoscale_gif.py` (four points ±A ± a, box smoother, κ × onset lanes).
 
 ### 3. Optional: a run adapter for the CLI
 
@@ -172,14 +172,14 @@ All commands run from the repo root.
 ### `python -m FuzeViz.record`: sample and save trajectories
 
 ```bash
-python -m FuzeViz.record --run experiments/sd_out/imagenet/ej_imagenet --n 256
-python -m FuzeViz.record --run experiments/sd_out/fmnist/s2c2 --n 512 --seed 1 --steps 18
+python -m FuzeViz.record --run sd_out/imagenet/ej_imagenet --n 256
+python -m FuzeViz.record --run sd_out/fmnist/s2c2 --n 512 --seed 1 --steps 18
 python -m FuzeViz.record --run <cond=label run> --cfg 2.0 --conditional      # balanced labels + guidance
 ```
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--run` | required | run dir `experiments/sd_out/<fmnist\|imagenet>/<run>` |
+| `--run` | required | run dir `sd_out/<fmnist\|imagenet>/<run>` |
 | `--n` | 256 | particles |
 | `--steps`, `--solver` | 18, `heun` | ODE steps (Heun = 2·steps − 1 network calls) |
 | `--seed`, `--batch` | 0, 256 | chunk *j* of `batch` particles uses seed + *j* (same samples as `sample.py`) |
@@ -191,7 +191,7 @@ python -m FuzeViz.record --run <cond=label run> --cfg 2.0 --conditional      # b
 ### `python -m FuzeViz.viz`: plot a recorded trajectory
 
 ```bash
-python -m FuzeViz.viz --run experiments/sd_out/fmnist/s2c2 --tag heun18_s0_n128
+python -m FuzeViz.viz --run sd_out/fmnist/s2c2 --tag heun18_s0_n128
 python -m FuzeViz.viz --run ... --tag ... --methods umap --n_show 32 --no_anim
 python -m FuzeViz.viz --traj traj.pt --ref ref.pt --out figs/
 ```
@@ -221,7 +221,7 @@ modal run FuzeViz/modal_app.py --run <run> --record-args "--n 512 --seed 1" --no
 The repo's shared launcher `scripts/modal_run.py` works too. It never copies `.pt` files back, so trajectories stay on the Volume while the plots come back to your checkout. Its image has no `umap-learn`, so use `pca` / `means` there:
 
 ```bash
-MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "python -m FuzeViz.record --run experiments/sd_out/fmnist/s2c2 --n 128 && python -m FuzeViz.viz --run experiments/sd_out/fmnist/s2c2 --tag heun18_s0_n128"
+MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "python -m FuzeViz.record --run sd_out/fmnist/s2c2 --n 128 && python -m FuzeViz.viz --run sd_out/fmnist/s2c2 --tag heun18_s0_n128"
 ```
 
 `record` runs on `MODAL_GPU` (default `A100-40GB`) and `viz` on an 8-core CPU container, each with a `MODAL_TIMEOUT_MIN` limit (default 30). `--pull` copies only the plot directory, never the trajectory file. The app refuses to start unless `MODAL_PROFILE=sitan-chen-cs`.
@@ -264,7 +264,7 @@ PCA and `means` are linear, so a drawn path is the true path seen along two fixe
 
 ## Storage and Modal
 
-A trajectory file at `<LOCAL_ROOT>/<path>` lives on the Volume at `<VOLUME>:<path>`. For SmoothOperator, `experiments/sd_out/fmnist/s2c2/fuzeviz/traj_x.pt` maps to `smoothop-outputs:sd_out/fmnist/s2c2/fuzeviz/traj_x.pt`.
+A trajectory file at `<LOCAL_ROOT>/<path>` lives on the Volume at `<VOLUME>:<path>`. For SmoothOperator, `sd_out/fmnist/s2c2/fuzeviz/traj_x.pt` maps to `smoothop-outputs:sd_out/fmnist/s2c2/fuzeviz/traj_x.pt`.
 
 | Setting (`defaults.py`) | Env override | Default |
 |---|---|---|
@@ -309,7 +309,7 @@ A full FashionMNIST viz with three methods takes about 1.5 min on 8 CPU cores. R
 | `Environment 'Diffusion-Creativity' not found` or `volume_get access` errors | the wrong workspace is active: `export MODAL_PROFILE=sitan-chen-cs` |
 | `[fuzeviz] run with MODAL_PROFILE=sitan-chen-cs` | `modal_app.py` resolves the workspace before it loads, so export the profile in the shell |
 | `... is not under FUZEVIZ_LOCAL_ROOT` | trajectory paths must sit under `LOCAL_ROOT` to map onto the Volume; set `FUZEVIZ_LOCAL_ROOT` or pass `--local` |
-| `experiments/imagenet is not in this checkout` | ImageNet runs need `experiments/imagenet/` next to `experiments/fmnist/` |
+| `imagenet is not in this checkout` | ImageNet runs need `imagenet/` next to `fmnist/` |
 | `umap-learn not installed; skipping` | `pip install umap-learn` (or the `[umap]` extra) |
 | reference / trajectory shape mismatch | the reference set must be in the trajectory's space (e.g. 32×32 padded FashionMNIST, or VAE latents for a latent model) |
 

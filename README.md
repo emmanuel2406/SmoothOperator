@@ -1,145 +1,99 @@
-# SmoothOperator
+# Smooth Operator: Creativity from Interpolating at the Right Time
 
-CS 2243 (Fall 2026) project: *Smooth Operator: Creativity from Interpolating at the Right Time*.
+Code and results for the CS 2243 (Fall 2026) project by Kitty Wang, Emmanuel Rassou, Ketan Raghu, Daniel Wang and Davin Yin.
 
-When should a diffusion sampler switch from the exact score to a smoothed score, so that samples
-interpolate within a class (new poses, new dogs) without blending across classes (cat-dog ghosts)?
+A diffusion sampler driven by the exact score of a finite training set only copies its training points. Smoothing the
+score makes it interpolate between them. This project asks **when** to switch smoothing on. In a hierarchical
+mixture, where fine sub-modes sit inside coarse classes, we want samples that fall between fine modes while keeping
+their coarse class. We prove that onsets inside a noise window do this (theory). We then test it on synthetic
+hierarchies, which also exposes a $2^k$ limit for same-scale features. Finally we carry it over to a trained
+FashionMNIST network with a data-free Jacobian gain cap, and to pre-trained Stable Diffusion.
 
-## Method (draft): window-scaled smoothed score mixing
+**To regenerate a figure or table from the paper, start at [`REPRODUCE.md`](REPRODUCE.md).**
 
-The goal is to sample a *creative mix* of two prompts `a` and `b` (labrador × poodle, cat × dog,
-dragon × donkey) with a pretrained text-to-image model (Stable Diffusion 1.5). The mix should be a new,
-coherent image: not a copy of either prompt's sample, and not a ghostly average of the two.
-The method adapts the smoothed piecewise-linear score of Chen (arXiv:2502.19499) from training points
-to the two prompts' class-conditional scores.
+## Layout
 
-**1. Two prompts as two modes.** At every sampler step, run the UNet on the same latent `x_t` for the
-empty prompt and both prompts (one batched call), and form the CFG-guided predictions `ε_a`, `ε_b`.
-Treat `p = ½ p_a + ½ p_b` as a two-mode mixture. Its score is `s = λ s_a + (1 − λ) s_b` with
-`λ = p_t(a | x_t)`. Because `s = −ε / sqrt(1 − ᾱ_t)`, mixing scores is the same as mixing predictions:
-`ε = λ ε_a + (1 − λ) ε_b`.
+The folders follow the paper's sections.
 
-**2. A per-patch position between the two modes.** With the denoised estimates
-`D_c = (x_t − sqrt(1 − ᾱ_t) ε_c) / sqrt(ᾱ_t)`, midpoint `m = (D_a + D_b)/2` and half-gap
-`e = (D_a − D_b)/2`, each `P × P` latent patch gets the coordinate
+| Folder | Paper | What it holds |
+|---|---|---|
+| [`theory/`](theory/) | §3, App. A–E | Theory report; pointers to the numerical checks of the proofs |
+| [`toy/`](toy/) | §4.1.1–4.1.2, Fig. 1 | Four-point two-scale toy: box smoother vs S-PL, the boomerang effect |
+| [`depth/`](depth/) | §4.1.3, Figs. 10–13 | Gaussian hierarchies (3 to 14 levels), FashionMNIST class subsets under the exact score, theory checks (Davin's former `rerun/`) |
+| [`breadth/`](breadth/) | §4.1.4, App. G–H, Figs. 2–5, Tables 1–9 | Feature toy: clusters, the $2^k$ bottleneck, per-feature smoothing |
+| [`fmnist/`](fmnist/) | §4.2.1–4.2.3, App. I, Figs. 6–9 | EDM U-Net on four FashionMNIST classes, data-free Jacobian gain cap |
+| [`stable_diffusion/`](stable_diffusion/) | §4.2 (Stable Diffusion) | Two-mode (cat/dog) Stable Diffusion: smoothing levels and windows, mode distance, k = 3 and 4, memorization |
+| [`FuzeViz/`](FuzeViz/) | — | Library: record sampling trajectories and animate where particles land |
+| [`scripts/`](scripts/) | — | Launchers: Modal (`modal_run.py`, `modal_detached.py`), FASRC (`env.sh`, `fmnist.sbatch`), FashionMNIST pipeline |
+| [`slides/`](slides/) | — | Final team deck and the scripts that build it |
+| [`archive/`](archive/) | — | Earlier work that is not in the paper: SD per-patch mixtures and critical windows, proposal, notes |
+| `google-score-smoothing/` | — | Submodule: Chen's score-smoothing code (ICLR 2026) |
 
-```
-u = <x_t/sqrt(ᾱ_t) − m, e> / ||e||²        (summed over the patch; u = +1 at D_a, −1 at D_b)
-  = (||ε_b||² − ||ε_a||²) / ||ε_a − ε_b||²
-```
+Each section folder has its own README with its files, commands and costs.
 
-**3. The smoothed gate.** Chen's smoothed PL score replaces the hard choice `λ = 1[u > 0]` (which
-memorises one mode) by a clipped linear ramp. We use a ramp whose half-width depends on the noise level:
+## Figures and tables at a glance
 
-```
-λ = ½ (1 + clip(u / w_t, −1, 1)),      w_t = κ · r_t / r_ref,      r_t = σ_t / α_t = sqrt((1 − ᾱ_t) / ᾱ_t)
-```
+| Paper item | Script | Committed output |
+|---|---|---|
+| Fig. 1 (box smoother vs S-PL, κ × onset) | `toy/twoscale_gif.py`, then `toy/box_vs_spl_final.py` | `toy/out/box_vs_spl_final.png` |
+| Fig. 2 (onset window vs cluster size) | `breadth/figures_onset_window.py` | `breadth/out/slides/H10_onset_window.png` |
+| Fig. 3 (each cluster member blended, graded sizes) | `breadth/figures_graded_bars.py` | `breadth/out/slides/H12_graded_bars.png` |
+| Fig. 4 (keeping a cluster, blending below) | `breadth/figures_reframe.py` | `breadth/out/figR3_partners.png` |
+| Fig. 5 (two-feature toy) | `breadth/figures_slides.py F3` | `breadth/out/slides/F3_rectangle_toy.png` |
+| Fig. 6 (κ-ladder, FashionMNIST) | `fmnist/paper_figs.py` | `sd_out/fmnist/s2c2/paper_figs/fig_mixing_kappa_ladder.png` |
+| Fig. 7 (single-seed phase grid) | `fmnist/paper_figs.py` | `…/paper_figs/fig_traj_grid_seed2056.png` |
+| Fig. 8 (coarse vs fine mixing index) | `fmnist/paper_figs.py` | `…/paper_figs/fig_mixing_coarse_fine.png` |
+| Fig. 9 (commitment window, boomerang inhibition) | `fmnist/paper_figs.py` | `…/paper_figs/fig_traj_commitment.png` |
+| Fig. 10 (switched sampler trajectories, A = 5a) | `depth/fig1_schematic.py` | `depth/out/fig1_schematic.png` |
+| Fig. 11a / 11b (3- and 4-level hierarchies) | `depth/fig_hier_levels.py`, `depth/fig_hier4_levels.py` | `depth/out/fig_hier_levels.png`, `fig_hier4_levels.png` |
+| Fig. 12 (4, 6, 10 levels) | `depth/fig_hierL_depth.py` | `depth/out/fig_hierL_depth.png` |
+| Fig. 13 (peak onset vs fine window, 202 classes) | `depth/fig_gate2.py` | `depth/out/gate2_best_onset.png` |
+| Tables 1–9 | `breadth/` report scripts | `breadth/out/*.txt` (see `REPRODUCE.md`) |
 
-- `κ = 0` is the hard gate: each patch commits to one prompt (PL-ESF, patch mosaics).
-- `κ = ∞` is prompt averaging (`λ = ½` everywhere, ghostly blends).
-- In between, the gate is wide at high noise (the two prompts blend while the layout forms) and narrows
-  to a hard commitment as `r_t → 0`, so every patch still ends on one side and the image stays crisp.
+The `fmnist/` figures are written under `sd_out/`, which git does not track. The trained weights and sweep shards are
+on the team's Modal volume.
 
-Why the explicit `r_t`: in Chen's 1D setting the ramp width `δ_t = κ sqrt(t)` grows with noise. In SD
-the noise level cancels out of both `u` (above) and the paper's `δ = κ sqrt(τ)/||e|| = 2κ/||ε_a − ε_b||`,
-so a direct port has a fixed width and `κ` barely changes the images (`spl` gate, `EXPERIMENTS.md` §3).
-The `r_t` factor restores the schedule.
-
-**4. Setting `r_ref` from the critical windows.** `r_ref` is where the ramp half-width equals `κ`.
-We set it to the noise level at which SD commits to the class split being mixed, measured by
-*prompt switching* (`EXPERIMENTS.md` §4): denoise with prompt `a` until noise `r`, then with `b`, and
-find the `r` at which half the results still look like `a` (CLIP zero-shot), symmetrised over orders.
-SD 1.5, 50 DDIM steps, 16 seeds:
-
-| split | `r_commit` |
-|---|---|
-| helicopter vs animal | 3.7 |
-| cat vs dog | 2.1 |
-| labrador vs poodle | 1.6 |
-
-Merging leaves by `r_commit` recovers the semantic tree, (labrador, poodle) → + cat → + helicopter:
-SD commits coarse to fine. For a breed mix use `r_ref = 1.6`; for a cat × dog mix use `r_ref = 2.1`.
-
-**Algorithm** (one sample; `experiments/sd_patch_mixture.py --gate splt`):
-
-```
-x ~ N(0, I)                                    # SD latent, 64 x 64 x 4 at 512 px
-for t in DDIM timesteps (high noise -> low):
-    ε_∅, ε_a', ε_b' = UNet(x, t, ["", a, b])      # one batched call
-    ε_a = ε_∅ + g (ε_a' − ε_∅);  ε_b = ε_∅ + g (ε_b' − ε_∅)      # CFG, g = 7.5
-    u   = per-patch coordinate from ε_a, ε_b, x  (step 2)
-    λ   = ½ (1 + clip(u / (κ r_t / r_ref), −1, 1))   # per patch, upsampled to pixels of the latent
-    x   = DDIM_step(λ ε_a + (1 − λ) ε_b, t, x)   # η = 0: deterministic probability-flow ODE
-return VAE.decode(x)
-```
-
-Knobs: `κ` (mixing strength), patch size `P` (8 latent px by default), `r_ref` (which tree level to
-mix at), and an optional onset `r_0` before which the exact soft gate is used (`--onset_r`).
-
-**Findings so far** (8–16 seeds per setting; figures are regenerated by the scripts below):
-
-- With the time-dependent gate, `κ ≈ 0.5–4` gives distinct hybrids: labradoodles, a dog with a cat's ear
-  and eye, a winged donkey in a dragon's pose. At most 17% of patches are left undecided at the end
-  (vs 100% for averaging). By `κ ≈ 8` the images look like `κ = ∞`.
-- Timing matters more than the gate. Smoothing that starts after the class has committed
-  (`r_0 ≤ r_commit`) leaves the image almost unchanged for every gate; mixing appears only when smoothing is
-  active at or above the window (Protocol C).
-- A fixed-width ramp `w` (no `r_t`) also gives a perceptual gradient from patchwork (`w ≤ 2`) to chimeras
-  (`w ≥ 8`), but the result ends as a blend, not a commitment.
-- The hard gate does not memorise: whole-image commitment flips class 1–5 times during sampling, and the
-  decision is fragile (fp16 batch differences change the winner).
-- The method is symmetric in `a` and `b`; prompt order only changes results at the fp16 noise floor.
-
-**Open issues:** CLIP's whole-image and tile labels miss partial chimeras (a distance to each
-prompt-alone sample, e.g. LPIPS, is the next metric); `r_ref` for dragon × donkey is borrowed from cat/dog;
-forward-reverse windows (Protocol A) are dominated by the reverse prompt's prior and do not separate the levels.
-
-## Files
-
-- `EXPERIMENTS.md`: theory (Chen's smoothed PL-ESF extended from points to Gaussian modes), particle-flow
-  results, the SD per-patch mixture protocol and the class-tree critical windows
-- `experiments/pl_gmm_particles.py`: numpy particle-flow experiments (results in `experiments/results*.json`)
-- `experiments/sd_patch_mixture.py`: per-patch gated score mixing in SD 1.5. Gates `soft`, `hard`, `spl`, `avg`,
-  `ramp` (fixed width), `splt` (the method above), and `A` / `B` (one prompt alone); every knob takes a list
-  and the grid runs batched in one process
-- `experiments/critical_windows_toy.py`: critical windows on a helicopter / cat / labrador / poodle Gaussian tree
-- `experiments/sd_critical_windows.py` + `analyze_windows.py` + `plot_windows.py`: the same windows in SD 1.5
-  (forward-reverse and prompt-switch protocols) and their figures
-- `experiments/protocol_c_eval.py`: CLIP evaluation of mixtures (class labels, whole-image and tile ambiguity)
-- `experiments/plot_kappa_grid.py`, `experiments/memorization.py`: prompt × knob image grids, memorisation scores
-- `scripts/`: `env.sh` (keeps model caches off the home quota on FASRC), run scripts, and SLURM jobs
-- `CS_2243_Project_Proposal.pdf`, `exploratory_notes.tm`: proposal and notes
-- `google-score-smoothing/`: submodule, code for Chen (ICLR 2026)
-
-## Running
+## Setup
 
 ```bash
 git clone --recurse-submodules https://github.com/emmanuel2406/SmoothOperator.git
-python3 experiments/pl_gmm_particles.py                     # particle-flow toys, CPU
-
-pip install -r requirements.txt                             # SD experiments need a CUDA GPU (torch >= 2.7 cu128 for Blackwell)
-python experiments/sd_patch_mixture.py --gate splt --kappa 0 0.5 1 2 4 inf --r_ref 2.1 --onset_r inf \
-    --steps 50 --seeds 0 1 2 3 --prompt_a "a photo of a cat" --prompt_b "a photo of a dog" --out experiments/sd_out/splt/cat_dog
+cd SmoothOperator
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-On FASRC: `source scripts/env.sh` first, then `sbatch scripts/windows.sbatch` (critical windows, three
-tasks), `sbatch scripts/protocol_c.sbatch` (smoothing onset) and `sbatch scripts/splt.sbatch` (the method,
-three prompt pairs). Outputs go to `experiments/sd_out/`, which is not tracked.
+- **CPU only:** `toy/`, `depth/` and `breadth/`, the theory checks, and every figure redrawn from committed data.
+- **GPU (or Modal):** training and sweeping in `fmnist/`, and everything in `stable_diffusion/`.
+- `stable_diffusion/` has its own environment and Modal workflow (see its README).
 
-### On Modal (any experiment)
+Run scripts from the repository root unless a README says otherwise. Large outputs go to `sd_out/` (git-ignored).
 
-One-time setup: `uv tool install modal` (or `pip install modal`), then `modal setup` and pick workspace
-`sitan-chen-cs`. Always set `MODAL_ENVIRONMENT=Diffusion-Creativity` (the team has no access to `main`).
-`scripts/modal_run.py` runs any repo command on a rented GPU; small result files (json, png, csv, logs) are
-copied back into your checkout at the same paths, while weights, arrays and files over 10 MB stay on the
-`smoothop-outputs` volume. Model and dataset downloads are cached on `smoothop-cache`.
+### On Modal
+
+1. Install and log in: `uv tool install modal` (or `pip install modal`), then `modal setup`.
+2. Pick workspace `sitan-chen-cs`, and set `MODAL_ENVIRONMENT=Diffusion-Creativity` (the team has no access to `main`).
+
+`scripts/modal_run.py` runs any repo command on a rented GPU. It copies small result files (json, png, csv, logs) back
+to the same paths in your checkout. Weights, arrays and files over 10 MB stay on the `smoothop-outputs` volume.
 
 ```bash
-MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "python experiments/sd_patch_mixture.py --gate splt --kappa 0 1 inf --r_ref 2.1 --seeds 0 1 --out experiments/sd_out/yourname/cat_dog"
+MODAL_ENVIRONMENT=Diffusion-Creativity modal run scripts/modal_run.py --cmd "python fmnist/cap_sweep.py --run sd_out/fmnist/s2c2 --n 256"
 ```
 
-- `MODAL_GPU`: default `A100-40GB`; `L4` or `T4` are cheaper for small jobs, and `cpu` runs numpy-only scripts without a GPU.
-- `MODAL_TIMEOUT_MIN`: default 60.
-- `--cmds-file jobs.txt`: one command per line, each in its own container, all in parallel.
-- Use your own run names (`RUN=`, `--out`): the volume is shared, so equal names overwrite each other.
-- FashionMNIST knobs and volume helpers: `experiments/fmnist/README.md`.
+- `MODAL_GPU` sets the GPU: `A100-40GB` by default; `L4` or `T4` for small jobs; `cpu` for numpy-only scripts.
+- `MODAL_TIMEOUT_MIN` sets the time limit (default 60).
+- `--cmds-file jobs.txt` runs one command per line, each in its own container, all in parallel.
+- The volume is shared, so give every run its own name: two runs with the same name overwrite each other.
+
+### On FASRC
+
+Run `source scripts/env.sh` first; it keeps model caches off the home quota. Then submit `sbatch scripts/fmnist.sbatch`.
+Never run training or sweeps on a login node.
+
+## Conventions
+
+- Noise: the variance-exploding convention $x_t = x_0 + \sigma z$. Onsets are written $r_0 = \sigma$ at switch-on.
+  Toy onsets are in units of the fine half-gap $a$; hierarchy onsets are in units of the fine window.
+- κ is the smoothing strength. For Chen's S-PL it is the core width per unit noise; for the gain cap it sets the target
+  gain. Smaller κ means more smoothing.
+- **Data-free sampling:** in `fmnist/` and `stable_diffusion/`, only the trained network is called inside the sampler.
+  Training images are used only to fit the model and for offline evaluation.

@@ -1,7 +1,7 @@
-"""SmoothOperator adapter: load a trained k-class EDM run (experiments/fmnist or experiments/imagenet) and its exact
+"""SmoothOperator adapter: load a trained k-class EDM run (fmnist or imagenet) and its exact
 training set. This is the only FuzeViz module that knows about SmoothOperator; the rest works on plain tensors.
 
-A run is a directory experiments/sd_out/<fmnist|imagenet>/<run>/ with config.json and ema.pt (local, or only on the
+A run is a directory sd_out/<fmnist|imagenet>/<run>/ with config.json and ema.pt (local, or only on the
 Modal Volume: files are then read into memory through storage.read_bytes, never written to disk).
 
 To support another codebase, write the same three functions for it:
@@ -19,14 +19,14 @@ import sys
 from . import storage
 
 _ROOT = os.path.abspath(os.environ.get("FUZEVIZ_SMOOTHOP_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-_FMNIST = os.path.join(_ROOT, "experiments", "fmnist")
-_IMAGENET = os.path.join(_ROOT, "experiments", "imagenet")
+_FMNIST = os.path.join(_ROOT, "fmnist")
+_IMAGENET = os.path.join(_ROOT, "imagenet")
 
 _store = None
 
 
 def _fmnist():
-    """experiments/fmnist on sys.path, with its store reading Volume files through FuzeViz's temp-file reader."""
+    """fmnist on sys.path, with its store reading Volume files through FuzeViz's temp-file reader."""
     global _store
     if _store is None:
         if not os.path.isdir(_FMNIST):
@@ -42,8 +42,8 @@ def _fmnist():
 def _imagenet():
     store = _fmnist()
     if not os.path.isdir(_IMAGENET):
-        raise SystemExit(f"{_IMAGENET} is not in this checkout; ImageNet runs need experiments/imagenet/ "
-                         f"(imnet_common.py, imnet_data.py) next to experiments/fmnist/.")
+        raise SystemExit(f"{_IMAGENET} is not in this checkout; ImageNet runs need imagenet/ "
+                         f"(imnet_common.py, imnet_data.py) next to fmnist/.")
     if _IMAGENET not in sys.path:
         sys.path.insert(0, _IMAGENET)
     import imnet_common
@@ -69,7 +69,7 @@ def load_model(run_dir, device="cpu", ckpt="ema.pt"):
         model, cfg = common.load_run(run_dir, device, ckpt)
     else:
         _fmnist()
-        from sample import load_run  # experiments/fmnist/sample.py
+        from sample import load_run  # fmnist/sample.py
         model, cfg = load_run(run_dir, device, ckpt)
     cfg = dict(cfg, family=family_of(cfg))
     return model.denoiser, cfg, tuple(cfg["image"])
@@ -83,7 +83,7 @@ def load_training_set(cfg):
         _, data = _imagenet()
         return data.load_subset(cfg["wnids"], cfg["res"], "train", a.get("n_per_class"), a.get("seed", 0))
     _fmnist()
-    from esf import load_reference  # experiments/fmnist/esf.py: the subset train.py used
+    from esf import load_reference  # fmnist/esf.py: the subset train.py used
     return load_reference(cfg["class_idx"], a.get("n_per_class"), a.get("seed", 0))
 
 

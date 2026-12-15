@@ -2,7 +2,7 @@
 # FashionMNIST k-class diffusion: train + gain-capped D_theta kappa x onset sweep (scripts/run_fmnist.sh). Knobs pass through:
 #   sbatch scripts/fmnist.sbatch
 #   CLASSES="Trouser,Bag" COND=label sbatch scripts/fmnist.sbatch
-# The preferred backend is Modal (weights stay on the Volume); see experiments/fmnist/README.md.
+# The preferred backend is Modal (weights stay on the Volume); see fmnist/README.md.
 #SBATCH --job-name=fmnist
 #SBATCH --partition=kempner_rtx
 #SBATCH --account=kempner_undergrads

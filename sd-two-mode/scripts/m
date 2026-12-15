@@ -1,4 +1,0 @@
-#!/usr/bin/env bash
-# Modal CLI pinned to this project's environment. Usage: scripts/m run modal_app.py --run smoke
-export MODAL_ENVIRONMENT=Diffusion-Creativity
-exec ~/.venvs/sd-two-mode/bin/modal "$@" 2> >(grep -v "DeprecationError: 2026-11-04: Python 3.10" >&2)

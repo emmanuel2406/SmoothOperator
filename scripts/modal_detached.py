@@ -3,7 +3,7 @@
 scripts/modal_run.py dispatches jobs with `run.map` from a local entrypoint; if that client process dies, Modal cancels
 the inputs, even under `modal run --detach`. Here the function lives in a *deployed* app and each command is
 *spawned*: a spawned call on a deployed app runs to completion on its own, and its outputs go straight to the
-`smoothop-outputs` Volume (experiments/sd_out in the container is a symlink to it), so nothing has to be copied back.
+`smoothop-outputs` Volume (sd_out in the container is a symlink to it), so nothing has to be copied back.
 
     export MODAL_PROFILE=sitan-chen-cs MODAL_ENVIRONMENT=Diffusion-Creativity
     modal deploy scripts/modal_detached.py                                  # once, and after editing code
@@ -26,12 +26,12 @@ APP = "smoothop-detached"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GPUS = [g.strip() for g in os.environ.get("MODAL_GPU", "A100-40GB,A100-80GB,L40S").split(",") if g.strip()]
 TIMEOUT_MIN = int(os.environ.get("MODAL_TIMEOUT_MIN", "120"))
-PERSIST = {"experiments/sd_out": "/outputs/sd_out"}
+PERSIST = {"sd_out": "/outputs/sd_out"}
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch", "numpy", "scipy", "scikit-learn", "matplotlib", "pillow", "modal")
-    .add_local_dir(REPO, "/root/repo", ignore=[".git", ".venv", "**/.venv", ".cache", "runs", "experiments/sd_out",
+    .add_local_dir(REPO, "/root/repo", ignore=[".git", ".venv", "**/.venv", ".cache", "runs", "sd_out",
                                                ".claude/worktrees", "**/__pycache__", "**/*.pdf", "**/.DS_Store"])
 )
 outputs = modal.Volume.from_name("smoothop-outputs", create_if_missing=True)

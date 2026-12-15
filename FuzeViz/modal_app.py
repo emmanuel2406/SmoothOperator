@@ -6,7 +6,7 @@ the smoothop Volumes) and its environment exported; the app refuses to start und
     export MODAL_PROFILE=sitan-chen-cs MODAL_ENVIRONMENT=Diffusion-Creativity
 
     # record 256 trajectories (GPU), then plot them (CPU), then pull only the plots (png/gif/json/npz, a few MB)
-    modal run FuzeViz/modal_app.py --run experiments/sd_out/imagenet/ej_imagenet \
+    modal run FuzeViz/modal_app.py --run sd_out/imagenet/ej_imagenet \
         --record-args "--n 256" --viz-args "--methods pca,means" --pull
 
     modal run FuzeViz/modal_app.py --run ... --record-args "--n 512 --seed 1"            # record only
@@ -58,13 +58,13 @@ image = (
         "TORCH_HOME": "/cache/torch",
         "PYTHONUNBUFFERED": "1",
         "FUZEVIZ_VOLUME": OUT_VOLUME,
-        "FMNIST_VOLUME": OUT_VOLUME,  # experiments/fmnist/store.py (weights / config reads)
+        "FMNIST_VOLUME": OUT_VOLUME,  # fmnist/store.py (weights / config reads)
     })
     .add_local_dir(
         REPO_LOCAL,
         REPO_REMOTE,
         ignore=[".venv", ".git", "**/__pycache__", "**/.DS_Store", ".cache", ".claude",
-                "experiments/sd_out", "runs", "google-score-smoothing", "*.pdf", "*.png", "FuzeViz/assets"],
+                "sd_out", "runs", "google-score-smoothing", "*.pdf", "*.png", "FuzeViz/assets"],
     )
 )
 
@@ -77,8 +77,8 @@ VOLS = {"/cache": cache_vol, "/outputs": out_vol}
 def _shell(module, args):
     os.chdir(REPO_REMOTE)
     os.makedirs("/outputs/sd_out", exist_ok=True)
-    if not os.path.lexists("experiments/sd_out"):
-        os.symlink("/outputs/sd_out", "experiments/sd_out")
+    if not os.path.lexists("sd_out"):
+        os.symlink("/outputs/sd_out", "sd_out")
     out_vol.reload()
     cmd = ["python", "-m", f"FuzeViz.{module}", *shlex.split(args)]
     print(f"[modal] $ {shlex.join(cmd)}", flush=True)
@@ -127,10 +127,10 @@ def main(run: str, record_args: str = "", viz_args: str = "", tag: str = "", no_
     rc = viz.remote(f"--run {shlex.quote(run)} --tag {shlex.quote(tag)} {viz_args}")
     if rc:
         raise SystemExit(f"[modal] viz failed rc={rc}")
-    remote = str(Path(run).relative_to("experiments") / "fuzeviz" / tag)
+    remote = str(Path(run) / "fuzeviz" / tag)
     print(f"[modal] plots on {OUT_VOLUME}:{remote}")
     if pull:
-        dest = REPO_LOCAL / "experiments" / Path(remote).parent
+        dest = REPO_LOCAL / Path(remote).parent
         dest.mkdir(parents=True, exist_ok=True)
         subprocess.run(["modal", "volume", "get", "--force", OUT_VOLUME, remote, str(dest)], check=True)
         print(f"[modal] pulled -> {dest / tag}")

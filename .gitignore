@@ -2,9 +2,9 @@
 __pycache__/
 *.pyc
 .venv/
-experiments/sd_out/
+/sd_out/
 .ipynb_checkpoints/
 .cache/
-runs/
-experiments/multifeature/out/raw/
+/runs/
+breadth/out/raw/
 *.swp

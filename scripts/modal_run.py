@@ -12,7 +12,7 @@ Inside the container the repo is at /root/repo. Output dirs that later runs read
 downloads are cached on the `smoothop-cache` Volume. Both Volumes are created on first use.
 
 After each command, files it wrote are copied back to the same paths in this checkout, except weights/arrays
-(SKIP_EXT) and files over 10 MB, which stay on the Volume (fetch with `modal volume get` or experiments/fmnist/store.py).
+(SKIP_EXT) and files over 10 MB, which stay on the Volume (fetch with `modal volume get` or fmnist/store.py).
 """
 
 import os
@@ -26,7 +26,7 @@ import modal
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GPU = os.environ.get("MODAL_GPU", "A100-40GB")
 TIMEOUT_MIN = int(os.environ.get("MODAL_TIMEOUT_MIN", "60"))
-PERSIST = {"experiments/sd_out": "/outputs/sd_out", "rerun/out": "/outputs/rerun/out"}
+PERSIST = {"sd_out": "/outputs/sd_out", "depth/out": "/outputs/rerun/out"}
 SKIP_EXT = (".pt", ".pth", ".ckpt", ".safetensors", ".npy", ".npz", ".tmp")
 MAX_FILE, MAX_TOTAL = 10 << 20, 200 << 20
 
@@ -34,7 +34,7 @@ image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch", "numpy", "scipy", "scikit-learn", "matplotlib", "pillow",
                  "diffusers", "transformers", "accelerate", "safetensors", "modal")
-    .add_local_dir(REPO, "/root/repo", ignore=[".git", ".venv", "**/.venv", ".cache", "runs", "experiments/sd_out",
+    .add_local_dir(REPO, "/root/repo", ignore=[".git", ".venv", "**/.venv", ".cache", "runs", "sd_out",
                                                "**/__pycache__", "**/*.pdf", "**/.DS_Store"])
 )
 outputs = modal.Volume.from_name("smoothop-outputs", create_if_missing=True)

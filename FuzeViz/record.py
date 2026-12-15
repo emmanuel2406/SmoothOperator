@@ -3,11 +3,11 @@
 Library:
     from FuzeViz import record, storage
     traj = record(denoise_fn, shape=(3, 64, 64), n=256)            # denoise_fn(x, t, label=None, cfg=1.0)
-    storage.save(traj, "experiments/sd_out/.../fuzeviz/traj_x.pt")
+    storage.save(traj, "sd_out/.../fuzeviz/traj_x.pt")
 
 CLI (SmoothOperator runs, via FuzeViz/smoothop.py):
-    python -m FuzeViz.record --run experiments/sd_out/imagenet/ej_imagenet --n 256
-    python -m FuzeViz.record --run experiments/sd_out/fmnist/s2c2 --n 512 --seed 1
+    python -m FuzeViz.record --run sd_out/imagenet/ej_imagenet --n 256
+    python -m FuzeViz.record --run sd_out/fmnist/s2c2 --n 512 --seed 1
     python -m FuzeViz.record --run ... --cfg 2.0 --conditional      # cond=label runs: balanced labels + guidance
 
 Writes <run>/fuzeviz/traj_<tag>.pt (tag defaults to <solver><steps>_s<seed>_n<n>) on the Volume.
@@ -64,7 +64,7 @@ def default_tag(n, steps=18, seed=0, solver="heun", cfg=1.0, conditional=False):
 def main(argv=None):
     from . import smoothop, storage
     p = argparse.ArgumentParser(prog="python -m FuzeViz.record", description=__doc__.split("\n")[0])
-    p.add_argument("--run", required=True, help="experiments/sd_out/<fmnist|imagenet>/<run>")
+    p.add_argument("--run", required=True, help="sd_out/<fmnist|imagenet>/<run>")
     p.add_argument("--n", type=int, default=256, help="number of particles (trajectories)")
     p.add_argument("--steps", type=int, default=18)
     p.add_argument("--solver", choices=["heun", "euler"], default="heun")

@@ -12,7 +12,7 @@ so the same object records a diffusers pipeline (e.g. Stable Diffusion) and the 
     pipe(prompt, latents=x_T, callback_on_step_end=rec, callback_on_step_end_tensor_inputs=["latents"])
     rec.record_initial(x_T, pipe.scheduler.timesteps[0])   # optional: diffusers never calls back before step 0
 
-    # any VE / EDM denoiser D(x, t) with t = sigma^2 (e.g. SmoothOperator's experiments/fmnist + imagenet runs)
+    # any VE / EDM denoiser D(x, t) with t = sigma^2 (e.g. SmoothOperator's fmnist + imagenet runs)
     rec = TrajectoryRecorder(keys=("latents", "denoised"))
     x = sample_ode_cb(lambda x, t: model.denoiser(x, t), n=64, steps=18, seed=0, shape=(3, 64, 64), callback=rec)
     traj = rec.state()       # {"latents": [S+1, N, C, H, W] fp16, "denoised": [S, N, C, H, W] fp16, ...}
@@ -28,7 +28,7 @@ from . import defaults as DF
 
 def edm_sigmas(steps, sigma_min=DF.SIGMA_MIN, sigma_max=DF.SIGMA_MAX, rho=DF.RHO):
     """EDM (Karras et al. 2022) schedule: `steps` noise levels from sigma_max down to sigma_min, then 0 appended.
-    float64; identical to experiments/fmnist/model.py::sigma_schedule."""
+    float64; identical to fmnist/model.py::sigma_schedule."""
     i = torch.arange(steps, dtype=torch.float64)
     s = (sigma_max ** (1 / rho) + i / max(steps - 1, 1) * (sigma_min ** (1 / rho) - sigma_max ** (1 / rho))) ** rho
     return torch.cat([s, torch.zeros(1, dtype=torch.float64)])
@@ -102,7 +102,7 @@ def sample_ode_cb(denoise_fn, n, steps=18, seed=0, solver="heun", shape=(1, 32, 
 
     denoise_fn(x, t) -> D_t(x), the x0-prediction at VE time t = sigma^2. Initial noise comes from a CPU generator
     seeded with `seed`, so it is identical on any device; with the default schedule the samples are bit-identical to
-    SmoothOperator's experiments/fmnist/model.py::sample_ode.
+    SmoothOperator's fmnist/model.py::sample_ode.
 
     After step i (sigma_i -> sigma_{i+1}) the callback gets
         callback(None, i, sigma_{i+1}, {"latents": x_{i+1}, "denoised": D(x_i; sigma_i)})

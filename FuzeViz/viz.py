@@ -5,7 +5,7 @@ Library (plain tensors, no repo assumptions):
     summary = visualize(storage.load(path), ref_x, ref_y, classes, out_dir="figs/run1")
 
 CLI:
-    python -m FuzeViz.viz --run experiments/sd_out/imagenet/ej_imagenet --tag heun18_s0_n256    # SmoothOperator run
+    python -m FuzeViz.viz --run sd_out/imagenet/ej_imagenet --tag heun18_s0_n256    # SmoothOperator run
     python -m FuzeViz.viz --traj traj.pt --ref ref.pt --out figs/                            # any trajectory + reference
 
 Outputs (small; to --out, default <run>/fuzeviz/<tag>/):
@@ -475,7 +475,7 @@ def visualize(traj, ref_x, ref_y, classes, out_dir, methods=DF.METHODS, fit_per_
 def main(argv=None):
     from . import storage
     p = argparse.ArgumentParser(prog="python -m FuzeViz.viz", description=__doc__.split("\n")[0])
-    p.add_argument("--run", help="SmoothOperator run dir experiments/sd_out/<family>/<run> (trajectory + training set)")
+    p.add_argument("--run", help="SmoothOperator run dir sd_out/<family>/<run> (trajectory + training set)")
     p.add_argument("--tag", help="trajectory tag, i.e. <run>/fuzeviz/traj_<tag>.pt")
     p.add_argument("--traj", help="explicit trajectory file (local or under FUZEVIZ_LOCAL_ROOT on the Volume)")
     p.add_argument("--ref", help="reference set .pt {'x': [M, ...], 'y': [M], 'classes': [...]}; replaces the run's "
