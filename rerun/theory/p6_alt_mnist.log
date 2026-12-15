@@ -20,3 +20,15 @@ mnist  mnist_all10_n1000_d17@mnist_clfL_ k 10 acc 0.988 | train 0.006 same 0.008
 mnist  mnist_all10_n300_d17@mnist_clfL_ k 10 acc 0.988 | train 0.002 same 0.010 | cross 0.1:0.006 0.2:0.018 0.3:0.037 0.4:0.139 0.5:0.303 | gap ratio 1.28
 DONE
 mem_watch: peak 0.143555 GB
+mnist  mnist_2358_d17@mnist_clfL_ k  4 acc 0.994 | train 0.000 same 0.000 | cross 0.1:0.000 0.2:0.004 0.3:0.020 0.4:0.082 0.5:0.217 | gap ratio 1.35
+mnist  mnist_34589_d17@mnist_clfL_ k  5 acc 0.991 | train 0.000 same 0.000 | cross 0.1:0.002 0.2:0.008 0.3:0.027 0.4:0.104 0.5:0.316 | gap ratio 1.31
+mnist  mnist_all10_n1000_d17@mnist_clfL_ k 10 acc 0.988 | train 0.006 same 0.008 | cross 0.1:0.010 0.2:0.020 0.3:0.039 0.4:0.154 0.5:0.338 | gap ratio 1.32
+mnist  mnist_all10_n300_d17@mnist_clfL_ k 10 acc 0.988 | train 0.002 same 0.010 | cross 0.1:0.006 0.2:0.018 0.3:0.037 0.4:0.139 0.5:0.303 | gap ratio 1.28
+DONE
+mem_watch: peak 0.142578 GB
+mnist  mnist_2358_d17@mnist_clfL_ k  4 acc 0.994 | train 0.000 same 0.000 | cross 0.1:0.000 0.2:0.004 0.3:0.020 0.4:0.082 0.5:0.217 | gap ratio 1.35
+mnist  mnist_34589_d17@mnist_clfL_ k  5 acc 0.991 | train 0.000 same 0.000 | cross 0.1:0.002 0.2:0.008 0.3:0.027 0.4:0.104 0.5:0.316 | gap ratio 1.31
+mnist  mnist_all10_n1000_d17@mnist_clfL_ k 10 acc 0.988 | train 0.006 same 0.008 | cross 0.1:0.010 0.2:0.020 0.3:0.039 0.4:0.154 0.5:0.338 | gap ratio 1.32
+mnist  mnist_all10_n300_d17@mnist_clfL_ k 10 acc 0.988 | train 0.002 same 0.010 | cross 0.1:0.006 0.2:0.018 0.3:0.037 0.4:0.139 0.5:0.303 | gap ratio 1.28
+DONE
+mem_watch: peak 0.170898 GB

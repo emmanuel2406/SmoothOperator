@@ -1224,6 +1224,56 @@ The blind count of S13 covers these 9 sets and Q40's 4. Q41 passes if the rule l
 
 My own expectation adds Q40's bias of +0.017 to line HB. Then flips at the rule's start land at 0.08 to 0.11, and none of the 13 passes 12%. At a fixed 0.77 half-gaps the 5 sets with line HB at 0.109 or more would pass 12%: the 2 five-class FashionMNIST sets, all 10 at 600 per class, and KMNIST 0, 2, 5, 7 and 3 to 9. If fewer than 4 do, the batch was too easy to test the rule. Line HB should land within 0.03 at 0.6 half-gaps in 7 of the 9 sets.
 
+## Q42. With 3 seeds, 2 of the 4 KMNIST misses stay: 1, 4, 5, 8 sits 0.068 above line HB at 0.77 half-gaps and 1, 3, 5, 7, 9 sits 0.052 above
+
+Q42 added seeds 1 and 2 to the 4 KMNIST sets that line HB missed at 0.77 half-gaps in Q37. The check is `theory/p7_rule_q42.log`. Its residuals use each set's seed-mean curve, so they differ from a plain mean of the seed columns by up to 0.003.
+
+| Characters | B | Flips at 0.6, seeds 0, 1, 2 | Seed mean minus line HB at 0.6 | Flips at 0.77, seeds 0, 1, 2 | Seed mean minus line HB at 0.77 |
+|---|---|---|---|---|---|
+| 1, 4, 5, 8 | 0.273 | 0.192, 0.219, 0.216 | +0.068 | 0.270, 0.305, 0.300 | +0.068 |
+| 1, 3, 5, 7, 9 | 0.180 | 0.150, 0.138, 0.172 | +0.039 | 0.222, 0.220, 0.241 | +0.052 |
+| 2 to 7 | 0.133 | 0.153, 0.154, 0.146 | +0.015 | 0.232, 0.215, 0.233 | +0.029 |
+| 7, 8, 9 | 0.084 | 0.078, 0.078, 0.096 | +0.015 | 0.141, 0.130, 0.130 | +0.025 |
+
+S14 holds. With Q39's 2 sets there are 6 KMNIST seed means, and 2 sit 0.03 or more above line HB at 0.77 half-gaps. S14 needed 4. Part 7 wanted 4 of 6 within 0.03 and a mean of +0.02. It got 4 of 6 and a mean of +0.033. At 0.6 half-gaps it is also 4 of 6, with a mean of +0.027.
+
+Fable predicted all 4 sets within 0.03 at 0.6 half-gaps and 0.01 to 0.04 above the line at 0.77. 2 to 7 and 7, 8, 9 land there. 1, 4, 5, 8 and 1, 3, 5, 7, 9 do not. Their seed-0 misses were not noise. Seeds 1 and 2 of 1, 4, 5, 8 flip more than seed 0.
+
+1, 4, 5, 8 has the largest B of any KMNIST set. In Q38 the largest drop in B, 5 to 9 at 15 epochs, moved flips at 0.6 half-gaps 3 times as far as line HB. Both point the same way: where B is large or moves far, flips move more than q × B.
+
+FashionMNIST and MNIST seed means are unchanged. Line HB fits 20 of 20 and 10 of 10 at 0.6 half-gaps, and 19 of 20 and 10 of 10 at 0.77.
+
+## Q41. Blind, the start rule leaves 0 of 13 image sets above 12% flips, where a fixed 0.77 half-gaps leaves 4, at a median cost of 0.010 of I
+
+Q41 ran 5 crowded FashionMNIST and 4 KMNIST sets at seed 0, with saved outputs, after the predictions above. The runs loaded the classifiers of stage A, at held-out accuracy 0.844 to 0.915 on FashionMNIST and 0.961 to 0.981 on KMNIST. The blind count of S13 adds Q40's 4 MNIST sets. Logs `theory/p7_rule_q41.log` and `theory/p6_fit_q41.log`. Part 7 finished at 14:46 on 15 December.
+
+| Set | Rule start (half-gaps) | Flips there | Loss of I | Flips at 0.77 | Measured 10% onset |
+|---|---|---|---|---|---|
+| KMNIST 3 to 9 | 0.50 | 0.092 | 0.001 | 0.211 | 0.52 |
+| KMNIST 0, 2, 5, 7 | 0.55 | 0.087 | 0.007 | 0.161 | 0.59 |
+| FashionMNIST T-shirt, Pullover, Coat, Shirt, Sandal | 0.56 | 0.070 | 0.010 | 0.135 | 0.66 |
+| FashionMNIST Pullover, Coat, Shirt, Dress, Bag | 0.55 | 0.085 | 0.022 | 0.134 | 0.59 |
+| FashionMNIST all 10, 600 per class | 0.62 | 0.097 | 0.028 | 0.117 | 0.64 |
+| KMNIST 1, 5, 9 | 0.66 | 0.079 | 0.005 | 0.104 | 0.76 |
+| FashionMNIST Coat, Shirt, T-shirt | 0.66 | 0.092 | 0.030 | 0.101 | 0.75 |
+| FashionMNIST Coat, Dress, Pullover | 0.77 | 0.092 | 0.002 | 0.092 | 0.85 |
+| KMNIST 4, 8 | 0.77 | 0.090 | 0.027 | 0.090 | 0.80 |
+
+S13 holds. Over the 13 blind sets the rule leaves none above 12% flips, with a maximum of 0.103. A fixed 0.77 half-gaps leaves 4 above 12%, up to 0.211. The rule's loss of I has a median of 0.010 and a maximum of 0.030. Part 7 wanted at most 2 above 12% and a loss of at most 0.05.
+
+The predictions hold. Over the 13 blind sets, flips at the rule's start land at 0.070 to 0.103, inside Fable's 0.06 to 0.12. I expected 0.08 to 0.11, and 2 sets land under that. I expected 5 sets above 12% at a fixed 0.77 half-gaps. 4 of my 5 are, and all 10 FashionMNIST classes at 600 per class stops at 0.117. Fable expected 6, and 4 or more makes the test a real one.
+
+The rule starts before the measured 10% onset in all 9 sets, by 0.02 to 0.10 half-gaps.
+
+| Onset | Line HB within 0.03 | Line HB mean residual | Line H within 0.03 |
+|---|---|---|---|
+| 0.6 half-gaps, 5 FashionMNIST sets | 5 of 5 | +0.007 | 5 of 5 |
+| 0.6 half-gaps, 4 KMNIST sets | 4 of 4 | +0.005 | 3 of 4 |
+| 0.77 half-gaps, 5 FashionMNIST sets | 5 of 5 | +0.009 | 5 of 5 |
+| 0.77 half-gaps, 4 KMNIST sets | 4 of 4 | +0.008 | 1 of 4 |
+
+Line HB fits all 9 Q41 sets at both onsets, against Part 7's 7 of 9 at 0.6. Over all 13 blind KMNIST sets of Q37 and Q41 it fits 11 at 0.6 half-gaps and 9 at 0.77. Line H fits 8 and 3. On FashionMNIST both lines fit, since B sits near the family mean there.
+
 ## O1. A forward-noise prediction plus 3 to 4 sampler runs finds the best onset within 0.007 of the full sweep
 
 Scripts `onset_search.py`, `onset_search_bracket.py`, `onset_search_more.py` and `onset_per_traj.py`. They read stored curves in `out/` and run no sampler.

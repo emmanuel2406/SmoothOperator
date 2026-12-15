@@ -48,3 +48,41 @@ kmnist kmnist_all10_n1000_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.008 same 0.0
 kmnist kmnist_all10_n300_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.010 same 0.014 | cross 0.1:0.016 0.2:0.029 0.3:0.072 0.4:0.162 0.5:0.369 | gap ratio 1.20
 DONE
 mem_watch: peak 0.144531 GB
+kmnist kmnist_012345_d17@kmnist_clfL_ k  6 acc 0.978 | train 0.006 same 0.020 | cross 0.1:0.014 0.2:0.037 0.3:0.072 0.4:0.148 0.5:0.297 | gap ratio 1.34
+kmnist kmnist_01_d17@kmnist_clfL_ k  2 acc 0.998 | train 0.000 same 0.000 | cross 0.1:0.000 0.2:0.000 0.3:0.004 0.4:0.008 0.5:0.062 | gap ratio 1.55
+kmnist kmnist_02468_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_0369_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_13579_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_1458_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_234567_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_234_d17@kmnist_clfL_ k  3 acc 0.987 | train 0.000 same 0.000 | cross 0.1:0.000 0.2:0.004 0.3:0.016 0.4:0.053 0.5:0.154 | gap ratio 1.40
+kmnist kmnist_23_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_56789_d17@kmnist_clfL_ k  5 acc 0.985 | train 0.004 same 0.010 | cross 0.1:0.002 0.2:0.008 0.3:0.025 0.4:0.096 0.5:0.234 | gap ratio 1.36
+kmnist kmnist_67_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_789_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_all10_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.008 same 0.014 | cross 0.1:0.014 0.2:0.027 0.3:0.072 0.4:0.170 0.5:0.348 | gap ratio 1.30
+kmnist kmnist_all10_n1000_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.008 same 0.021 | cross 0.1:0.012 0.2:0.031 0.3:0.068 0.4:0.176 0.5:0.359 | gap ratio 1.24
+kmnist kmnist_all10_n300_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.010 same 0.014 | cross 0.1:0.016 0.2:0.029 0.3:0.072 0.4:0.162 0.5:0.369 | gap ratio 1.20
+DONE
+mem_watch: peak 0.145508 GB
+kmnist kmnist_012345_d17@kmnist_clfL_ k  6 acc 0.978 | train 0.006 same 0.020 | cross 0.1:0.014 0.2:0.037 0.3:0.072 0.4:0.148 0.5:0.297 | gap ratio 1.34
+kmnist kmnist_01_d17@kmnist_clfL_ k  2 acc 0.998 | train 0.000 same 0.000 | cross 0.1:0.000 0.2:0.000 0.3:0.004 0.4:0.008 0.5:0.062 | gap ratio 1.55
+kmnist kmnist_02468_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_0257_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_0369_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_13579_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_1458_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_159_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_234567_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_234_d17@kmnist_clfL_ k  3 acc 0.987 | train 0.000 same 0.000 | cross 0.1:0.000 0.2:0.004 0.3:0.016 0.4:0.053 0.5:0.154 | gap ratio 1.40
+kmnist kmnist_23_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_3456789_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_48_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_56789_d17@kmnist_clfL_ k  5 acc 0.985 | train 0.004 same 0.010 | cross 0.1:0.002 0.2:0.008 0.3:0.025 0.4:0.096 0.5:0.234 | gap ratio 1.36
+kmnist kmnist_67_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_789_d17@kmnist_clfL_ no classifier at prefix kmnist_clfL_
+kmnist kmnist_all10_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.008 same 0.014 | cross 0.1:0.014 0.2:0.027 0.3:0.072 0.4:0.170 0.5:0.348 | gap ratio 1.30
+kmnist kmnist_all10_n1000_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.008 same 0.021 | cross 0.1:0.012 0.2:0.031 0.3:0.068 0.4:0.176 0.5:0.359 | gap ratio 1.24
+kmnist kmnist_all10_n300_d17@kmnist_clfL_ k 10 acc 0.973 | train 0.010 same 0.014 | cross 0.1:0.016 0.2:0.029 0.3:0.072 0.4:0.162 0.5:0.369 | gap ratio 1.20
+DONE
+mem_watch: peak 0.15625 GB

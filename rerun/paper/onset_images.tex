@@ -24,7 +24,7 @@ A classifier also misreads blends. We measure this before any sampling. We blend
 \label{eq:hb}
 \text{flips}(r) = q(r)\,\bigl(s(r) + B\bigr),
 \end{equation}
-where $s(r)$ is the slope of flips over $q$ fitted on the Gaussian hierarchies alone, $0.39$ at $0.6\,h$ and $0.28$ at $0.77\,h$. The line has no per-family term. Sets marked new in Table~\ref{tab:hb} ran after the line was fixed. A single slope of $q$ with a constant misread term fits $2$ of $9$ new KMNIST sets at $0.77\,h$. Equation~\eqref{eq:hb} fits $5$ of $9$ (Table~\ref{tab:hb}).
+where $s(r)$ is the slope of flips over $q$ fitted on the Gaussian hierarchies alone, $0.39$ at $0.6\,h$ and $0.28$ at $0.77\,h$. The line has no per-family term. Sets marked new in Table~\ref{tab:hb} ran after the line was fixed. A single slope of $q$ with a constant misread term fits $3$ of $13$ new KMNIST sets at $0.77\,h$. Equation~\eqref{eq:hb} fits $9$ of $13$ (Table~\ref{tab:hb}).
 
 \begin{table}[t]
 \caption{Image sets within $0.03$ of measured flips. H is a single slope of $q$ plus a constant misread term.}
@@ -40,18 +40,19 @@ FashionMNIST & 34 & 33 & 33 & 34 & 32 \\
 MNIST & 23 & 21 & 20 & 22 & 11 \\
 KMNIST & 6 & 5 & 5 & 2 & 2 \\
 \midrule
-KMNIST, new & 9 & 7 & 5 & 5 & 2 \\
+FashionMNIST, new & 5 & 5 & 5 & 5 & 5 \\
 MNIST, new & 4 & 4 & 4 & 4 & 1 \\
+KMNIST, new & 13 & 11 & 9 & 8 & 3 \\
 Retrained classifiers & 18 & 14 & 15 & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Flips follow $B$ when only $B$ changes.}
-Two new KMNIST sets separate $B$ from $q$. Characters $1, 4, 5, 8$ flip $0.273$ at $0.77\,h$ and characters $0, 2, 4, 6, 8$ flip $0.205$, though $q$ is $0.408$ against $0.480$. Their $B$ is $0.273$ against $0.137$, and Equation~\eqref{eq:hb} orders them correctly. We also rescored stored outputs with classifiers trained for $1$ and $15$ epochs, which changes $B$ and leaves the samples fixed. Over $18$ such pairs the change in flips correlates with the change in Equation~\eqref{eq:hb} at $0.93$ at $0.6\,h$ and $0.83$ at $0.77\,h$. On new sets the line sits $0.015$ to $0.019$ below measured flips at $0.77\,h$.
+Two new KMNIST sets separate $B$ from $q$. Characters $1, 4, 5, 8$ flip $0.273$ at $0.77\,h$ and characters $0, 2, 4, 6, 8$ flip $0.205$, though $q$ is $0.408$ against $0.480$. Their $B$ is $0.273$ against $0.137$, and Equation~\eqref{eq:hb} orders them correctly. We also rescored stored outputs with classifiers trained for $1$ and $15$ epochs, which changes $B$ and leaves the samples fixed. Over $18$ such pairs the change in flips correlates with the change in Equation~\eqref{eq:hb} at $0.93$ at $0.6\,h$ and $0.83$ at $0.77\,h$. On new sets the line sits a mean $0.009$ to $0.017$ below measured flips at $0.77\,h$. Over $3$ seeds it sits $0.052$ and $0.068$ below in $2$ of $6$ KMNIST sets. The larger gap is characters $1, 4, 5, 8$, whose $B$ is the largest.
 
 \paragraph{A start rule from distances and one classifier.}
-We start at $0.77\,h$, or earlier where Equation~\eqref{eq:hb} reaches $8\%$, with a floor of $0.40\,h$. The trigger sits below $10\%$ to absorb the line's offset at $0.77\,h$, and we set it on the stored sets. Over $76$ image sets the rule leaves $2$ above $12\%$ flips, where a fixed $0.77\,h$ leaves $26$. Its median loss of $I$ is $0.006$. On $49$ Gaussian hierarchies, where $B = 0$, it leaves none above $12\%$, against $7$ for a fixed onset.
+We start at $0.77\,h$, or earlier where Equation~\eqref{eq:hb} reaches $8\%$, with a floor of $0.40\,h$. The trigger sits below $10\%$ to absorb the line's offset at $0.77\,h$, and we set it on the stored sets. Over $76$ image sets the rule leaves $2$ above $12\%$ flips, where a fixed $0.77\,h$ leaves $26$. Its median loss of $I$ is $0.006$. On $49$ Gaussian hierarchies, where $B = 0$, it leaves none above $12\%$, against $7$ for a fixed onset. On $13$ image sets run after the trigger was set, it leaves none above $12\%$, with a maximum of $0.103$. A fixed $0.77\,h$ leaves $4$ of them above $12\%$, up to $0.211$. The rule's median loss of $I$ on these sets is $0.010$.
 
 \begin{figure*}[t]
 \centering

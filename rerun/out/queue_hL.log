@@ -1304,3 +1304,38 @@ S12: line HB within 0.03 at 0.77 h in 15 of 18 (mean +0.015, rms 0.023); change 
 === fmnist_cond_kmnist_789_d17_s2 exit 0 after 4 min Tue Dec 15 13:46:12 EST 2026
 === p5_qcurve after q42 exit 0 Tue Dec 15 13:51:30 EST 2026
 === p6_decomp after q42 exit 0 Tue Dec 15 13:52:02 EST 2026
+=== p6_blend after q42 exit 0 Tue Dec 15 13:54:21 EST 2026
+=== p6_blend ALT rows appended Tue Dec 15 13:55:14 EST 2026
+=== p6_fit after q42 exit 0 Tue Dec 15 13:55:14 EST 2026
+=== p7_rule after q42 exit 0 Tue Dec 15 13:55:14 EST 2026
+S14: KMNIST seed means at 0.77 h: 4 of 6 within 0.03, mean +0.033, 2 at 0.03 or more above line HB;  kmnist_012345:+0.015 kmnist_13579:+0.052 kmnist_1458:+0.068 kmnist_234567:+0.029 kmnist_56789:+0.007 kmnist_789:+0.025 -> holds
+=== S14 check exit 0 Tue Dec 15 13:55:14 EST 2026
+=== Q41 waiting for out/q41_pred.done Tue Dec 15 13:55:14 EST 2026
+=== Q41 stage B start Tue Dec 15 13:55:14 EST 2026
+=== fmnist_cond_coat_dress_pull_d17 start Tue Dec 15 13:55:14 EST 2026
+=== fmnist_cond_coat_dress_pull_d17 exit 0 after 3 min Tue Dec 15 13:59:09 EST 2026
+=== fmnist_cond_coat_shirt_tshirt_d17 start Tue Dec 15 13:59:09 EST 2026
+=== fmnist_cond_coat_shirt_tshirt_d17 exit 0 after 4 min Tue Dec 15 14:03:27 EST 2026
+=== fmnist_cond_knit4_bag_d17 start Tue Dec 15 14:03:27 EST 2026
+=== fmnist_cond_knit4_bag_d17 exit 0 after 6 min Tue Dec 15 14:09:56 EST 2026
+=== fmnist_cond_tops4_sandal_d17 start Tue Dec 15 14:09:56 EST 2026
+=== fmnist_cond_tops4_sandal_d17 exit 0 after 6 min Tue Dec 15 14:16:02 EST 2026
+=== fmnist_cond_all10_n600_d17 start Tue Dec 15 14:16:02 EST 2026
+=== fmnist_cond_all10_n600_d17 exit 0 after 1 min Tue Dec 15 14:17:49 EST 2026
+=== fmnist_cond_kmnist_48_d17 start Tue Dec 15 14:17:49 EST 2026
+=== fmnist_cond_kmnist_48_d17 exit 0 after 2 min Tue Dec 15 14:20:30 EST 2026
+=== fmnist_cond_kmnist_159_d17 start Tue Dec 15 14:20:30 EST 2026
+=== fmnist_cond_kmnist_159_d17 exit 0 after 3 min Tue Dec 15 14:24:15 EST 2026
+=== fmnist_cond_kmnist_0257_d17 start Tue Dec 15 14:24:15 EST 2026
+=== fmnist_cond_kmnist_0257_d17 exit 0 after 5 min Tue Dec 15 14:29:17 EST 2026
+=== fmnist_cond_kmnist_3456789_d17 start Tue Dec 15 14:29:17 EST 2026
+=== fmnist_cond_kmnist_3456789_d17 exit 0 after 8 min Tue Dec 15 14:37:21 EST 2026
+=== p5_qcurve after q41 exit 0 Tue Dec 15 14:42:53 EST 2026
+=== p6_decomp after q41 exit 0 Tue Dec 15 14:43:25 EST 2026
+=== p6_blend after q41 exit 0 Tue Dec 15 14:45:55 EST 2026
+=== p6_blend ALT rows appended Tue Dec 15 14:46:48 EST 2026
+=== p6_fit after q41 exit 0 Tue Dec 15 14:46:48 EST 2026
+=== p7_rule after q41 exit 0 Tue Dec 15 14:46:48 EST 2026
+S13: the rule leaves 0 of 13 blind sets above 12% flips (max 0.103, loss of I median 0.010 max 0.030); fixed 0.77 leaves 4 (max 0.211) -> holds
+=== S13 check exit 0 Tue Dec 15 14:46:48 EST 2026
+=== queue part 7 done Tue Dec 15 14:46:48 EST 2026

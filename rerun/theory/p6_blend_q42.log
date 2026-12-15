@@ -67,3 +67,18 @@ fmnist shoes_bag4_d17             k  4 acc 0.973 | train 0.016 same 0.021 | cros
 fmnist shoes_knits5_d17           k  5 acc 0.940 | train 0.074 same 0.076 | cross 0.1:0.080 0.2:0.111 0.3:0.146 0.4:0.184 0.5:0.238 | gap ratio 1.24
 fmnist shoes_tops6_d17            k  6 acc 0.892 | train 0.123 same 0.104 | cross 0.1:0.135 0.2:0.156 0.3:0.184 0.4:0.238 0.5:0.314 | gap ratio 1.22
 fmnist sneaker_boot_d17           k  2 acc 0.972 | train 0.020 same 0.023 | cross 0.1:0.021 0.2:0.023 0.3:0.027 0.4:0.039 0.5:0.064 | gap ratio 1.44
+fmnist tops3_d17_cL               k  3 acc 0.882 | train 0.098 same 0.092 | cross 0.1:0.105 0.2:0.131 0.3:0.178 0.4:0.234 0.5:0.309 | gap ratio 1.13
+fmnist tops3_d17                  k  3 acc 0.841 | train 0.170 same 0.154 | cross 0.1:0.174 0.2:0.213 0.3:0.246 0.4:0.293 0.5:0.338 | gap ratio 1.13
+fmnist tops3_n1000_d17            k  3 acc 0.841 | train 0.119 same 0.100 | cross 0.1:0.141 0.2:0.172 0.3:0.223 0.4:0.283 0.5:0.348 | gap ratio 1.08
+fmnist tops4_bag_boot6_d17        k  6 acc 0.884 | train 0.096 same 0.109 | cross 0.1:0.119 0.2:0.141 0.3:0.162 0.4:0.215 0.5:0.289 | gap ratio 1.20
+fmnist tops4_d17_cL               k  4 acc 0.848 | train 0.123 same 0.109 | cross 0.1:0.137 0.2:0.150 0.3:0.189 0.4:0.242 0.5:0.305 | gap ratio 1.12
+fmnist tops5_bag_d17              k  6 acc 0.846 | train 0.139 same 0.135 | cross 0.1:0.150 0.2:0.168 0.3:0.193 0.4:0.227 0.5:0.279 | gap ratio 1.14
+fmnist tops_legs_d17              k  4 acc 0.899 | train 0.098 same 0.092 | cross 0.1:0.115 0.2:0.113 0.3:0.123 0.4:0.133 0.5:0.172 | gap ratio 1.31
+fmnist tops_shoes7_d17            k  7 acc 0.868 | train 0.133 same 0.141 | cross 0.1:0.143 0.2:0.160 0.3:0.188 0.4:0.211 0.5:0.229 | gap ratio 1.17
+fmnist trouser_bag_d17            k  2 acc 0.993 | train 0.006 same 0.004 | cross 0.1:0.004 0.2:0.006 0.3:0.008 0.4:0.012 0.5:0.018 | gap ratio 2.38
+fmnist trouser_dress_d17          k  2 acc 0.986 | train 0.021 same 0.018 | cross 0.1:0.023 0.2:0.027 0.3:0.035 0.4:0.055 0.5:0.111 | gap ratio 1.74
+fmnist tshirt_dress_coat_d17      k  3 acc 0.927 | train 0.061 same 0.053 | cross 0.1:0.066 0.2:0.068 0.3:0.078 0.4:0.094 0.5:0.107 | gap ratio 1.39
+fmnist tshirt_dress_d17           k  2 acc 0.959 | train 0.055 same 0.043 | cross 0.1:0.057 0.2:0.066 0.3:0.078 0.4:0.082 0.5:0.111 | gap ratio 1.39
+fmnist tshirt_shirt_dress_d17     k  3 acc 0.860 | train 0.107 same 0.082 | cross 0.1:0.111 0.2:0.121 0.3:0.137 0.4:0.146 0.5:0.160 | gap ratio 1.21
+DONE
+mem_watch: peak 0.389648 GB
